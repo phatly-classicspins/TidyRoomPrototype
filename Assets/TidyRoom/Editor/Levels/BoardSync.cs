@@ -204,7 +204,7 @@ namespace Game.Editor
         }
 
         private static string Explain(string why) =>
-            why.Contains("cannot win") ? "it can no longer be won with 5 tray slots: too many items lie on each other, move some apart"
+            why.Contains("cannot win") ? $"it can no longer be won with {LevelState.BaseTraySlots} tray slots: too many items lie on each other, move some apart"
             : why.Contains("not the level's items") ? "its items differ from the level in the game (the level changed): on the board press “Nạp level từ game”, then lay it out again"
             : why;
 

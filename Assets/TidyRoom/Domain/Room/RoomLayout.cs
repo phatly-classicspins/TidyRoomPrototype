@@ -147,7 +147,7 @@ namespace Game.Domain
                     throw new InvalidOperationException($"item {i + 1} ({ItemArt.Key(copy, items[i])}) has its centre outside the room");
 
             Cover(copy, item => pictureOf(ItemArt.Key(copy, item)) ?? ShapeLibrary.Get(copy.types[item.type].shape));
-            if (!Solve(copy)) throw new InvalidOperationException("the auto player cannot win it with 5 tray slots: too many items lie on each other");
+            if (!Solve(copy)) throw new InvalidOperationException($"the auto player cannot win it with {LevelState.BaseTraySlots} tray slots: too many items lie on each other");
             var problems = LevelCheck.Problems(copy);
             if (problems.Count > 0) throw new InvalidOperationException(string.Join("; ", problems));
             return copy;

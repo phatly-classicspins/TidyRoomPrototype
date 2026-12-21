@@ -28,7 +28,7 @@ namespace Game.Domain
         public int[] coverStart;
         public int[] covers;
 
-        /// <summary>A pick order that wins with 5 tray slots and no help.</summary>
+        /// <summary>A pick order that wins with the base tray (<see cref="LevelState.BaseTraySlots"/>) and no help.</summary>
         public int[] solution;
         public int trayPicks;
         public int trayPeak;

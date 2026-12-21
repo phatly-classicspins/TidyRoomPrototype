@@ -68,7 +68,8 @@ namespace Game.Domain
         /// <summary>The place the Extra Basket booster opens; empty until then.</summary>
         public const int ExtraSlot = 3;
         public const int MagnetItems = 3;
-        public const int BaseTraySlots = 5;
+        /// <summary>Tray places at the start of every attempt (designer GDD 1.2); a rewarded ad opens one more, up to 9.</summary>
+        public const int BaseTraySlots = 7;
         public const int ExtraTraySlots = 2;
         public const int CoinPlayOnItems = 3;
         public const int AdPlayOnItems = 1;

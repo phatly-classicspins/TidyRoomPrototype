@@ -72,3 +72,22 @@ make, stored in the `groups/<gid>` collection (`{name}`; ids start with `g_`). A
 sends `types` (group, name, placeholder shape, hue, id) with its items; the game writes a `tidyroom-layout/v2` layout and
 `RoomLayout.Boxes` works the box queue out again: an unchanged type keeps its boxes, a changed one gets one box of all its
 items, a new group gets one box at the end, a group with no items left loses its boxes.
+
+## Upscale (Claude, on the PC with Upscayl)
+
+The board's item inspector has **Upscale ×4**: it writes `upscale/<key>` = `{key, src (the art's asset id), model, scale,
+st:"queued", by, at}`. Nothing happens until someone asks Claude to "upscale từ board" on a PC with Upscayl installed
+(`C:\Program Files\Upscayl`, override with `UPSCAYL_DIR`). One pass:
+
+1. `db_list` the `upscale` and `art` collections with `as_file`. Due = `st` queued or running.
+2. For each due key: `merge` `upscale/<key>` `{st:"running"}`; `read_asset` its `src` (in parts when large) into a fresh
+   folder named by asset id, and look at it: reject anything that is not game art (`st:"error"`), as in the sync.
+3. `python Tools/BackdropBoard/upscale.py <upscale.json> <art.json> <asset-dir> <out-dir>`.
+4. Each done result: `upload_asset` its `file` (name `<key>.png`), then one `db_write`: `merge` `art/<key>`
+   `{asset: <new id>, iw, ih}` (keep `size`, `sentAt`, `sentSig`: the board then shows the picture as changed, to be sent
+   to the game as usual) and `merge` `upscale/<key>` `{st:"done", out: <new id>, prev, prevW, prevH, msg, at}`. An error:
+   `merge` `upscale/<key>` `{st:"error", msg, at}`.
+
+The old picture stays among the artifact's assets; the board's **Về ảnh cũ** points `art/<key>` back at `prev`. The game
+draws a picture at `size` pixels on its long side, so upscaling helps a picture smaller than that, or one drawn larger by
+zoom; a picture already bigger than `size`×zoom gains nothing.

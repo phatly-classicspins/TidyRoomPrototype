@@ -22,7 +22,9 @@ namespace Game.Editor
         private const float BlockLower = 0.07f;
         private const float BlockUpper = 0.35f;
         private const float MinVisible = 0.38f;
-        private const int MaxTray = LevelState.BaseTraySlots - 1;
+        /// <summary>The most items a generated level may need in the tray at once. The levels were tuned when the tray had 5 places;
+        /// this stays 4 so that Rebuild keeps the same layouts now that it has 7 (their difficulty is to be tuned again).</summary>
+        private const int MaxTray = 4;
 
         private static readonly int Cols = (int)(RoomWidth / Cell);
         private static readonly int Rows = (int)(RoomHeight / Cell);

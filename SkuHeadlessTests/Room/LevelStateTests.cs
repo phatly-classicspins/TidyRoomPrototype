@@ -43,7 +43,7 @@ namespace TidyRoom.SkuHeadlessTests.Room
         {
             var state = Level("ABC", "A1 B1 C1");
             Assert.That(new[] { state.OpenBox(0), state.OpenBox(1), state.OpenBox(2) }, Is.EqualTo(new[] { 0, 1, -1 }));
-            Assert.That(state.TraySlots, Is.EqualTo(5));
+            Assert.That(state.TraySlots, Is.EqualTo(7));
         }
 
         [Test]
@@ -92,10 +92,10 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void LevelIsLostAsSoonAsTheTrayIsFull()
         {
-            var state = Level("ABCCDDE", "A1 B1 C2 D2 E1");
-            Do(state, 2, 3, 4, 5);
+            var state = Level("ABCCDDEEF", "A1 B1 C2 D2 E2 F1");
+            Do(state, 2, 3, 4, 5, 6, 7);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Playing));
-            Do(state, 6);
+            Do(state, 8);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Lost));
             Assert.That(Do(state, 0), Is.False, "no more taps after losing");
         }
@@ -103,33 +103,34 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void ExtraTraySlotsDelayTheLoss()
         {
-            var state = Level("ABCCDDE", "A1 B1 C2 D2 E1");
+            var state = Level("ABCCDDEEF", "A1 B1 C2 D2 E2 F1");
             Do(state, LevelAction.AddTraySlot, LevelAction.AddTraySlot);
             Assert.That(Do(state, LevelAction.AddTraySlot), Is.False, "two extra slots at most");
-            Do(state, 2, 3, 4, 5, 6);
+            Assert.That(state.TraySlots, Is.EqualTo(9));
+            Do(state, 2, 3, 4, 5, 6, 7, 8);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Playing));
         }
 
         [Test]
         public void CoinPlayOnFreesThreeSlotsAndAdPlayOnFreesTheLastOne()
         {
-            var state = Level("ABCCDDE", "A1 B1 C2 D2 E1");
-            Do(state, 2, 3, 4, 5, 6, LevelAction.PlayOnWithAd);
-            Assert.That(state.Bin, Is.EqualTo(new[] { 6 }));
-            Assert.That(state.Tray.Count, Is.EqualTo(4));
+            var state = Level("ABCCDDEEF", "A1 B1 C2 D2 E2 F1");
+            Do(state, 2, 3, 4, 5, 6, 7, 8, LevelAction.PlayOnWithAd);
+            Assert.That(state.Bin, Is.EqualTo(new[] { 8 }));
+            Assert.That(state.Tray.Count, Is.EqualTo(6));
 
-            state = Level("ABCCDDE", "A1 B1 C2 D2 E1");
-            Do(state, 2, 3, 4, 5, 6, LevelAction.PlayOnWithCoins);
+            state = Level("ABCCDDEEF", "A1 B1 C2 D2 E2 F1");
+            Do(state, 2, 3, 4, 5, 6, 7, 8, LevelAction.PlayOnWithCoins);
             Assert.That(state.Bin.Count, Is.EqualTo(3));
-            Assert.That(state.Tray.Count, Is.EqualTo(2));
+            Assert.That(state.Tray.Count, Is.EqualTo(4));
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Playing));
         }
 
         [Test]
         public void BinnedItemsStillFlyToTheirBoxAndTheLevelCanBeWon()
         {
-            var state = Level("ABCCDDE", "A1 B1 C2 D2 E1");
-            Do(state, 2, 3, 4, 5, 6, LevelAction.PlayOnWithCoins, 0, 1);
+            var state = Level("ABCCDDEEF", "A1 B1 C2 D2 E2 F1");
+            Do(state, 2, 3, 4, 5, 6, 7, 8, LevelAction.PlayOnWithCoins, 0, 1);
             Assert.That(state.Bin, Is.Empty);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Won));
         }
@@ -137,8 +138,8 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void EveryReviveIsCountedWhoeverPaysForIt()
         {
-            var state = Level("ABCCCCCCCC", "A1 B1 C8");
-            Do(state, 2, 3, 4, 5, 6, LevelAction.PlayOnWithAd, 7, LevelAction.PlayOnWithCoins);
+            var state = Level("ABCCCCCCCCC", "A1 B1 C9");
+            Do(state, 2, 3, 4, 5, 6, 7, 8, LevelAction.PlayOnWithAd, 9, LevelAction.PlayOnWithCoins);
             Assert.That(state.Revives, Is.EqualTo(2));
         }
 

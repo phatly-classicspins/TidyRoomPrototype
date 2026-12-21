@@ -216,6 +216,8 @@ namespace Game.Views
         public void ScrollTo(int item) => _room.ScrollTo(item);
         public bool IsScrolling => _room.IsScrolling;
         public void LockDrag(bool locked) => _room.DragLocked = locked;
+        public void ShowSafeArea(bool on) => _room.ShowSafeArea(on);
+        public void ZoomBy(float factor) => _room.ZoomBy(factor);
         public void ShowHint(int item) => _room.ShowHint(item);
         public void HideHint() => _room.HideHint();
         /// <summary>The Hint booster: the room dims but for a circle around <paramref name="item"/>, not centred on it.</summary>

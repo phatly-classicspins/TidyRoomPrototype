@@ -9,7 +9,7 @@ namespace Game.Views
     /// <summary>The waiting tray: its free places, the ones an ad opens, and the bin beside it that holds what Play On cleared.</summary>
     public sealed class TrayView : MonoBehaviour
     {
-        private const float ItemSize = 68f, BinItemSize = 42f, CloseGapSeconds = 0.15f, WarnRate = 7f;
+        private const float ItemSize = 60f, BinItemSize = 42f, CloseGapSeconds = 0.15f, WarnRate = 7f;
 
         [SerializeField] private RectTransform[] _slots;
         [SerializeField] private Button[] _adds;            // the ad buttons, on the last places

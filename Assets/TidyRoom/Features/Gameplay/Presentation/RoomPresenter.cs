@@ -85,8 +85,21 @@ namespace Game.Presentation
         private BoxVisual Box(int box, int filled)
         {
             var data = State.Data.boxes[box];
-            return new BoxVisual(box, State.Data.types[data.type].name, filled, data.count,
+            return new BoxVisual(box, State.Data.types[data.type].name, TypeIcon(data.type), filled, data.count,
                 landed => _loc.Get(LocKeys.GameplayCount, landed, data.count));
+        }
+
+        // the box's picture: the first item of its type as the room draws it (painted art, else its stand-in), never mirrored
+        private Sprite TypeIcon(int type)
+        {
+            var data = State.Data;
+            foreach (var item in data.items)
+            {
+                if (item.type != type) continue;
+                var painted = _art.For(ItemArt.Key(data, item));   // no ?? on a Unity object: a destroyed one is not null
+                return painted != null ? painted : _shapes.Get(item.type, item.variant);
+            }
+            return null;
         }
 
         /// <summary>Show what an action did.</summary>

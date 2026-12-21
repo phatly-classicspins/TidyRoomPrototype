@@ -45,7 +45,9 @@ namespace Game.Views
             for (int i = 0; i < 3; i++)
             {
                 int index = i;
-                var tile = Image($"Booster{i}", _root, BoosterArt.Tile, Vector2.zero, Tile);
+                var bunny = Resources.LoadAll<Sprite>("BunnyBurrowUI");
+                var skin = System.Array.Find(bunny, s => s.name == "Booster" + i);
+                var tile = Image($"Booster{i}", _root, skin != null ? skin : BoosterArt.Tile, Vector2.zero, Tile);
                 tile.rectTransform.anchorMin = tile.rectTransform.anchorMax = new Vector2(0.5f, 0f);   // up from the bar's foot
                 tile.rectTransform.anchoredPosition = new Vector2((i - 1) * Step, Bottom + Tile / 2f);
                 tile.raycastTarget = true;
@@ -55,6 +57,7 @@ namespace Game.Views
                 ClickSound.Ensure(button);
                 _tiles[i] = tile;
                 _icons[i] = Image("Icon", tile.rectTransform, BoosterArt.Icon(i), new Vector2(0f, 6f), Icon);
+                _icons[i].enabled = skin == null;
 
                 var locked = Node("Locked", tile.rectTransform);
                 Image("Padlock", locked, BoosterArt.Padlock, new Vector2(0f, 14f), 72f);
@@ -76,13 +79,13 @@ namespace Game.Views
             {
                 var t = i < tiles.Length ? tiles[i] : new BoosterTileVisual { Locked = string.Empty };
                 bool locked = t.Locked != null;
-                _tiles[i].color = locked ? DesignTokens.BoosterTileLocked : DesignTokens.BoosterTile;
+                _tiles[i].color = _icons[i].enabled ? (locked ? DesignTokens.BoosterTileLocked : DesignTokens.BoosterTile) : Color.white;
                 _icons[i].gameObject.SetActive(!locked);
                 _locks[i].SetActive(locked);
                 if (locked) _levels[i].text = t.Locked;
                 _badges[i].gameObject.SetActive(!locked && t.Badge != null);
                 if (t.Badge != null) _counts[i].text = t.Badge;
-                _plus[i].SetActive(!locked && t.Badge == null);
+                _plus[i].SetActive(!locked && t.Badge == null && _icons[i].enabled);
                 _active[i] = t.Active;
                 if (!t.Active) _tiles[i].rectTransform.localScale = Vector3.one;
             }

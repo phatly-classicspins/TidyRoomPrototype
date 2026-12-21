@@ -30,8 +30,8 @@ input{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1
 .tabs a{flex:none;scroll-snap-align:start;padding:8px 14px;border-radius:14px;background:#ffffff12;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:6px;border:2px solid transparent;font-weight:700}
 .tabs a[aria-current=true]{background:#fff;color:var(--top);border-color:var(--acc)}
 .tabs small{opacity:.75}
-main{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px) 40px}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+main{max-width:none;margin:0 auto;padding:20px max(3vw,16px) 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,520px);gap:20px;align-items:start}
 .view{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
 #wrap{position:relative;overflow:hidden;border-radius:12px;background:repeating-conic-gradient(light-dark(#e9e1d6,#2b221c) 0 25%,light-dark(#f3ede5,#211a15) 0 50%) 0 0/24px 24px;touch-action:none;user-select:none}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -70,6 +70,7 @@ dialog#lib::backdrop{background:#000a}
 .pic i{width:72px;height:72px;background:#0002 center/contain no-repeat;border-radius:10px}
 .pic small{color:var(--mut);font-weight:600}
 .win{border:5px dashed #fff;box-shadow:0 0 0 3px #000a;pointer-events:none}
+.play{border:4px solid #fff;box-shadow:0 0 0 2px #000a;pointer-events:none}
 .h{border-radius:50%;background:var(--sel);border:solid #fff;cursor:nwse-resize;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 1px #0006}
 .h svg{width:62%;height:62%;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .h.r{cursor:grab;background:var(--acc);color:#2e2018}.h.f{cursor:pointer;background:#2e2018}
@@ -85,7 +86,7 @@ aside{display:grid;gap:14px}
 .li[aria-current=true]{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
 .li .th{width:56px;height:48px;border-radius:8px;background:#0002 center/contain no-repeat}
 .li span{overflow-wrap:anywhere;font-size:14px}
-.irow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:stretch}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:stretch}
 .irow .del,.igh .del{color:var(--bad);min-height:0;font-size:13px;padding:0 10px}
 .irow label.btn{min-height:0;font-size:13px;padding:0 10px}
 .igrp{display:grid;gap:6px;border:1px solid var(--line);border-radius:14px;padding:8px}
@@ -143,7 +144,8 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border-radius:12px;
       <div class="tg">
         <span class="mode" role="group" aria-label="Đang chỉnh"><button data-mode="bg" aria-pressed="true">Nền</button><button data-mode="items" aria-pressed="false">Đồ vật</button></span>
         <button data-t="items" aria-pressed="true">Hiện đồ vật</button>
-        <button data-t="win" aria-pressed="true" title="Màn hình 1080×1920 ở cỡ phòng lớn nhất: phần ngoài khung không thấy được, mép trên dưới thường có HUD và khay">Khung màn hình</button>
+        <button data-t="win" aria-pressed="true" title="Khung liền: vùng chơi từ khay chờ tới hàng booster. Khung nét đứt: cả màn hình">Khung màn hình</button>
+        <label class="mut">Máy <select id="dev"><option value="d169">16:9</option><option value="long">Dài 19.5:9</option></select></label>
         <label class="mut">Độ đậm đồ vật <input type="range" id="op" min="0" max="100" value="70"></label>
         <label class="mut">Cuộn khung <input type="range" id="scroll" min="-100" max="100" value="0"></label>
       </div>
@@ -208,12 +210,19 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const num=v=>Number.isFinite(+v)?+v:0,r2=v=>Math.round(v*100)/100;
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
 const NAME=/^[a-z0-9_]{1,64}$/,MAX=4096,PAD=320;
-const SCREEN_W=1620;   // the screen at the room's largest scale (2/3): 1080 canvas px = 1620 room units
-const SCREEN_H=2880,SCREEN_CY=327;   // 1920 canvas px tall; RoomArea's centre sits 218 px below the screen's (RoomBoard.prefab), ×1.5
+/* What the player sees. The game scales a painted room so its safe area's height exactly fills the play area (from the
+   tray down to the booster bar), safe area centred in it (RoomView.Fit). Sizes are canvas px measured in Unity, 720 wide:
+   vh = play area height, sh = whole screen height, up = how far the screen's centre sits above the play area's. */
+const DEVS={d169:{n:"Máy 16:9",vh:711,sh:1280,up:75},long:{n:"Máy dài 19.5:9",vh:921,sh:1559,up:78}};
+let DEV="d169";
+/* in room units: the play area (vw×vh, centre cx,cy) and the whole screen (vw×sh, centre cx,scy) at zoom 1;
+   the play area can slide sideways by |safe width - play width| / 2 ("Cuộn khung") */
+function view(n){const S=safeOf(n),d=DEVS[DEV],k=S[3]/d.vh,vw=720*k,lim=Math.abs(S[2]-vw)/2;
+ return {k,vw,vh:S[3],lim,cx:S[0]+ui.scroll*lim,cy:S[1],sh:d.sh*k,scy:S[1]+d.up*k}}
 let LV={},SHAPES={},TINT={},cur=0,sel=null,ui={items:true,win:true,dim:true,op:.7,scroll:0};
 let L={};               // level -> [{id,sprite,asset,src,iw,ih,x,y,w,h,rot,flip}]
 let M={},J={};               // level -> {sentAt,sentBy,sentSig} (artist) / {st,for,ver,msg,at} (Claude)
-let MODE="bg",IT={},TY={},GR={},ART={},AJ={},isel=null,Z={},SA={},ZV=1,KZ=1,ZT=[0,0],ZP=[0,0],ZPAN=false,SPACE=false,pan=null;  // ZP: how far the zoomed view's centre was dragged, board px  // Z: level -> max zoom (1 = none); ZV: the zoom the board is showing  // TY: level -> its types once items were added or taken away; GR: library groups the board made or renamed  // IT: level -> null | items in layer order; ART: art key -> picture; AJ: art key -> Claude's job
+let MODE="bg",IT={},TY={},GR={},ART={},AJ={},UP={},isel=null,Z={},SA={},ZV=1,KZ=1,ZT=[0,0],ZP=[0,0],ZPAN=false,SPACE=false,pan=null;  // ZP: how far the zoomed view's centre was dragged, board px  // Z: level -> max zoom (1 = none); ZV: the zoom the board is showing  // TY: level -> its types once items were added or taken away; GR: library groups the board made or renamed  // IT: level -> null | items in layer order; ART: art key -> picture; AJ: art key -> Claude's job
 let DB=null,AS=null,DL=null,ME=null,RO=false,loaded=false;const WQ={},UND={},RED={};
 const lays=()=>L[cur]||(L[cur]=[]);
 const setSync=t=>{$("sync").textContent=t};
@@ -265,7 +274,7 @@ function pic(n,it){const a=ART[it.key];if(a&&a.asset){const k=a.size/Math.max(a.
 /* ---------- drawing: world = room + PAD each side, room units, y up from the room's centre ---------- */
 let K=1;
 /* the world reaches PAD past the room and past the device screen above and below it */
-function geo(){const R=room(cur),hr=R.roomHeight/2,T=Math.max(PAD,SCREEN_CY+SCREEN_H/2-hr+200),B=Math.max(PAD,SCREEN_H/2-SCREEN_CY-hr+200);
+function geo(){const R=room(cur),hr=R.roomHeight/2,V=view(cur),T=Math.max(PAD,V.scy+V.sh/2-hr+200),B=Math.max(PAD,V.sh/2-V.scy-hr+200);
  return {R,W:R.roomWidth+2*PAD,H:R.roomHeight+T+B,T,B}}
 const toX=(x,G)=>G.W/2+x,toY=(y,G)=>G.T+G.R.roomHeight/2-y;
 /* the level's safe area in room units [centre x, centre y, width, height]; the whole room when the artist set none */
@@ -277,11 +286,11 @@ function draw(){
  const G=geo(),R=G.R,w=$("wrap"),P=[];
  w.style.aspectRatio=`${G.W}/${G.H}`;K=w.clientWidth/G.W;
  const wd=$("world");wd.style.width=G.W+"px";wd.style.height=G.H+"px";const mz=Z[cur]||1;if(ZV>mz)ZV=1;
- {const lim=Math.max(0,(R.roomWidth-SCREEN_W)/2),sx=ui.scroll*lim;if(ZV===1)ZP=[0,0];
-  // zoomed: the white screen frame stays put; the room point V (room units) sits at its centre
-  const S=safeOf(cur);let vx=sx+ZP[0],vy=SCREEN_CY+ZP[1];
-  if(ZV>1){vx=keepIn(vx,S[0],S[2],SCREEN_W/ZV);vy=keepIn(vy,S[1],S[3],SCREEN_H/ZV);ZP=[vx-sx,vy-SCREEN_CY]}
-  KZ=K*ZV;ZT=[toX(sx,G)*K-toX(vx,G)*KZ,toY(SCREEN_CY,G)*K-toY(vy,G)*KZ]}
+ {const V=view(cur);if(ZV===1)ZP=[0,0];
+  // zoomed: the frames stay put; the room point (vx,vy) sits at the play area's centre, kept in by the game's rule
+  const S=safeOf(cur);let vx=V.cx+ZP[0],vy=V.cy+ZP[1];
+  if(ZV>1){vx=keepIn(vx,S[0],S[2],V.vw/ZV);vy=keepIn(vy,S[1],S[3],V.vh/ZV);ZP=[vx-V.cx,vy-V.cy]}
+  KZ=K*ZV;ZT=[toX(V.cx,G)*K-toX(vx,G)*KZ,toY(V.cy,G)*K-toY(vy,G)*KZ]}
  $("zpan").hidden=ZV===1;$("zpan").setAttribute("aria-pressed",ZPAN);w.style.cursor=ZV>1&&(ZPAN||SPACE)?"grab":"";
  wd.style.transformOrigin="0 0";wd.style.transform=`translate(${ZT[0]}px,${ZT[1]}px) scale(${KZ})`;
  {const S=safeOf(cur);$("saw").value=r2(S[2]);$("sah").value=r2(S[3]);$("sax").value=r2(S[0]);$("say").value=r2(S[1]);
@@ -303,8 +312,9 @@ function draw(){
  }
  // zoomed: the screen frame and the room frame stay where they are on the device; only the room's content grows under them
  const F=[];{const S=safeOf(cur);P.push(`<div class="room" title="Safe area" style="left:${toX(S[0]-S[2]/2,G)}px;top:${toY(S[1]+S[3]/2,G)}px;width:${S[2]}px;height:${S[3]}px;outline-width:${4/ZV}px"></div>`)}
- if(ui.win){const lim=Math.max(0,(rw-SCREEN_W)/2),cx=ui.scroll*lim;const bx=toX(cx,G),by=toY(SCREEN_CY,G);
-  (ZV>1?F:P).push(`<div class="win" style="left:${bx-SCREEN_W/2}px;top:${by-SCREEN_H/2}px;width:${SCREEN_W}px;height:${SCREEN_H}px"></div>`)}
+ if(ui.win){const V=view(cur),bx=toX(V.cx,G);
+  (ZV>1?F:P).push(`<div class="win" title="Cả màn hình" style="left:${bx-V.vw/2}px;top:${toY(V.scy,G)-V.sh/2}px;width:${V.vw}px;height:${V.sh}px"></div>`,
+   `<div class="play" title="Vùng chơi: từ khay chờ tới hàng booster" style="left:${bx-V.vw/2}px;top:${toY(V.cy,G)-V.vh/2}px;width:${V.vw}px;height:${V.vh}px"></div>`)}
  const fx=$("fix");fx.style.width=G.W+"px";fx.style.height=G.H+"px";fx.style.transform=`scale(${K})`;fx.innerHTML=F.join("");
  const s=selGeo();
  if(s&&!RO){const c=Math.cos(-s.rot*Math.PI/180),n=Math.sin(-s.rot*Math.PI/180),hs=16/KZ,at=(dx,dy)=>[toX(s.x,G)+dx*c-dy*n,toY(s.y,G)+dx*n+dy*c];
@@ -315,7 +325,7 @@ function draw(){
   P.push(hd("size",at(s.w/2+off,s.h/2+off),""),hd("rot",at(s.w/2+off,-s.h/2-off)," r"),hd("fliph",at(-s.w/2-off,-s.h/2-off)," f"),hd("flipv",at(-s.w/2-off,s.h/2+off)," f"))}
  wd.innerHTML=P.join("");
  $("note").textContent=R.none?`Level ${cur} chưa có trong file level đang nạp: khung phòng là cỡ mặc định 2160×1620, không có đồ vật. Nạp level từ game để thấy bố cục thật.`
-  :`${R.room||""} · phòng ${R.roomWidth}×${R.roomHeight} đơn vị (viền vàng). Khung trắng nét đứt: cả màn hình 1080×1920 khi phòng ở cỡ lớn nhất (${SCREEN_W}×${SCREEN_H} đơn vị), kéo “Cuộn khung” để xem hai bên. Phần tối ngoài phòng thường bị HUD và khay che; máy dài hơn 16:9 thấy thêm ở trên và dưới.`;
+  :`${R.room||""} · phòng ${R.roomWidth}×${R.roomHeight} đơn vị (viền vàng). Game phóng phòng sao cho safe area (viền vàng) cao vừa khít vùng chơi, từ khay chờ tới hàng booster (khung trắng liền). Khung trắng nét đứt: cả màn hình ${DEVS[DEV].n}; phần trên và dưới vùng chơi bị HUD, khay và booster che. Đổi cao safe area là đổi cỡ phòng trong game. Kéo “Cuộn khung” để xem hai bên.`;
 }
 new ResizeObserver(()=>draw()).observe($("wrap"));
 function selGeo(){if(MODE==="bg")return lays().find(l=>l.id===sel);const it=itemsOf(cur)[isel];if(!it)return null;const q=pic(cur,it);return q?{x:it.x,y:it.y,w:q.w,h:q.h,rot:it.rot}:null}
@@ -334,7 +344,7 @@ function ilist(){const its=itemsOf(cur),keys=[...new Set(its.map(i=>i.key))];$("
  if(!hasKeys(cur)){$("list").innerHTML=`<p class="mut">${its.length?"File level đang nạp là bản cũ, chưa có mã đồ vật: chạy TidyRoom → Backgrounds → Export Levels For Board… rồi bấm “Nạp level từ game”.":"Level này không có đồ vật trong file level đang nạp."}</p>`;$("insp").hidden=true;return}
  const cur_=itemsOf(cur)[isel];
  const row=j=>{const it=its[j],k=it.key,q=pic(cur,it),st=artStatus(k);
-  return `<div class="irow"><button class="li" data-irow="${j}" aria-current="${isel===j}"><i class="th" style="background-image:url('${esc(q&&q.u||"")}')"></i><span><b>${esc(k)}</b> <span class="mut">· lớp ${j+1}</span><br> ${st!=="none"?`<span class="mini" style="--c:${JST[st][1]}">${esc(st==="none"?"":(ART[k]&&!ART[k].asset?"bỏ ảnh · ":"ảnh · ")+JST[st][0])}</span>`:`<span class="mut">hình tạm</span>`}</span><span></span></button>${RO?"":`<label class="btn" title="Chọn ảnh cho mọi ${esc(nameOf(cur,it))} (${esc(k)})">${ART[k]&&ART[k].asset?"Thay ảnh":"Gắn ảnh"}<input type="file" data-artfile="${esc(k)}" data-pickkey="${esc(k)}" accept="image/png,image/jpeg,image/webp" hidden></label><button class="del" data-delrow="${j}" title="Bỏ món này khỏi level">Bỏ</button>`}</div>`};
+  return `<div class="irow"><button class="li" data-irow="${j}" aria-current="${isel===j}"><i class="th" style="background-image:url('${esc(q&&q.u||"")}')"></i><span><b>${esc(k)}</b> <span class="mut">· lớp ${j+1}</span>${upBusy(k)?` <span class="mini" style="--c:${UPST[UP[k].st][1]}">upscale</span>`:""}<br> ${st!=="none"?`<span class="mini" style="--c:${JST[st][1]}">${esc(st==="none"?"":(ART[k]&&!ART[k].asset?"bỏ ảnh · ":"ảnh · ")+JST[st][0])}</span>`:`<span class="mut">hình tạm</span>`}</span><span></span></button>${RO?"":`<label class="btn" title="Chọn ảnh cho mọi ${esc(nameOf(cur,it))} (${esc(k)})">${ART[k]&&ART[k].asset?"Thay ảnh":"Gắn ảnh"}<input type="file" data-artfile="${esc(k)}" data-pickkey="${esc(k)}" accept="image/png,image/jpeg,image/webp" hidden></label>${upBusy(k)?`<button data-upcancel="${esc(k)}" ${UP[k].st==="running"?"disabled":""} title="${UP[k].st==="running"?"Claude đang upscale ảnh này, không hủy được nữa":"Hủy yêu cầu upscale ảnh "+esc(k)}">Hủy upscale</button>`:`<button data-upkey="${esc(k)}" ${ART[k]&&ART[k].asset?"":"disabled"} title="${ART[k]&&ART[k].asset?`Phóng ảnh ${esc(k)} to ×4 bằng Upscayl`:"Gắn ảnh trước rồi mới upscale được"}">Upscale</button>`}<button class="del" data-delrow="${j}" title="Bỏ món này khỏi level">Bỏ</button>`}</div>`};
  // one box per group: the level's pictures under their group, in the level's type order
  const total=`<div class="itotal"><span><b>${its.length}</b> món</span><span><b>${new Set(its.map(i=>i.type)).size}</b> nhóm</span></div>`;
  $("itot").hidden=false;$("itot").innerHTML=total;
@@ -364,7 +374,8 @@ function iinsp(){const el=$("insp"),its=itemsOf(cur),it=its[isel];if(!it){el.hid
  <div class="art"><i class="th" style="background-image:url('${esc(has?a.src:(pic(cur,it)||{}).u||"")}')"></i><div style="display:grid;gap:6px">
   <span>${has?`Ảnh ${a.iw}×${a.ih} px`:a?"Đã bỏ ảnh: game sẽ về hình tạm":"Chưa có ảnh: game vẽ hình tạm"}${st!=="none"?` <span class="mini" style="--c:${JST[st][1]}">${esc(JST[st][0])}${st==="done"&&AJ[it.key]&&AJ[it.key].ver?" · v"+AJ[it.key].ver:""}</span>`:""}</span>
   ${st==="error"&&AJ[it.key]&&AJ[it.key].msg?`<span class="err">${esc(AJ[it.key].msg)}</span>`:""}
-  <div class="btns" ${RO?"hidden":""}><label class="btn" style="min-height:38px;font-size:14px">${has?"Đổi ảnh":"Gắn ảnh"}<input type="file" data-artfile="${esc(it.key)}" accept="image/png,image/jpeg,image/webp" hidden></label>${has?`<button data-a="artdel" style="color:var(--bad)">Bỏ ảnh</button>`:""}</div></div></div>
+  <div class="btns" ${RO?"hidden":""}><label class="btn" style="min-height:38px;font-size:14px">${has?"Đổi ảnh":"Gắn ảnh"}<input type="file" data-artfile="${esc(it.key)}" accept="image/png,image/jpeg,image/webp" hidden></label>${has&&upBusy(it.key)?`<button data-upcancel="${esc(it.key)}" ${UP[it.key].st==="running"?"disabled":""}>Hủy upscale</button>`:""}${has&&!upBusy(it.key)?`<button data-a="upscale" title="Phóng ảnh to ×4 bằng Upscayl trên máy (model ${UPMODEL}); ảnh mới tự thay vào library, ảnh cũ giữ lại để lấy lại được">Upscale ×4</button>`:""}${has&&UP[it.key]&&UP[it.key].st==="done"&&UP[it.key].prev&&UP[it.key].out===a.asset?`<button data-a="unupscale" title="Về ảnh trước khi upscale">Về ảnh cũ</button>`:""}${has?`<button data-a="artdel" style="color:var(--bad)">Bỏ ảnh</button>`:""}</div>
+  ${upLine(it.key)}</div></div>
  ${has?`<label class="mut" style="display:grid;gap:2px">Cạnh dài của ảnh ở tỉ lệ 1 (đơn vị phòng; hình tạm ${defSize(cur,it.key)})<input id="f-asize" type="number" min="8" step="1" value="${r2(a.size)}" ${dis}></label>`:""}
  <p class="mut">Ảnh nằm trong library, dùng chung cho mọi level có ảnh <code>${esc(it.key)}</code>, nên đổi ảnh hay đổi cạnh dài là đổi ở mọi level đó. Các ảnh cùng nhóm vào chung một hộp. Thả ảnh vào khung khi đang chọn món này cũng được. Ảnh vào game 1 px = 1 đơn vị phòng, chạm chỉ tính trên phần có hình.</p>`}
 function insp(){if(MODE==="items"){iinsp();return}const l=lays().find(x=>x.id===sel),el=$("insp");if(!l){el.hidden=true;return}el.hidden=false;
@@ -382,6 +393,19 @@ const hash=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charC
 const sig=n=>hash(JSON.stringify([...sigParts(n),...(SA[n]?[SA[n]]:[])]));
 const sigParts=n=>([(L[n]||[]).map(l=>[l.sprite,l.asset,r2(l.x),r2(l.y),r2(l.w),r2(l.h),r2(l.rot),!!l.flip]),IT[n]?IT[n].map(i=>[i.type,i.variant,i.art,r2(i.x),r2(i.y),r2(i.rot),r2(i.scale),!!i.flip]):null,TY[n]?TY[n].map(t=>[t.group,t.name,t.shape]):null,Z[n]>1?Z[n]:null]);
 const artSig=k=>{const a=ART[k]||{};return hash(JSON.stringify([a.asset||"",r2(a.size||0)]))};
+/* upscale requests: the board asks, a Claude session on the artist's PC runs Upscayl and puts the bigger picture back */
+const UPMODEL="upscayl-standard-4x";
+const UPST={queued:["Chờ upscale: nhờ Claude chạy “upscale từ board”","#6b7fa8"],running:["Đang upscale…","#3d6fd6"],done:["Đã upscale","#2e9e5b"],error:["Upscale lỗi","#c0392b"]};
+function upscale(k){const A=ART[k];if(!A||!A.asset||!DB){toast(DB?"Ảnh này chưa có trên bảng":"Chưa nối bộ lưu chung");return}
+ if(A.asset.startsWith("data:")){toast("Ảnh chưa tải lên bộ lưu chung");return}if(upBusy(k))return;
+ UP[k]={st:"queued",src:A.asset,msg:""};all();
+ DB.doc("upscale/"+k).set({key:k,src:A.asset,model:UPMODEL,scale:4,st:"queued",msg:"",by:ME||"",at:Date.now()})
+  .then(()=>toast(`Đã xin upscale ${k}: nhờ Claude trên máy có Upscayl chạy “upscale từ board”`),e=>{delete UP[k];all();toast("Chưa gửi được: "+(e&&e.message||"lỗi"))})}
+/* a request not started yet is withdrawn; one Claude is already running can no longer be */
+function cancelUpscale(k){const u=UP[k];if(!u||u.st!=="queued"||!DB)return;delete UP[k];all();
+ DB.doc("upscale/"+k).set({...u,key:k,st:"cancelled",msg:"đã hủy",by:ME||"",at:Date.now()}).then(()=>toast(`Đã hủy upscale ${k}`),e=>{UP[k]=u;all();toast("Chưa hủy được: "+(e&&e.message||"lỗi"))})}
+const upBusy=k=>!!UP[k]&&(UP[k].st==="queued"||UP[k].st==="running");
+const upLine=k=>{const u=UP[k];if(!u||!UPST[u.st])return "";return `<span class="mini" style="--c:${UPST[u.st][1]}">${esc(UPST[u.st][0])}</span>${u.msg?` <span class="${u.st==="error"?"err":"mut"}">${esc(u.msg)}</span>`:""}`};
 function artStatus(k){const a=ART[k];if(!a)return "none";if(!a.sentAt||a.sentSig!==artSig(k))return "dirty";const j=AJ[k];if(!j||j.for!==a.sentAt)return "queued";return JST[j.st]?j.st:"queued"}
 const keysOf=n=>[...new Set(itemsOf(n).map(i=>i.key).filter(Boolean))];
 const RANK={error:5,dirty:4,running:3,queued:2,done:1,none:0};
@@ -524,6 +548,9 @@ function iact(a){
  const it=itemsOf(cur)[isel];if(!it)return;
  if(a==="idel"){edit(()=>{const its=own(),o=its.splice(isel,1)[0];if(!its.some(x=>x.type===o.type)){TY[cur].splice(o.type,1);for(const x of its)if(x.type>o.type)x.type--}isel=null});
   toast("Đã xoá món này (Ctrl+Z để lấy lại); hộp của level tự tính lại khi đưa vào game");return}
+ if(a==="upscale"){upscale(it.key);return}
+ if(a==="unupscale"){const k=it.key,u=UP[k];if(!u||!u.prev||!ART[k])return;ART[k]={...ART[k],asset:u.prev,src:src(u.prev),iw:u.prevW||ART[k].iw,ih:u.prevH||ART[k].ih};saveArt(k);
+  DB&&DB.doc("upscale/"+k).set({...u,st:"reverted",msg:"đã về ảnh cũ",at:Date.now()}).catch(()=>{});delete UP[k];all();toast("Đã về ảnh trước khi upscale");return}
  if(a==="artdel"){const k=it.key;if(!ART[k])return;ART[k]={...ART[k],asset:"",src:"",iw:0,ih:0};saveArt(k);all();toast("Đã bỏ ảnh: gửi đi thì game về hình tạm cho loại này");return}
  edit(()=>{const its=own(),o=its[isel],i=isel,mv=j=>{its.splice(i,1);its.splice(j,0,o);isel=j};
   if(a==="iflip"||a==="ifliph")o.flip=!o.flip;else if(a==="iflipv"){o.flip=!o.flip;o.rot=r2(((o.rot+360)%360)-180)}else if(a==="iup"&&i<its.length-1)mv(i+1);else if(a==="idown"&&i>0)mv(i-1);
@@ -532,7 +559,7 @@ function iact(a){
 function act(a){if(MODE==="items"||a==="resetall"){iact(a);return}const ls=lays(),l=ls.find(x=>x.id===sel);if(!l)return;const R=room(cur),i=ls.indexOf(l);
  edit(()=>{if(a==="cover"){const k=Math.max(R.roomWidth/l.iw,R.roomHeight/l.ih);l.w=r2(l.iw*k);l.h=r2(l.ih*k);l.x=0;l.y=0}
   else if(a==="fith"){const k=R.roomHeight/l.ih;l.w=r2(l.iw*k);l.h=r2(l.ih*k);l.y=0}
-  else if(a==="fitdev"){const k=SCREEN_H/l.ih;l.w=r2(l.iw*k);l.h=SCREEN_H;l.x=0;l.y=SCREEN_CY;l.rot=0}
+  else if(a==="fitdev"){const V=view(cur),k=V.sh/l.ih;l.w=r2(l.iw*k);l.h=r2(V.sh);l.x=r2(safeOf(cur)[0]);l.y=r2(V.scy);l.rot=0}
   else if(a==="native"){l.w=l.iw;l.h=l.ih}else if(a==="center"){l.x=0;l.y=0}else if(a==="flip"||a==="fliph")l.flip=!l.flip
   else if(a==="flipv"){l.flip=!l.flip;l.rot=r2(((l.rot+360)%360)-180)}
   else if(a==="up"&&i<ls.length-1){ls.splice(i,1);ls.splice(i+1,0,l)}else if(a==="down"&&i>0){ls.splice(i,1);ls.splice(i-1,0,l)}
@@ -541,6 +568,8 @@ function act(a){if(MODE==="items"||a==="resetall"){iact(a);return}const ls=lays(
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(b){act(b.dataset.a);return}
  const p=e.target.closest("[data-pick]");if(p){sel=p.dataset.pick===sel?null:p.dataset.pick;all();return}
+ const uk=e.target.closest("[data-upkey]");if(uk){upscale(uk.dataset.upkey);return}
+ const uc=e.target.closest("[data-upcancel]");if(uc){cancelUpscale(uc.dataset.upcancel);return}
  const ir=e.target.closest("[data-irow]");if(ir){isel=+ir.dataset.irow;all();return}
  const ik=e.target.closest("[data-ikey]");if(ik){const its=itemsOf(cur),k=ik.dataset.ikey,same=its.map((x,j)=>x.key===k?j:-1).filter(j=>j>=0);
   const at=same.indexOf(isel);isel=same[(at+1)%same.length];all();return}
@@ -573,7 +602,6 @@ addEventListener("keyup",e=>{if(e.code==="Space"&&SPACE){SPACE=false;draw()}});
 wrap.addEventListener("pointerdown",e=>{if(ZV<=1||!(ZPAN||SPACE||e.button===1))return;e.preventDefault();e.stopImmediatePropagation();
  pan={x:e.clientX,y:e.clientY,o:[...ZP]};wrap.setPointerCapture(e.pointerId)},true);
 wrap.addEventListener("pointermove",e=>{if(!pan)return;e.stopImmediatePropagation();const k=K*(ZV-1);
- const G=geo(),lim=Math.max(0,(G.R.roomWidth-SCREEN_W)/2),bx=toX(ui.scroll*lim,G),by=toY(SCREEN_CY,G);
  ZP=[pan.o[0]-(e.clientX-pan.x)/KZ,pan.o[1]+(e.clientY-pan.y)/KZ];draw()},true);
 const panEnd=e=>{if(pan){pan=null;e.stopImmediatePropagation()}};
 wrap.addEventListener("pointerup",panEnd,true);wrap.addEventListener("pointercancel",panEnd,true);
@@ -590,7 +618,7 @@ document.addEventListener("change",async e=>{const t=e.target;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lpick]");if(!b||!libAdd||RO)return;const key=b.dataset.lpick,gid=groupOf(key),e2=library().find(x=>x.gid===gid)||{};
  edit(()=>{const its=own(),ts=TY[cur];let t=ts.findIndex(x=>x.group===gid);
   if(t<0){ts.push({group:gid,name:groupName(gid)||e2.name||gid,shape:SHAPES[e2.shape]?e2.shape:"carton",hue:e2.hue==null?hueOf(gid):e2.hue,id:e2.id|0});t=ts.length-1}
-  const R=room(cur),lim=Math.max(0,(R.roomWidth-SCREEN_W)/2);its.push({i:-1,type:t,variant:(Math.max(1,picNo(key))-1)%3,art:key,key,x:r2(ui.scroll*lim),y:0,rot:0,scale:1,flip:false});isel=its.length-1});
+  const V=view(cur);its.push({i:-1,type:t,variant:(Math.max(1,picNo(key))-1)%3,art:key,key,x:r2(V.cx),y:r2(V.cy),rot:0,scale:1,flip:false});isel=its.length-1});
  libRender();$("lib").close();
  requestAnimationFrame(()=>{const el=document.querySelector(`[data-ii="${isel}"]`);if(el)el.scrollIntoView({block:"center",behavior:"smooth"})});
  toast(`Đã thêm ${key} vào level ${cur} (món đang chọn, giữa phòng): kéo vào chỗ`)});
@@ -599,6 +627,7 @@ function setMode(m){MODE=m;document.body.classList.toggle("imode",m==="items");d
  $("addlbl").textContent=m==="items"?"+ Thêm đồ vật từ library":"Thêm ảnh nền";$("drop").textContent=m==="items"?"Thả ảnh của món đang chọn":"Thả ảnh: thay ảnh nền đang chọn";all()}
 $("op").oninput=e=>{ui.op=e.target.value/100;draw()};
 $("scroll").oninput=e=>{ui.scroll=e.target.value/100;draw()};
+$("dev").onchange=e=>{DEV=e.target.value;draw()};
 $("addlv").onclick=()=>{const n=Math.floor(num($("newlv").value));if(n<1){toast("Nhập số level từ 1");return}location.hash="level-"+n};
 
 /* ---------- export: every level with pictures, PNG bytes embedded ---------- */
@@ -686,6 +715,8 @@ async function connect(){
   const a=document.activeElement;ART=n;if(a&&a.id==="f-asize"){tabs();draw()}else all()},()=>{});
  db.collection("groups").onSnapshot(s=>{const n={};for(const d of s.docs){const v=d.data()||{};if(typeof v.name==="string")n[d.id]={name:v.name.slice(0,60)}}GR=n;
   if($("lib").open)libRender();if(document.activeElement&&!(document.activeElement.id||"").startsWith("f-"))all()},()=>{});
+ db.collection("upscale").onSnapshot(s=>{const n={};for(const d of s.docs){const v=d.data()||{};if(!UPST[v.st])continue;
+  n[d.id]={...v,msg:typeof v.msg==="string"?v.msg.slice(0,300):""}}UP=n;if(MODE==="items"&&document.activeElement&&!(document.activeElement.id||"").startsWith("f-"))all()},()=>{});
  db.collection("artjobs").onSnapshot(s=>{const n={};for(const d of s.docs){const v=d.data()||{};if(!JST[v.st])continue;
   n[d.id]={st:v.st,for:typeof v.for==="number"?v.for:0,ver:Number.isInteger(v.ver)?v.ver:0,msg:typeof v.msg==="string"?v.msg.slice(0,300):"",at:typeof v.at==="number"?v.at:0}}
   AJ=n;tabs();jobBox();if(MODE==="items"&&document.activeElement&&!(document.activeElement.id||"").startsWith("f-"))list()},()=>{});

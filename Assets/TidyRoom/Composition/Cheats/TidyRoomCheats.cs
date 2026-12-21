@@ -74,6 +74,9 @@ namespace Game.Composition
                 .Button("Win", () => Report(_gameplay.Win(), "Win"))
                 .Button("Lose", () => Report(_gameplay.Lose(), "Lose"))
                 .Button("Auto tap", () => Report(_gameplay.Tap(), "Auto tap"))
+                .Button("Zoom in", () => _gameplay.Zoom(1.25f))
+                .Button("Zoom out", () => _gameplay.Zoom(0.8f))
+                .Toggle("Show safe area", () => _gameplay.SafeAreaShown, on => { _gameplay.ShowSafeArea(on); _log.Info($"[Cheats] safe area {(on ? "shown" : "hidden")}"); })
                 .Number("Go to level", () => Math.Max(1, _progress.CurrentLevel), level => GoToLevel(level).Forget(), "Play")
                 .Button("Reload Home", () => _scenes.LoadAsync(SceneKeys.Main, new MainParam(ColdBoot: false), SceneTransition.Replace).Forget())
                 .Button("Skip ready", () => Changed(_cheats.PrimeSkip(_progress.CurrentLevel),

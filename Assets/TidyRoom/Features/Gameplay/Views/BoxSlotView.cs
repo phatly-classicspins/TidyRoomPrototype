@@ -18,6 +18,7 @@ namespace Game.Views
         [SerializeField] private GameObject _open;         // the box itself: name and count
         [SerializeField] private GameObject _locked;       // the third place before its ad
         [SerializeField] private TextMeshProUGUI _name;
+        [SerializeField] private Image _icon;             // one of the type's items, sitting on the frame's top edge
         [SerializeField] private TextMeshProUGUI _count;
         [SerializeField] private Button _fill;
         [SerializeField] private Button _unlock;
@@ -165,6 +166,11 @@ namespace Game.Views
             _locked.SetActive(_shows == Shows.Lock);
             if (_shows != Shows.Box) return;
             _name.text = _box.Name;
+            if (_icon != null)
+            {
+                _icon.sprite = _box.Icon;
+                _icon.gameObject.SetActive(_box.Icon != null);
+            }
             _count.text = _box.CountLabel(_landed);
         }
     }

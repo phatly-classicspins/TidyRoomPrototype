@@ -1182,5 +1182,9 @@ namespace Game.Presentation
         }
 
         public void CheatRefresh() => Draw();
+
+        public void CheatShowSafeArea(bool on) => _board?.ShowSafeArea(on);
+
+        public void CheatZoom(float factor) => _board?.ZoomBy(factor);
     }
 }

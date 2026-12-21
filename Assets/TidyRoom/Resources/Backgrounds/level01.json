@@ -1,22 +1,28 @@
 {
-    "schema": "tidyroom-backdrop/v1",
-    "level": 1,
-    "layers": [
-        {
-            "sprite": "bg_l01_bunny_burrow",
-            "x": 0.0,
-            "y": 327.0,
-            "width": 1620.0,
-            "height": 2879.25,
-            "rot": 0.0,
-            "flip": false
-        }
-    ],
-    "maxZoom": 2.0,
-    "safe": [
-        0.0,
-        210.0,
-        1728.0,
-        2480.0
-    ]
+  "schema": "tidyroom-backdrop/v1",
+  "level": 1,
+  "layers": [
+    {
+      "sprite": "bg_l01_bunny_burrow",
+      "x": 0.0,
+      "y": 327.0,
+      "width": 1728.0,
+      "height": 3071.2,
+      "rot": 0.0,
+      "flip": false
+    }
+  ],
+  "maxZoom": 1.75,
+  "safe": [
+    0.0,
+    0.0,
+    1620.0,
+    1620.0
+  ],
+  "board": {
+    "sentAt": 1797826593627,
+    "assets": {
+      "bg_l01_bunny_burrow": "f7bd870eac502c7dd0f57f3fd82022c1"
+    }
+  }
 }

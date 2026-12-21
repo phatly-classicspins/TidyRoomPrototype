@@ -39,6 +39,11 @@ namespace Game.Views
         private float _scale = 1f;
         private Vector2 _scroll, _scrollTarget, _low, _high;
         private Rect _safe;
+        private bool _placed;                         // a painted room was put where the board puts it since it was built
+        private bool _safeShown;                      // tester menu: the safe area is outlined over the room
+        private RectTransform _safeFrame;             // that outline: four bars, drawn in room units so it zooms with the room
+        private static readonly Color SafeColour = new Color(1f, 0.82f, 0.1f, 0.95f);   // the art board's yellow frame
+        private const float SafeLine = 4f;            // the outline's thickness on screen, canvas units
         private float _zoom = 1f, _maxZoom = 1f;
         private readonly Dictionary<int, Vector2> _fingers = new Dictionary<int, Vector2>();   // pointer id → screen position
 
@@ -68,13 +73,12 @@ namespace Game.Views
 
             _maxZoom = Mathf.Max(1f, room.MaxZoom);
             _safe = room.Safe.width > 0f && room.Safe.height > 0f ? room.Safe : default;
-#if UNITY_EDITOR
-            Debug.Log($"[RoomZoom] room built: max zoom {_maxZoom:0.##}, safe area {(_safe.width > 0f ? _safe.ToString() : "whole room")}");
-#endif
             _zoom = 1f;
             _fingers.Clear();
             _scroll = _scrollTarget = Vector2.zero;
+            _placed = false;
             Fit();
+            DrawSafeArea();
         }
 
         /// <summary>The level's painted backdrop, right above the stand-in and under the items, or the stand-in alone when it
@@ -112,7 +116,17 @@ namespace Game.Views
         {
             if (_size.y <= 0f) return;
             var free = _viewport.rect;
-            _scale = Mathf.Clamp((free.height - 2f * Margin) / _size.y, 0.1f, MaxScale);
+            // a painted room is fitted by its safe area (the art board's yellow frame; the whole room when the level set none):
+            // the safe area's height fills the free height, from the tray down to the booster bar, and its centre sits in the
+            // middle of it; the stand-in room shrinks to fit the free height and never grows past MaxScale
+            var safe = SafeOrRoom;
+            _scale = _painted.Length > 0 ? Mathf.Max(0.01f, free.height / safe.height) : Mathf.Clamp((free.height - 2f * Margin) / _size.y, 0.1f, MaxScale);
+            if (_painted.Length > 0 && !_placed)
+            {
+                _scrollTarget = -safe.center * Shown;
+                _scroll = _scrollTarget;
+                _placed = true;
+            }
             ApplyZoom();
         }
 
@@ -121,6 +135,23 @@ namespace Game.Views
         {
             var free = _viewport.rect;
             _content.localScale = Vector3.one * Shown;
+            DrawSafeArea();
+            if (_painted.Length > 0)
+            {
+                // a painted room pans inside its safe area: the free area's centre (room units) stays within |safe - free| / 2
+                // of the safe area's centre, so a safe area bigger than the free area always covers it (the pan stops when their
+                // edges meet) and a smaller one stays inside it
+                var safe = SafeOrRoom;
+                for (int axis = 0; axis < 2; axis++)
+                {
+                    float slack = Mathf.Abs(safe.size[axis] / 2f - free.size[axis] / 2f / Shown), centre = safe.center[axis];
+                    _low[axis] = -(centre + slack) * Shown;
+                    _high[axis] = -(centre - slack) * Shown;
+                }
+                _scrollTarget = Clamp(_scrollTarget);
+                SetScroll(_scrollTarget);
+                return;
+            }
             var limit = new Vector2(Mathf.Max(0f, (_size.x * Shown - free.width) / 2f), Mathf.Max(0f, (_size.y * Shown - free.height + 2f * Margin) / 2f));
             _low = -limit;
             _high = limit;
@@ -173,14 +204,66 @@ namespace Game.Views
 
         public void OnScroll(PointerEventData eventData)
         {
-#if UNITY_EDITOR
-            Debug.Log($"[RoomZoom] wheel {eventData.scrollDelta.y:0.##} on {(eventData.pointerCurrentRaycast.gameObject != null ? eventData.pointerCurrentRaycast.gameObject.name : "-")}: locked={DragLocked}, zoom={_zoom:0.##}/{_maxZoom:0.##}");
-#endif
             if (DragLocked || _maxZoom <= 1f || Mathf.Approximately(eventData.scrollDelta.y, 0f)) return;
             ZoomAround(_zoom * Mathf.Pow(WheelStep, Mathf.Sign(eventData.scrollDelta.y)), Local(eventData.position, eventData.enterEventCamera));
         }
 
+        /// <summary>Zoom by <paramref name="factor"/> around the middle of the view (within 1 and the level's maximum). For
+        /// tools that have no wheel or second finger, such as the Editor's Device Simulator.</summary>
+        public void ZoomBy(float factor)
+        {
+            if (DragLocked || _maxZoom <= 1f || factor <= 0f) return;
+            ZoomAround(_zoom * factor, _viewport.rect.center);
+        }
+
         private void OnRectTransformDimensionsChange() => Fit();
+
+        /// <summary>Tester menu: outline the level's safe area (the art board's yellow frame; the whole room when the level
+        /// set none) over the room, so it can be checked against the screen.</summary>
+        public void ShowSafeArea(bool on)
+        {
+            _safeShown = on;
+            DrawSafeArea();
+        }
+
+        /// <summary>The level's safe area, room units; the whole room when it set none.</summary>
+        private Rect SafeOrRoom => _safe.width > 0f ? _safe : new Rect(-_size.x / 2f, -_size.y / 2f, _size.x, _size.y);
+
+        private void DrawSafeArea()
+        {
+            if (_safeFrame == null)
+            {
+                if (!_safeShown) return;
+                _safeFrame = new GameObject("SafeArea", typeof(RectTransform)).GetComponent<RectTransform>();
+                _safeFrame.SetParent(_content, false);
+                for (int i = 0; i < 4; i++)
+                {
+                    var bar = new GameObject("Edge", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                    bar.rectTransform.SetParent(_safeFrame, false);
+                    bar.color = SafeColour;
+                    bar.raycastTarget = false;
+                }
+            }
+
+            _safeFrame.gameObject.SetActive(_safeShown && _size.x > 0f);
+            if (!_safeFrame.gameObject.activeSelf) return;
+            _safeFrame.SetAsLastSibling();
+            var safe = SafeOrRoom;
+            _safeFrame.anchorMin = _safeFrame.anchorMax = _safeFrame.pivot = new Vector2(0.5f, 0.5f);
+            _safeFrame.anchoredPosition = safe.center;
+            _safeFrame.sizeDelta = safe.size;
+            float line = SafeLine / Mathf.Max(0.01f, Shown);
+            for (int i = 0; i < 4; i++)
+            {
+                var bar = (RectTransform)_safeFrame.GetChild(i);
+                bool across = i < 2;   // 0 top, 1 bottom, 2 left, 3 right
+                bar.anchorMin = across ? new Vector2(0f, i == 0 ? 1f : 0f) : new Vector2(i == 2 ? 0f : 1f, 0f);
+                bar.anchorMax = across ? new Vector2(1f, i == 0 ? 1f : 0f) : new Vector2(i == 2 ? 0f : 1f, 1f);
+                bar.pivot = across ? new Vector2(0.5f, i == 0 ? 1f : 0f) : new Vector2(i == 2 ? 0f : 1f, 0.5f);
+                bar.anchoredPosition = Vector2.zero;
+                bar.sizeDelta = across ? new Vector2(0f, line) : new Vector2(line, 0f);
+            }
+        }
 
         public void OnBeginDrag(PointerEventData eventData)
         {

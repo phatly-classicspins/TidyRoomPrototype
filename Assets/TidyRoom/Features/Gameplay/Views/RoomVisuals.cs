@@ -43,16 +43,18 @@ namespace Game.Views
         public RoomItemVisual[] Items;
     }
 
-    /// <summary>One box on screen. <see cref="CountLabel"/> turns how many items lie in it into its label ("2/5").</summary>
+    /// <summary>One box on screen. <see cref="CountLabel"/> turns how many items lie in it into its label ("2/5");
+    /// <see cref="Icon"/> is one of its items' pictures, so a player who cannot place the name still knows what to look for.</summary>
     public sealed class BoxVisual
     {
         public readonly int Id, Filled, Capacity;
         public readonly string Name;
+        public readonly Sprite Icon;
         public readonly Func<int, string> CountLabel;
 
-        public BoxVisual(int id, string name, int filled, int capacity, Func<int, string> countLabel)
+        public BoxVisual(int id, string name, Sprite icon, int filled, int capacity, Func<int, string> countLabel)
         {
-            Id = id; Name = name; Filled = filled; Capacity = capacity; CountLabel = countLabel;
+            Id = id; Name = name; Icon = icon; Filled = filled; Capacity = capacity; CountLabel = countLabel;
         }
     }
 }
