@@ -100,6 +100,56 @@ namespace Game.Domain
             return best;
         }
 
+        /// <summary>
+        /// Plays to lose (the tester menu, tests). A full tray is lost only when no free item fits an open box, so it fills the
+        /// tray with items no open box takes, then uses up the free items that fit; each time it prefers a tap that lays bare no
+        /// item an open box takes and finishes no box (a finished box opens the next one, which may empty the tray). Every tap it
+        /// gives is allowed, and each takes an item from the room. -1 when nothing is left to tap.
+        /// </summary>
+        public static int NextLosingTap(LevelState state)
+        {
+            var data = state.Data;
+            int best = -1, bestCost = int.MaxValue;
+            for (var i = data.items.Length - 1; i >= 0; i--)
+            {
+                if (!state.InRoom(i) || state.IsCovered(i)) continue;
+                var slot = state.SlotFor(data.items[i].type);
+                if (slot < 0 && state.TrayFull) continue;   // not allowed
+                // tray items first while there is room; then what keeps the boxes and the free fitting items fewest
+                var cost = (slot < 0 ? 0 : 100)
+                           + (slot >= 0 && state.Filled(slot) + 1 >= data.boxes[state.OpenBox(slot)].count ? 10 : 0)
+                           + FittingItemsFreedBy(state, i);
+                if (cost >= bestCost) continue;
+                best = i;
+                bestCost = cost;
+            }
+
+            return best;
+        }
+
+        // the items an open box takes that taking item would leave uncovered
+        private static int FittingItemsFreedBy(LevelState state, int item)
+        {
+            var data = state.Data;
+            var freed = 0;
+            for (var j = 0; j < data.items.Length; j++)
+            {
+                if (!state.InRoom(j) || j == item || state.SlotFor(data.items[j].type) < 0) continue;
+                var on = 0;
+                var onlyItem = true;
+                for (var k = data.coverStart[j]; k < data.coverStart[j + 1]; k++)
+                {
+                    if (!state.InRoom(data.covers[k])) continue;
+                    on++;
+                    if (data.covers[k] != item) onlyItem = false;
+                }
+
+                if (on > 0 && onlyItem) freed++;
+            }
+
+            return freed;
+        }
+
         public static PlayReport Play(LevelData data)
         {
             var state = new LevelState(data);
@@ -107,8 +157,7 @@ namespace Game.Domain
             while (state.Status == LevelStatus.Playing)
             {
                 var tap = NextTap(state);
-                if (tap < 0) break;
-                state.Apply(tap, facts);
+                if (tap < 0 || !state.Apply(tap, facts)) break;
             }
 
             return Report(state, facts);

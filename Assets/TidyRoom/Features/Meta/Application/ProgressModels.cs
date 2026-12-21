@@ -75,6 +75,10 @@ namespace Game.Application
         public int BoosterHint, BoosterMagnet, BoosterExtraBasket;
         public List<string> BoostersUnlocked = new List<string>();
 
+        /// <summary>Retry with Booster (designer GDD 7.4): the ads watched for it on <see cref="RetryBoosterDay"/>, and the level
+        /// whose current attempt holds the free Extra Basket it gave (0: none). An older save has none.</summary>
+        public int RetryBoosterDay, RetryBoostersToday, FreeExtraBasketLevel;
+
         public ProgressModel Clone() => new ProgressModel
         {
             CurrentLevel = CurrentLevel, HighestCleared = HighestCleared, Attempts = Attempts,
@@ -95,6 +99,7 @@ namespace Game.Application
             PackItemsClaimed = new List<string>(PackItemsClaimed),
             BoosterHint = BoosterHint, BoosterMagnet = BoosterMagnet, BoosterExtraBasket = BoosterExtraBasket,
             BoostersUnlocked = new List<string>(BoostersUnlocked),
+            RetryBoosterDay = RetryBoosterDay, RetryBoostersToday = RetryBoostersToday, FreeExtraBasketLevel = FreeExtraBasketLevel,
         };
 
         public void CopyFrom(ProgressModel o)
@@ -117,6 +122,7 @@ namespace Game.Application
             PackItemsClaimed = new List<string>(o.PackItemsClaimed);
             BoosterHint = o.BoosterHint; BoosterMagnet = o.BoosterMagnet; BoosterExtraBasket = o.BoosterExtraBasket;
             BoostersUnlocked = new List<string>(o.BoostersUnlocked);
+            RetryBoosterDay = o.RetryBoosterDay; RetryBoostersToday = o.RetryBoostersToday; FreeExtraBasketLevel = o.FreeExtraBasketLevel;
         }
     }
 

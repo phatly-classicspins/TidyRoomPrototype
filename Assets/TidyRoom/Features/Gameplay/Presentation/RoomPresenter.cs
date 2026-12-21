@@ -14,6 +14,7 @@ namespace Game.Presentation
     internal sealed class RoomPresenter : IDisposable
     {
         private static readonly int[] CleanSteps = { 25, 50, 75, 90 };   // percent (GDD §5)
+        private const float ComboGap = 0.12f;   // designer GDD 3.2: the tray's items fly into a new box one by one
 
         private readonly RoomBoardView _view;
         private readonly ILocalizationService _loc;
@@ -108,7 +109,12 @@ namespace Game.Presentation
             foreach (var fact in facts)
                 switch (fact.Kind)
                 {
-                    case FactKind.ItemBoxed: _view.SendToBox(fact.Item, fact.Slot, fact.Box); break;
+                    case FactKind.ItemBoxed:
+                        if (fact.Combo <= 0) _view.SendToBox(fact.Item, fact.Slot, fact.Box);
+                        else _view.SendToBox(fact.Item, fact.Slot, fact.Box, (fact.Combo - 1) * ComboGap,
+                            _loc.Get(LocKeys.RoomPoints, LevelState.ItemPoints * fact.Combo),
+                            fact.Combo >= 2 ? _loc.Get(LocKeys.RoomCombo, fact.Combo) : null);
+                        break;
                     case FactKind.ItemTrayed: _view.SendToTray(fact.Item); break;
                     case FactKind.ItemBinned: _view.SendToBin(fact.Item); break;
                     case FactKind.BoxOpened: _view.ShowNextBox(fact.Slot, Box(fact.Box, 0)); break;
@@ -128,11 +134,45 @@ namespace Game.Presentation
             return passed;
         }
 
+        /// <summary>Designer GDD 1.2: the tapped item shakes and the items still lying on it flash.</summary>
         public void ShowCovered(int item)
         {
             _view.ShakeItem(item);
-            _view.ShowToast(_loc.Get(LocKeys.RoomCovered));
+            _view.FlashItems(State.CoveredBy(item));
         }
+
+        /// <summary>A held room item glows and names its box's type until let go.</summary>
+        public void ShowHeld(int item)
+        {
+            _view.SetHeld(item, true);
+            _view.ShowItemTip(item, TypeName(item), stay: true);
+        }
+
+        public void HideHeld(int item)
+        {
+            _view.SetHeld(item, false);
+            _view.HideTooltip();
+        }
+
+        public void ShowTrayTip(int item) => _view.ShowTrayTip(item, TypeName(item));
+
+        public void ShowBoxTip(int slot)
+        {
+            int box = State.OpenBox(slot);
+            if (box >= 0) _view.ShowBoxTip(slot, State.Data.types[State.Data.boxes[box].type].name);
+        }
+
+        /// <summary>One tray place left (designer GDD 1.2); the tray itself turns red on its own.</summary>
+        public void ShowLastSlot() => _view.ShowToast(_loc.Get(LocKeys.RoomLastSlot));
+
+        /// <summary>The tray is full, so only an item for an open box can be taken; <paramref name="item"/> (when ≥ 0) was refused.</summary>
+        public void ShowTrayFull(int item)
+        {
+            if (item >= 0) _view.ShakeItem(item);
+            _view.ShowToast(_loc.Get(LocKeys.RoomTrayFull));
+        }
+
+        private string TypeName(int item) => State.Data.types[State.Data.items[item].type].name;
 
         public void Dispose() => _shapes?.Dispose();
     }

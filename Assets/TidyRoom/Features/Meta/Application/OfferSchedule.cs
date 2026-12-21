@@ -97,14 +97,14 @@ namespace Game.Application
         public TimeSpan GoldBrickLeft(DateTimeOffset now) =>
             TimeSpan.FromSeconds(Math.Max(0, _store.Progress.GoldBrickActiveEndsUtc - now.ToUnixTimeSeconds()));
 
-        /// <summary>The gift's rewarded ad completed (G19): the coins granted in one save, the cooldown restarts now. False —
+        /// <summary>The gift's rewarded ad completed (G19): the coins and Extra Baskets granted in one save, the cooldown restarts now. False —
         /// nothing granted — when no gift is open or saving failed.</summary>
         /// <param name="adStartedInWindow">The player pressed Get Reward while the window was open: the gift is theirs even if the
         /// window ran out (or was reported expired) while the ad played (QA RV-07, G19 — a watched ad always pays).</param>
         public bool ClaimGoldBrick(LevelProgressService progress, DateTimeOffset now, bool adStartedInWindow = false)
         {
             if (!adStartedInWindow && GoldBrickLeft(now) <= TimeSpan.Zero) return false;
-            if (!progress.GrantGift(_tuning.GoldBrickCoins)) return false;
+            if (!progress.GrantGift(_tuning.GoldBrickCoins, _tuning.GoldBrickExtraBaskets)) return false;
             long t = now.ToUnixTimeSeconds();
             Save(m => { m.GoldBrickActiveEndsUtc = 0; m.GoldBrickNextAvailableUtc = t + _tuning.GoldBrickCooldownHours * 3600L; });
             return true;

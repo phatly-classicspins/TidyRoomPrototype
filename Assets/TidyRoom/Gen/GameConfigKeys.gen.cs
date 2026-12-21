@@ -66,5 +66,9 @@ namespace Game.Gen
         public static readonly ConfigKey<int> BoosterCoinAmount              = new("booster_coin_amount");
         public static readonly ConfigKey<int> BoosterAdAmount                = new("booster_ad_amount");
         public static readonly ConfigKey<double> HintBoosterSeconds             = new("booster_hint_seconds");
+        public static readonly ConfigKey<int> ReviveMaxAdsPerAttempt         = new("revive_max_ads_per_attempt");
+        public static readonly ConfigKey<int> GoldBrickExtraBaskets          = new("gold_brick_extra_baskets");
+        public static readonly ConfigKey<int> RetryBoosterMaxPerDay          = new("retry_booster_max_per_day");
+        public static readonly ConfigKey<int> RetryBoosterFromLevel          = new("retry_booster_from_level");
     }
 }

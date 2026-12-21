@@ -64,6 +64,10 @@
     { "id": "ExtraBasketCoinPrice", "type": "int", "value": "booster_strong_coin_price", "order": 53 },
     { "id": "BoosterCoinAmount", "type": "int", "value": "booster_coin_amount", "order": 54 },
     { "id": "BoosterAdAmount", "type": "int", "value": "booster_ad_amount", "order": 55 },
-    { "id": "HintBoosterSeconds", "type": "double", "value": "booster_hint_seconds", "order": 56 }
+    { "id": "HintBoosterSeconds", "type": "double", "value": "booster_hint_seconds", "order": 56 },
+    { "id": "ReviveMaxAdsPerAttempt", "type": "int", "value": "revive_max_ads_per_attempt", "order": 57 },
+    { "id": "GoldBrickExtraBaskets", "type": "int", "value": "gold_brick_extra_baskets", "order": 58 },
+    { "id": "RetryBoosterMaxPerDay", "type": "int", "value": "retry_booster_max_per_day", "order": 59 },
+    { "id": "RetryBoosterFromLevel", "type": "int", "value": "retry_booster_from_level", "order": 60 }
   ]
 }

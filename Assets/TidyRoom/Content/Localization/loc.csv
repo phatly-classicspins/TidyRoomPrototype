@@ -13,8 +13,8 @@ win.bonus,Bonus,Bonus
 win.play_again,Play again,Play again
 lose.play_on,Play On!,Play On!
 lose.play_on_message,"Your tray is full.
-Coins clear 3 items, an ad clears 1","Your tray is full.
-Coins clear 3 items, an ad clears 1"
+Revive with a free Magnet and Extra Basket!","Your tray is full.
+Revive with a free Magnet and Extra Basket!"
 lose.play_on_free,Free,Free
 lose.no_thanks,No thanks,No thanks
 pause.restart,Restart,Restart
@@ -87,6 +87,12 @@ goldbrick.desc,Grab your ultimate reward before they're gone!,Grab your ultimate
 goldbrick.no,No thanks,No thanks
 goldbrick.get,Get Reward,Get Reward
 goldbrick.timer,{0}:{1:00},{0}:{1:00}
+goldbrick.extra_basket,+{0} Extra Basket,+{0} Extra Basket
+retry.title,Retry with a booster?,Retry with a booster?
+retry.body,"Watch a video and start again
+with a free Extra Basket!","Watch a video and start again
+with a free Extra Basket!"
+retry.action,Get it,Get it
 skip.title,Skip this level?,Skip this level?
 skip.body,"Skip through this level
 and continue with the game","Skip through this level
@@ -102,6 +108,12 @@ room.unlock,Unlock,Unlock
 room.bin_count,x{0},x{0}
 room.clean,{0}% Clean,{0}% Clean
 room.covered,Something is on top of it,Something is on top of it
+room.points,+{0},+{0}
+room.combo,Combo ×{0}!,Combo ×{0}!
+room.last_slot,Last tray slot left!,Last tray slot left!
+room.tray_full,"Tray is full!
+Put an item in its box.","Tray is full!
+Put an item in its box."
 booster.hint.name,Hint,Hint
 booster.magnet.name,Magnet,Magnet
 booster.extra_basket.name,Extra Basket,Extra Basket

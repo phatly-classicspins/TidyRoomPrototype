@@ -64,8 +64,11 @@ namespace TidyRoom.SkuHeadlessTests.Room
         {
             var session = _rooms.Open(5);
             while (session.State.Status == LevelStatus.Playing)
-                session.Do(Enumerable.Range(0, session.State.Data.items.Length).Last(i => session.State.InRoom(i) && !session.State.IsCovered(i)
-                    && session.State.SlotFor(session.State.Data.items[i].type) < 0));
+            {
+                int tap = AutoPlayer.NextLosingTap(session.State);
+                Assert.That(tap, Is.GreaterThanOrEqualTo(0), "level 5 ran out of items before it was lost");
+                session.Do(tap);
+            }
             Assert.That(_rooms.Open(5).State.Status, Is.EqualTo(LevelStatus.Lost));
         }
 

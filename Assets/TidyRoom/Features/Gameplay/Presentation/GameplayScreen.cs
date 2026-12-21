@@ -95,6 +95,7 @@ namespace Game.Presentation
         private const float FtueSettleSeconds = 0.45f;
         private int _guidedItem = -1;                // the only item that takes a tap; -1 = every item
         private bool _guiding;                       // a guided step is coming or up
+        private int _heldItem = -1;                  // the room item a finger rests on (designer GDD 1.2), -1 = none
         private bool _goalShown;                     // the bubble without a target: the next tap closes it
 
         private const float DialogBeat = 0.3f;   // the beat between the last item landing and a result popup (CardSlot)
@@ -130,6 +131,10 @@ namespace Game.Presentation
             _board.UnlockTapped += OnUnlockTapped;
             _board.TraySlotTapped += OnTraySlotTapped;
             _board.BoosterTapped += OnBoosterTapped;
+            _board.ItemHeld += OnItemHeld;
+            _board.HoldEnded += OnHoldEnded;
+            _board.TrayItemTapped += OnTrayItemTapped;
+            _board.BoxTapped += OnBoxTapped;
             _board.ItemBoxed += _feedback.ItemBoxed;
             _board.ItemTrayed += _feedback.ItemTrayed;
             _board.BoxCompleted += _feedback.BoxCompleted;
@@ -229,6 +234,8 @@ namespace Game.Presentation
                 + (_session.Resumed ? $", resumed after {State.Actions.Count} actions." : "."));
             _tracking.LevelStarted(level, start.AttemptNo, content);
             ReserveBannerSpace(_banner.LevelStarted(level));   // respect level gating and Remove Ads
+            _heldItem = -1;   // a hold from the room before belongs to items that are gone
+            _board.HideTooltip();
             _presenter.Show(_session);
             Draw();
             _hud.SetShown(true);                               // the HUD now carries this level's values
@@ -287,6 +294,13 @@ namespace Game.Presentation
                 return;
             }
 
+            if (State.TrayFull && State.SlotFor(Data.items[item].type) < 0)   // only a tap into a box is left
+            {
+                _feedback.ItemCovered();
+                _presenter.ShowTrayFull(item);
+                return;
+            }
+
             if (_goalShown) EndGuide();
             bool inHint = _board.IsInHintArea(item);   // GDD 1.5: the circle goes once an item inside it is taken
             _feedback.ItemPicked();
@@ -298,8 +312,48 @@ namespace Game.Presentation
 
         private void Act(int action)
         {
+            int waiting = State.Tray.Count;
             _presenter.Play(_session.Do(action));
-            if (State.Status != LevelStatus.Playing) OnLevelEnded(State.Status);
+            if (State.Status != LevelStatus.Playing) { OnLevelEnded(State.Status); return; }
+            // designer GDD 1.2: the tray has just reached its last free place; or it is full, and only items for a box are left
+            if (State.Tray.Count > waiting && State.Tray.Count == State.TraySlots - 1)
+            {
+                _presenter.ShowLastSlot();
+                _feedback.TrayWarning();
+            }
+            else if (State.Tray.Count > waiting && State.TrayFull)
+            {
+                _presenter.ShowTrayFull(-1);
+                _feedback.TrayWarning();
+            }
+        }
+
+        // designer GDD 1.2 tooltips: they only show, so any moment of play allows them but a guided step
+        private bool CanShowTip => !_busy && _session != null && State.Status == LevelStatus.Playing && !_guiding && _boosterGuide == null;
+
+        private void OnItemHeld(int item)
+        {
+            if (!CanShowTip || !State.InRoom(item)) return;
+            OnHoldEnded();
+            _heldItem = item;
+            _presenter.ShowHeld(item);
+        }
+
+        private void OnHoldEnded()
+        {
+            if (_heldItem < 0) return;
+            _presenter.HideHeld(_heldItem);
+            _heldItem = -1;
+        }
+
+        private void OnTrayItemTapped(int item)
+        {
+            if (CanShowTip) _presenter.ShowTrayTip(item);
+        }
+
+        private void OnBoxTapped(int slot)
+        {
+            if (CanShowTip) _presenter.ShowBoxTip(slot);
         }
 
         // Fill, the third box, one more tray place: each for a rewarded ad. An ad that fails or is closed early changes nothing
@@ -350,8 +404,10 @@ namespace Game.Presentation
                 return;
             }
 
-            if (_progress.Boosters(id) <= 0) { Guard(() => BuyBooster(id)); return; }
-            if (!_progress.TryUseBooster(id)) return;   // not saved: nothing used
+            // a Retry with Booster gift is used before the inventory (designer GDD 7.4)
+            bool free = id == Booster.ExtraBasket && _progress.HasFreeExtraBasket(_level);
+            if (!free && _progress.Boosters(id) <= 0) { Guard(() => BuyBooster(id)); return; }
+            if (free ? !_progress.UseFreeExtraBasket(_level) : !_progress.TryUseBooster(id)) return;   // not saved: nothing used
             _log.Info($"[GameplayScreen] booster {id} on level {_level}.");
             switch (id)
             {
@@ -412,7 +468,7 @@ namespace Game.Presentation
             for (int i = 0; i < tiles.Length; i++)
             {
                 var id = BoosterBar[i];
-                int n = _progress.Boosters(id);
+                int n = _progress.Boosters(id) + (id == Booster.ExtraBasket && _progress.HasFreeExtraBasket(_level) ? 1 : 0);
                 bool open = _progress.IsUnlocked(id);
                 tiles[i] = new BoosterTileVisual
                 {
@@ -792,10 +848,13 @@ namespace Game.Presentation
             bool intro = true;   // the "Oops!" banner drops in once, when the attempt is lost
             while (true)
             {
-                bool adReady = await AdReady(AdPlacements.RewardedRevive);
+                // designer GDD 1.3: one revive by rewarded ad per attempt, then only coins; the picture is the free Magnet
+                bool adOffered = State.AdRevives < _tuning.ReviveMaxAdsPerAttempt;
+                bool adReady = adOffered && await AdReady(AdPlacements.RewardedRevive);
                 long price = _tuning.RevivePriceAfter(State.Revives);
                 var offer = await ShowOfferAsync(_loc.Get(LocKeys.LosePlayOn), _loc.Get(LocKeys.LosePlayOnMessage),
-                    _loc.Get(LocKeys.LoseRevivePrice, price), AdPlacements.RewardedRevive, adReady, intro, null, _cts.Token);
+                    _loc.Get(LocKeys.LoseRevivePrice, price), AdPlacements.RewardedRevive, adReady, intro,
+                    _board.BoosterIcon(Array.IndexOf(BoosterBar, Booster.Magnet)), _cts.Token, adOffered);
                 intro = false;
                 switch (offer)
                 {
@@ -805,6 +864,7 @@ namespace Game.Presentation
                         PlayOn(LevelAction.PlayOnWithCoins);
                         return;
                     case LoseChoice.ReviveAd:
+                        if (!adOffered) continue;
                         if (!await Rewarded(AdPlacements.RewardedRevive, TrackingNames.Revive, Reward("revive", 1))) continue;
                         PlayOn(LevelAction.PlayOnWithAd);
                         return;
@@ -823,15 +883,16 @@ namespace Game.Presentation
             }
         }
 
+        // the revive's free Extra Basket and Magnet play like the boosters do
         private void PlayOn(int action)
         {
-            _feedback.TrayCleared();
+            _feedback.ItemPicked();
             Act(action);
         }
 
         // Money Sort's Out of Space card: Play On after a loss, and a booster's purchase offer (its picture over the tray preview)
         private async UniTask<LoseChoice> ShowOfferAsync(string title, string message, string price, AdPlacement placement, bool adReady,
-            bool intro, Sprite picture, CancellationToken ct)
+            bool intro, Sprite picture, CancellationToken ct, bool adOffered = true)
         {
             var prefab = await _assets.LoadAsync(AssetKeys.UI.OutOfSpaceUI, ct);
             GameObject instance = null;
@@ -846,14 +907,14 @@ namespace Game.Presentation
                 _popupBack = back;
                 ui.Init(null);
                 ui.SetData(new OutOfSpaceOffer(0, 0, () => choice.TrySetResult(LoseChoice.ReviveCoins),
-                    () => choice.TrySetResult(LoseChoice.ReviveAd), back, intro));
+                    adOffered ? () => choice.TrySetResult(LoseChoice.ReviveAd) : (Action)null, back, intro));
                 ui.SetLabel("coinPriceText", price);
                 ui.SetLabel("@Card/Header/Title", title);
                 ui.SetLabel("@Card/Message", message.Replace("\\n", "\n"));
                 ui.SetButtonLabel("adButton", _loc.Get(LocKeys.LosePlayOnFree));
                 ui.SetPicture(picture);
-                ui.SetAdAvailable(adReady);
-                WatchAd(watching.Token).Forget();
+                ui.SetAdAvailable(adOffered && adReady);
+                if (adOffered) WatchAd(watching.Token).Forget();
 
                 ui.Show();
                 var result = await choice.Task.AttachExternalCancellation(ct);
@@ -1085,6 +1146,9 @@ namespace Game.Presentation
             if (!lifeSpent) SpendLeaveLife();
             if (_progress.Lives(_clock.UtcNow) <= 0) { GoHome(trigger); return; }
             if (home) { GoHome(); return; }
+            // Skip Level is the bigger help: when it is coming, Retry with Booster stays away (one offer per restart)
+            bool skipComing = trigger == TrackingNames.LoseRestart && _progress.CanOfferSkipAfterRestart(_level, false, _clock.UtcNow);
+            if (!skipComing) await OfferRetryBooster();
             await Restart(_level);
             if (trigger == TrackingNames.LoseRestart) await OfferSkipAfterRestart();
         }
@@ -1093,9 +1157,23 @@ namespace Game.Presentation
         private void SpendLeaveLife()
         {
             _rooms.Forget();
+            _progress.DropFreeExtraBasket();   // a Retry with Booster gift does not outlive its attempt
             var now = _clock.UtcNow;
             if (_progress.Lives(now) > 0 && !_progress.TrySpendLife(now))
                 _log.Warn($"[GameplayScreen] the life for leaving level {_level} was not saved.");
+        }
+
+        // designer GDD 7.4 Retry with Booster: restarting with no Extra Basket offers one free for a rewarded ad, before the level
+        // starts. It waits on the Extra Basket tile for this attempt; an ad that fails or is closed is a normal restart
+        private async UniTask OfferRetryBooster()
+        {
+            if (!_progress.CanOfferRetryBooster(_level, _clock.UtcNow) || !await AdReady(AdPlacements.RewardedBooster)) return;
+            bool watch = await ShowRetryUI(AssetKeys.UI.SkipLevelUI, _loc.Get(LocKeys.RetryTitle), _loc.Get(LocKeys.RetryBody),
+                _loc.Get(LocKeys.RetryAction));
+            if (!watch || !await Rewarded(AdPlacements.RewardedBooster, TrackingNames.RetryBooster,
+                    Reward(TrackingNames.Booster(Booster.ExtraBasket), 1))) return;
+            if (!_progress.GrantRetryBooster(_level, _clock.UtcNow))
+                _log.Warn($"[GameplayScreen] the Retry with Booster gift for level {_level} was not saved.");
         }
 
         // after a lose-restart: Skip Level for an ad
@@ -1157,7 +1235,8 @@ namespace Game.Presentation
             return true;
         }
 
-        /// <summary>Fills the tray for real, so Play On has something to clear.</summary>
+        /// <summary>Plays the level to a real loss: the tray fills, then the items that fit a box are used up (a full tray is lost
+        /// only when no free item fits an open box).</summary>
         public bool CheatLose()
         {
             if (_busy || _session == null || State.Status != LevelStatus.Playing) return false;
@@ -1165,12 +1244,12 @@ namespace Game.Presentation
             EndGuide();
             while (State.Status == LevelStatus.Playing)
             {
-                int item = FreeItemWithoutBox();
-                if (item < 0) return false;   // too few items left that fit no box
+                int item = AutoPlayer.NextLosingTap(State);
+                if (item < 0) return false;   // the room ran out first
                 Act(item);
             }
 
-            return true;
+            return State.Status == LevelStatus.Lost;
         }
 
         public bool CheatTap()

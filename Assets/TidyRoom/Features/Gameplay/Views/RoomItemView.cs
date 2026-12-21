@@ -21,6 +21,9 @@ namespace Game.Views
         private Action _arrive;
         private Vector3 _restAngles;
         private float _mirror = 1f;   // -1: a painted picture lying mirrored
+        private Outline _glow;        // made on first use: the held / flashing look
+        private Coroutine _flash;
+        private bool _held;
 
         public int Id { get; private set; }
         public float Size { get; private set; }
@@ -61,6 +64,8 @@ namespace Game.Views
         /// <summary>It leaves the room: from now on it only flies, and takes no taps.</summary>
         public void Detach(Transform layer)
         {
+            _held = false;
+            if (_glow != null) _glow.enabled = false;
             gameObject.SetActive(true);
             _image.raycastTarget = false;
             transform.SetParent(layer, true);
@@ -113,10 +118,53 @@ namespace Game.Views
 
         private Vector3 Scale(float size) => new Vector3(size * _mirror, size, 1f);
 
+        /// <summary>Held (designer GDD 3.2): it glows and stands a little larger until let go.</summary>
+        public void SetHeld(bool held)
+        {
+            _held = held;
+            Glow(held);
+            _rect.localScale = Scale(held ? 1.08f : 1f);
+        }
+
+        /// <summary>It lies on the item the player tapped (designer GDD 1.2): it blinks twice, 0.4 s.</summary>
+        public void Flash()
+        {
+            if (!isActiveAndEnabled) return;
+            if (_flash != null) StopCoroutine(_flash);
+            _flash = StartCoroutine(FlashRoutine());
+        }
+
+        private IEnumerator FlashRoutine()
+        {
+            for (int blink = 0; blink < 4; blink++)
+            {
+                Glow(blink % 2 == 0 || _held);
+                yield return new WaitForSeconds(0.1f);
+            }
+
+            Glow(_held);
+            _flash = null;
+        }
+
+        private void Glow(bool on)
+        {
+            if (_glow == null)
+            {
+                if (!on) return;
+                _glow = _image.gameObject.AddComponent<Outline>();
+                _glow.effectColor = DesignTokens.ItemGlow;
+                _glow.effectDistance = new Vector2(6f, -6f);
+            }
+
+            _glow.enabled = on;
+        }
+
         /// <summary>Something still lies on it: it wiggles and stays.</summary>
         public void Shake()
         {
             StopAllCoroutines();
+            _flash = null;
+            Glow(_held);
             StartCoroutine(ShakeRoutine());
         }
 

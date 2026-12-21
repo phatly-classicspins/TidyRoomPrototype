@@ -40,12 +40,13 @@ namespace TidyRoom.SkuHeadlessTests.Meta
         }
 
         [Test]
-        public void Claiming_grants_200_coins_and_restarts_the_cooldown()
+        public void Claiming_grants_200_coins_and_an_extra_basket_and_restarts_the_cooldown()
         {
             Win(10, Now);
             Assert.That(offers.ClaimGoldBrick(progress, Now.AddMinutes(2)), Is.True);
             Assert.That((progress.Coins, offers.GoldBrickLeft(Now.AddMinutes(2))), Is.EqualTo((200L, TimeSpan.Zero)));
-            Assert.That(facts.Log, Is.EqualTo(new[] { "earn coins 200 garage_reward" }));
+            Assert.That(progress.Boosters(Game.Application.Booster.ExtraBasket), Is.EqualTo(1), "designer GDD 7.3: 200 + 1");
+            Assert.That(facts.Log, Is.EqualTo(new[] { "earn coins 200 garage_reward", "earn booster_extra_basket 1 garage_reward" }));
             Assert.That(Win(11, Now.AddMinutes(2).AddHours(4).AddSeconds(-1)), Is.EqualTo(LevelCompleteOffer.None));
             Assert.That(Win(11, Now.AddMinutes(2).AddHours(4)), Is.EqualTo(LevelCompleteOffer.GoldBrick));
             Assert.That(offers.ClaimGoldBrick(progress, Now.AddHours(10)), Is.False);   // window over

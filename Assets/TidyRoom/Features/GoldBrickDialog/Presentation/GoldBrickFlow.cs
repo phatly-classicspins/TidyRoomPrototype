@@ -44,7 +44,9 @@ namespace Game.Presentation
             _popups.ShowAsync<RewardedAdPromptUI, GoldBrickChoice>(AssetKeys.UI.GarageGiftUI, () => GoldBrickChoice.Decline, (ui, h) =>
             {
                 ui.SetData(new RewardedAdPromptOffer(() => h.Close(GoldBrickChoice.Watch), () => h.Close(GoldBrickChoice.Decline),
-                    rewardLabels: new[] { _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickCoins) }));
+                    rewardLabels: _tuning.GoldBrickExtraBaskets > 0
+                        ? new[] { _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickCoins), _loc.Get(LocKeys.GoldbrickExtraBasket, _tuning.GoldBrickExtraBaskets) }
+                        : new[] { _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickCoins) }));
                 ui.SetLabel("@PromptCard/Description", _loc.Get(LocKeys.GoldbrickDesc));
                 ui.SetButtonLabel("_noThanksButton", _loc.Get(LocKeys.GoldbrickNo));
                 ui.SetButtonLabel("_watchAdButton", _loc.Get(LocKeys.GoldbrickGet));

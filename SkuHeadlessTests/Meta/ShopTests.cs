@@ -27,7 +27,8 @@ namespace TidyRoom.SkuHeadlessTests.Meta
         {
             Assert.That(ShopCatalog.All.Select(p => p.Id), Is.EqualTo(new[] { "remove_ads", "starter_pack", "pack_small", "pack_medium", "pack_ultra",
                 "coins_1k", "coins_5k", "coins_10k", "coins_25k", "coins_50k", "coins_100k" }));
-            Assert.That(P("pack_ultra"), Is.EqualTo(new ShopPack("pack_ultra", ShopSection.Special, 25000, 6, false, false, 24.99m, ShopTag.None)));
+            Assert.That(P("pack_ultra"), Is.EqualTo(new ShopPack("pack_ultra", ShopSection.Special, 25000, 6, false, false, 24.99m, ShopTag.None, 10)));
+            Assert.That(ShopCatalog.All.Select(p => p.Boosters), Is.EqualTo(new[] { 1, 2, 2, 5, 10, 0, 0, 0, 0, 0, 0 }), "boosters of each type");
             Assert.That((P("remove_ads").StoreId, ShopCatalog.FallbackPrice(P("remove_ads"))), Is.EqualTo(("tidy.room.remove_ads", "$5.99")));
             Assert.That(ShopCatalog.All.Where(p => p.OneTime).Select(p => p.Id), Is.EqualTo(new[] { "remove_ads", "starter_pack" }));
             Assert.That((P("remove_ads").Tag, P("starter_pack").Tag, P("coins_100k").Tag), Is.EqualTo((ShopTag.Hot, ShopTag.Off, ShopTag.BestValue)));
@@ -43,13 +44,16 @@ namespace TidyRoom.SkuHeadlessTests.Meta
         }
 
         [Test]
-        public void A_pack_grants_unlimited_lives_and_reports_its_coins()
+        public void A_pack_grants_unlimited_lives_and_boosters_and_reports_its_coins()
         {
             // QA IAP-01: the coins are the store's grant (products.json), applied by the IAP module — not here
             Assert.That(svc.GrantPurchase(P("pack_medium"), Now, TrackingNames.HomeShop), Is.True);
             Assert.That(svc.Coins, Is.EqualTo(0L));
             Assert.That(svc.UnlimitedLivesLeft(Now), Is.EqualTo(TimeSpan.FromHours(2)));
-            Assert.That(facts.Log, Is.EqualTo(new[] { "earn coins 10000 home_shop" }));
+            Assert.That(new[] { Game.Application.Booster.Hint, Game.Application.Booster.Magnet, Game.Application.Booster.ExtraBasket }
+                .Select(svc.Boosters), Is.EqualTo(new[] { 5, 5, 5 }));
+            Assert.That(facts.Log, Is.EqualTo(new[] { "earn coins 10000 home_shop", "earn booster_hint 5 home_shop",
+                "earn booster_magnet 5 home_shop", "earn booster_extra_basket 5 home_shop" }));
         }
 
         [Test]
@@ -108,6 +112,9 @@ namespace TidyRoom.SkuHeadlessTests.Meta
             Assert.That(svc.GrantPurchase(P("starter_pack"), Now, TrackingNames.StarterPopup), Is.True);
             Assert.That(svc.StarterOfferLeft(Now), Is.EqualTo(TimeSpan.Zero));
             Assert.That(svc.GrantPurchase(P("remove_ads"), Now, TrackingNames.HomeShop), Is.True);
+            Assert.That(svc.Boosters(Game.Application.Booster.Magnet), Is.EqualTo(3), "starter 2 + remove ads 1");
+            Assert.That(svc.GrantPurchase(P("remove_ads"), Now, TrackingNames.HomeShop), Is.True);   // a restore: no boosters again
+            Assert.That(svc.Boosters(Game.Application.Booster.Magnet), Is.EqualTo(3));
             Assert.That(svc.ShopPacks(Now, false).Select(p => p.Id), Is.EqualTo(new[] { "pack_small", "pack_medium", "pack_ultra",
                 "coins_1k", "coins_5k", "coins_10k", "coins_25k", "coins_50k", "coins_100k" }));
             Assert.That(offers.AtLevelComplete(30, false, false, Now.AddDays(10)), Is.EqualTo(LevelCompleteOffer.None));

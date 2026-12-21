@@ -115,6 +115,7 @@ namespace Game.Application
             UnlockBox = "ap_unlock_box", TraySlot = "ap_tray_slot", FillBox = "ap_fill_box", OutOfLivesRv = "out_of_lives_rv", LevelComplete = "level_complete", LevelFail = "level_fail",
             OutOfLivesRefill = "out_of_lives_refill", OutOfLivesCoins = "out_of_lives_coins",
             SkipLevelPlacement = "ep_skip_level", BoosterBuy = "ap_booster_buy", UnlockGift = "unlock_gift",
+            RetryBooster = "ep_retry_booster",   // designer GDD 7.4 Retry with Booster
             IapRedelivered = "iap_redelivered",   // QA IAP-01: a paid order granted outside the Shop flow (late, or redelivered)
             HomeShop = "home_shop", StarterPopup = "starter_pack_popup", RemoveAdsPopup = "remove_ad_popup",   // D-067 Store opened from
             GoldBrickRv = "gold_block_reward", GoldBrickReward = "garage_reward";   // D-070 Gold Brick Package! (Money Sort names)

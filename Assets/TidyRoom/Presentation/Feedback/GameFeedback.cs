@@ -65,6 +65,8 @@ namespace Game.Presentation
         public void ItemTrayed() => _audio.PlaySfx(AudioKeys.SfxTilePop);
         /// <summary>A tap on an item that something still lies on.</summary>
         public void ItemCovered() => Play(AudioKeys.SfxTap, HapticType.Light);
+        /// <summary>One tray place left (designer GDD 1.2): the hard level's alarm, not yet a sound of its own.</summary>
+        public void TrayWarning() => Play(AudioKeys.SfxHardLevel, HapticType.Medium);
         /// <summary>A box is full and leaves.</summary>
         public void BoxCompleted() => Play(AudioKeys.SfxTargetComplete, HapticType.Medium);
         /// <summary>The tray was cleared by Play On.</summary>

@@ -31,9 +31,12 @@ namespace Game.Application
         // Squad Sort GDD §2.2 "FTUE Level win logic": below WinScreenFromLevel only the "Excellent!" beat (the coins land quietly);
         // from it the Level Complete popup with Next Level; from WinBonusFromLevel also the ×WinAdMultiplier Bonus reward
         public int WinScreenFromLevel = 6, WinBonusFromLevel = 11;
-        public int RevivePrice = 900;           // GDD §7.2 Play On: 900 coins for the first revive of an attempt …
-        public int RevivePriceStep = 1000;      // … this much more after each revive, an ad one too (1 900, 2 900) …
+        // Revive (designer GDD 1.3): 900 coins each time (cost growth ×1.00, so no step), or one rewarded ad per attempt; it uses a
+        // free Magnet and Extra Basket
+        public int RevivePrice = 900;           // revive_base_cost: the first revive of an attempt …
+        public int RevivePriceStep = 0;         // … this much more after each revive, an ad one too …
         public int RevivePriceMaxSteps = 2;     // … and no further after this many steps
+        public int ReviveMaxAdsPerAttempt = 1;  // revive_max_ads_per_attempt: then the ad button hides
         public double HintIdleSeconds = 10;     // unused since the Hint booster (2026-12-21): no hint comes by itself any more
         // boosters (designer GDD 1.5, 2.5, 5): the level each unlocks at and the gift then; 3 for coins or 1 for a rewarded ad
         public int HintUnlockLevel = 3, MagnetUnlockLevel = 6, ExtraBasketUnlockLevel = 9;
@@ -56,15 +59,20 @@ namespace Game.Application
         public int SkipLevelUnlockLevel = 5;
         public int SkipLevelFailCount = 3;
         public int SkipLevelMaxPerDay = 3;
+        // Retry with Booster (designer GDD 7.4): restarting with no Extra Basket offers one free for a rewarded ad, 3 a day, not on
+        // the first 3 levels (and only once the Extra Basket is unlocked)
+        public int RetryBoosterMaxPerDay = 3;   // retry_booster_max_per_day
+        public int RetryBoosterFromLevel = 4;   // retry_booster_from_level
         public int SkipLevelCoinCost = 900;
         // D-067 Shop (features/shop.md §8): the Starter Pack window and the Remove Ads popup unlock
         public int StarterPackUnlockLevel = 12;
         public int StarterPackDurationHours = 72;
         public int RemoveAdsUnlockLevel = 15;
-        // D-070 Gold Brick Package! / Limited Time Reward (GDD Card Slots 6, Block Sort 7.3): 200 coins + 1 Hand for a rewarded ad,
-        // from level 10, claimable for 10 minutes once shown, then a 4-hour cooldown
+        // Limited Time Reward / Gold Brick Package! (designer GDD 7.3): 200 coins + 1 booster (an Extra Basket, chosen 2026-12-21)
+        // for a rewarded ad, from level 10, claimable for 10 minutes once shown, then a 4-hour cooldown
         public int GoldBrickUnlockLevel = 10;
         public int GoldBrickCoins = 200;
+        public int GoldBrickExtraBaskets = 1;
         public int GoldBrickActiveMinutes = 10;
         public int GoldBrickCooldownHours = 4;
         // F legal links (features/ftue.md v2, D-042): placeholders — replace before release
@@ -145,6 +153,7 @@ namespace Game.Application
             RevivePrice = Math.Max(1, RevivePrice);
             RevivePriceStep = Math.Max(0, RevivePriceStep);
             RevivePriceMaxSteps = Math.Max(0, RevivePriceMaxSteps);
+            ReviveMaxAdsPerAttempt = Math.Max(0, ReviveMaxAdsPerAttempt);
             HintIdleSeconds = double.IsNaN(HintIdleSeconds) ? 10 : Math.Max(0, HintIdleSeconds);
             WinBonusMaxAdsPerDay = Math.Max(0, WinBonusMaxAdsPerDay);
             LevelLoopLastLevel = Math.Max(1, LevelLoopLastLevel);
@@ -158,12 +167,15 @@ namespace Game.Application
             SkipLevelUnlockLevel = Math.Max(1, SkipLevelUnlockLevel);
             SkipLevelFailCount = Math.Max(1, SkipLevelFailCount);
             SkipLevelMaxPerDay = Math.Max(0, SkipLevelMaxPerDay);
+            RetryBoosterMaxPerDay = Math.Max(0, RetryBoosterMaxPerDay);
+            RetryBoosterFromLevel = Math.Max(1, RetryBoosterFromLevel);
             SkipLevelCoinCost = Math.Max(1, SkipLevelCoinCost);
             StarterPackUnlockLevel = Math.Max(1, StarterPackUnlockLevel);
             StarterPackDurationHours = Math.Max(1, StarterPackDurationHours);
             RemoveAdsUnlockLevel = Math.Max(1, RemoveAdsUnlockLevel);
             GoldBrickUnlockLevel = Math.Max(1, GoldBrickUnlockLevel);
             GoldBrickCoins = Math.Max(0, GoldBrickCoins);
+            GoldBrickExtraBaskets = Math.Max(0, GoldBrickExtraBaskets);
             GoldBrickActiveMinutes = Math.Max(1, GoldBrickActiveMinutes);
             GoldBrickCooldownHours = Math.Max(0, GoldBrickCooldownHours);
             InterstitialEveryNWins = Math.Max(1, InterstitialEveryNWins);

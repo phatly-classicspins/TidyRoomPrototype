@@ -182,11 +182,12 @@ namespace TidyRoom.SkuHeadlessTests.Meta
         }
 
         [Test]
-        public void Play_on_costs_900_then_1900_then_2900_and_stays_there()
+        public void A_revive_costs_900_every_time_and_one_may_be_an_ad()
         {
-            Assert.That(new[] { 0, 1, 2, 3 }.Select(tuning.RevivePriceAfter), Is.EqualTo(new long[] { 900, 1900, 2900, 2900 }), "GDD §7.2");
-            var flat = new EconomyTuning { RevivePriceStep = 0 };
-            Assert.That(new[] { 0, 1, 2 }.Select(flat.RevivePriceAfter), Is.EqualTo(new long[] { 900, 900, 900 }));
+            Assert.That(new[] { 0, 1, 2, 3 }.Select(tuning.RevivePriceAfter), Is.EqualTo(new long[] { 900, 900, 900, 900 }), "designer GDD 1.3");
+            Assert.That(tuning.ReviveMaxAdsPerAttempt, Is.EqualTo(1));
+            var stepped = new EconomyTuning { RevivePriceStep = 1000 };   // remote config can still make each revive dearer
+            Assert.That(new[] { 0, 1, 2, 3 }.Select(stepped.RevivePriceAfter), Is.EqualTo(new long[] { 900, 1900, 2900, 2900 }));
         }
 
         [TestCase(LevelDifficulty.Normal, 20)]

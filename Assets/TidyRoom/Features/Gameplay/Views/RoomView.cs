@@ -16,6 +16,7 @@ namespace Game.Views
         private const float MaxScale = 2f / 3f;    // a level file's room units → canvas units (it counts 1080 to the screen's width)
         private const float Margin = 12f;          // air above and below the room
         private const float ItemMargin = 86f;      // an item this close to the screen's side is scrolled in before it is pointed at
+        private const float HoldSeconds = 0.42f;   // designer GDD 1.2: a finger resting this long on an item holds it
 
         [SerializeField] private RectTransform _viewport;   // the part of the screen the room may use
         [SerializeField] private RectTransform _content;
@@ -46,11 +47,18 @@ namespace Game.Views
         private const float SafeLine = 4f;            // the outline's thickness on screen, canvas units
         private float _zoom = 1f, _maxZoom = 1f;
         private readonly Dictionary<int, Vector2> _fingers = new Dictionary<int, Vector2>();   // pointer id → screen position
+        private RoomItemView _pressed;                // the item under the only finger down, until it moves or lifts
+        private int _pressPointer;
+        private float _pressAt;
+        private bool _holding, _swallowTap;           // a hold is not a tap: the click that ends it is dropped
 
         /// <summary>The room's scale on the canvas: fitted × zoom.</summary>
         private float Shown => _scale * _zoom;
 
         public event Action Dragged;
+        /// <summary>A finger rested on an item for <see cref="HoldSeconds"/> without moving; <see cref="HoldEnded"/> when it lifts.</summary>
+        public event Action<int> ItemHeld;
+        public event Action HoldEnded;
 
         /// <summary>The guide points at a place on screen, so the room must not move under it.</summary>
         public bool DragLocked { get; set; }
@@ -68,7 +76,11 @@ namespace Game.Views
             for (int i = 0; i < _items.Length; i++)
             {
                 _items[i] = Instantiate(_itemTemplate, _itemLayer, false);
-                _items[i].Bind(i, room.Items[i], itemTapped);
+                _items[i].Bind(i, room.Items[i], id =>
+                {
+                    if (_swallowTap) { _swallowTap = false; return; }
+                    itemTapped(id);
+                });
             }
 
             _maxZoom = Mathf.Max(1f, room.MaxZoom);
@@ -196,11 +208,34 @@ namespace Game.Views
             return local;
         }
 
-        public void OnPointerDown(PointerEventData eventData) => _fingers[eventData.pointerId] = eventData.position;
+        public void OnPointerDown(PointerEventData eventData)
+        {
+            _fingers[eventData.pointerId] = eventData.position;
+            _swallowTap = false;
+            EndHold();   // a second finger is a pinch, not a hold
+            var under = eventData.pointerCurrentRaycast.gameObject;
+            _pressed = _fingers.Count == 1 && under != null ? under.GetComponentInParent<RoomItemView>() : null;
+            _pressPointer = eventData.pointerId;
+            _pressAt = Time.unscaledTime;
+        }
 
-        public void OnPointerUp(PointerEventData eventData) => _fingers.Remove(eventData.pointerId);
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            _fingers.Remove(eventData.pointerId);
+            if (eventData.pointerId != _pressPointer) return;
+            _swallowTap = _holding;   // the click comes right after this
+            EndHold();
+        }
 
         public void OnEndDrag(PointerEventData eventData) => _fingers.Remove(eventData.pointerId);
+
+        private void EndHold()
+        {
+            bool held = _holding;
+            _holding = false;
+            _pressed = null;
+            if (held) HoldEnded?.Invoke();
+        }
 
         public void OnScroll(PointerEventData eventData)
         {
@@ -267,6 +302,7 @@ namespace Game.Views
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            EndHold();   // a finger that moves looks around the room
             if (!DragLocked) Dragged?.Invoke();
         }
 
@@ -410,6 +446,12 @@ namespace Game.Views
 
         private void Update()
         {
+            if (_pressed != null && !_holding && Time.unscaledTime - _pressAt >= HoldSeconds && _pressed.isActiveAndEnabled)
+            {
+                _holding = true;
+                ItemHeld?.Invoke(_pressed.Id);
+            }
+
             if (IsScrolling) SetScroll(Vector2.Lerp(_scroll, _scrollTarget, 1f - Mathf.Exp(-10f * Time.deltaTime)));
             if (_hinted != null) PlaceHint();
             if (AreaShown) PlaceArea();

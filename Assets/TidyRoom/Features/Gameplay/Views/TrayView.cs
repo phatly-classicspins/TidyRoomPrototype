@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.Views
 {
-    /// <summary>The waiting tray: its free places, the ones an ad opens, and the bin beside it that holds what Play On cleared.</summary>
-    public sealed class TrayView : MonoBehaviour
+    /// <summary>The waiting tray: its free places, the ones an ad opens, and the bin beside it that holds what Play On cleared.
+    /// A tap on a waiting item is relayed (designer GDD 1.2: it names its box).</summary>
+    public sealed class TrayView : MonoBehaviour, IPointerClickHandler
     {
         private const float ItemSize = 60f, BinItemSize = 42f, CloseGapSeconds = 0.15f, WarnRate = 7f;
 
@@ -23,9 +25,11 @@ namespace Game.Views
         private int _open;
 
         public event Action AddPressed;
+        public event Action<int> ItemTapped;
 
         private void Awake()
         {
+            TapArea.Ensure((RectTransform)transform);
             foreach (var add in _adds)
             {
                 ClickSound.Ensure(add);
@@ -84,6 +88,24 @@ namespace Game.Views
                 _items[i].FlyTo(_slots[Mathf.Min(i, _slots.Length - 1)], ItemSize, CloseGapSeconds, null);
         }
 
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.dragging) return;
+            int best = -1;
+            float bestDistance = float.MaxValue;
+            for (int i = 0; i < _items.Count; i++)
+            {
+                var slot = _slots[Mathf.Min(i, _slots.Length - 1)];
+                if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(slot, eventData.position, eventData.pressEventCamera, out var at)) continue;
+                float distance = at.magnitude, reach = Mathf.Max(slot.rect.width, slot.rect.height, ItemSize) * 0.6f;
+                if (distance > reach || distance >= bestDistance) continue;
+                best = i;
+                bestDistance = distance;
+            }
+
+            if (best >= 0) ItemTapped?.Invoke(_items[best].Id);
+        }
+
         private void RefreshBin()
         {
             _bin.gameObject.SetActive(_binned.Count > 0);
@@ -92,11 +114,14 @@ namespace Game.Views
 
         private void Update()
         {
+            // one place left (designer GDD 1.2 / 3.2) or none: the whole tray pulses red, the last place the strongest
+            bool warn = _items.Count >= _open - 1;
+            float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * WarnRate);
             for (int i = 0; i < _warnings.Length; i++)
             {
-                bool warn = _items.Count == _open - 1 && i == _open - 1;
-                _warnings[i].enabled = warn;
-                if (warn) _warnings[i].canvasRenderer.SetAlpha(0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * WarnRate));
+                bool on = warn && i < _open;
+                _warnings[i].enabled = on;
+                if (on) _warnings[i].canvasRenderer.SetAlpha(i == _open - 1 ? 0.5f + 0.5f * wave : 0.2f + 0.25f * wave);
             }
         }
     }

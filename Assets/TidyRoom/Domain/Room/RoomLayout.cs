@@ -297,9 +297,8 @@ namespace Game.Domain
             while (state.Status == LevelStatus.Playing)
             {
                 var tap = AutoPlayer.NextTap(state);
-                if (tap < 0) break;
+                if (tap < 0 || !state.Apply(tap, facts)) break;
                 taps.Add(tap);
-                state.Apply(tap, facts);
             }
 
             var report = AutoPlayer.Replay(data, taps);

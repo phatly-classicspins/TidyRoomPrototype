@@ -17,7 +17,7 @@ namespace Game.Application
     /// into the pack (<see cref="LevelProgressService.ClaimPackItem"/>).
     /// </summary>
     public sealed record ShopPack(string Id, ShopSection Section, long Coins, int UnlimitedLivesHours,
-        bool RemoveAds, bool OneTime, decimal PriceUsd, ShopTag Tag)
+        bool RemoveAds, bool OneTime, decimal PriceUsd, ShopTag Tag, int Boosters = 0)
     {
         /// <summary>The inventory item the store grants for this pack ("pack.&lt;id&gt;"), or null when the coins (and entitlement)
         /// are all of it.</summary>
@@ -41,11 +41,12 @@ namespace Game.Application
 
         public static readonly IReadOnlyList<ShopPack> All = new[]
         {
-            new ShopPack(RemoveAdsId,    ShopSection.RemoveAds, 1500, 0, true,  true,  5.99m,  ShopTag.Hot),
-            new ShopPack(StarterId,      ShopSection.Limited, 2500, 2, false, true,  1.99m,  ShopTag.Off),
-            new ShopPack("pack_small",   ShopSection.Special, 2500, 1, false, false, 4.99m,  ShopTag.None),
-            new ShopPack("pack_medium",  ShopSection.Special, 10000, 2, false, false, 9.99m,  ShopTag.None),
-            new ShopPack("pack_ultra",   ShopSection.Special, 25000, 6, false, false, 24.99m, ShopTag.None),
+            // designer GDD 6.1: Boosters is how many of each booster (Hint, Magnet, Extra Basket) the pack gives
+            new ShopPack(RemoveAdsId,    ShopSection.RemoveAds, 1500, 0, true,  true,  5.99m,  ShopTag.Hot,  Boosters: 1),
+            new ShopPack(StarterId,      ShopSection.Limited, 2500, 2, false, true,  1.99m,  ShopTag.Off,  Boosters: 2),
+            new ShopPack("pack_small",   ShopSection.Special, 2500, 1, false, false, 4.99m,  ShopTag.None, Boosters: 2),
+            new ShopPack("pack_medium",  ShopSection.Special, 10000, 2, false, false, 9.99m,  ShopTag.None, Boosters: 5),
+            new ShopPack("pack_ultra",   ShopSection.Special, 25000, 6, false, false, 24.99m, ShopTag.None, Boosters: 10),
             new ShopPack("coins_1k",     ShopSection.Gold, 1000, 0, false, false, 1.99m,  ShopTag.None),
             new ShopPack("coins_5k",     ShopSection.Gold, 5000, 0, false, false, 4.99m,  ShopTag.None),
             new ShopPack("coins_10k",    ShopSection.Gold, 10000, 0, false, false, 8.99m,  ShopTag.None),

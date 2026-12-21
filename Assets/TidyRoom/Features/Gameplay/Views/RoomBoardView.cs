@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Game.Views
 {
@@ -14,6 +16,8 @@ namespace Game.Views
     public sealed class RoomBoardView : MonoBehaviour
     {
         private const float FlySeconds = 0.32f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f;
+        // the tooltip is a smaller copy of the toast; "+20" and "Combo ×n!" rise from the box (designer GDD 1.2 / 3.2)
+        private const float TipScale = 0.62f, TipGap = 12f, TipSeconds = 1.4f, PopSeconds = 0.75f, PopRise = 70f;
 
         [SerializeField] private RoomView _room;
         [SerializeField] private RectTransform _roomArea;      // stretched; its bottom rises over the ad banner
@@ -31,9 +35,17 @@ namespace Game.Views
         private Coroutine _banner, _toastRoutine;
         private int _boxedFrame = -1;
         private BoosterBar _boosters;
+        private RectTransform _tip;
+        private TextMeshProUGUI _tipText;
+        private float _tipTextWidth;
+        private Coroutine _tipRoutine;
+        private readonly Stack<TextMeshProUGUI> _pops = new Stack<TextMeshProUGUI>();
 
         public event Action<int> ItemTapped, FillTapped, BoosterTapped;
         public event Action UnlockTapped, TraySlotTapped, Dragged;
+        /// <summary>Designer GDD 1.2: a finger rests on a room item (then lifts), a waiting item or a box is tapped.</summary>
+        public event Action<int> ItemHeld, TrayItemTapped, BoxTapped;
+        public event Action HoldEnded;
         /// <summary>The moments that sound: an item landed in its box or in the tray, a full box leaves.</summary>
         public event Action ItemBoxed, ItemTrayed, BoxCompleted;
 
@@ -59,7 +71,10 @@ namespace Game.Views
             _cleanBanner.gameObject.SetActive(false);
             _toast.SetActive(false);
             _room.Dragged += () => Dragged?.Invoke();
+            _room.ItemHeld += item => ItemHeld?.Invoke(item);
+            _room.HoldEnded += () => HoldEnded?.Invoke();
             _tray.AddPressed += () => TraySlotTapped?.Invoke();
+            _tray.ItemTapped += item => TrayItemTapped?.Invoke(item);
             AddExtraBoxPlace();
             _boosters = new BoosterBar((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1, _toastText.font,
                 _toastText.fontSharedMaterial, i => BoosterTapped?.Invoke(i));
@@ -70,6 +85,7 @@ namespace Game.Views
                 _boxes[i].FillPressed += () => FillTapped?.Invoke(slot);
                 _boxes[i].UnlockPressed += () => UnlockTapped?.Invoke();
                 _boxes[i].Completed += () => BoxCompleted?.Invoke();
+                _boxes[i].Tapped += () => BoxTapped?.Invoke(slot);
                 _boxes[i].Closed += LayoutBoxes;
             }
         }
@@ -162,12 +178,20 @@ namespace Game.Views
 
         // ── play ────────────────────────────────────────────────────────────────
 
-        public void SendToBox(int item, int slot, int box)
+        /// <summary>The item flies to its box once that box shows, <paramref name="delay"/> seconds later (the tray's items go one
+        /// by one); on landing the box shows <paramref name="points"/> and <paramref name="combo"/> when given.</summary>
+        public void SendToBox(int item, int slot, int box, float delay = 0f, string points = null, string combo = null)
         {
             var view = Take(item);
             var target = _boxes[slot];
             _flying++;
             target.WhenShowing(box, () =>
+            {
+                if (delay > 0f) StartCoroutine(After(delay, Go));
+                else Go();
+            });
+
+            void Go()
             {
                 _tray.Release(view);
                 view.FlyTo(target.Mouth, BoxItemSize, FlySeconds, () =>
@@ -177,8 +201,16 @@ namespace Game.Views
                     if (_boxedFrame != Time.frameCount) ItemBoxed?.Invoke();   // Fill lands several at once: one sound
                     _boxedFrame = Time.frameCount;
                     target.Land();
+                    if (points != null) Pop(target.Mouth, points, DesignTokens.TypeHud, DesignTokens.ScorePop, 0f);
+                    if (combo != null) Pop(target.Body, combo, DesignTokens.TypeCombo, DesignTokens.ComboPop, -0.5f);
                 });
-            });
+            }
+        }
+
+        private static IEnumerator After(float seconds, Action run)
+        {
+            yield return new WaitForSeconds(seconds);
+            run();
         }
 
         public void SendToTray(int item)
@@ -213,6 +245,8 @@ namespace Game.Views
         // ── pointers ────────────────────────────────────────────────────────────
 
         public void ShakeItem(int item) => _room.Item(item).Shake();
+        public void FlashItems(IEnumerable<int> items) { foreach (int item in items) _room.Item(item).Flash(); }
+        public void SetHeld(int item, bool held) => _room.Item(item).SetHeld(held);
         public void ScrollTo(int item) => _room.ScrollTo(item);
         public bool IsScrolling => _room.IsScrolling;
         public void LockDrag(bool locked) => _room.DragLocked = locked;
@@ -247,6 +281,119 @@ namespace Game.Views
             _toast.SetActive(true);
             yield return new WaitForSeconds(ToastSeconds);
             _toast.SetActive(false);
+        }
+
+        // ── tooltips and score pops (designer GDD 1.2) ─────────────────────────
+
+        /// <summary>A small label naming a type, over a room item (<paramref name="stay"/>: until <see cref="HideTooltip"/>).</summary>
+        public void ShowItemTip(int item, string text, bool stay) => ShowTip(text, _room.Item(item).Rect, false, stay);
+
+        /// <summary>The same label over a waiting item, which flies in the layer above the tray.</summary>
+        public void ShowTrayTip(int item, string text) => ShowTip(text, _room.Item(item).Rect, false, false);
+
+        /// <summary>The same label under a box.</summary>
+        public void ShowBoxTip(int slot, string text) => ShowTip(text, _boxes[slot].Body, true, false);
+
+        public void HideTooltip()
+        {
+            if (_tipRoutine != null) StopCoroutine(_tipRoutine);
+            _tipRoutine = null;
+            if (_tip != null) _tip.gameObject.SetActive(false);
+        }
+
+        private void ShowTip(string text, RectTransform target, bool below, bool stay)
+        {
+            if (_tip == null) MakeTip();
+            HideTooltip();
+            _tipText.text = text;
+            // wider for a long name, never narrower than the toast it copies
+            float need = _tipText.GetPreferredValues(text, float.PositiveInfinity, float.PositiveInfinity).x;
+            float grow = Mathf.Clamp(need - _tipTextWidth, 0f, _tipTextWidth);
+            var size = ((RectTransform)_toast.transform).sizeDelta;
+            _tip.sizeDelta = new Vector2(size.x + grow, size.y);
+            _tip.pivot = new Vector2(0.5f, below ? 1f : 0f);
+            _tip.gameObject.SetActive(true);
+            _tip.SetAsLastSibling();
+
+            // the target's top (or bottom) middle, in the fly layer; kept inside the board
+            var corners = new Vector3[4];
+            target.GetWorldCorners(corners);
+            Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = -min;
+            foreach (var corner in corners)
+            {
+                Vector2 local = _flyLayer.InverseTransformPoint(corner);
+                min = Vector2.Min(min, local);
+                max = Vector2.Max(max, local);
+            }
+
+            float half = _tip.sizeDelta.x * TipScale / 2f, edge = 8f;
+            var area = _flyLayer.rect;
+            float x = Mathf.Clamp((min.x + max.x) / 2f, area.xMin + half + edge, Mathf.Max(area.xMin + half + edge, area.xMax - half - edge));
+            _tip.localPosition = new Vector3(x, below ? min.y - TipGap : max.y + TipGap, 0f);
+            if (!stay) _tipRoutine = StartCoroutine(HideTipLater());
+        }
+
+        private IEnumerator HideTipLater()
+        {
+            yield return new WaitForSeconds(TipSeconds);
+            _tipRoutine = null;
+            _tip.gameObject.SetActive(false);
+        }
+
+        // the tooltip is the toast's art at a smaller size: one look for both, taken from the prefab
+        private void MakeTip()
+        {
+            _tip = (RectTransform)Instantiate(_toast, _flyLayer, false).transform;
+            _tip.name = "Tooltip";
+            _tip.anchorMin = _tip.anchorMax = new Vector2(0.5f, 0.5f);
+            _tip.localScale = Vector3.one * TipScale;
+            foreach (var graphic in _tip.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
+            _tipText = _tip.GetComponentInChildren<TextMeshProUGUI>(true);
+            _tipText.enableWordWrapping = false;
+            _tipTextWidth = Mathf.Max(1f, _toastText.rectTransform.rect.width);
+        }
+
+        // a word that rises from a box and fades; <paramref name="drop"/> × its height moves where it starts
+        private void Pop(RectTransform from, string text, float size, Color colour, float drop)
+        {
+            var pop = _pops.Count > 0 ? _pops.Pop() : MakePop();
+            pop.text = text;
+            pop.fontSize = size;
+            pop.color = colour;
+            Vector3 at = _flyLayer.InverseTransformPoint(from.position);
+            at.y += drop * from.rect.height * from.lossyScale.y / Mathf.Max(0.0001f, _flyLayer.lossyScale.y);
+            pop.rectTransform.localPosition = at;
+            pop.gameObject.SetActive(true);
+            pop.rectTransform.SetAsLastSibling();
+            StartCoroutine(Rise(pop, at));
+        }
+
+        private TextMeshProUGUI MakePop()
+        {
+            var pop = new GameObject("ScorePop", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            pop.rectTransform.SetParent(_flyLayer, false);
+            pop.rectTransform.sizeDelta = new Vector2(420f, 90f);
+            pop.font = _toastText.font;
+            pop.fontSharedMaterial = _toastText.fontSharedMaterial;
+            pop.alignment = TextAlignmentOptions.Center;
+            pop.enableWordWrapping = false;
+            pop.raycastTarget = false;
+            return pop;
+        }
+
+        private IEnumerator Rise(TextMeshProUGUI pop, Vector3 from)
+        {
+            for (float t = 0f; t < PopSeconds; t += Time.deltaTime)
+            {
+                float k = t / PopSeconds;
+                pop.rectTransform.localPosition = from + new Vector3(0f, PopRise * (1f - (1f - k) * (1f - k)), 0f);
+                pop.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(k * 4f));
+                pop.alpha = k < 0.6f ? 1f : 1f - (k - 0.6f) / 0.4f;
+                yield return null;
+            }
+
+            pop.gameObject.SetActive(false);
+            _pops.Push(pop);
         }
 
         /// <summary>"50% Clean": a tab that slides in from the right and back out.</summary>

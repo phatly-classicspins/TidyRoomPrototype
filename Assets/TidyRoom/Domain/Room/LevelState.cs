@@ -27,16 +27,20 @@ namespace Game.Domain
         public readonly int Item;
         public readonly int Slot;
         public readonly int Box;
+        /// <summary><see cref="FactKind.ItemBoxed"/>: the n-th item a newly opened box pulled from the tray (designer GDD 1.2
+        /// combo, scoring 10 × n); 0 for an item that came any other way.</summary>
+        public readonly int Combo;
 
-        public Fact(FactKind kind, int item = -1, int slot = -1, int box = -1)
+        public Fact(FactKind kind, int item = -1, int slot = -1, int box = -1, int combo = 0)
         {
             Kind = kind;
             Item = item;
             Slot = slot;
             Box = box;
+            Combo = combo;
         }
 
-        public override string ToString() => $"{Kind} item={Item} slot={Slot} box={Box}";
+        public override string ToString() => Combo > 0 ? $"{Kind} item={Item} slot={Slot} box={Box} combo={Combo}" : $"{Kind} item={Item} slot={Slot} box={Box}";
     }
 
     /// <summary>
@@ -71,12 +75,13 @@ namespace Game.Domain
         /// <summary>Tray places at the start of every attempt (designer GDD 1.2); a rewarded ad opens one more, up to 9.</summary>
         public const int BaseTraySlots = 7;
         public const int ExtraTraySlots = 2;
-        public const int CoinPlayOnItems = 3;
-        public const int AdPlayOnItems = 1;
+        /// <summary>Designer GDD 1.2: an item put in its box scores this; the n-th one a new box pulls from the tray scores n times it.</summary>
+        public const int ItemPoints = 10;
 
         private readonly bool[] _inRoom;
         private readonly int[] _openBox = new int[SlotCount];
         private readonly int[] _filled = new int[SlotCount];
+        private readonly int[] _combo = new int[SlotCount];   // tray items pulled by the box now in each place
         private readonly List<int> _tray = new List<int>();
         private readonly List<int> _bin = new List<int>();
         private readonly List<int> _actions = new List<int>();
@@ -99,6 +104,12 @@ namespace Game.Domain
         public int InRoomCount { get; private set; }
         public int TraySlots { get; private set; }
         public int Revives { get; private set; }
+        /// <summary>The attempt's score so far (designer GDD 1.2): <see cref="ItemPoints"/> per item put in its box, n times that for
+        /// the n-th item a new box pulls from the tray. Stars and the Leaderboard are not built.</summary>
+        public int Score { get; private set; }
+
+        /// <summary>Revives paid with a rewarded ad in this attempt (designer GDD 1.3 allows one).</summary>
+        public int AdRevives { get; private set; }
         public bool SlotUnlocked { get; private set; }
         public bool ExtraBasketUsed { get; private set; }
 
@@ -113,6 +124,15 @@ namespace Game.Domain
         public int OpenBox(int slot) => _openBox[slot];
         public int Filled(int slot) => _filled[slot];
         public bool InRoom(int item) => _inRoom[item];
+
+        /// <summary>The items in the room still lying on <paramref name="item"/> (designer GDD 1.2: they flash when it is tapped).</summary>
+        public List<int> CoveredBy(int item)
+        {
+            var on = new List<int>();
+            for (var k = Data.coverStart[item]; k < Data.coverStart[item + 1]; k++)
+                if (_inRoom[Data.covers[k]]) on.Add(Data.covers[k]);
+            return on;
+        }
 
         public bool IsCovered(int item)
         {
@@ -132,7 +152,8 @@ namespace Game.Domain
         public bool CanApply(int action)
         {
             if (action >= 0)
-                return Status == LevelStatus.Playing && action < _inRoom.Length && _inRoom[action] && !IsCovered(action);
+                return Status == LevelStatus.Playing && action < _inRoom.Length && _inRoom[action] && !IsCovered(action)
+                    && (!TrayFull || SlotFor(Data.items[action].type) >= 0);   // a full tray takes nothing more
             if (LevelAction.IsFill(action))
                 return Status == LevelStatus.Playing && _openBox[LevelAction.FillSlot(action)] >= 0;
             switch (action)
@@ -168,8 +189,29 @@ namespace Game.Domain
                 TraySlots++;
                 facts.Add(new Fact(FactKind.TraySlotAdded, slot: TraySlots - 1));
             }
-            else PlayOn(action == LevelAction.PlayOnWithCoins ? CoinPlayOnItems : AdPlayOnItems, facts);
+            else PlayOn(action == LevelAction.PlayOnWithAd, facts);
+            LoseIfStuck(facts);
             return true;
+        }
+
+        /// <summary>Every place of the tray holds an item: only a tap into an open box is left.</summary>
+        public bool TrayFull => _tray.Count >= TraySlots;
+
+        /// <summary>A free item in the room fits an open box.</summary>
+        public bool HasBoxMove()
+        {
+            for (var i = 0; i < _inRoom.Length; i++)
+                if (_inRoom[i] && SlotFor(Data.items[i].type) >= 0 && !IsCovered(i)) return true;
+            return false;
+        }
+
+        // The level is lost once the tray is full and no free item fits an open box (changed 2026-12-21 from "lost as the tray
+        // fills"): with a full tray the player may still tap items straight into their boxes.
+        private void LoseIfStuck(List<Fact> facts)
+        {
+            if (Status != LevelStatus.Playing || !TrayFull || HasBoxMove()) return;
+            Status = LevelStatus.Lost;
+            facts.Add(new Fact(FactKind.TrayFilled));
         }
 
         private void Tap(int item, List<Fact> facts)
@@ -185,9 +227,6 @@ namespace Game.Domain
 
             _tray.Add(item);
             facts.Add(new Fact(FactKind.ItemTrayed, item, _tray.Count - 1));
-            if (_tray.Count < TraySlots) return;
-            Status = LevelStatus.Lost;
-            facts.Add(new Fact(FactKind.TrayFilled));
         }
 
         /// <summary>Collects every missing item of one box, even covered ones. Free items go first.</summary>
@@ -317,17 +356,17 @@ namespace Game.Domain
             Drain(facts);
         }
 
-        private void PlayOn(int count, List<Fact> facts)
+        /// <summary>Revive (designer GDD 1.3): the attempt goes on as it was, with a free Extra Basket and a free Magnet used at
+        /// once (not from the inventory). Each is skipped when it cannot be used now: the Extra Basket once a level, or with no box
+        /// left in the queue.</summary>
+        private void PlayOn(bool byAd, List<Fact> facts)
         {
             Revives++;
+            if (byAd) AdRevives++;
             Status = LevelStatus.Playing;
-            for (; count > 0 && _tray.Count > 0; count--)
-            {
-                var item = _tray[_tray.Count - 1];
-                _tray.RemoveAt(_tray.Count - 1);
-                _bin.Add(item);
-                facts.Add(new Fact(FactKind.ItemBinned, item));
-            }
+            if (!ExtraBasketUsed && _nextBox < Data.boxes.Length) OpenExtra(facts);
+            var slot = MagnetSlot();
+            if (Status == LevelStatus.Playing && slot >= 0) Magnet(slot, facts);
         }
 
         private void TakeFromRoom(int item)
@@ -336,11 +375,12 @@ namespace Game.Domain
             InRoomCount--;
         }
 
-        private void PutInBox(int item, int slot, List<Fact> facts)
+        private void PutInBox(int item, int slot, List<Fact> facts, int combo = 0)
         {
             var box = _openBox[slot];
             _filled[slot]++;
-            facts.Add(new Fact(FactKind.ItemBoxed, item, slot, box));
+            Score += ItemPoints * Math.Max(1, combo);
+            facts.Add(new Fact(FactKind.ItemBoxed, item, slot, box, combo));
             if (_filled[slot] < Data.boxes[box].count) return;
             facts.Add(new Fact(FactKind.BoxCompleted, slot: slot, box: box));
             OpenNext(slot, facts);
@@ -349,6 +389,7 @@ namespace Game.Domain
         private void OpenNext(int slot, List<Fact> facts)
         {
             _filled[slot] = 0;
+            _combo[slot] = 0;   // the combo belongs to one box
             if (_nextBox < Data.boxes.Length)
             {
                 _openBox[slot] = _nextBox++;
@@ -381,7 +422,7 @@ namespace Game.Domain
                 var slot = SlotFor(Data.items[item].type);
                 if (slot < 0) continue;
                 from.RemoveAt(i);
-                PutInBox(item, slot, facts);
+                PutInBox(item, slot, facts, ++_combo[slot]);
                 return true;
             }
 

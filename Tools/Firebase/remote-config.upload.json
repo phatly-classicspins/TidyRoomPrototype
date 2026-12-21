@@ -100,7 +100,7 @@
         },
         "revive_cost_step": {
           "defaultValue": {
-            "value": "1000"
+            "value": "0"
           },
           "description": "TidyRoom config key revive_cost_step",
           "valueType": "NUMBER"
@@ -110,6 +110,13 @@
             "value": "2"
           },
           "description": "TidyRoom config key revive_cost_max_steps",
+          "valueType": "NUMBER"
+        },
+        "revive_max_ads_per_attempt": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "TidyRoom config key revive_max_ads_per_attempt",
           "valueType": "NUMBER"
         },
         "hint_idle_seconds": {
@@ -251,6 +258,20 @@
           "description": "TidyRoom config key skip_level_max_per_day",
           "valueType": "NUMBER"
         },
+        "retry_booster_max_per_day": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key retry_booster_max_per_day",
+          "valueType": "NUMBER"
+        },
+        "retry_booster_from_level": {
+          "defaultValue": {
+            "value": "4"
+          },
+          "description": "TidyRoom config key retry_booster_from_level",
+          "valueType": "NUMBER"
+        },
         "skip_level_coin_cost": {
           "defaultValue": {
             "value": "900"
@@ -295,6 +316,13 @@
             "value": "200"
           },
           "description": "TidyRoom config key gold_brick_coins",
+          "valueType": "NUMBER"
+        },
+        "gold_brick_extra_baskets": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "TidyRoom config key gold_brick_extra_baskets",
           "valueType": "NUMBER"
         },
         "gold_brick_active_minutes": {

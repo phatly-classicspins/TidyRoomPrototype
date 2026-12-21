@@ -168,6 +168,50 @@ namespace Game.Application
             return true;
         }
 
+        // ── Retry with Booster (designer GDD 7.4) ───────────────────────────────────────────────────────
+
+        /// <summary>Ads still allowed today for Retry with Booster (<c>retry_booster_max_per_day</c>, local date).</summary>
+        public int RetryBoostersLeft(DateTimeOffset now)
+        {
+            var p = _store.Progress;
+            int used = p.RetryBoosterDay == Day(now) ? p.RetryBoostersToday : 0;
+            return Math.Max(0, _tuning.RetryBoosterMaxPerDay - used);
+        }
+
+        /// <summary>Whether restarting <paramref name="level"/> offers a free Extra Basket for an ad: the Extra Basket is unlocked, none
+        /// is owned, it is not one of the first levels and today's ads are not used up.</summary>
+        public bool CanOfferRetryBooster(int level, DateTimeOffset now) =>
+            level >= _tuning.RetryBoosterFromLevel && IsUnlocked(Booster.ExtraBasket) && Boosters(Booster.ExtraBasket) <= 0
+            && RetryBoostersLeft(now) > 0;
+
+        /// <summary>The ad was watched: the next attempt at <paramref name="level"/> holds one free Extra Basket (not in the inventory,
+        /// lost if unused) and today's count goes up. False — nothing given — if saving failed.</summary>
+        public bool GrantRetryBooster(int level, DateTimeOffset now)
+        {
+            int day = Day(now);
+            if (!Transact(p =>
+                {
+                    p.RetryBoostersToday = (p.RetryBoosterDay == day ? p.RetryBoostersToday : 0) + 1;
+                    p.RetryBoosterDay = day;
+                    p.FreeExtraBasketLevel = level;
+                }, 0)) return false;
+            _facts.Earned(TrackingNames.Booster(Booster.ExtraBasket), 1, TrackingNames.RetryBooster);
+            return true;
+        }
+
+        /// <summary>The current attempt at <paramref name="level"/> still holds its free Extra Basket.</summary>
+        public bool HasFreeExtraBasket(int level) => level > 0 && _store.Progress.FreeExtraBasketLevel == level;
+
+        /// <summary>Use the free Extra Basket instead of one from the inventory. False if there is none or saving failed.</summary>
+        public bool UseFreeExtraBasket(int level) =>
+            HasFreeExtraBasket(level) && Transact(p => p.FreeExtraBasketLevel = 0, 0);
+
+        /// <summary>The attempt was left (restart or Home): an unused free Extra Basket is lost.</summary>
+        public void DropFreeExtraBasket()
+        {
+            if (_store.Progress.FreeExtraBasketLevel != 0) Transact(p => p.FreeExtraBasketLevel = 0, 0);
+        }
+
         // the player's calendar day (a new day gives the daily skips back)
         private static int Day(DateTimeOffset now)
         {
@@ -358,8 +402,8 @@ namespace Game.Application
             return TimeSpan.FromSeconds(Math.Max(0, end - now.ToUnixTimeSeconds()));
         }
 
-        /// <summary>Grant a bought pack (§2 "Mua thành công"): unlimited lives (added to any time left, §5), and
-        /// record a one-time pack — as one transaction, saved before the Rewards! popup shows. False — nothing granted — if
+        /// <summary>Grant a bought pack (§2 "Mua thành công"): unlimited lives (added to any time left, §5), its boosters (designer
+        /// GDD 6.1; a one-time pack's only the first time), and record a one-time pack — as one transaction, saved before the Rewards! popup shows. False — nothing granted — if
         /// saving failed. QA IAP-01: the pack's <b>coins</b> (and the <c>remove_ads</c> entitlement) are the store's grant in
         /// products.json, applied by the IAP module for every order — also one that arrives late (Ask-to-Buy, a pending
         /// payment, the app killed after paying) — so they are not granted here; <c>earn_virtual_currency</c> still reports
@@ -389,23 +433,29 @@ namespace Game.Application
         {
             if (claimKey != null && _store.Progress.PackItemsClaimed.Contains(claimKey)) return true;   // granted before
             long t = now.ToUnixTimeSeconds();
+            int boosters = pack.Boosters > 0 && !(pack.OneTime && _store.Progress.PacksBought.Contains(pack.Id)) ? pack.Boosters : 0;
             bool ok = Transact(p =>
             {
                 if (claimKey != null) p.PackItemsClaimed.Add(claimKey);
                 if (pack.UnlimitedLivesHours > 0)
                     p.UnlimitedLivesUntilUtc = Math.Max(p.UnlimitedLivesUntilUtc, t) + pack.UnlimitedLivesHours * 3600L;
+                foreach (Booster id in Enum.GetValues(typeof(Booster))) Add(p, id, boosters);
                 if (pack.OneTime && !p.PacksBought.Contains(pack.Id)) p.PacksBought.Add(pack.Id);
             }, 0);
             if (!ok) return false;
             if (pack.Coins > 0) _facts.Earned(TrackingNames.Coins, pack.Coins, placement);
+            if (boosters > 0)
+                foreach (Booster id in Enum.GetValues(typeof(Booster))) _facts.Earned(TrackingNames.Booster(id), boosters, placement);
             return true;
         }
 
-        /// <summary>D-070 Gold Brick Package!: the gift after its rewarded ad (G19). False if saving failed.</summary>
-        public bool GrantGift(long coins)
+        /// <summary>Limited Time Reward / Gold Brick Package!: the gift after its rewarded ad (G19, designer GDD 7.3): coins and
+        /// Extra Baskets, in one save. False if saving failed.</summary>
+        public bool GrantGift(long coins, int extraBaskets = 0)
         {
-            if (!Transact(_ => { }, coins)) return false;
+            if (!Transact(p => Add(p, Booster.ExtraBasket, Math.Max(0, extraBaskets)), coins)) return false;
             if (coins > 0) _facts.Earned(TrackingNames.Coins, coins, TrackingNames.GoldBrickReward);
+            if (extraBaskets > 0) _facts.Earned(TrackingNames.Booster(Booster.ExtraBasket), extraBaskets, TrackingNames.GoldBrickReward);
             return true;
         }
 
@@ -490,7 +540,11 @@ namespace Game.Application
             else p.BoosterExtraBasket = Math.Max(0, p.BoosterExtraBasket + n);
         }
 
-        internal static void ForgetRoom(ProgressModel p) { p.RoomLevel = 0; p.RoomStamp = ""; p.RoomActions = new List<int>(); }
+        internal static void ForgetRoom(ProgressModel p)
+        {
+            p.RoomLevel = 0; p.RoomStamp = ""; p.RoomActions = new List<int>();
+            p.FreeExtraBasketLevel = 0;   // a Retry with Booster gift not used in its attempt is lost (designer GDD 7.4)
+        }
 
         // mutate progress (+ optionally grant coins) and persist, or restore both
         private bool Transact(Action<ProgressModel> change, long coins)

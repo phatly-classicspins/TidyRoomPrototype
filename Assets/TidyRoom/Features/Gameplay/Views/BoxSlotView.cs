@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.Views
@@ -11,7 +12,7 @@ namespace Game.Views
     /// One box position. The rules run ahead of the picture, so each slot plays its own queue: a box leaves once its last item has
     /// landed, then the next one drops in and takes what was waiting for it.
     /// </summary>
-    public sealed class BoxSlotView : MonoBehaviour
+    public sealed class BoxSlotView : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private RectTransform _body;      // pops when an item lands
         [SerializeField] private RectTransform _mouth;     // items fly to it
@@ -35,8 +36,11 @@ namespace Game.Views
         private bool _busy;
 
         public event Action FillPressed, UnlockPressed, Completed, Closed;
+        /// <summary>The box itself was tapped (designer GDD 1.2: it names its type); not the lock, not Fill.</summary>
+        public event Action Tapped;
 
         public RectTransform Mouth => _mouth;
+        public RectTransform Body => _body;
 
         /// <summary>How much the row shrank this place to fit (four places with the Extra Basket); every scale here is times it.</summary>
         public float Fit
@@ -50,10 +54,16 @@ namespace Game.Views
 
         private void Awake()
         {
+            TapArea.Ensure(_body);
             ClickSound.Ensure(_fill);
             ClickSound.Ensure(_unlock);
             _fill.onClick.AddListener(() => FillPressed?.Invoke());
             _unlock.onClick.AddListener(() => UnlockPressed?.Invoke());
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (!eventData.dragging && _shows == Shows.Box) Tapped?.Invoke();
         }
 
         public void SetLabels(string fill, string unlock) { _fillText.text = fill; _unlockText.text = unlock; }

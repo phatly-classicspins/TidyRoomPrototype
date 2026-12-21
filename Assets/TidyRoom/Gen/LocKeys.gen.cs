@@ -32,6 +32,7 @@ namespace Game.Gen
         public static readonly LocKey GameplayLevel          = new("gameplay.level");
         public static readonly LocKey GameplaySuperHard      = new("gameplay.super_hard");
         public static readonly LocKey GoldbrickDesc          = new("goldbrick.desc");
+        public static readonly LocKey GoldbrickExtraBasket   = new("goldbrick.extra_basket");
         public static readonly LocKey GoldbrickGet           = new("goldbrick.get");
         public static readonly LocKey GoldbrickNo            = new("goldbrick.no");
         public static readonly LocKey GoldbrickTimer         = new("goldbrick.timer");
@@ -88,10 +89,17 @@ namespace Game.Gen
         public static readonly LocKey RatingThanksPositive   = new("rating.thanks_positive");
         public static readonly LocKey RatingThanksTitle      = new("rating.thanks_title");
         public static readonly LocKey RatingTitle            = new("rating.title");
+        public static readonly LocKey RetryAction            = new("retry.action");
+        public static readonly LocKey RetryBody              = new("retry.body");
+        public static readonly LocKey RetryTitle             = new("retry.title");
         public static readonly LocKey RoomBinCount           = new("room.bin_count");
         public static readonly LocKey RoomClean              = new("room.clean");
+        public static readonly LocKey RoomCombo              = new("room.combo");
         public static readonly LocKey RoomCovered            = new("room.covered");
         public static readonly LocKey RoomFill               = new("room.fill");
+        public static readonly LocKey RoomLastSlot           = new("room.last_slot");
+        public static readonly LocKey RoomPoints             = new("room.points");
+        public static readonly LocKey RoomTrayFull           = new("room.tray_full");
         public static readonly LocKey RoomUnlock             = new("room.unlock");
         public static readonly LocKey SettingsHaptics        = new("settings.haptics");
         public static readonly LocKey SettingsMusic          = new("settings.music");

@@ -29,8 +29,13 @@ namespace Game.Views
         public static readonly Color BoosterBadge = Hex("F0433A");
         public static readonly Color BoosterPlus = Hex("43B84F");
         public static readonly Color HintDim = Hex("1B1006", 0.72f);
+        /// <summary>Designer GDD 1.2 / 3.2: the glow round an item held or flashing (it lies on the one tapped), the "+20" a box shows
+        /// when the tray fills it, and the "Combo ×n!" under it.</summary>
+        public static readonly Color ItemGlow = Hex("FFF06A", 0.95f);
+        public static readonly Color ScorePop = OnColor;
+        public static readonly Color ComboPop = Hex("FFEF48");
 
-        public const float TypeCount = 40f, TypeHud = 44f, TypeDisplay = 84f, TypeLogo = 150f;
+        public const float TypeCount = 40f, TypeHud = 44f, TypeCombo = 58f, TypeDisplay = 84f, TypeLogo = 150f;
 
         public static class Motion
         {
