@@ -1,0 +1,116 @@
+key,en,vi
+home.title,TIDY ROOM,TIDY ROOM
+home.tagline,Tap. Box. Tidy up!,Tap. Box. Tidy up!
+home.play,Level {0},Level {0}
+home.more_soon,More levels coming soon,More levels coming soon
+home.tab.shop,Shop,Shop
+home.tab.home,Home,Home
+gameplay.level,Level {0},Level {0}
+gameplay.count,{0}/{1},{0}/{1}
+win.title,WELL DONE!,HOÀN THÀNH!
+win.next,Next Level,Màn tiếp theo
+win.bonus,Bonus,Bonus
+win.play_again,Play again,Play again
+lose.play_on,Play On!,Play On!
+lose.play_on_message,"Your tray is full.
+Coins clear 3 items, an ad clears 1","Your tray is full.
+Coins clear 3 items, an ad clears 1"
+lose.play_on_free,Free,Free
+lose.no_thanks,No thanks,No thanks
+pause.restart,Restart,Restart
+pause.home,Home,Home
+settings.title,Settings,Settings
+settings.sound,SFX,SFX
+settings.music,Music,Music
+settings.haptics,Vibration,Vibration
+settings.terms,Terms of Service,Terms of Service
+settings.privacy,Privacy Policy,Privacy Policy
+ads.error.title,ERROR!,ERROR!
+ads.error.body,"No ads available at this time.
+Please try again later.","No ads available at this time.
+Please try again later."
+hud.coins,"{0:#,0}","{0:#,0}"
+lose.revive_price,"{0:#,0}","{0:#,0}"
+lives.full,Full,Full
+lives.count,{0},{0}
+lives.timer,{0:00}:{1:00},{0:00}:{1:00}
+lives.out.title,Out of lives!,Out of lives!
+lives.out.hint,Refill your lives to keep playing,Refill your lives to keep playing
+lives.out.amount,x{0},x{0}
+lives.unlimited,∞,∞
+lives.unlimited_days,{0}d,{0}d
+lives.unlimited_hours,{0}h {1:00}m,{0}h {1:00}m
+lose.confirm_title,Are you sure?,Are you sure?
+lose.confirm_body,Your progress will be lost,Your progress will be lost
+lose.restart,Restart,Restart
+lose.return_home,Return Home,Return Home
+ftue.l1.tap,Tap an item to put it in its box!,Tap an item to put it in its box!
+ftue.l1.goal,Fill every box to tidy the room!,Fill every box to tidy the room!
+rating.title,We'd like to hear from you,We'd like to hear from you
+rating.submit,Submit,Submit
+rating.thanks_title,Rating Submitted!,Rating Submitted!
+rating.thanks_positive,Thanks for the love! Your support helps us bring you more great updates!,Thanks for the love! Your support helps us bring you more great updates!
+rating.thanks_negative,Thank you for helping us improve! We're working hard to make the game even better!,Thank you for helping us improve! We're working hard to make the game even better!
+rating.continue,Continue,Continue
+offline.title,No Internet,No Internet
+offline.body,"No Internet, please check
+and try again!","No Internet, please check
+and try again!"
+offline.retry,Retry,Retry
+offline.connecting,Reconnecting,Reconnecting
+shop.section.special,Special Pack,Special Pack
+shop.section.gold,Gold Pack,Gold Pack
+shop.restore,Restore,Restore
+shop.tag.best,BEST VALUE,BEST VALUE
+shop.lives,{0}h,{0}h
+shop.noads.label,Remove Ads,Remove Ads
+shop.noads.benefit1,Remove all interstitial & banner ads!,Remove all interstitial & banner ads!
+shop.noads.benefit2,Permanent ad removal,Permanent ad removal
+shop.noads.benefit3,Keep optional ads for rewards,Keep optional ads for rewards
+shop.noads.coins,"Plus {0:#,0} coins","Plus {0:#,0} coins"
+pack.remove_ads,Remove Ads Pack,Remove Ads Pack
+pack.starter_pack,Starter Pack,Starter Pack
+pack.pack_small,Small Pack,Small Pack
+pack.pack_medium,Medium Pack,Medium Pack
+pack.pack_ultra,Ultra Pack,Ultra Pack
+offer.limited,Limited time offer:,Limited time offer:
+offer.limited_card,Limited Time Offer,Limited Time Offer
+offer.timer,{0:00}:{1:00}:{2:00},{0:00}:{1:00}:{2:00}
+purchase.rewards,REWARDS!,REWARDS!
+purchase.continue,Continue,Continue
+purchase.restore.title,Restore Purchase,Restore Purchase
+purchase.restore.body,Your purchase has been successfully restored.,Your purchase has been successfully restored.
+purchase.restore.ok,OK,OK
+purchase.failed.title,Purchase Failed,Purchase Failed
+purchase.failed.body,Your account wasn’t charged!,Your account wasn’t charged!
+goldbrick.desc,Grab your ultimate reward before they're gone!,Grab your ultimate reward before they're gone!
+goldbrick.no,No thanks,No thanks
+goldbrick.get,Get Reward,Get Reward
+goldbrick.timer,{0}:{1:00},{0}:{1:00}
+skip.title,Skip this level?,Skip this level?
+skip.body,"Skip through this level
+and continue with the game","Skip through this level
+and continue with the game"
+skip.action,Skip level,Skip level
+purchase.processing,Processing Purchase,Processing Purchase
+gameplay.hard,HARD,HARD
+ftue.l2.tray,No box for it yet? It waits in the tray.,No box for it yet? It waits in the tray.
+ftue.l2.goal,Don't let the tray fill up!,Don't let the tray fill up!
+gameplay.super_hard,SUPER HARD,SUPER HARD
+room.fill,Fill,Fill
+room.unlock,Unlock,Unlock
+room.bin_count,x{0},x{0}
+room.clean,{0}% Clean,{0}% Clean
+room.covered,Something is on top of it,Something is on top of it
+booster.hint.name,Hint,Hint
+booster.magnet.name,Magnet,Magnet
+booster.extra_basket.name,Extra Basket,Extra Basket
+booster.hint.tip,Not sure where to look? Tap Hint!,Not sure where to look? Tap Hint!
+booster.magnet.tip,Pull 3 items into a box!,Pull 3 items into a box!
+booster.extra_basket.tip,Open one more box!,Open one more box!
+booster.level,Lv {0},Lv {0}
+booster.locked,Unlocks at level {0},Unlocks at level {0}
+booster.buy,"Get {0} for coins, or {1} free with a video","Get {0} for coins, or {1} free with a video"
+booster.magnet.none,No open box can use it now,No open box can use it now
+booster.extra_basket.none,No box is waiting to open,No box is waiting to open
+booster.extra_basket.used,Only one Extra Basket per level,Only one Extra Basket per level

@@ -1,0 +1,15 @@
+{
+  "products": [
+    { "id": "tidy.room.remove_ads", "type": "NonConsumable", "grants": [ { "kind": "entitlement", "id": "remove_ads" }, { "kind": "coin", "id": "coin", "amount": 1500 }, { "kind": "item", "id": "pack.remove_ads", "amount": 1 } ] },
+    { "id": "tidy.room.starter_pack", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 2500 }, { "kind": "item", "id": "pack.starter_pack", "amount": 1 } ] },
+    { "id": "tidy.room.pack_small", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 2500 }, { "kind": "item", "id": "pack.pack_small", "amount": 1 } ] },
+    { "id": "tidy.room.pack_medium", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 10000 }, { "kind": "item", "id": "pack.pack_medium", "amount": 1 } ] },
+    { "id": "tidy.room.pack_ultra", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 25000 }, { "kind": "item", "id": "pack.pack_ultra", "amount": 1 } ] },
+    { "id": "tidy.room.coins_1k", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 1000 } ] },
+    { "id": "tidy.room.coins_5k", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 5000 } ] },
+    { "id": "tidy.room.coins_10k", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 10000 } ] },
+    { "id": "tidy.room.coins_25k", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 25000 } ] },
+    { "id": "tidy.room.coins_50k", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 50000 } ] },
+    { "id": "tidy.room.coins_100k", "type": "Consumable", "grants": [ { "kind": "coin", "id": "coin", "amount": 100000 } ] }
+  ]
+}

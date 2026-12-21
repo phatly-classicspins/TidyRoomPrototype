@@ -1,0 +1,233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Local
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Local
+  m_GUID: c65a90a501d153d48a481476cd27f539
+  m_SerializeEntries:
+  - m_GUID: 13ad36038f9623548834293250e48ac3
+    m_Address: UI/Shop/ShopGoldTile
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16ba9b58b35551b488b0399c09eb953a
+    m_Address: UI/HomeLevelNodeUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 227304f09562ccf4493c40ce85e6e75d
+    m_Address: UI/LevelUpUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e79f16be10fbd14f8d5ef191f8db4aa
+    m_Address: Confetti/Confetti_blast_multicolor
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e92c753c50c88348858aeebaa7201ba
+    m_Address: VFX/LevelBadgeBurst
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33eeebfe04f937d4a8bf58aad09ffcbd
+    m_Address: VFX/ProgressStar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50c2f87383566994b8b5d1834198d5ad
+    m_Address: UI/PurchaseFailedUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 522b15195debc8849ab1ea3f1faa1e90
+    m_Address: UI/GarageGiftUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56259266f25960d42b53e4a547aa4762
+    m_Address: UI/RotatingGlowUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f581658dc45a054bb221770030be8c8
+    m_Address: UI/RestorePurchaseUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61c8f1c769e91c94d9a73ad4aceb36cb
+    m_Address: UI/ResoureGroup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 637d4ff81d744e04d8bc3cb24d9e4140
+    m_Address: Gameplay/HardLevelUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64cc4ed957c6d3e428e023ad96098771
+    m_Address: UI/Shop/ShopPackCard
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a8d430123e18e14f92c94cc80f0a351
+    m_Address: UI/SkipLevelUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c25accb319c64b5a97b19668f16b0b9
+    m_Address: PF/DialogDim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7af468260e18ef64d8a83ba66a3c0aac
+    m_Address: Gameplay/GameplayHud
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ebe63d7ac701e3458d4436dea297cfc
+    m_Address: UI/LoseUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 832d209d3d6298a4080b37e71ec89136
+    m_Address: UI/PurchaseRewardUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87bbe36ea12063d49a8626ef6cd728a7
+    m_Address: Home/HomeView
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a858b7dfd25ee3469f3babe24d490c8
+    m_Address: UI/Shop/ShopPackCard_Starter
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cf0586c5d6552843ad698cebd70af20
+    m_Address: UI/RatingUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8eaf6e97e9446474fa43e0d22cc980e2
+    m_Address: UI/NoInternetUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90a8f99c2edb5ed429faac8686dda749
+    m_Address: UI/WinPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91cd47a42978a1942b9d6e1046536379
+    m_Address: UI/ShopUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 974ce21db4bcf8242ad99829116f0021
+    m_Address: Scenes/Main
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9bfd4704106ae403bb81724453076fc4
+    m_Address: PF/Blocker
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6a7ee990fc14ac45bd5849add20cb50
+    m_Address: UI/LoadingUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8cd8ee076ed27946a482dedf7f702cd
+    m_Address: UI/RemoveAdsUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a91610847a95ca44bb2f52876ffbc6ac
+    m_Address: Scenes/Loading
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abaa411e138250a45ab16427af83c428
+    m_Address: UI/NotificationPermissionUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad68fa625fd0d4a498a45b3bf64c4a7a
+    m_Address: UI/FlickSortFTUE
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba701ce7a7ee8e34fade4a692be1793f
+    m_Address: UI/OutOfSpaceUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2a71dbd648873442bf581588442842f
+    m_Address: SettingsUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d122bbe76ddfad94b9688d6fb9efcb89
+    m_Address: Gameplay/RoomBoard
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d69d0c90fbd441044b6ac8a66b77f7e0
+    m_Address: UI/OutOfLivesUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e1e2fe244354fd148aa2d0d79779a6e0
+    m_Address: UI/GameplayUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e41730d737151ca4d958547798a390de
+    m_Address: UI/HomeUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6c7d05f4fce33b4d8e0cb25148747ca
+    m_Address: UI/StarterBundleUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6f6a778ffb4641e29fd60b4389a8046
+    m_Address: PF/LoadingOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7d79ec6c4738e94c9dfe5719bdeae6a
+    m_Address: Scenes/Gameplay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f82b4c29d12f2134486b82888c674c4a
+    m_Address: UI/ErrorUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa19941cb317cee49aba27c505177357
+    m_Address: PurchaseProcessingWidget
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 72da868d659578c4296827da31b31826, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8ba828568996c9248aca0e2db07fe6b3, type: 2}
+    - {fileID: 11400000, guid: 91e13c6a092c3a3419029ba87e10091a, type: 2}

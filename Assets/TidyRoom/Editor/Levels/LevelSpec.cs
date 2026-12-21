@@ -1,0 +1,26 @@
+using System;
+using Game.Domain;
+
+namespace Game.Editor
+{
+    /// <summary>level-specs.json: the numbers of GDD section 4.1, one entry per level.</summary>
+    [Serializable]
+    public sealed class LevelSpecFile
+    {
+        public string source;
+        public LevelSpec[] levels;
+    }
+
+    [Serializable]
+    public sealed class LevelSpec
+    {
+        public int level;
+        public string label;
+        public string room;
+
+        /// <summary>How many items the reference solution sends to the tray.</summary>
+        public int trayPicks;
+        public string[] types;
+        public BoxData[] boxes;
+    }
+}

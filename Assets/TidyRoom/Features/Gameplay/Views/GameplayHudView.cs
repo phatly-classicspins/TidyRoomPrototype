@@ -1,0 +1,84 @@
+using System;
+using UnityEngine;
+
+namespace Game.Views
+{
+    /// <summary>
+    /// The gameplay HUD over the room: SqadSort's Money Sort top bar, the guide's spotlight and the Hard level banner. It shows
+    /// what it is given and relays presses; every decision is the controller's.
+    /// </summary>
+    public sealed class GameplayHudView : MonoBehaviour
+    {
+        [SerializeField] private GameplayUI _moneySortHud;
+        [SerializeField] private CanvasGroup _hardLevelIntro;
+        [SerializeField] private FlickSortFtueController _moneySortTutorial;
+
+        private bool _wired;
+
+        public event Action RestartPressed, PausePressed, ShopPressed;
+
+        public CanvasGroup HardLevelIntro => _hardLevelIntro;
+        public RectTransform CoinFlyTarget => _moneySortHud.CoinFlyTarget;
+        public IDisposable HighlightResources(Transform popup) => _moneySortHud.HighlightResources(popup);
+
+        private void Awake() => Wire();
+
+        private void Wire()
+        {
+            if (_wired) return;
+            _wired = true;
+            _moneySortHud.Init(null);
+            _moneySortHud.InitializeSettings(() => PausePressed?.Invoke());
+            _moneySortHud.InitializeRestart(() => RestartPressed?.Invoke());
+            _moneySortHud.InitializeShop(() => ShopPressed?.Invoke());
+        }
+
+        public void SetHud(string levelLabel, string coinsLabel)
+        {
+            _moneySortHud.SetLabel("_levelText", levelLabel);
+            _moneySortHud.SetLabel("_moneyText", coinsLabel);
+        }
+
+        public void SetHardLevel(bool hard, string levelTitle, string hardLabel) => _moneySortHud.SetHardLevel(hard, levelTitle, hardLabel);
+
+        /// <summary>The lives pill: the count on the heart and "Full" or the time to the next life (both localized).</summary>
+        public void SetLives(string count, string next)
+        {
+            _moneySortHud.SetLabel("@ResoureGroup/LivesHud/HeartIcon/LivesText", count);
+            _moneySortHud.SetLabel("@ResoureGroup/LivesHud/LifeTimerText", next);
+        }
+
+        /// <summary>Show or hide the whole HUD (alpha + taps, layout kept). The screen hides it from instantiation until its
+        /// first level is drawn, so the prefab's sample values never flash before the board.</summary>
+        public void SetShown(bool shown)
+        {
+            var group = GetComponent<CanvasGroup>();
+            if (group == null) group = gameObject.AddComponent<CanvasGroup>();
+            group.alpha = shown ? 1f : 0f;
+            group.blocksRaycasts = shown;
+            group.interactable = shown;
+        }
+
+        /// <summary>D-118: keep the bottom banner's place free (or give it back); the space kept, in canvas units.</summary>
+        public float ReserveBannerSpace(bool bannerUp) => _moneySortHud.ReserveBannerSpace(bannerUp);
+
+        /// <summary>The guide: the screen dims except a hole around <paramref name="pointAt"/> (world rect; empty = no hole, no
+        /// hand), with the pointing hand on it and a bubble with <paramref name="text"/>. The dim takes the taps outside the hole.</summary>
+        public void ShowTutorial(Rect pointAt, string text)
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            var camera = canvas != null ? canvas.worldCamera : null;
+            float z = transform.position.z;
+            var min = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMin, pointAt.yMin, z));
+            var max = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMax, pointAt.yMax, z));
+            _moneySortTutorial.gameObject.SetActive(true);
+            _moneySortTutorial.ShowExternal(new Rect(min, max - min), text);
+        }
+
+        public void HideTutorial()
+        {
+            _moneySortTutorial.CancelTutorial();
+            _moneySortTutorial.gameObject.SetActive(false);
+        }
+    }
+}

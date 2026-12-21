@@ -1,0 +1,91 @@
+# >>> PrototypeFramework agent-doc sync (PrototypeFramework 0.9.0) — edits inside this block are overwritten by Framework/Agent Docs/Sync (editor) or Tools/Build/pf-build.sh agentdocs.
+# Output the framework's Tools/pf/ gates write inside the repo — regenerated on every run, never source.
+# UiGate captures differ by GPU and are rewritten by the capture harness; Tools/UiGate/probes/ IS source.
+Tools/UiGate/captures/
+# `dotnet test` TRX and --blame-hang sequence XML: one machine's run of the engine-free suite.
+SkuHeadlessTests/TestResults/
+# CPython bytecode from importing a Tools/pf/ or Tools/bmad/ script to unit-test it.
+__pycache__/
+*.pyc
+# <<< PrototypeFramework agent-doc sync
+
+# =============== #
+# Unity generated #
+# =============== #
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/ProfilerCaptures/
+/ServerData/
+/.utmp/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+crashlytics-build.properties
+Assets/AddressableAssetsData/ProfileDataSourceSettings.asset
+Assets/AddressableAssetsData/ProfileDataSourceSettings.asset.meta
+ProjectSettings/ScriptableBuildPipeline.json
+
+# ===================================== #
+# IDE generated (Rider / Visual Studio) #
+# ===================================== #
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+# Headless SKU test project: keep the hand-authored project file, ignore build output.
+!SkuHeadlessTests/*.csproj
+SkuHeadlessTests/bin/
+SkuHeadlessTests/obj/
+
+# ============ #
+# OS generated #
+# ============ #
+.DS_Store
+Thumbs.db
+
+# ======================================================================= #
+# Firebase writes this from Assets/google-services.json on every import,  #
+# re-minting the .meta GUID each time. Generated, so never tracked.       #
+# ======================================================================= #
+/Assets/StreamingAssets/google-services-desktop.json
+/Assets/StreamingAssets/google-services-desktop.json.meta
+
+# Firebase Crashlytics writes a fresh build id into this on every build (as in CardSlot).
+Assets/Plugins/Android/FirebaseCrashlytics.androidlib/
+Assets/Plugins/Android/FirebaseCrashlytics.androidlib.meta
+
+# Local play-test output: Game view captures and the Unity MCP plugin's working folder (snippets, cache).
+/Screenshots/
+/.ai-game-dev/
+
+# UI review captures (before/after screenshots, galleries, zips): working output of Tools/UiMockup, regenerated per review.
+# Source art in docs/art (mockups, models, icons) stays tracked; ui-chip-away keeps its committed layout JSON.
+/docs/art/ui-*.zip
+/docs/art/*-review-*/
+/docs/art/popup-header-alignment-*/
+/docs/art/ui-native-*/
+/docs/art/ui-reskin-*/
+/docs/art/ui-chip-away-*/*
+!/docs/art/ui-chip-away-*/before-layout.json
+!/docs/art/ui-chip-away-*/original-assets.json
+
+# Release signing material (BuildTools reads it from the environment, never from the repo)
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+Assets/~fake
+
+# Tools/LevelBuild dotnet build output
+Tools/*/bin/
+Tools/*/obj/

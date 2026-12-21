@@ -1,0 +1,453 @@
+{
+  "version": {
+    "versionNumber": "2",
+    "updateTime": "2026-10-29T11:18:41.614828Z",
+    "updateOrigin": "CONSOLE",
+    "updateType": "INCREMENTAL_UPDATE"
+  },
+  "parameterGroups": {
+    "economy": {
+      "parameters": {
+        "economy_start_coins": {
+          "defaultValue": {
+            "value": "100"
+          },
+          "description": "TidyRoom config key economy.start_coins",
+          "valueType": "NUMBER"
+        },
+        "level_win_coin": {
+          "defaultValue": {
+            "value": "20"
+          },
+          "description": "TidyRoom config key level_win_coin",
+          "valueType": "NUMBER"
+        },
+        "level_win_ad_multiplier": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "TidyRoom config key level_win_ad_multiplier",
+          "valueType": "NUMBER"
+        },
+        "level_win_ad_multipliers": {
+          "defaultValue": {
+            "value": "2,3,5,3,2"
+          },
+          "description": "TidyRoom config key level_win_ad_multipliers (D-076: win bonus needle segments, left to right)",
+          "valueType": "STRING"
+        },
+        "level_win_ad_max_per_day": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "description": "TidyRoom config key level_win_ad_max_per_day (Squad Sort GDD 1.3: win bonus ads a day; past it the gauge hides)",
+          "valueType": "NUMBER"
+        },
+        "win_screen_from_level": {
+          "defaultValue": {
+            "value": "6"
+          },
+          "description": "TidyRoom config key win_screen_from_level (Squad Sort GDD 2.2: first level with the Level Complete popup; earlier levels show only Excellent)",
+          "valueType": "NUMBER"
+        },
+        "win_bonus_from_level": {
+          "defaultValue": {
+            "value": "11"
+          },
+          "description": "TidyRoom config key win_bonus_from_level (Squad Sort GDD 2.2: first level whose Level Complete popup offers the rewarded Bonus)",
+          "valueType": "NUMBER"
+        },
+        "level_win_needle_arc": {
+          "defaultValue": {
+            "value": "84"
+          },
+          "description": "TidyRoom config key level_win_needle_arc",
+          "valueType": "NUMBER"
+        },
+        "level_win_needle_speed": {
+          "defaultValue": {
+            "value": "0.8"
+          },
+          "description": "TidyRoom config key level_win_needle_speed",
+          "valueType": "NUMBER"
+        },
+        "level_win_needle_ad_delay": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "TidyRoom config key level_win_needle_ad_delay",
+          "valueType": "NUMBER"
+        },
+        "level_win_coin_hard": {
+          "defaultValue": {
+            "value": "60"
+          },
+          "description": "TidyRoom config key level_win_coin_hard",
+          "valueType": "NUMBER"
+        },
+        "level_win_coin_super_hard": {
+          "defaultValue": {
+            "value": "100"
+          },
+          "description": "TidyRoom config key level_win_coin_super_hard",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "revive": {
+      "parameters": {
+        "revive_base_cost": {
+          "defaultValue": {
+            "value": "900"
+          },
+          "description": "TidyRoom config key revive_base_cost",
+          "valueType": "NUMBER"
+        },
+        "revive_cost_step": {
+          "defaultValue": {
+            "value": "1000"
+          },
+          "description": "TidyRoom config key revive_cost_step",
+          "valueType": "NUMBER"
+        },
+        "revive_cost_max_steps": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "TidyRoom config key revive_cost_max_steps",
+          "valueType": "NUMBER"
+        },
+        "hint_idle_seconds": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "description": "TidyRoom config key hint_idle_seconds",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "lives": {
+      "parameters": {
+        "lives_max": {
+          "defaultValue": {
+            "value": "5"
+          },
+          "description": "TidyRoom config key lives_max",
+          "valueType": "NUMBER"
+        },
+        "life_refill_minutes": {
+          "defaultValue": {
+            "value": "20"
+          },
+          "description": "TidyRoom config key life_refill_minutes",
+          "valueType": "NUMBER"
+        },
+        "lives_refill_coin_cost": {
+          "defaultValue": {
+            "value": "900"
+          },
+          "description": "TidyRoom config key lives_refill_coin_cost",
+          "valueType": "NUMBER"
+        },
+        "lives_refill_coin_amount": {
+          "defaultValue": {
+            "value": "5"
+          },
+          "description": "TidyRoom config key lives_refill_coin_amount",
+          "valueType": "NUMBER"
+        },
+        "lives_refill_ad_amount": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "TidyRoom config key lives_refill_ad_amount",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "legal": {
+      "parameters": {
+        "legal_terms_url": {
+          "defaultValue": {
+            "value": "https://brainbucks.com/terms"
+          },
+          "description": "TidyRoom config key legal.terms_url",
+          "valueType": "STRING"
+        },
+        "legal_privacy_url": {
+          "defaultValue": {
+            "value": "https://brainbucks.com/privacy"
+          },
+          "description": "TidyRoom config key legal.privacy_url",
+          "valueType": "STRING"
+        }
+      }
+    },
+    "ads": {
+      "parameters": {
+        "ads_interstitial_first_level": {
+          "defaultValue": {
+            "value": "12"
+          },
+          "description": "TidyRoom config key ads.interstitial.first_level",
+          "valueType": "NUMBER"
+        },
+        "ads_interstitial_every_n_wins": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "TidyRoom config key ads.interstitial.every_n_wins",
+          "valueType": "NUMBER"
+        },
+        "ads_interstitial_min_interval_seconds": {
+          "defaultValue": {
+            "value": "180"
+          },
+          "description": "TidyRoom config key ads.interstitial.min_interval_seconds",
+          "valueType": "NUMBER"
+        },
+        "ads_banner_first_level": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key ads.banner.first_level",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "online": {
+      "parameters": {
+        "require_internet": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "TidyRoom config key require_internet",
+          "valueType": "BOOLEAN"
+        },
+        "internet_check_seconds": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key internet_check_seconds",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "skip_level": {
+      "parameters": {
+        "skip_level_unlock_level": {
+          "defaultValue": {
+            "value": "5"
+          },
+          "description": "TidyRoom config key skip_level_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "skip_level_fail_count": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key skip_level_fail_count",
+          "valueType": "NUMBER"
+        },
+        "skip_level_max_per_day": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key skip_level_max_per_day",
+          "valueType": "NUMBER"
+        },
+        "skip_level_coin_cost": {
+          "defaultValue": {
+            "value": "900"
+          },
+          "description": "TidyRoom config key skip_level_coin_cost",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "shop": {
+      "parameters": {
+        "starter_pack_unlock_level": {
+          "defaultValue": {
+            "value": "12"
+          },
+          "description": "TidyRoom config key starter_pack_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "starter_pack_duration_hours": {
+          "defaultValue": {
+            "value": "72"
+          },
+          "description": "TidyRoom config key starter_pack_duration_hours",
+          "valueType": "NUMBER"
+        },
+        "remove_ads_unlock_level": {
+          "defaultValue": {
+            "value": "15"
+          },
+          "description": "TidyRoom config key remove_ads_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "garage_gift_unlock_level": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "description": "TidyRoom config key garage_gift_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "gold_brick_coins": {
+          "defaultValue": {
+            "value": "200"
+          },
+          "description": "TidyRoom config key gold_brick_coins",
+          "valueType": "NUMBER"
+        },
+        "gold_brick_active_minutes": {
+          "defaultValue": {
+            "value": "10"
+          },
+          "description": "TidyRoom config key gold_brick_active_minutes",
+          "valueType": "NUMBER"
+        },
+        "gold_brick_cooldown_hours": {
+          "defaultValue": {
+            "value": "4"
+          },
+          "description": "TidyRoom config key gold_brick_cooldown_hours",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "rating": {
+      "parameters": {
+        "rating_prompt_level": {
+          "defaultValue": {
+            "value": "15"
+          },
+          "description": "TidyRoom config key rating.prompt_level",
+          "valueType": "NUMBER"
+        },
+        "rating_store_min_stars": {
+          "defaultValue": {
+            "value": "4"
+          },
+          "description": "TidyRoom config key rating.store_min_stars",
+          "valueType": "NUMBER"
+        },
+        "rating_ios_app_id": {
+          "defaultValue": {
+            "value": ""
+          },
+          "description": "TidyRoom config key rating.ios_app_id",
+          "valueType": "STRING"
+        },
+        "rating_android_package": {
+          "defaultValue": {
+            "value": ""
+          },
+          "description": "TidyRoom config key rating.android_package",
+          "valueType": "STRING"
+        },
+        "rating_feedback_url": {
+          "defaultValue": {
+            "value": "https://brainbucks.com/contact"
+          },
+          "description": "TidyRoom config key rating.feedback_url",
+          "valueType": "STRING"
+        }
+      }
+    },
+    "level": {
+      "parameters": {
+        "level_loop_last_level": {
+          "defaultValue": {
+            "value": "40"
+          },
+          "description": "TidyRoom config key level_loop_last_level",
+          "valueType": "NUMBER"
+        },
+        "level_loop_start_level": {
+          "defaultValue": {
+            "value": "21"
+          },
+          "description": "TidyRoom config key level_loop_start_level",
+          "valueType": "NUMBER"
+        }
+      }
+    },
+    "booster": {
+      "parameters": {
+        "booster_hint_unlock_level": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key booster_hint_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "booster_magnet_unlock_level": {
+          "defaultValue": {
+            "value": "6"
+          },
+          "description": "TidyRoom config key booster_magnet_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "booster_extra_basket_unlock_level": {
+          "defaultValue": {
+            "value": "9"
+          },
+          "description": "TidyRoom config key booster_extra_basket_unlock_level",
+          "valueType": "NUMBER"
+        },
+        "booster_unlock_gift": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key booster_unlock_gift",
+          "valueType": "NUMBER"
+        },
+        "booster_weak_coin_price": {
+          "defaultValue": {
+            "value": "900"
+          },
+          "description": "TidyRoom config key booster_weak_coin_price",
+          "valueType": "NUMBER"
+        },
+        "booster_medium_coin_price": {
+          "defaultValue": {
+            "value": "1200"
+          },
+          "description": "TidyRoom config key booster_medium_coin_price",
+          "valueType": "NUMBER"
+        },
+        "booster_strong_coin_price": {
+          "defaultValue": {
+            "value": "1500"
+          },
+          "description": "TidyRoom config key booster_strong_coin_price",
+          "valueType": "NUMBER"
+        },
+        "booster_coin_amount": {
+          "defaultValue": {
+            "value": "3"
+          },
+          "description": "TidyRoom config key booster_coin_amount",
+          "valueType": "NUMBER"
+        },
+        "booster_ad_amount": {
+          "defaultValue": {
+            "value": "1"
+          },
+          "description": "TidyRoom config key booster_ad_amount",
+          "valueType": "NUMBER"
+        },
+        "booster_hint_seconds": {
+          "defaultValue": {
+            "value": "30"
+          },
+          "description": "TidyRoom config key booster_hint_seconds",
+          "valueType": "NUMBER"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "namespace": "Game.Gen",
+  "container": "AudioKeys",
+  "valueType": "AudioKey",
+  "usings": [
+    "ClassicSpins.PrototypeFramework.Domain"
+  ],
+  "summary": "Typed AudioKey values for the SKU (GDD v2.0 §9, D-043: hooks, first clips 09-11-2026; the framework's AudioService skips a missing clip). Codegen-owned; never hand-edit the generated file.",
+  "outputPath": "Assets/TidyRoom/Gen/AudioKeys.gen.cs",
+  "entries": [
+    {
+      "id": "MusicGameplay",
+      "value": "music_gameplay",
+      "order": 0
+    },
+    {
+      "id": "MusicHome",
+      "value": "music_home",
+      "order": 1
+    },
+    {
+      "id": "SfxWin",
+      "value": "sfx_win",
+      "order": 2
+    },
+    {
+      "id": "SfxLose",
+      "value": "sfx_lose",
+      "order": 3
+    },
+    {
+      "id": "SfxUiClick",
+      "value": "sfx_tap",
+      "order": 4
+    },
+    {
+      "id": "SfxCoin",
+      "value": "sfx_coin",
+      "order": 5
+    },
+    {
+      "id": "SfxTap",
+      "value": "sfx_tap",
+      "order": 6
+    },
+    {
+      "id": "SfxCardLandTarget",
+      "value": "sfx_card_land_target",
+      "order": 7
+    },
+    {
+      "id": "SfxTargetComplete",
+      "value": "sfx_target_complete",
+      "order": 8
+    },
+    {
+      "id": "SfxUnlock",
+      "value": "sfx_unlock",
+      "order": 9
+    },
+    {
+      "id": "SfxChipFly",
+      "value": "sfx_chip_fly",
+      "order": 10
+    },
+    {
+      "id": "SfxContainerClear",
+      "value": "sfx_container_clear",
+      "order": 11
+    },
+    {
+      "id": "SfxTilePop",
+      "value": "sfx_tile_pop",
+      "order": 12
+    },
+    {
+      "id": "SfxWinGood",
+      "value": "sfx_win_good",
+      "order": 13
+    },
+    {
+      "id": "SfxWinGreat",
+      "value": "sfx_win_great",
+      "order": 14
+    },
+    {
+      "id": "SfxWinAwesome",
+      "value": "sfx_win_awesome",
+      "order": 15
+    },
+    {
+      "id": "SfxWinFantastic",
+      "value": "sfx_win_fantastic",
+      "order": 16
+    },
+    {
+      "id": "SfxHardLevel",
+      "value": "sfx_hard_level",
+      "order": 17
+    }
+  ]
+}

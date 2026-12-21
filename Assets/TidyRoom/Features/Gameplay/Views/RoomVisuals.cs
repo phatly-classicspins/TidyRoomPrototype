@@ -1,0 +1,58 @@
+using System;
+using UnityEngine;
+
+namespace Game.Views
+{
+    /// <summary>One item as the controller decided it: its picture, its name and where it lies in the room (room units from
+    /// the room's centre, as in the level file). Items are drawn in order, a later one on top.</summary>
+    public struct RoomItemVisual
+    {
+        public string Name;
+        public Sprite Sprite;
+        public float X, Y, Angle;
+        /// <summary>Size against the picture: 1 draws the sprite as it is.</summary>
+        public float Scale;
+        /// <summary>False: it has left the room already (a resumed attempt).</summary>
+        public bool InRoom;
+        /// <summary>The artist's own picture rather than a stand-in silhouette: it carries no name label, and
+        /// <see cref="Mirror"/> flips it left to right.</summary>
+        public bool Painted;
+        public bool Mirror;
+    }
+
+    /// <summary>One painted picture under the items, in room units from the room's centre, as the art board placed it.</summary>
+    public struct RoomBackdropLayer
+    {
+        public Sprite Sprite;
+        public float X, Y, Width, Height, Angle;
+        public bool Flip;
+    }
+
+    /// <summary>The room: its size, its painted backdrop if the level has one, and otherwise the tint its stand-in walls and
+    /// rug take (0..1 hue).</summary>
+    public struct RoomVisual
+    {
+        public float Width, Height, Hue;
+        public RoomBackdropLayer[] Backdrop;
+
+        /// <summary>How far the player may pinch the room larger, as a multiple of its fitted size; 1 (or less) for not at all.</summary>
+        public float MaxZoom;
+
+        /// <summary>Where a zoomed view may pan, in room units (centre-origin, y up); zero size for the whole room.</summary>
+        public Rect Safe;
+        public RoomItemVisual[] Items;
+    }
+
+    /// <summary>One box on screen. <see cref="CountLabel"/> turns how many items lie in it into its label ("2/5").</summary>
+    public sealed class BoxVisual
+    {
+        public readonly int Id, Filled, Capacity;
+        public readonly string Name;
+        public readonly Func<int, string> CountLabel;
+
+        public BoxVisual(int id, string name, int filled, int capacity, Func<int, string> countLabel)
+        {
+            Id = id; Name = name; Filled = filled; Capacity = capacity; CountLabel = countLabel;
+        }
+    }
+}

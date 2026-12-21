@@ -1,0 +1,21 @@
+{
+    "name": "Game.Views",
+    "rootNamespace": "Game.Views",
+    "references": [
+        "ClassicSpins.PrototypeFramework.Views",
+        "Unity.TextMeshPro",
+        "LitMotion",
+        "UniTask",
+        "spine-unity",
+        "spine-csharp"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

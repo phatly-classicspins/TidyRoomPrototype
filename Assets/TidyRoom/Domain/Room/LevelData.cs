@@ -1,0 +1,83 @@
+using System;
+
+namespace Game.Domain
+{
+    public enum LevelDifficulty { Normal, Hard, SuperHard }
+
+    /// <summary>One level as stored in Resources/Levels. Plain fields so JsonUtility can read it.</summary>
+    [Serializable]
+    public sealed class LevelData
+    {
+        public int level;
+        public string label;
+        public string room;
+
+        /// <summary>Seconds the config allows. Kept with the level but not used: the game has no timer (GDD §2).</summary>
+        public int timeLimit;
+        public float roomWidth;
+        public float roomHeight;
+        public TypeData[] types;
+
+        /// <summary>Drawn in array order: a later item lies on top of an earlier one.</summary>
+        public ItemData[] items;
+
+        /// <summary>Fixed queue. The first two are open when the level starts.</summary>
+        public BoxData[] boxes;
+
+        /// <summary>Items lying on item i are covers[coverStart[i] .. coverStart[i + 1] - 1].</summary>
+        public int[] coverStart;
+        public int[] covers;
+
+        /// <summary>A pick order that wins with 5 tray slots and no help.</summary>
+        public int[] solution;
+        public int trayPicks;
+        public int trayPeak;
+
+        /// <summary>The label as the game uses it: the banner before the level, the Play button and the win's coins.</summary>
+        public LevelDifficulty Difficulty =>
+            label == "Super Hard" ? LevelDifficulty.SuperHard : label == "Hard" ? LevelDifficulty.Hard : LevelDifficulty.Normal;
+    }
+
+    [Serializable]
+    public sealed class TypeData
+    {
+        public string name;
+        public string shape;
+        public float hue;
+
+        /// <summary>The type's number in the item catalog, 0 for a generated level. Real art will be looked up by it.</summary>
+        public int id;
+
+        /// <summary>The art board library group this type is, when the board added it ("g_snacks"); empty otherwise, and then
+        /// <see cref="ItemArt.Group"/> derives it from <see cref="id"/> or <see cref="name"/>.</summary>
+        public string group = "";
+    }
+
+    [Serializable]
+    public sealed class ItemData
+    {
+        public int type;
+        public float x;
+        public float y;
+        public float rot;
+        public int variant;
+
+        /// <summary>Size against the type's picture; 0 in an old file counts as 1.</summary>
+        public float scale = 1f;
+
+        /// <summary>Mirrored left to right before it is turned by <see cref="rot"/>.</summary>
+        public bool flip;
+
+        /// <summary>The picture the config names ("12-2": type 12, picture 2), empty for a generated level.</summary>
+        public string art = "";
+
+        public float Scale => scale > 0f ? scale : 1f;
+    }
+
+    [Serializable]
+    public sealed class BoxData
+    {
+        public int type;
+        public int count;
+    }
+}

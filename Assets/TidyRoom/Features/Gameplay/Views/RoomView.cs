@@ -1,0 +1,354 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Game.Views
+{
+    /// <summary>The messy room: wider than the screen, dragged sideways. It shrinks to the height left between the tray and
+    /// the bottom banner, and never grows past <see cref="MaxScale"/>. Where the level allows it (<see cref="RoomVisual.MaxZoom"/>)
+    /// two fingers pinch it larger, up to that multiple of its fitted size, and back down to it, never smaller; a zoomed room
+    /// drags both ways. The mouse wheel does the same in the Editor. Pointers arrive through the EventSystem only.</summary>
+    public sealed class RoomView : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IScrollHandler
+    {
+        private const float WheelStep = 1.15f;     // one wheel notch zooms by this much
+        private const float MaxScale = 2f / 3f;    // a level file's room units → canvas units (it counts 1080 to the screen's width)
+        private const float Margin = 12f;          // air above and below the room
+        private const float ItemMargin = 86f;      // an item this close to the screen's side is scrolled in before it is pointed at
+
+        [SerializeField] private RectTransform _viewport;   // the part of the screen the room may use
+        [SerializeField] private RectTransform _content;
+        [SerializeField] private RectTransform _itemLayer;
+        [SerializeField] private RoomBackdropView _backdrop;
+        [SerializeField] private RoomItemView _itemTemplate;
+        [SerializeField] private RectTransform _hintRing;
+        [SerializeField] private RectTransform _hintHand;
+        [SerializeField, Range(0.05f, 0.4f)] private float _hintHandSize = 0.15f;
+
+        private RoomItemView[] _items = Array.Empty<RoomItemView>();
+        private Image[] _painted = Array.Empty<Image>();
+        private RoomItemView _hinted;
+        private const float AreaFade = 0.4f, AreaMinRadius = 150f, AreaPulse = 0.8f;   // GDD 3.4: dim over 0.4 s, ring 1 ↔ 1.07 every 0.8 s
+        private Image _dim, _areaRing;
+        private readonly Image[] _dimEdges = new Image[4];   // plain dark sheets around the hole, out past the room's edges
+        private Vector2 _areaCenter;
+        private float _areaRadius, _areaFrom;
+        public bool AreaShown { get; private set; }
+        private Vector2 _size;
+        private float _scale = 1f;
+        private Vector2 _scroll, _scrollTarget, _low, _high;
+        private Rect _safe;
+        private float _zoom = 1f, _maxZoom = 1f;
+        private readonly Dictionary<int, Vector2> _fingers = new Dictionary<int, Vector2>();   // pointer id → screen position
+
+        /// <summary>The room's scale on the canvas: fitted × zoom.</summary>
+        private float Shown => _scale * _zoom;
+
+        public event Action Dragged;
+
+        /// <summary>The guide points at a place on screen, so the room must not move under it.</summary>
+        public bool DragLocked { get; set; }
+
+        public RoomItemView Item(int id) => _items[id];
+
+        public void Build(in RoomVisual room, Action<int> itemTapped)
+        {
+            HideHint();
+            foreach (var item in _items) if (item != null) Destroy(item.gameObject);
+            _size = new Vector2(room.Width, room.Height);
+            _content.sizeDelta = _size;
+            Paint(room);
+            _items = new RoomItemView[room.Items.Length];
+            for (int i = 0; i < _items.Length; i++)
+            {
+                _items[i] = Instantiate(_itemTemplate, _itemLayer, false);
+                _items[i].Bind(i, room.Items[i], itemTapped);
+            }
+
+            _maxZoom = Mathf.Max(1f, room.MaxZoom);
+            _safe = room.Safe.width > 0f && room.Safe.height > 0f ? room.Safe : default;
+#if UNITY_EDITOR
+            Debug.Log($"[RoomZoom] room built: max zoom {_maxZoom:0.##}, safe area {(_safe.width > 0f ? _safe.ToString() : "whole room")}");
+#endif
+            _zoom = 1f;
+            _fingers.Clear();
+            _scroll = _scrollTarget = Vector2.zero;
+            Fit();
+        }
+
+        /// <summary>The level's painted backdrop, right above the stand-in and under the items, or the stand-in alone when it
+        /// has none.</summary>
+        private void Paint(in RoomVisual room)
+        {
+            foreach (var image in _painted) if (image != null) Destroy(image.gameObject);
+            var layers = room.Backdrop ?? Array.Empty<RoomBackdropLayer>();
+            if (layers.Length == 0) _backdrop.Draw(room.Width, room.Height, room.Hue);
+            else _backdrop.Clear();
+
+            _painted = new Image[layers.Length];
+            int first = _backdrop.transform.GetSiblingIndex() + 1;
+            for (int i = 0; i < layers.Length; i++)
+            {
+                var layer = layers[i];
+                var go = new GameObject($"Painted{i}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)) { layer = gameObject.layer };
+                var rect = (RectTransform)go.transform;
+                rect.SetParent(_content, false);
+                rect.SetSiblingIndex(first + i);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = new Vector2(layer.Width, layer.Height);
+                rect.anchoredPosition = new Vector2(layer.X, layer.Y);
+                rect.localEulerAngles = new Vector3(0f, 0f, layer.Angle);
+                rect.localScale = new Vector3(layer.Flip ? -1f : 1f, 1f, 1f);
+                var image = go.GetComponent<Image>();
+                image.sprite = layer.Sprite;
+                image.raycastTarget = false;
+                _painted[i] = image;
+            }
+        }
+
+        /// <summary>The free height changed (a banner came or went, another screen): size and place the room again.</summary>
+        public void Fit()
+        {
+            if (_size.y <= 0f) return;
+            var free = _viewport.rect;
+            _scale = Mathf.Clamp((free.height - 2f * Margin) / _size.y, 0.1f, MaxScale);
+            ApplyZoom();
+        }
+
+        /// <summary>Scale the content to <see cref="Shown"/> and keep the scroll inside the room's edges.</summary>
+        private void ApplyZoom()
+        {
+            var free = _viewport.rect;
+            _content.localScale = Vector3.one * Shown;
+            var limit = new Vector2(Mathf.Max(0f, (_size.x * Shown - free.width) / 2f), Mathf.Max(0f, (_size.y * Shown - free.height + 2f * Margin) / 2f));
+            _low = -limit;
+            _high = limit;
+            if (_safe.width > 0f)
+            {
+                // the safe area (the art board's yellow frame): bigger than the view, it must cover it (the pan stops when its
+                // edge meets the screen's); smaller, it must stay inside it. Both: the view's centre within |safe - view| / 2 of
+                // the safe area's centre. The room's own edges still win.
+                var half = new Vector2(free.width / 2f, free.height / 2f - Margin) / Shown;
+                for (int axis = 0; axis < 2; axis++)
+                {
+                    float centre = _safe.center[axis], slack = Mathf.Abs(_safe.size[axis] / 2f - half[axis]);
+                    float low = Mathf.Max(_low[axis], -(centre + slack) * Shown), high = Mathf.Min(_high[axis], -(centre - slack) * Shown);
+                    if (low > high) low = high = Mathf.Clamp(-centre * Shown, _low[axis], _high[axis]);
+                    _low[axis] = low;
+                    _high[axis] = high;
+                }
+            }
+            _scrollTarget = Clamp(_scrollTarget);
+            SetScroll(_scrollTarget);
+        }
+
+        private Vector2 Clamp(Vector2 p) => new Vector2(Mathf.Clamp(p.x, _low.x, _high.x), Mathf.Clamp(p.y, _low.y, _high.y));
+
+        /// <summary>Zoom to <paramref name="zoom"/> (kept within 1 and the level's maximum) keeping the room point under
+        /// <paramref name="at"/> (the viewport's local position) where it is.</summary>
+        private void ZoomAround(float zoom, Vector2 at)
+        {
+            zoom = Mathf.Clamp(zoom, 1f, _maxZoom);
+            if (Mathf.Approximately(zoom, _zoom)) return;
+            var at0 = at - _viewport.rect.center;
+            var inRoom = (at0 - _scroll) / Shown;
+            _zoom = zoom;
+            _scrollTarget = at0 - inRoom * Shown;
+            _scroll = _scrollTarget;
+            ApplyZoom();
+        }
+
+        private Vector2 Local(Vector2 screen, Camera camera)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_viewport, screen, camera, out var local);
+            return local;
+        }
+
+        public void OnPointerDown(PointerEventData eventData) => _fingers[eventData.pointerId] = eventData.position;
+
+        public void OnPointerUp(PointerEventData eventData) => _fingers.Remove(eventData.pointerId);
+
+        public void OnEndDrag(PointerEventData eventData) => _fingers.Remove(eventData.pointerId);
+
+        public void OnScroll(PointerEventData eventData)
+        {
+#if UNITY_EDITOR
+            Debug.Log($"[RoomZoom] wheel {eventData.scrollDelta.y:0.##} on {(eventData.pointerCurrentRaycast.gameObject != null ? eventData.pointerCurrentRaycast.gameObject.name : "-")}: locked={DragLocked}, zoom={_zoom:0.##}/{_maxZoom:0.##}");
+#endif
+            if (DragLocked || _maxZoom <= 1f || Mathf.Approximately(eventData.scrollDelta.y, 0f)) return;
+            ZoomAround(_zoom * Mathf.Pow(WheelStep, Mathf.Sign(eventData.scrollDelta.y)), Local(eventData.position, eventData.enterEventCamera));
+        }
+
+        private void OnRectTransformDimensionsChange() => Fit();
+
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            if (!DragLocked) Dragged?.Invoke();
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            var camera = eventData.pressEventCamera;
+            var id = eventData.pointerId;
+            int other = 0;
+            bool pinch = false;
+            foreach (var key in _fingers.Keys) if (key != id) { other = key; pinch = true; break; }
+            if (DragLocked) { _fingers[id] = eventData.position; return; }
+
+            if (pinch && _maxZoom > 1f)
+            {
+                // two fingers: the room follows their midpoint and grows with their spread
+                var mine = _fingers.TryGetValue(id, out var was) ? was : eventData.position - eventData.delta;
+                var theirs = _fingers[other];
+                float before = Vector2.Distance(Local(mine, camera), Local(theirs, camera));
+                float after = Vector2.Distance(Local(eventData.position, camera), Local(theirs, camera));
+                _fingers[id] = eventData.position;
+                var midBefore = (Local(mine, camera) + Local(theirs, camera)) / 2f;
+                var midAfter = (Local(eventData.position, camera) + Local(theirs, camera)) / 2f;
+                _scrollTarget = Clamp(_scrollTarget + midAfter - midBefore);
+                SetScroll(_scrollTarget);
+                if (before > 1f) ZoomAround(_zoom * after / before, midAfter);
+                return;
+            }
+
+            _fingers[id] = eventData.position;
+            var move = Local(eventData.position, camera) - Local(eventData.position - eventData.delta, camera);
+            if (_zoom <= 1f) move.y = 0f;   // at the fitted size the room only slides sideways, as before
+            _scrollTarget = Clamp(_scrollTarget + move);
+            SetScroll(_scrollTarget);
+        }
+
+        /// <summary>Glide until the item is inside the screen, if it is not already.</summary>
+        public void ScrollTo(int id)
+        {
+            var at = _items[id].Rect.anchoredPosition * Shown;
+            var half = _viewport.rect.size / 2f - new Vector2(ItemMargin, ItemMargin);
+            if (Mathf.Abs(at.x + _scrollTarget.x) > half.x || Mathf.Abs(at.y + _scrollTarget.y) > Mathf.Max(0f, half.y))
+                _scrollTarget = Clamp(-at);
+        }
+
+        public bool IsScrolling => (_scroll - _scrollTarget).sqrMagnitude > 0.25f;
+
+        /// <summary>A ring and the pointing hand on an item (GDD §3 Hints).</summary>
+        public void ShowHint(int id)
+        {
+            _hinted = _items[id];
+            ScrollTo(id);
+            _hintRing.gameObject.SetActive(true);
+            PlaceHint();
+        }
+
+        public void HideHint()
+        {
+            _hinted = null;
+            AreaShown = false;
+            _hintRing.gameObject.SetActive(false);
+            _hintHand.gameObject.SetActive(false);
+            if (_dim != null) _dim.gameObject.SetActive(false);
+            if (_areaRing != null) _areaRing.gameObject.SetActive(false);
+        }
+
+        /// <summary>The Hint booster (GDD 1.5): the room dims but for a circle; the item is inside it, up to 40% of the radius away
+        /// from its centre, so the player still has to find it. A ring pulses on the circle's edge; the room pans to it.</summary>
+        public void ShowArea(int id)
+        {
+            HideHint();
+            var item = _items[id];
+            _areaRadius = Mathf.Max(AreaMinRadius, item.Size * 1.3f);
+            float angle = id * 2.39996f, away = 0.4f * _areaRadius * Mathf.Repeat(id * 0.618034f, 1f);   // fixed per item, no dice
+            _areaCenter = item.Rect.anchoredPosition + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * away;
+            _areaFrom = Time.unscaledTime;
+            AreaShown = true;
+
+            // the hole is drawn smooth at a fixed share of its sprite; four plain sheets carry the dark out past the room
+            float side = _areaRadius * 2f / BoosterArt.DimHoleShare, reach = 2f * Mathf.Max(_size.x, _size.y) + side;
+            if (_dim == null)
+            {
+                _dim = NewImage("HintDim", _hintRing.parent, BoosterArt.DimHole);
+                for (int i = 0; i < 4; i++) _dimEdges[i] = NewImage("Edge", _dim.transform, null);
+                _areaRing = NewImage("HintArea", _hintRing.parent, BoosterArt.AreaRing);
+            }
+            var rect = _dim.rectTransform;
+            rect.sizeDelta = new Vector2(side, side);
+            rect.anchoredPosition = _areaCenter;
+            float h = side / 2f;
+            PlaceEdge(0, new Vector2(0f, h + reach / 2f), new Vector2(side + 2f * reach, reach));    // above
+            PlaceEdge(1, new Vector2(0f, -h - reach / 2f), new Vector2(side + 2f * reach, reach));   // below
+            PlaceEdge(2, new Vector2(-h - reach / 2f, 0f), new Vector2(reach, side));                // left
+            PlaceEdge(3, new Vector2(h + reach / 2f, 0f), new Vector2(reach, side));                 // right
+            _areaRing.rectTransform.sizeDelta = Vector2.one * (2f * _areaRadius / BoosterArt.AreaRingShare);
+            rect.SetAsLastSibling();                  // the dim over every item, the ring over the dim
+            _areaRing.rectTransform.SetAsLastSibling();
+            _dim.gameObject.SetActive(true);
+            _areaRing.gameObject.SetActive(true);
+            PlaceArea();
+
+            var at = _areaCenter * Shown;
+            var half = _viewport.rect.size / 2f - new Vector2(_areaRadius, _areaRadius) * Shown;
+            if (Mathf.Abs(at.x + _scrollTarget.x) > Mathf.Max(0f, half.x) || Mathf.Abs(at.y + _scrollTarget.y) > Mathf.Max(0f, half.y))
+                _scrollTarget = Clamp(-at);
+        }
+
+        private Image NewImage(string name, Transform parent, Sprite sprite)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)) { layer = gameObject.layer };
+            var image = go.GetComponent<Image>();
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            var rect = image.rectTransform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            return image;
+        }
+
+        private void PlaceEdge(int index, Vector2 at, Vector2 size)
+        {
+            var rect = _dimEdges[index].rectTransform;
+            rect.anchoredPosition = at;
+            rect.sizeDelta = size;
+        }
+
+        /// <summary>The item lies inside the Hint's circle.</summary>
+        public bool InArea(int id) => AreaShown && Vector2.Distance(_items[id].Rect.anchoredPosition, _areaCenter) <= _areaRadius;
+
+        private void PlaceArea()
+        {
+            float t = Time.unscaledTime - _areaFrom;
+            var dim = DesignTokens.HintDim;
+            dim.a *= Mathf.Clamp01(t / AreaFade);
+            _dim.color = dim;
+            foreach (var edge in _dimEdges) edge.color = dim;
+            float pulse = 1f + 0.07f * (0.5f - 0.5f * Mathf.Cos(t * 2f * Mathf.PI / AreaPulse));
+            var ring = _areaRing.rectTransform;
+            ring.anchoredPosition = _areaCenter;
+            ring.localScale = Vector3.one * pulse;
+        }
+
+        private void Update()
+        {
+            if (IsScrolling) SetScroll(Vector2.Lerp(_scroll, _scrollTarget, 1f - Mathf.Exp(-10f * Time.deltaTime)));
+            if (_hinted != null) PlaceHint();
+            if (AreaShown) PlaceArea();
+        }
+
+        private void PlaceHint()
+        {
+            float beat = Mathf.Sin(Time.unscaledTime * 6f);
+            Vector2 at = _hinted.Rect.anchoredPosition;
+            _hintRing.anchoredPosition = at;
+            _hintRing.localScale = Vector3.one * (_hinted.Size / _hintRing.rect.width * (1.25f + 0.08f * beat));
+            // the hand lives in the content's space but keeps its size on screen; the tip taps the item
+            var free = _viewport.rect;
+            var bounds = new Rect(0f, 0f, free.width / Shown, free.height / Shown) { center = -_scroll / Shown };
+            Vector2 away = new Vector2(0.7f, -0.7f) * (14f * (1f - beat));
+            TutorialHand.Place(_hintHand, bounds, at + away, _hintHandSize);
+        }
+
+        private void SetScroll(Vector2 at)
+        {
+            _scroll = at;
+            _content.anchoredPosition = at;
+        }
+    }
+}

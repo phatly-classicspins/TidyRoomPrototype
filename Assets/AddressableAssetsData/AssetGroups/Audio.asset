@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Audio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Audio
+  m_GUID: 63ccede1ee2467241bf24172c7c48fd8
+  m_SerializeEntries:
+  - m_GUID: 0290aeaf6c422d841bcec61ef576b8e4
+    m_Address: music_gameplay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11e3b2aa2a43e0640a48852c3964fc40
+    m_Address: sfx_tile_pop
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1550dd199ca0a8f429d5ff292f958c31
+    m_Address: sfx_lose
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4003b1d97bf4f934d93af9a275e7db41
+    m_Address: sfx_win_fantastic
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40e1cc8fa064db64bbd403fedc67d10c
+    m_Address: sfx_chip_fly
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 519b48791ff09ba488a4b580f5436310
+    m_Address: sfx_target_complete
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 53575eb182e73df4e8ddf1198416a26f
+    m_Address: sfx_win
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72525e1d5c6419a489540a4b777ca1a9
+    m_Address: sfx_win_good
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7580fb1d4263d1145912907eb356777f
+    m_Address: sfx_win_awesome
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 785b38df391828249a7c70c8cb01392a
+    m_Address: sfx_card_land_target
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b0a303cb5ae3b341956cf081df8bfa0
+    m_Address: sfx_tap
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9e9d09f49067f14ca643407a16db794
+    m_Address: sfx_win_great
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2983a44298aeb948a1075579b60b0fd
+    m_Address: sfx_hard_level
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7e3c3e5031a0ee4489bf38b6ccd4a17
+    m_Address: music_home
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e964018fdbccdbd41b522853577cd43f
+    m_Address: sfx_coin
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb6d66a96125caf40a0a26c77b2f8fda
+    m_Address: sfx_container_clear
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 72da868d659578c4296827da31b31826, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 6dab027f3c41b494f9ad26b006e37d7e, type: 2}
+    - {fileID: 11400000, guid: b774b5e64ed135f42bcb39cce7b092a1, type: 2}

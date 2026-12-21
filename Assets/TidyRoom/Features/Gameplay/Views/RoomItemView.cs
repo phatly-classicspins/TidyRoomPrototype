@@ -1,0 +1,135 @@
+using System;
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Game.Views
+{
+    /// <summary>One item. A tap counts only on the drawn picture, not on its rectangle, so its sprite's texture must be readable.</summary>
+    public sealed class RoomItemView : MonoBehaviour, IPointerClickHandler
+    {
+        private const float HitAlpha = 0.5f;
+
+        [SerializeField] private Image _image;
+        [SerializeField] private TextMeshProUGUI _name;
+
+        private Action<int> _tapped;
+        private RectTransform _rect;
+        private Coroutine _move;
+        private Action _arrive;
+        private Vector3 _restAngles;
+        private float _mirror = 1f;   // -1: a painted picture lying mirrored
+
+        public int Id { get; private set; }
+        public float Size { get; private set; }
+        public RectTransform Rect => _rect;
+
+        public void Bind(int id, in RoomItemVisual item, Action<int> tapped)
+        {
+            Id = id;
+            _tapped = tapped;
+            name = $"Item {id} {item.Name}";
+            _rect = (RectTransform)transform;
+            var size = item.Sprite.rect.size * (item.Scale > 0f ? item.Scale : 1f);
+            Size = Mathf.Max(size.x, size.y);
+            _rect.sizeDelta = size;
+            _rect.anchoredPosition = new Vector2(item.X, item.Y);
+            _restAngles = new Vector3(0f, 0f, item.Angle);
+            _rect.localEulerAngles = _restAngles;
+            _mirror = item.Painted && item.Mirror ? -1f : 1f;
+            _rect.localScale = new Vector3(_mirror, 1f, 1f);
+            _image.sprite = item.Sprite;
+            _image.alphaHitTestMinimumThreshold = HitAlpha;
+            _name.text = item.Name;
+            // a tall, narrow item carries its name along its height
+            bool upright = size.x >= 72f || size.y < 120f;
+            _name.rectTransform.sizeDelta = upright
+                ? new Vector2(size.x * 0.84f, Mathf.Min(size.y * 0.6f, 64f))
+                : new Vector2(size.y * 0.84f, size.x * 0.9f);
+            _name.rectTransform.localEulerAngles = new Vector3(0f, 0f, upright ? 0f : 90f);
+            _name.gameObject.SetActive(!item.Painted);
+            gameObject.SetActive(item.InRoom);
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (!eventData.dragging) _tapped(Id);
+        }
+
+        /// <summary>It leaves the room: from now on it only flies, and takes no taps.</summary>
+        public void Detach(Transform layer)
+        {
+            gameObject.SetActive(true);
+            _image.raycastTarget = false;
+            transform.SetParent(layer, true);
+            transform.SetAsLastSibling();
+        }
+
+        /// <summary>Fly to the centre of <paramref name="target"/>, which may itself be moving, shrinking to fit
+        /// <paramref name="fit"/> units. A new flight replaces the current one, which then counts as arrived.</summary>
+        public void FlyTo(RectTransform target, float fit, float seconds, Action arrived)
+        {
+            if (_move != null) StopCoroutine(_move);
+            Arrive();
+            _arrive = arrived;
+            if (seconds <= 0f || !isActiveAndEnabled) { Place(target, fit); Arrive(); return; }
+            _move = StartCoroutine(Fly(target, fit, seconds));
+        }
+
+        private void Arrive()
+        {
+            var arrive = _arrive;
+            _move = null;
+            _arrive = null;
+            arrive?.Invoke();
+        }
+
+        private void Place(RectTransform target, float fit)
+        {
+            _rect.position = target.position;
+            _rect.localEulerAngles = Vector3.zero;
+            _rect.localScale = Scale(Mathf.Min(1f, fit / Size));
+        }
+
+        private IEnumerator Fly(RectTransform target, float fit, float seconds)
+        {
+            var from = _rect.position;
+            float angle = Mathf.DeltaAngle(0f, _rect.localEulerAngles.z);
+            float startScale = _rect.localScale.y, endScale = Mathf.Min(1f, fit / Size);
+            for (float t = 0f; t < 1f;)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime / seconds);
+                float k = t * t * (3f - 2f * t);
+                _rect.position = Vector3.LerpUnclamped(from, target.position, k);
+                _rect.localEulerAngles = new Vector3(0f, 0f, angle * (1f - k));
+                _rect.localScale = Scale(Mathf.Lerp(startScale, endScale, k) + 0.18f * Mathf.Sin(t * Mathf.PI) * endScale);
+                yield return null;
+            }
+
+            Arrive();
+        }
+
+        private Vector3 Scale(float size) => new Vector3(size * _mirror, size, 1f);
+
+        /// <summary>Something still lies on it: it wiggles and stays.</summary>
+        public void Shake()
+        {
+            StopAllCoroutines();
+            StartCoroutine(ShakeRoutine());
+        }
+
+        private IEnumerator ShakeRoutine()
+        {
+            const float seconds = 0.3f;
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                _rect.localEulerAngles = _restAngles + new Vector3(0f, 0f, Mathf.Sin(t * 60f) * 5f * (1f - t / seconds));
+                yield return null;
+            }
+
+            _rect.localEulerAngles = _restAngles;
+        }
+    }
+}

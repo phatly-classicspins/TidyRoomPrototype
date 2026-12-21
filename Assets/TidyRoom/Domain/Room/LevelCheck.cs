@@ -1,0 +1,38 @@
+using System.Collections.Generic;
+
+namespace Game.Domain
+{
+    /// <summary>Everything a level file must satisfy before it ships.</summary>
+    public static class LevelCheck
+    {
+        public static List<string> Problems(LevelData d)
+        {
+            var problems = new List<string>();
+            var n = d.items.Length;
+            var perType = new int[d.types.Length];
+            foreach (var item in d.items) perType[item.type]++;
+            foreach (var box in d.boxes) perType[box.type] -= box.count;
+            for (var t = 0; t < perType.Length; t++)
+                if (perType[t] != 0) problems.Add($"{d.types[t].name}: items minus box places = {perType[t]}");
+
+            if (d.coverStart.Length != n + 1 || d.coverStart[n] != d.covers.Length)
+            {
+                problems.Add("cover table has the wrong size");
+                return problems;
+            }
+
+            for (var i = 0; i < n; i++)
+                for (var k = d.coverStart[i]; k < d.coverStart[i + 1]; k++)
+                    if (d.covers[k] <= i) problems.Add($"item {i} is covered by {d.covers[k]}, which lies below it");
+
+            foreach (var item in d.items)
+                if (System.Math.Abs(item.x) > d.roomWidth / 2 || System.Math.Abs(item.y) > d.roomHeight / 2)
+                    problems.Add($"a {d.types[item.type].name} lies outside the room");
+
+            if (problems.Count > 0) return problems;
+            var report = AutoPlayer.Replay(d, d.solution);
+            if (!report.Won) problems.Add("the stored solution does not win");
+            return problems;
+        }
+    }
+}

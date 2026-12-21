@@ -1,0 +1,8692 @@
+{
+ "source": "Levels 1-28: box queues and tray picks of the reference game, https://tidyroomguide.com (see docs/gdd/GDD.md, section 4.1 and appendix C). Levels 29-40: our own rooms and items, queues generated with the same shape. Prototype only: replace 1-28 before release.",
+ "levels": [
+  {
+   "level": 1,
+   "label": "Normal",
+   "room": "Tutorial Room",
+   "trayPicks": 0,
+   "types": [
+    "T-Shirt",
+    "Electronics",
+    "Snacks",
+    "Desk Organizer",
+    "Notebook"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 7
+    },
+    {
+     "type": 4,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "label": "Normal",
+   "room": "Tutorial Room",
+   "trayPicks": 1,
+   "types": [
+    "Candle",
+    "Table Clock",
+    "Eyeglasses",
+    "Handbag",
+    "House Slipper",
+    "Plush Toy",
+    "Book",
+    "Poster",
+    "Potted Plant",
+    "Fruit",
+    "Remote",
+    "Basket",
+    "Blanket",
+    "Clothes",
+    "Tray"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 6
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "label": "Normal",
+   "room": "Bedroom",
+   "trayPicks": 12,
+   "types": [
+    "Alarm Clock",
+    "Face Cream",
+    "Tissue Box",
+    "Sleep Mask",
+    "Hair Clip",
+    "Key",
+    "Candle",
+    "Perfume",
+    "Mirror",
+    "Book",
+    "Phone",
+    "Flower",
+    "Skirt",
+    "Blanket",
+    "T-Shirt",
+    "Eyeglasses",
+    "Pillow",
+    "Basket",
+    "Bedside Lamp",
+    "Photo Frame",
+    "Hanger",
+    "Toothbrush",
+    "Shampoo"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 6
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "label": "Hard",
+   "room": "Kitchen",
+   "trayPicks": 10,
+   "types": [
+    "Vegetable",
+    "Desserts",
+    "Bread Box",
+    "Salt Shaker",
+    "Frying Pan",
+    "Soda Can",
+    "Water Bottle",
+    "Mixer",
+    "Mug",
+    "Kitchen Scale",
+    "Bowl",
+    "Microwave",
+    "Rolling Pin",
+    "Sandwich",
+    "Toaster",
+    "Spray Bottle",
+    "Cutlery",
+    "Cleaning Cloth",
+    "Cake Stand",
+    "Rubber Glove",
+    "Apron",
+    "Tray"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 6
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 6
+    },
+    {
+     "type": 16,
+     "count": 6
+    },
+    {
+     "type": 17,
+     "count": 6
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 6
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 6
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "label": "Normal",
+   "room": "Classroom",
+   "trayPicks": 14,
+   "types": [
+    "Stapler",
+    "Molecule Model",
+    "Ink Stamp",
+    "Eyeglasses",
+    "Glue",
+    "Paint Tube",
+    "Backpack",
+    "Building Block",
+    "Globe",
+    "Paper Plane",
+    "Puzzle Cube",
+    "Crayon",
+    "Eraser",
+    "Sharpener",
+    "Easel",
+    "Pencil Case",
+    "Ruler",
+    "Abacus",
+    "Pen",
+    "Book",
+    "Tote Bag",
+    "Clipboard",
+    "Scissors",
+    "Magnet",
+    "Calculator"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 6
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 6
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 6
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 24,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 6
+    },
+    {
+     "type": 24,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "label": "Normal",
+   "room": "Cinema Lobby",
+   "trayPicks": 17,
+   "types": [
+    "Bottled Drink",
+    "Onion Rings",
+    "Light Bulb",
+    "Plush Toy",
+    "Neon Sign",
+    "Speaker",
+    "3D Glasses",
+    "French Fries",
+    "Popcorn",
+    "Key",
+    "Cotton Candy",
+    "Clapperboard",
+    "Burger",
+    "Umbrella",
+    "Laptop",
+    "Film Reel",
+    "Charger",
+    "Card Machine",
+    "Paper Cup",
+    "Movie Camera",
+    "Ticket",
+    "Milkshake",
+    "Tote Bag"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "label": "Normal",
+   "room": "Nursery",
+   "trayPicks": 15,
+   "types": [
+    "Potty",
+    "Bedside Lamp",
+    "Socks",
+    "Book",
+    "Toothpaste",
+    "Rattle",
+    "Tissue Box",
+    "Nail Clipper",
+    "Jack-In-The-Box",
+    "Toothbrush",
+    "Bib",
+    "Plush Toy",
+    "Hot Water Bottle",
+    "Soap",
+    "Baby Formula",
+    "Toy Vehicle",
+    "Pillow",
+    "Diaper",
+    "Balloon",
+    "Baby Outfits",
+    "Blanket",
+    "Rocking Horse"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 6
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "label": "Normal",
+   "room": "Barber Shop",
+   "trayPicks": 18,
+   "types": [
+    "Nail Clipper",
+    "Padlock",
+    "Cap",
+    "Toothbrush Cup",
+    "Hair Styler",
+    "Wallet",
+    "Nail Polish",
+    "Toothbrush",
+    "Shampoo",
+    "Water Bottle",
+    "Soap",
+    "Makeup Brush",
+    "Hair Clip",
+    "Tissue Box",
+    "Scrap Paper",
+    "Sunglasses",
+    "Hair Scissors",
+    "Keychain",
+    "Perfume",
+    "Cotton Swab",
+    "Face Cream",
+    "Towel",
+    "Card Machine",
+    "Mirror"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 6
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 9,
+   "label": "Super Hard",
+   "room": "Living Room",
+   "trayPicks": 13,
+   "types": [
+    "Dice",
+    "Key",
+    "Donut",
+    "Handbag",
+    "Eyeglasses",
+    "Puzzle Cube",
+    "Cake Slice",
+    "Remote",
+    "Fruit",
+    "Potted Plant",
+    "Game Cartridge",
+    "Cupcake",
+    "Book",
+    "Poster",
+    "Plush Toy",
+    "Table Clock",
+    "Footstool",
+    "Basket",
+    "String Instrument",
+    "Board Game",
+    "Snack Bag",
+    "T-Shirt",
+    "Cushion"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "label": "Normal",
+   "room": "Fast Food",
+   "trayPicks": 12,
+   "types": [
+    "Milkshake",
+    "Croissant",
+    "Cake Slice",
+    "Salt Shaker",
+    "Lunchbox",
+    "Macaron",
+    "Sandwich",
+    "Vase",
+    "Onion Rings",
+    "Muffin",
+    "French Fries",
+    "Gumball Machine",
+    "Cooking Spoon",
+    "Card Machine",
+    "Popcorn",
+    "Bottled Drink",
+    "Sauce",
+    "Hot Dog",
+    "Chips",
+    "Paper Cup",
+    "Cooler",
+    "Burger",
+    "Donut"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 11,
+   "label": "Normal",
+   "room": "Garden Party",
+   "trayPicks": 14,
+   "types": [
+    "Glass",
+    "Bottled Drink",
+    "Cupcake",
+    "Jack-In-The-Box",
+    "Popcorn",
+    "Party Hat",
+    "Croissant",
+    "Pinata",
+    "Drone",
+    "Party Mask",
+    "Crown",
+    "Candy Jar",
+    "Lollipop",
+    "Colored Pencil",
+    "Puzzle",
+    "Chocolate",
+    "Gift Box",
+    "Tambourine",
+    "Bow Tie",
+    "Microphone",
+    "Party Horn",
+    "Frisbee",
+    "Balloon"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "label": "Normal",
+   "room": "Hotel Room",
+   "trayPicks": 14,
+   "types": [
+    "Tea",
+    "Hair Clip",
+    "Phone",
+    "Swimsuit",
+    "Soap",
+    "Snack Bag",
+    "Perfume",
+    "Towel",
+    "Lipstick",
+    "Toilet Paper",
+    "Suitcase",
+    "Muffin",
+    "Cotton Swab",
+    "Scrunchie",
+    "Sketchbook",
+    "Glass",
+    "Dessert Cup",
+    "Shaving Tool",
+    "Pillow",
+    "Table Lamp",
+    "T-Shirt",
+    "Laptop",
+    "Credit Card",
+    "Duffle Bag"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 6
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 13,
+   "label": "Normal",
+   "room": "Clothes Shop",
+   "trayPicks": 13,
+   "types": [
+    "Jewelry",
+    "Perfume",
+    "Lipstick",
+    "Card Machine",
+    "Hair Clip",
+    "Shoehorn",
+    "Flower",
+    "Glove",
+    "Socks",
+    "Scrunchie",
+    "Trousers",
+    "Shopping Bag",
+    "Fabric Roll",
+    "Shirt",
+    "Skirt",
+    "Jacket",
+    "Handbag",
+    "Knitwear",
+    "Credit Card",
+    "Scarf",
+    "Tote Bag",
+    "Dress",
+    "T-Shirt"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "label": "Hard",
+   "room": "Garage",
+   "trayPicks": 22,
+   "types": [
+    "Dynamite",
+    "Light Bulb",
+    "Tape Measure",
+    "Brushes and Brooms",
+    "Paint Roller",
+    "Bike Pump",
+    "Padlock",
+    "Ladder",
+    "Battery",
+    "Nail Box",
+    "Mouse Trap",
+    "Glue",
+    "Rope",
+    "Flashlight",
+    "Drill",
+    "Toolbox",
+    "Bucket",
+    "Hammer",
+    "Magnifier",
+    "Paint Bucket",
+    "Pliers",
+    "Saw",
+    "Hand Vacuum",
+    "Screwdriver"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 6
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 6
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 15,
+   "label": "Normal",
+   "room": "Train Platform",
+   "trayPicks": 11,
+   "types": [
+    "Backpack",
+    "Bottled Drink",
+    "Popcorn",
+    "Jump Rope",
+    "Handbag",
+    "Padlock",
+    "Ticket",
+    "Milkshake",
+    "Lunchbox",
+    "Umbrella",
+    "Key",
+    "Suitcase",
+    "Drone",
+    "Belt Bag",
+    "Sushi",
+    "Cooler",
+    "Hat",
+    "Glasses",
+    "Tie",
+    "Scarf",
+    "Onion Rings",
+    "Glove",
+    "Phone",
+    "Wallet"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 6
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 6
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 6
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 6
+    },
+    {
+     "type": 20,
+     "count": 6
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "label": "Normal",
+   "room": "Bakery",
+   "trayPicks": 16,
+   "types": [
+    "Cupcake",
+    "Figurine",
+    "Bread",
+    "Pie",
+    "Candle",
+    "Paper Cup",
+    "Oven Mitt",
+    "Cookie",
+    "Rolling Pin",
+    "Glass",
+    "Bowl",
+    "Vase",
+    "Donut",
+    "Pretzel",
+    "Cake Slice",
+    "Cutlery",
+    "Macaron",
+    "Flower",
+    "Dessert Cup",
+    "Wallet",
+    "Plate",
+    "Cookie Cutter",
+    "Apron",
+    "Card Machine"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 6
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 17,
+   "label": "Normal",
+   "room": "Dining Room",
+   "trayPicks": 7,
+   "types": [
+    "Thermos",
+    "Sauce",
+    "Cleaning Cloth",
+    "Fruit",
+    "Birthday Candle",
+    "Sandwich",
+    "Eggs",
+    "Chocolate",
+    "Bowl",
+    "Jar",
+    "Baby Formula",
+    "Chopsticks",
+    "Sushi",
+    "Flower",
+    "Bread",
+    "Blender",
+    "Tea",
+    "Burger",
+    "Rolling Pin",
+    "Baking Dish",
+    "Bread Box",
+    "Grinder",
+    "Cupcake",
+    "Potted Plant"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "label": "Normal",
+   "room": "Western Saloon",
+   "trayPicks": 16,
+   "types": [
+    "Dice",
+    "Thermos",
+    "Chess Piece",
+    "Grinder",
+    "Glass",
+    "Cooking Spoon",
+    "Harmonica",
+    "Playing Cards",
+    "Maraca",
+    "Bottled Drink",
+    "Pie",
+    "Belt",
+    "Horseshoe",
+    "Pool Cue",
+    "Tobacco Pipe",
+    "Trumpet",
+    "Hat",
+    "Bell",
+    "Candle",
+    "Opener",
+    "Gramophone",
+    "Frying Pan",
+    "Tray",
+    "Boots"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 19,
+   "label": "Super Hard",
+   "room": "Billiard Room",
+   "trayPicks": 14,
+   "types": [
+    "Chess Piece",
+    "Snack Bag",
+    "Dessert Cup",
+    "Domino",
+    "Glass",
+    "Bottled Drink",
+    "Cake Slice",
+    "Trash Bin",
+    "French Fries",
+    "Credit Card",
+    "Dice",
+    "Onion Rings",
+    "Playing Cards",
+    "Sandwich",
+    "Game Cartridge",
+    "Racket",
+    "Paper Cup",
+    "Pool Cue",
+    "Board Game",
+    "Bowling Pin",
+    "Dartboard",
+    "Hot Dog",
+    "Card Machine",
+    "Nachos",
+    "Dart"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "label": "Normal",
+   "room": "Campsite",
+   "trayPicks": 16,
+   "types": [
+    "Thermos",
+    "Milkshake",
+    "Carabiner",
+    "Mug",
+    "Salt Shaker",
+    "Paper Cup",
+    "Hat",
+    "Binoculars",
+    "Compass",
+    "Sandwich",
+    "Snack Bag",
+    "Oven Mitt",
+    "Beach Ball",
+    "Headlamp",
+    "Cooking Spoon",
+    "Kite",
+    "Charcoal Bag",
+    "Bottled Drink",
+    "Fruit",
+    "Plate",
+    "Folding Chair",
+    "Rope",
+    "Cooler"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 6
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 21,
+   "label": "Normal",
+   "room": "Funfair",
+   "trayPicks": 20,
+   "types": [
+    "Muffin",
+    "Burger",
+    "Paper Cup",
+    "Soda Can",
+    "Candle",
+    "Fruit",
+    "Milkshake",
+    "Water Bottle",
+    "Pie",
+    "Chocolate",
+    "Lollipop",
+    "Ice Cream",
+    "Nachos",
+    "Snack Bag",
+    "Cotton Candy",
+    "French Fries",
+    "Balloon",
+    "Ball",
+    "Waffle",
+    "Flip-Flop",
+    "Cap",
+    "Card Machine",
+    "Tote Bag"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 22,
+   "label": "Normal",
+   "room": "Photo Studio",
+   "trayPicks": 16,
+   "types": [
+    "Hair Clip",
+    "Photo Frame",
+    "Camera",
+    "Tripod",
+    "Tape",
+    "Comb and Hairbrush",
+    "Button",
+    "Jewelry",
+    "Clapperboard",
+    "Light Bulb",
+    "Keychain",
+    "Folding Chair",
+    "Cardboard Box",
+    "Scissors",
+    "Glasses",
+    "Tote Bag",
+    "Easel",
+    "Envelope",
+    "Tablet",
+    "Cleaning Cloth",
+    "Hat",
+    "Laptop",
+    "Face Mask",
+    "Clipboard",
+    "Ruler"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 6
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 23,
+   "label": "Normal",
+   "room": "Teen Room",
+   "trayPicks": 13,
+   "types": [
+    "Lipstick",
+    "Eraser",
+    "Hair Clip",
+    "Nail Clipper",
+    "Nail Polish",
+    "Face Cream",
+    "Cupcake",
+    "Headphones",
+    "Comic",
+    "Pencil Case",
+    "Dice",
+    "Phone",
+    "Game Controller",
+    "Earbuds",
+    "Hair Scissors",
+    "Hair Styler",
+    "Plush Toy",
+    "Game Cartridge",
+    "Cushion",
+    "Makeup Brush",
+    "Scrunchie",
+    "Laptop",
+    "Snack Bag",
+    "Puzzle Cube",
+    "VR Headset"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 24,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 24,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 24,
+   "label": "Hard",
+   "room": "Art Room",
+   "trayPicks": 16,
+   "types": [
+    "Eraser",
+    "Eyeglasses",
+    "Ink Stamp",
+    "Paint Bucket",
+    "Crayon",
+    "Easel",
+    "Paint Tube",
+    "Paintbrush",
+    "Pencil Case",
+    "Scissors",
+    "Colored Pencil",
+    "Stapler",
+    "Bell",
+    "Figurine",
+    "Tape",
+    "Clipboard",
+    "Palette",
+    "Paint Jar",
+    "Apron",
+    "Sketchbook",
+    "Canvas",
+    "Ruler",
+    "Paper Plane"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 6
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 6
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 6
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 6
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 6
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 25,
+   "label": "Normal",
+   "room": "Gym",
+   "trayPicks": 11,
+   "types": [
+    "Dumbbell",
+    "Sports Helmet",
+    "Trophy",
+    "Medal",
+    "Ice Skate",
+    "Skateboard",
+    "Jump Rope",
+    "Racket",
+    "Yoga Mat",
+    "Water Bottle",
+    "Ball",
+    "Cap",
+    "Roller Skate",
+    "Sports Glove",
+    "Cooler",
+    "Hula Hoop",
+    "Headphones",
+    "Sneaker",
+    "Snack Bag",
+    "Earbuds",
+    "Sandwich",
+    "Backpack",
+    "Duffle Bag"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 6
+    },
+    {
+     "type": 6,
+     "count": 6
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 26,
+   "label": "Normal",
+   "room": "Accessory Shop",
+   "trayPicks": 9,
+   "types": [
+    "Watch",
+    "Credit Card",
+    "Sneaker",
+    "Neon Sign",
+    "Keychain",
+    "Belt",
+    "Jewelry",
+    "Padlock",
+    "Cap",
+    "House Slipper",
+    "Sunglasses",
+    "Shoehorn",
+    "Hanger",
+    "Card Machine",
+    "Boots",
+    "Hand Fan",
+    "Wallet",
+    "Suitcase",
+    "Roller Skate",
+    "Jacket",
+    "Skirt",
+    "Tote Bag",
+    "Scrap Paper"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 6
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 6
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 6
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 27,
+   "label": "Normal",
+   "room": "Balcony Cafe",
+   "trayPicks": 11,
+   "types": [
+    "Pinwheel",
+    "Mug",
+    "Coffee Bag",
+    "Flower",
+    "Watering Can",
+    "Thermos",
+    "Bird House",
+    "Phone",
+    "Sandwich",
+    "Paper Cup",
+    "Donut",
+    "Cooking Oil",
+    "Snack Bag",
+    "Magazine",
+    "Milkshake",
+    "Waffle",
+    "Sketchbook",
+    "Cushion",
+    "Flower Pot",
+    "Fruit",
+    "Cupcake",
+    "Cake Stand",
+    "Tote Bag",
+    "Garden Gnome"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 28,
+   "label": "Normal",
+   "room": "Bike Shop",
+   "trayPicks": 18,
+   "types": [
+    "Padlock",
+    "Bike Seat",
+    "Tape Measure",
+    "Glasses",
+    "Backpack",
+    "Credit Card",
+    "Skateboard",
+    "Sports Helmet",
+    "Card Machine",
+    "Umbrella",
+    "Bike Pump",
+    "Flashlight",
+    "Pliers",
+    "Hammer",
+    "Screwdriver",
+    "Toolbox",
+    "Tote Bag",
+    "Ladder",
+    "Clipboard",
+    "Water Bottle",
+    "Belt Bag",
+    "Cardboard Box",
+    "Duffle Bag",
+    "Key"
+   ],
+   "boxes": [
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 29,
+   "label": "Super Hard",
+   "room": "Candy Shop",
+   "trayPicks": 19,
+   "types": [
+    "Lollipop",
+    "Cotton Candy",
+    "Candy Jar",
+    "Gumball Machine",
+    "Chocolate",
+    "Donut",
+    "Macaron",
+    "Cupcake",
+    "Cookie",
+    "Gift Box",
+    "Candy Cane",
+    "Gummy Bear",
+    "Marshmallow",
+    "Candy Box",
+    "Ribbon",
+    "Balloon",
+    "Shopping Bag",
+    "Price Tag",
+    "Cake Stand",
+    "Milkshake",
+    "Ice Cream",
+    "Paper Cup",
+    "Scoop"
+   ],
+   "boxes": [
+    {
+     "type": 21,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 6
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 6
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 22,
+     "count": 6
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 6
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 6
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 6
+    }
+   ]
+  },
+  {
+   "level": 30,
+   "label": "Normal",
+   "room": "Mini Mart",
+   "trayPicks": 12,
+   "types": [
+    "Snack Bag",
+    "Soda Can",
+    "Bottled Drink",
+    "Instant Noodles",
+    "Cereal Box",
+    "Milk Carton",
+    "Eggs",
+    "Bread",
+    "Fruit",
+    "Vegetable",
+    "Toilet Paper",
+    "Shampoo",
+    "Soap",
+    "Toothpaste",
+    "Battery",
+    "Shopping Bag",
+    "Price Tag",
+    "Card Machine",
+    "Credit Card",
+    "Wallet",
+    "Basket",
+    "Sauce",
+    "Chips",
+    "Water Bottle"
+   ],
+   "boxes": [
+    {
+     "type": 11,
+     "count": 6
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 6
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 6
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 31,
+   "label": "Normal",
+   "room": "Pet Shop",
+   "trayPicks": 17,
+   "types": [
+    "Pet Bowl",
+    "Dog Bone",
+    "Pet Collar",
+    "Leash",
+    "Fish Food",
+    "Bird Cage",
+    "Pet Bed",
+    "Cat Toy",
+    "Ball",
+    "Comb and Hairbrush",
+    "Shampoo",
+    "Towel",
+    "Spray Bottle",
+    "Plush Toy",
+    "Bird House",
+    "Pet Food Can",
+    "Frisbee",
+    "Bucket",
+    "Cardboard Box",
+    "Scissors",
+    "Snack Bag",
+    "Rubber Glove",
+    "Tote Bag"
+   ],
+   "boxes": [
+    {
+     "type": 13,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 6
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 6
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 6
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 32,
+   "label": "Normal",
+   "room": "Spa",
+   "trayPicks": 11,
+   "types": [
+    "Towel",
+    "Face Cream",
+    "Candle",
+    "Shampoo",
+    "Soap",
+    "Perfume",
+    "Essential Oil",
+    "Makeup Brush",
+    "Mirror",
+    "Flower",
+    "Potted Plant",
+    "House Slipper",
+    "Bathrobe",
+    "Face Mask",
+    "Hair Clip",
+    "Scrunchie",
+    "Nail Polish",
+    "Lipstick",
+    "Cotton Swab",
+    "Tea",
+    "Hot Water Bottle",
+    "Massage Stone",
+    "Cushion",
+    "Hair Styler"
+   ],
+   "boxes": [
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 6
+    },
+    {
+     "type": 11,
+     "count": 6
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 6
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 33,
+   "label": "Normal",
+   "room": "Plant Shop",
+   "trayPicks": 15,
+   "types": [
+    "Potted Plant",
+    "Flower",
+    "Flower Pot",
+    "Watering Can",
+    "Vase",
+    "Garden Gnome",
+    "Bird House",
+    "Rubber Glove",
+    "Apron",
+    "Basket",
+    "Seed Packet",
+    "Garden Trowel",
+    "Pruning Shears",
+    "Rake",
+    "Garden Hose",
+    "Soil Bag",
+    "Pinwheel",
+    "Cactus",
+    "Spray Bottle",
+    "Price Tag",
+    "Gift Box",
+    "Tote Bag",
+    "Bucket"
+   ],
+   "boxes": [
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 6
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 34,
+   "label": "Hard",
+   "room": "Meeting Room",
+   "trayPicks": 20,
+   "types": [
+    "Laptop",
+    "Phone",
+    "Clipboard",
+    "Pen",
+    "Notebook",
+    "Mug",
+    "Paper Cup",
+    "Water Bottle",
+    "Stapler",
+    "Tape",
+    "Calculator",
+    "Remote",
+    "Eyeglasses",
+    "Envelope",
+    "File Folder",
+    "Marker",
+    "Projector",
+    "Microphone",
+    "Headphones",
+    "Tablet",
+    "Light Bulb",
+    "Desk Organizer",
+    "Tie",
+    "Watch",
+    "Photo Frame"
+   ],
+   "boxes": [
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 5
+    },
+    {
+     "type": 24,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 24,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 35,
+   "label": "Normal",
+   "room": "Tea Room",
+   "trayPicks": 14,
+   "types": [
+    "Tea",
+    "Mug",
+    "Glass",
+    "Teapot",
+    "Cake Slice",
+    "Cookie",
+    "Macaron",
+    "Cupcake",
+    "Pie",
+    "Cake Stand",
+    "Plate",
+    "Bowl",
+    "Cutlery",
+    "Chopsticks",
+    "Sugar Jar",
+    "Milk Jug",
+    "Napkin",
+    "Candle",
+    "Flower",
+    "Vase",
+    "Book",
+    "Cushion",
+    "Coffee Bag"
+   ],
+   "boxes": [
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 6
+    },
+    {
+     "type": 13,
+     "count": 6
+    },
+    {
+     "type": 10,
+     "count": 6
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 6
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 6
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 36,
+   "label": "Normal",
+   "room": "Toy Store",
+   "trayPicks": 12,
+   "types": [
+    "Building Block",
+    "Toy Vehicle",
+    "Ball",
+    "Beach Ball",
+    "Plush Toy",
+    "Figurine",
+    "Kite",
+    "Balloon",
+    "Rocking Horse",
+    "Puzzle",
+    "Puzzle Cube",
+    "Jack-In-The-Box",
+    "Crayon",
+    "Colored Pencil",
+    "Sketchbook",
+    "Party Hat",
+    "Whistle",
+    "Hula Hoop",
+    "Jump Rope",
+    "Frisbee",
+    "Rattle",
+    "Juice Box",
+    "Robot Toy",
+    "Gift Box"
+   ],
+   "boxes": [
+    {
+     "type": 7,
+     "count": 6
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 6
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 6
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 6
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 37,
+   "label": "Normal",
+   "room": "Ice Cream Truck",
+   "trayPicks": 10,
+   "types": [
+    "Ice Cream",
+    "Milkshake",
+    "Ice Cream Cone",
+    "Popsicle",
+    "Waffle",
+    "Paper Cup",
+    "Scoop",
+    "Sauce",
+    "Candy Jar",
+    "Donut",
+    "Cookie",
+    "Cotton Candy",
+    "Soda Can",
+    "Bottled Drink",
+    "Napkin",
+    "Card Machine",
+    "Credit Card",
+    "Wallet",
+    "Sunglasses",
+    "Cap",
+    "Umbrella",
+    "Cooler",
+    "Fruit",
+    "Chocolate"
+   ],
+   "boxes": [
+    {
+     "type": 12,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 22,
+     "count": 6
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 11,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 6
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "level": 38,
+   "label": "Normal",
+   "room": "Attic",
+   "trayPicks": 12,
+   "types": [
+    "Cardboard Box",
+    "Suitcase",
+    "Photo Frame",
+    "Table Lamp",
+    "Book",
+    "Magazine",
+    "Gramophone",
+    "Table Clock",
+    "Rocking Horse",
+    "Plush Toy",
+    "Blanket",
+    "Hanger",
+    "Jacket",
+    "Hat",
+    "Boots",
+    "Umbrella",
+    "Candle",
+    "Flashlight",
+    "Key",
+    "Padlock",
+    "Mirror",
+    "Vase",
+    "Trumpet",
+    "String Instrument",
+    "Toolbox"
+   ],
+   "boxes": [
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 23,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 5
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 3
+    },
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 24,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 21,
+     "count": 4
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "level": 39,
+   "label": "Super Hard",
+   "room": "Warehouse",
+   "trayPicks": 16,
+   "types": [
+    "Cardboard Box",
+    "Tape",
+    "Tape Measure",
+    "Clipboard",
+    "Ladder",
+    "Toolbox",
+    "Hammer",
+    "Screwdriver",
+    "Pliers",
+    "Drill",
+    "Saw",
+    "Flashlight",
+    "Rope",
+    "Padlock",
+    "Key",
+    "Rubber Glove",
+    "Bucket",
+    "Paint Bucket",
+    "Brushes and Brooms",
+    "Trash Bin",
+    "Water Bottle",
+    "Hard Hat",
+    "Battery",
+    "Light Bulb"
+   ],
+   "boxes": [
+    {
+     "type": 5,
+     "count": 5
+    },
+    {
+     "type": 21,
+     "count": 5
+    },
+    {
+     "type": 6,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 5
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 5
+    },
+    {
+     "type": 17,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 4
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 5
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 10,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 6
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 7,
+     "count": 5
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 5
+    },
+    {
+     "type": 7,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 2,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 4
+    },
+    {
+     "type": 5,
+     "count": 3
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "level": 40,
+   "label": "Normal",
+   "room": "Bank",
+   "trayPicks": 17,
+   "types": [
+    "Credit Card",
+    "Wallet",
+    "Piggy Bank",
+    "Calculator",
+    "Pen",
+    "Clipboard",
+    "Envelope",
+    "Stapler",
+    "Padlock",
+    "Key",
+    "Watch",
+    "Phone",
+    "Laptop",
+    "Card Machine",
+    "Money Bag",
+    "Gold Bar",
+    "Ink Stamp",
+    "Paper Clip",
+    "Notebook",
+    "Mug",
+    "Eyeglasses",
+    "Tie",
+    "Briefcase",
+    "Potted Plant"
+   ],
+   "boxes": [
+    {
+     "type": 17,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 4
+    },
+    {
+     "type": 12,
+     "count": 5
+    },
+    {
+     "type": 1,
+     "count": 5
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 5
+    },
+    {
+     "type": 3,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 6
+    },
+    {
+     "type": 9,
+     "count": 5
+    },
+    {
+     "type": 13,
+     "count": 5
+    },
+    {
+     "type": 14,
+     "count": 4
+    },
+    {
+     "type": 15,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 4,
+     "count": 3
+    },
+    {
+     "type": 18,
+     "count": 4
+    },
+    {
+     "type": 22,
+     "count": 3
+    },
+    {
+     "type": 1,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 8,
+     "count": 5
+    },
+    {
+     "type": 11,
+     "count": 4
+    },
+    {
+     "type": 6,
+     "count": 3
+    },
+    {
+     "type": 5,
+     "count": 4
+    },
+    {
+     "type": 13,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 10,
+     "count": 4
+    },
+    {
+     "type": 14,
+     "count": 5
+    },
+    {
+     "type": 15,
+     "count": 4
+    },
+    {
+     "type": 20,
+     "count": 3
+    },
+    {
+     "type": 2,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 3
+    },
+    {
+     "type": 23,
+     "count": 3
+    },
+    {
+     "type": 12,
+     "count": 3
+    },
+    {
+     "type": 20,
+     "count": 5
+    },
+    {
+     "type": 16,
+     "count": 4
+    },
+    {
+     "type": 3,
+     "count": 6
+    },
+    {
+     "type": 9,
+     "count": 3
+    },
+    {
+     "type": 7,
+     "count": 3
+    },
+    {
+     "type": 11,
+     "count": 3
+    },
+    {
+     "type": 19,
+     "count": 4
+    },
+    {
+     "type": 17,
+     "count": 4
+    },
+    {
+     "type": 21,
+     "count": 3
+    },
+    {
+     "type": 0,
+     "count": 3
+    },
+    {
+     "type": 16,
+     "count": 3
+    },
+    {
+     "type": 6,
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

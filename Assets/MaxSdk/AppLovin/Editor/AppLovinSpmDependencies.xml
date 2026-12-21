@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The MAX mediation adapters resolve through Swift Package Manager, and their packages
+  pull the core AppLovin SDK in as an SPM dependency. com.applovin.mediation.ads only
+  declares that core SDK as a CocoaPod, so without this file the archive embeds
+  AppLovinSDK.framework twice and Xcode refuses it ("Multiple commands produce").
+  Declaring the core SDK as a Swift Package with replacesPod makes EDM4U skip the pod.
+  SPM itself must stay on: Firebase 14.x ships its iOS SDK as Swift Packages only.
+  Keep the version equal to the AppLovinSDK pod in com.applovin.mediation.ads.
+-->
+<dependencies>
+  <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git" version="13.6.4">
+    <swiftPackage name="AppLovinSDK" replacesPod="AppLovinSDK" target="All"></swiftPackage>
+  </remoteSwiftPackage>
+</dependencies>

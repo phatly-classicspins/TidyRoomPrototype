@@ -1,0 +1,390 @@
+using System;
+using System.Collections.Generic;
+
+namespace Game.Domain
+{
+    public enum LevelStatus { Playing, Lost, Won }
+
+    public enum FactKind
+    {
+        ItemBoxed,
+        ItemTrayed,
+        ItemBinned,
+        BoxCompleted,
+        BoxOpened,
+        SlotUnlocked,
+        SlotClosed,
+        ExtraSlotOpened,
+        TraySlotAdded,
+        TrayFilled,
+        LevelWon
+    }
+
+    /// <summary>Something that happened. Item / Slot / Box are -1 when they do not apply.</summary>
+    public readonly struct Fact
+    {
+        public readonly FactKind Kind;
+        public readonly int Item;
+        public readonly int Slot;
+        public readonly int Box;
+
+        public Fact(FactKind kind, int item = -1, int slot = -1, int box = -1)
+        {
+            Kind = kind;
+            Item = item;
+            Slot = slot;
+            Box = box;
+        }
+
+        public override string ToString() => $"{Kind} item={Item} slot={Slot} box={Box}";
+    }
+
+    /// <summary>
+    /// Player actions as single numbers: a number >= 0 is a tap on that item. The same list, replayed,
+    /// always gives the same state, so a half-finished level is saved as its action list.
+    /// </summary>
+    public static class LevelAction
+    {
+        public const int UnlockSlot = -1;
+        public const int AddTraySlot = -2;
+        public const int PlayOnWithCoins = -3;
+        public const int PlayOnWithAd = -4;
+        /// <summary>Booster: up to <see cref="LevelState.MagnetItems"/> items of one open box fly into it, buried ones too.</summary>
+        public const int Magnet = -5;
+        /// <summary>Booster: a fourth box place opens with the next box of the queue, for the rest of the level.</summary>
+        public const int ExtraBasket = -6;
+        private const int FillBase = -10;
+
+        public static int Fill(int slot) => FillBase - slot;
+        public static bool IsFill(int action) => action <= FillBase && action > FillBase - LevelState.SlotCount;
+        public static int FillSlot(int action) => FillBase - action;
+    }
+
+    /// <summary>All the rules of one level (GDD section 2). No Unity types.</summary>
+    public sealed class LevelState
+    {
+        public const int SlotCount = 4;
+        public const int LockedSlot = 2;
+        /// <summary>The place the Extra Basket booster opens; empty until then.</summary>
+        public const int ExtraSlot = 3;
+        public const int MagnetItems = 3;
+        public const int BaseTraySlots = 5;
+        public const int ExtraTraySlots = 2;
+        public const int CoinPlayOnItems = 3;
+        public const int AdPlayOnItems = 1;
+
+        private readonly bool[] _inRoom;
+        private readonly int[] _openBox = new int[SlotCount];
+        private readonly int[] _filled = new int[SlotCount];
+        private readonly List<int> _tray = new List<int>();
+        private readonly List<int> _bin = new List<int>();
+        private readonly List<int> _actions = new List<int>();
+        private int _nextBox;
+
+        public LevelState(LevelData data)
+        {
+            Data = data ?? throw new ArgumentNullException(nameof(data));
+            _inRoom = new bool[data.items.Length];
+            for (var i = 0; i < _inRoom.Length; i++) _inRoom[i] = true;
+            InRoomCount = _inRoom.Length;
+            TraySlots = BaseTraySlots;
+            for (var s = 0; s < SlotCount; s++) _openBox[s] = -1;
+            for (var s = 0; s < LockedSlot && _nextBox < data.boxes.Length; s++) _openBox[s] = _nextBox++;   // the locked and the extra place start empty
+            LockedSlotVisible = _nextBox < data.boxes.Length;
+        }
+
+        public LevelData Data { get; }
+        public LevelStatus Status { get; private set; }
+        public int InRoomCount { get; private set; }
+        public int TraySlots { get; private set; }
+        public int Revives { get; private set; }
+        public bool SlotUnlocked { get; private set; }
+        public bool ExtraBasketUsed { get; private set; }
+
+        /// <summary>The locked third box is offered only while boxes are still waiting.</summary>
+        public bool LockedSlotVisible { get; private set; }
+
+        public IReadOnlyList<int> Tray => _tray;
+        public IReadOnlyList<int> Bin => _bin;
+        public IReadOnlyList<int> Actions => _actions;
+        public float CleanRatio => 1f - (float)InRoomCount / Data.items.Length;
+
+        public int OpenBox(int slot) => _openBox[slot];
+        public int Filled(int slot) => _filled[slot];
+        public bool InRoom(int item) => _inRoom[item];
+
+        public bool IsCovered(int item)
+        {
+            for (var k = Data.coverStart[item]; k < Data.coverStart[item + 1]; k++)
+                if (_inRoom[Data.covers[k]]) return true;
+            return false;
+        }
+
+        /// <summary>Slot of an open box that takes this type, or -1.</summary>
+        public int SlotFor(int type)
+        {
+            for (var s = 0; s < SlotCount; s++)
+                if (_openBox[s] >= 0 && Data.boxes[_openBox[s]].type == type) return s;
+            return -1;
+        }
+
+        public bool CanApply(int action)
+        {
+            if (action >= 0)
+                return Status == LevelStatus.Playing && action < _inRoom.Length && _inRoom[action] && !IsCovered(action);
+            if (LevelAction.IsFill(action))
+                return Status == LevelStatus.Playing && _openBox[LevelAction.FillSlot(action)] >= 0;
+            switch (action)
+            {
+                case LevelAction.UnlockSlot:
+                    return Status == LevelStatus.Playing && !SlotUnlocked && LockedSlotVisible;
+                case LevelAction.AddTraySlot:
+                    return Status == LevelStatus.Playing && TraySlots < BaseTraySlots + ExtraTraySlots;
+                case LevelAction.Magnet:
+                    return Status == LevelStatus.Playing && MagnetSlot() >= 0;
+                case LevelAction.ExtraBasket:
+                    return Status == LevelStatus.Playing && !ExtraBasketUsed && _nextBox < Data.boxes.Length;
+                case LevelAction.PlayOnWithCoins:
+                case LevelAction.PlayOnWithAd:
+                    return Status == LevelStatus.Lost;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>Runs one action and appends what happened, in order. False when it is not allowed now.</summary>
+        public bool Apply(int action, List<Fact> facts)
+        {
+            if (!CanApply(action)) return false;
+            _actions.Add(action);
+            if (action >= 0) Tap(action, facts);
+            else if (LevelAction.IsFill(action)) Fill(LevelAction.FillSlot(action), facts);
+            else if (action == LevelAction.UnlockSlot) Unlock(facts);
+            else if (action == LevelAction.Magnet) Magnet(MagnetSlot(), facts);
+            else if (action == LevelAction.ExtraBasket) OpenExtra(facts);
+            else if (action == LevelAction.AddTraySlot)
+            {
+                TraySlots++;
+                facts.Add(new Fact(FactKind.TraySlotAdded, slot: TraySlots - 1));
+            }
+            else PlayOn(action == LevelAction.PlayOnWithCoins ? CoinPlayOnItems : AdPlayOnItems, facts);
+            return true;
+        }
+
+        private void Tap(int item, List<Fact> facts)
+        {
+            TakeFromRoom(item);
+            var slot = SlotFor(Data.items[item].type);
+            if (slot >= 0)
+            {
+                PutInBox(item, slot, facts);
+                Drain(facts);
+                return;
+            }
+
+            _tray.Add(item);
+            facts.Add(new Fact(FactKind.ItemTrayed, item, _tray.Count - 1));
+            if (_tray.Count < TraySlots) return;
+            Status = LevelStatus.Lost;
+            facts.Add(new Fact(FactKind.TrayFilled));
+        }
+
+        /// <summary>Collects every missing item of one box, even covered ones. Free items go first.</summary>
+        private void Fill(int slot, List<Fact> facts)
+        {
+            var box = _openBox[slot];
+            var type = Data.boxes[box].type;
+            while (_openBox[slot] == box)
+            {
+                var best = -1;
+                var bestCovers = int.MaxValue;
+                for (var i = _inRoom.Length - 1; i >= 0; i--)
+                {
+                    if (!_inRoom[i] || Data.items[i].type != type) continue;
+                    var n = 0;
+                    for (var k = Data.coverStart[i]; k < Data.coverStart[i + 1]; k++)
+                        if (_inRoom[Data.covers[k]]) n++;
+                    if (n >= bestCovers) continue;
+                    best = i;
+                    bestCovers = n;
+                }
+
+                if (best < 0) throw new InvalidOperationException($"Level {Data.level}: box {box} cannot be filled.");
+                TakeFromRoom(best);
+                PutInBox(best, slot, facts);
+            }
+
+            Drain(facts);
+        }
+
+        private void Unlock(List<Fact> facts)
+        {
+            SlotUnlocked = true;
+            facts.Add(new Fact(FactKind.SlotUnlocked, slot: LockedSlot));
+            OpenNext(LockedSlot, facts);
+            Drain(facts);
+        }
+
+        /// <summary>
+        /// The box the Magnet pulls for: the open box with the most of its items waiting in the tray (and the bin), then the one
+        /// closest to full, then the leftmost. -1 when no box is open.
+        /// </summary>
+        public int MagnetSlot()
+        {
+            var best = -1;
+            var bestWaiting = -1;
+            var bestRatio = -1f;
+            for (var s = 0; s < SlotCount; s++)
+            {
+                var box = _openBox[s];
+                if (box < 0) continue;
+                var type = Data.boxes[box].type;
+                var waiting = 0;
+                foreach (var item in _tray) if (Data.items[item].type == type) waiting++;
+                foreach (var item in _bin) if (Data.items[item].type == type) waiting++;
+                var ratio = (float)_filled[s] / Data.boxes[box].count;
+                if (waiting < bestWaiting || waiting == bestWaiting && ratio <= bestRatio) continue;
+                best = s;
+                bestWaiting = waiting;
+                bestRatio = ratio;
+            }
+
+            return best;
+        }
+
+        /// <summary>Items in the room still lying on this one.</summary>
+        public int CoverCount(int item)
+        {
+            var n = 0;
+            for (var k = Data.coverStart[item]; k < Data.coverStart[item + 1]; k++)
+                if (_inRoom[Data.covers[k]]) n++;
+            return n;
+        }
+
+        // GDD Boosters: tray items first, then free room items, then covered ones (the least buried first, the top one on a tie)
+        private void Magnet(int slot, List<Fact> facts)
+        {
+            var box = _openBox[slot];
+            var type = Data.boxes[box].type;
+            var count = Math.Min(MagnetItems, Data.boxes[box].count - _filled[slot]);
+            for (; count > 0 && _openBox[slot] == box; count--)
+            {
+                if (TakeWaiting(_tray, type, out var waiting) || TakeWaiting(_bin, type, out waiting))
+                {
+                    PutInBox(waiting, slot, facts);
+                    continue;
+                }
+
+                var best = -1;
+                var bestCovers = int.MaxValue;
+                for (var i = _inRoom.Length - 1; i >= 0; i--)
+                {
+                    if (!_inRoom[i] || Data.items[i].type != type) continue;
+                    var n = CoverCount(i);
+                    if (n >= bestCovers) continue;
+                    best = i;
+                    bestCovers = n;
+                }
+
+                if (best < 0) break;
+                TakeFromRoom(best);
+                PutInBox(best, slot, facts);
+            }
+
+            Drain(facts);
+        }
+
+        private bool TakeWaiting(List<int> from, int type, out int item)
+        {
+            for (var i = 0; i < from.Count; i++)
+            {
+                if (Data.items[from[i]].type != type) continue;
+                item = from[i];
+                from.RemoveAt(i);
+                return true;
+            }
+
+            item = -1;
+            return false;
+        }
+
+        private void OpenExtra(List<Fact> facts)
+        {
+            ExtraBasketUsed = true;
+            facts.Add(new Fact(FactKind.ExtraSlotOpened, slot: ExtraSlot));
+            OpenNext(ExtraSlot, facts);
+            Drain(facts);
+        }
+
+        private void PlayOn(int count, List<Fact> facts)
+        {
+            Revives++;
+            Status = LevelStatus.Playing;
+            for (; count > 0 && _tray.Count > 0; count--)
+            {
+                var item = _tray[_tray.Count - 1];
+                _tray.RemoveAt(_tray.Count - 1);
+                _bin.Add(item);
+                facts.Add(new Fact(FactKind.ItemBinned, item));
+            }
+        }
+
+        private void TakeFromRoom(int item)
+        {
+            _inRoom[item] = false;
+            InRoomCount--;
+        }
+
+        private void PutInBox(int item, int slot, List<Fact> facts)
+        {
+            var box = _openBox[slot];
+            _filled[slot]++;
+            facts.Add(new Fact(FactKind.ItemBoxed, item, slot, box));
+            if (_filled[slot] < Data.boxes[box].count) return;
+            facts.Add(new Fact(FactKind.BoxCompleted, slot: slot, box: box));
+            OpenNext(slot, facts);
+        }
+
+        private void OpenNext(int slot, List<Fact> facts)
+        {
+            _filled[slot] = 0;
+            if (_nextBox < Data.boxes.Length)
+            {
+                _openBox[slot] = _nextBox++;
+                facts.Add(new Fact(FactKind.BoxOpened, slot: slot, box: _openBox[slot]));
+                if (_nextBox < Data.boxes.Length || !LockedSlotVisible) return;
+                LockedSlotVisible = false;
+                if (!SlotUnlocked) facts.Add(new Fact(FactKind.SlotClosed, slot: LockedSlot));
+                return;
+            }
+
+            _openBox[slot] = -1;
+            facts.Add(new Fact(FactKind.SlotClosed, slot: slot));
+            for (var s = 0; s < SlotCount; s++)
+                if (_openBox[s] >= 0) return;
+            Status = LevelStatus.Won;
+            facts.Add(new Fact(FactKind.LevelWon));
+        }
+
+        /// <summary>Waiting items fly into a matching box by themselves, tray before bin.</summary>
+        private void Drain(List<Fact> facts)
+        {
+            while (DrainOne(_tray, facts) || DrainOne(_bin, facts)) { }
+        }
+
+        private bool DrainOne(List<int> from, List<Fact> facts)
+        {
+            for (var i = 0; i < from.Count; i++)
+            {
+                var item = from[i];
+                var slot = SlotFor(Data.items[item].type);
+                if (slot < 0) continue;
+                from.RemoveAt(i);
+                PutInBox(item, slot, facts);
+                return true;
+            }
+
+            return false;
+        }
+    }
+}
