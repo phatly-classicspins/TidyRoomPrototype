@@ -132,7 +132,7 @@ namespace Game.Domain
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, drawers = data.drawers
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, drawers = data.drawers, lockedSlots = data.lockedSlots
             };
             if (withTypes)
             {

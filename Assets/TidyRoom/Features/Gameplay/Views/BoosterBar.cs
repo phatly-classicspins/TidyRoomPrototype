@@ -190,6 +190,33 @@ namespace Game.Views
             p.Fill((x, y) => Circle(x, y, 0f, -10f, 6f), Line);
         });
 
+        private static Sprite _lid, _star;
+
+        /// <summary>The wooden lid on a locked tray place.</summary>
+        public static Sprite Lid => _lid ??= Paint(96, p =>
+        {
+            p.Fill((x, y) => Box(x, y, 0f, 0f, 47f, 47f, 12f), DesignTokens.Hex("784A28"));
+            p.Fill((x, y) => Box(x, y, 0f, 0f, 42f, 42f, 8f), DesignTokens.Hex("D18F4A"));
+            for (int plank = -1; plank <= 1; plank += 2)
+            {
+                float at = plank * 14f;
+                p.Fill((x, y) => Box(x, y, 0f, at, 42f, 1.8f, 1f), DesignTokens.Hex("A5682F"));
+            }
+            p.Fill((x, y) => Box(x, y, 0f, 36f, 38f, 3f, 2f), DesignTokens.Hex("F0BA78"));
+        });
+
+        /// <summary>What flies from a cleared box to a locked place.</summary>
+        public static Sprite Star => _star ??= Paint(64, p =>
+        {
+            Func<float, float, float> star = (x, y) =>
+            {
+                float turn = Mathf.Repeat(Mathf.Atan2(x, y), Mathf.PI * 0.4f) - Mathf.PI * 0.2f;   // one of five points
+                return Mathf.Sqrt(x * x + y * y) - Mathf.Lerp(12f, 26f, Mathf.Abs(turn) / (Mathf.PI * 0.2f));
+            };
+            p.Outline(star, 3f, DesignTokens.Hex("B8651B"));
+            p.Fill(star, DesignTokens.Hex("FFD84A"));
+        });
+
         /// <summary>0 Hint, 1 Magnet, 2 Extra Basket.</summary>
         public static Sprite Icon(int booster) => Icons[booster] ??= booster == 0 ? Hint() : booster == 1 ? Magnet() : Basket();
 

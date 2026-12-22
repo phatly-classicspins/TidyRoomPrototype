@@ -90,7 +90,7 @@ namespace Game.Presentation
             }
 
             _view.LayoutBoxes();
-            _view.BeginTray(State.TraySlots, _binLabel);
+            _view.BeginTray(State.AdTraySlots, State.LockedSlots(), _binLabel);
             foreach (int item in State.Tray) _view.PlaceInTray(item);
             foreach (int item in State.Bin) _view.PlaceInBin(item);
 
@@ -134,7 +134,7 @@ namespace Game.Presentation
                     case FactKind.ItemBinned: _view.SendToBin(fact.Item); break;
                     case FactKind.BoxOpened: _view.ShowNextBox(fact.Slot, Box(fact.Box, 0)); break;
                     case FactKind.SlotClosed: _view.CloseBox(fact.Slot); break;
-                    case FactKind.TraySlotAdded: _view.SetTrayOpen(State.TraySlots); break;
+                    case FactKind.TraySlotAdded: _view.SetTrayAds(State.AdTraySlots); break;
                 }
 
             for (int d = 0; d < _drawers.Length; d++)
@@ -200,6 +200,10 @@ namespace Game.Presentation
             int box = State.OpenBox(slot);
             if (box >= 0) _view.ShowBoxTip(slot, State.Data.types[State.Data.boxes[box].type].name);
         }
+
+        /// <summary>A locked tray place says what opens it (designer GDD 1.4).</summary>
+        public void ShowLockTip(int left) =>
+            _view.ShowLockTip(left, left == 1 ? _loc.Get(LocKeys.RoomLockedSlotOne) : _loc.Get(LocKeys.RoomLockedSlot, left));
 
         /// <summary>One tray place left (designer GDD 1.2); the tray itself turns red on its own.</summary>
         public void ShowLastSlot() => _view.ShowToast(_loc.Get(LocKeys.RoomLastSlot));

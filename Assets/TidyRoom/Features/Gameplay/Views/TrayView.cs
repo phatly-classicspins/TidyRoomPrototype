@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Game.Views
 {
-    /// <summary>The waiting tray: its free places, the ones an ad opens, and the bin beside it that holds what Play On cleared.
+    /// <summary>The waiting tray: its free places, the locked ones at their end, the ones an ad opens, and the bin beside it that holds what Play On cleared.
     /// A tap on a waiting item is relayed (designer GDD 1.2: it names its box).</summary>
     public sealed class TrayView : MonoBehaviour, IPointerClickHandler
     {
@@ -22,10 +22,24 @@ namespace Game.Views
         private readonly List<RoomItemView> _items = new List<RoomItemView>();
         private readonly List<RoomItemView> _binned = new List<RoomItemView>();
         private Func<int, string> _binLabel;
-        private int _open;
+        private readonly List<TrayLock> _locks = new List<TrayLock>();   // on the last base places, the next to open first
+        private int _ads;
+
+        private int Base => _slots.Length - _adds.Length;
+        private int Open => Base - _locks.Count + _ads;
+
+        // the n-th open place: the locked ones are stepped over
+        private RectTransform Place(int n)
+        {
+            if (n >= Base - _locks.Count) n += _locks.Count;
+            return _slots[Mathf.Min(n, _slots.Length - 1)];
+        }
 
         public event Action AddPressed;
         public event Action<int> ItemTapped;
+        /// <summary>A locked place was tapped: how many boxes it still waits for.</summary>
+        public event Action<int> LockTapped;
+        public event Action LockOpened;
 
         private void Awake()
         {
@@ -37,26 +51,49 @@ namespace Game.Views
             }
         }
 
-        public void Begin(int open, Func<int, string> binLabel)
+        public void Begin(int ads, int[] locks, Func<int, string> binLabel)
         {
             _items.Clear();
             _binned.Clear();
             _binLabel = binLabel;
-            SetOpen(open);
+            foreach (var old in _locks) if (old != null) Destroy(old.gameObject);
+            _locks.Clear();
+            for (int i = 0; i < locks.Length; i++) _locks.Add(TrayLock.Create(_slots[Base - locks.Length + i], locks[i], _binCount));
+            SetAds(ads);
             RefreshBin();
         }
 
-        public void SetOpen(int open)
+        public IReadOnlyList<TrayLock> Locks => _locks;
+
+        /// <summary>A cleared box reached the locks: each counts one down, and one at 0 opens.</summary>
+        public void CountDown()
         {
-            _open = open;
-            int first = _slots.Length - _adds.Length;
-            for (int i = 0; i < _adds.Length; i++) _adds[i].gameObject.SetActive(first + i >= open);
+            foreach (var one in _locks) one.CountDown();
+            while (_locks.Count > 0 && _locks[0].Left <= 0) OpenLock();
+        }
+
+        private void OpenLock()
+        {
+            _locks[0].Open();
+            _locks.RemoveAt(0);
+            for (int i = 0; i < _items.Count; i++)   // an item in an ad's place moves into the freed one
+                if (i >= Base - _locks.Count - 1) _items[i].FlyTo(Place(i), ItemSize, CloseGapSeconds, null);
+            LockOpened?.Invoke();
+        }
+
+        /// <summary>How many of the last places an ad has opened.</summary>
+        public void SetAds(int opened)
+        {
+            _ads = opened;
+            for (int i = 0; i < _adds.Length; i++) _adds[i].gameObject.SetActive(i >= opened);
         }
 
         public void Add(RoomItemView item, float seconds, Action arrived)
         {
             _items.Add(item);
-            item.FlyTo(_slots[Mathf.Min(_items.Count, _slots.Length) - 1], ItemSize, seconds, arrived);
+            // the rules run ahead of the picture: a place that is open by now opens on screen too
+            while (_items.Count > Open && _locks.Count > 0) OpenLock();
+            item.FlyTo(Place(_items.Count - 1), ItemSize, seconds, arrived);
         }
 
         public void MoveToBin(RoomItemView item, float seconds, Action arrived)
@@ -85,7 +122,7 @@ namespace Game.Views
             if (at < 0) return;
             _items.RemoveAt(at);
             for (int i = at; i < _items.Count; i++)
-                _items[i].FlyTo(_slots[Mathf.Min(i, _slots.Length - 1)], ItemSize, CloseGapSeconds, null);
+                _items[i].FlyTo(Place(i), ItemSize, CloseGapSeconds, null);
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -95,7 +132,7 @@ namespace Game.Views
             float bestDistance = float.MaxValue;
             for (int i = 0; i < _items.Count; i++)
             {
-                var slot = _slots[Mathf.Min(i, _slots.Length - 1)];
+                var slot = Place(i);
                 if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(slot, eventData.position, eventData.pressEventCamera, out var at)) continue;
                 float distance = at.magnitude, reach = Mathf.Max(slot.rect.width, slot.rect.height, ItemSize) * 0.6f;
                 if (distance > reach || distance >= bestDistance) continue;
@@ -103,7 +140,14 @@ namespace Game.Views
                 bestDistance = distance;
             }
 
-            if (best >= 0) ItemTapped?.Invoke(_items[best].Id);
+            if (best >= 0) { ItemTapped?.Invoke(_items[best].Id); return; }
+            foreach (var one in _locks)
+                if (RectTransformUtility.RectangleContainsScreenPoint((RectTransform)one.transform, eventData.position, eventData.pressEventCamera))
+                {
+                    one.Shake();
+                    LockTapped?.Invoke(one.Left);
+                    return;
+                }
         }
 
         private void RefreshBin()
@@ -115,13 +159,15 @@ namespace Game.Views
         private void Update()
         {
             // one place left (designer GDD 1.2 / 3.2) or none: the whole tray pulses red, the last place the strongest
-            bool warn = _items.Count >= _open - 1;
+            int open = Open;
+            bool warn = _items.Count >= open - 1;
+            var last = Place(open - 1);
             float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * WarnRate);
             for (int i = 0; i < _warnings.Length; i++)
             {
-                bool on = warn && i < _open;
+                bool locked = i < Base && i >= Base - _locks.Count, on = warn && !locked && i < Base + _ads;
                 _warnings[i].enabled = on;
-                if (on) _warnings[i].canvasRenderer.SetAlpha(i == _open - 1 ? 0.5f + 0.5f * wave : 0.2f + 0.25f * wave);
+                if (on) _warnings[i].canvasRenderer.SetAlpha(_slots[i] == last ? 0.5f + 0.5f * wave : 0.2f + 0.25f * wave);
             }
         }
     }

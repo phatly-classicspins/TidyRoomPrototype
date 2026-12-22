@@ -67,6 +67,8 @@ namespace Game.Presentation
         public void ItemCovered() => Play(AudioKeys.SfxTap, HapticType.Light);
         /// <summary>A cabinet's drawer comes out (designer GDD 4 "Drawer Pop"): the tile pop, not yet a sound of its own.</summary>
         public void DrawerOpened() => Play(AudioKeys.SfxTilePop, HapticType.Light);
+        /// <summary>A locked tray place opened (designer GDD 4 "Slot Unlock").</summary>
+        public void TraySlotUnlocked() => Play(AudioKeys.SfxUnlock, HapticType.Medium);
         /// <summary>One tray place left (designer GDD 1.2): the hard level's alarm, not yet a sound of its own.</summary>
         public void TrayWarning() => Play(AudioKeys.SfxHardLevel, HapticType.Medium);
         /// <summary>A box is full and leaves.</summary>

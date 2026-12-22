@@ -92,10 +92,12 @@ namespace Game.Presentation
         private const string FtueL1Done = "ftue.l1.done";
         private const string FtueL2Done = "ftue.l2.done";
         private const string FtueDrawerDone = "ftue.drawer.done";
+        private const string FtueLockDone = "ftue.locked_slot.done";
         private const int FtueL1Taps = 2;            // guided taps before the goal bubble (CardSlot: two)
         private const float FtueSettleSeconds = 0.45f;
         private int _guidedItem = -1;                // the only item that takes a tap; -1 = every item
         private bool _guiding;                       // a guided step is coming or up
+        private bool _guidedLock;                    // the guide points at a locked tray place
         private int _guidedDrawer = -1;              // the cabinet the guide points at, -1 = none
         private int _heldItem = -1;                  // the room item a finger rests on (designer GDD 1.2), -1 = none
         private bool _goalShown;                     // the bubble without a target: the next tap closes it
@@ -136,6 +138,8 @@ namespace Game.Presentation
             _board.ItemHeld += OnItemHeld;
             _board.HoldEnded += OnHoldEnded;
             _board.DrawerTapped += OnDrawerTapped;
+            _board.LockTapped += OnLockTapped;
+            _board.LockOpened += _feedback.TraySlotUnlocked;
             _board.TrayItemTapped += OnTrayItemTapped;
             _board.BoxTapped += OnBoxTapped;
             _board.ItemBoxed += _feedback.ItemBoxed;
@@ -254,6 +258,7 @@ namespace Game.Presentation
             StartGuide();
             UnlockBoosters();
             StartDrawerGuide();
+            StartLockGuide();
         }
 
         private async UniTask ShowHardLevelIntro(CancellationToken ct)
@@ -330,6 +335,38 @@ namespace Game.Presentation
             _progress.MarkFtueDone(FtueDrawerDone);
             _feedback.DrawerOpened();
             Act(LevelAction.OpenDrawer(drawer));
+        }
+
+        // designer GDD 1.4: a locked tray place only says how many boxes open it; no ad does
+        private void OnLockTapped(int left)
+        {
+            if (_guidedLock)
+            {
+                EndGuide();
+                _progress.MarkFtueDone(FtueLockDone);
+            }
+
+            if (!CanShowTip) return;
+            _feedback.ItemCovered();
+            _presenter.ShowLockTip(left);
+        }
+
+        // designer GDD 2.4: the first locked place the player meets is pointed at; a tap on it goes on
+        private void StartLockGuide()
+        {
+            if (_guiding || _boosterGuide != null || State.LockedSlots().Length == 0 || _progress.IsFtueDone(FtueLockDone)) return;
+            _guiding = true;
+            _board.LockDrag(true);
+            ShowLockGuide(_session).Forget();
+        }
+
+        private async UniTaskVoid ShowLockGuide(RoomSession session)
+        {
+            if (await UniTask.Delay(TimeSpan.FromSeconds(FtueSettleSeconds), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token)
+                    .SuppressCancellationThrow()) return;
+            if (!_guiding || _session != session) return;
+            _guidedLock = true;
+            _hud.ShowTutorial(_board.LockRect(), _loc.Get(LocKeys.FtueLockedSlot));
         }
 
         // designer GDD 2.4: the first cabinet the player meets is pointed at, with its line
@@ -1048,7 +1085,7 @@ namespace Game.Presentation
 
         private void EndGuide()
         {
-            _guiding = _goalShown = false;
+            _guiding = _goalShown = _guidedLock = false;
             _guidedItem = _guidedDrawer = -1;
             if (_board != null) _board.LockDrag(false);
             if (_hud != null) _hud.HideTutorial();

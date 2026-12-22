@@ -29,6 +29,9 @@ namespace Game.Editor
         /// <summary>The box queue, in order. Type is an id of item-catalog.json.</summary>
         public LevelOrder[] Orders;
         public LevelItem[] Items;
+
+        /// <summary>Tray places that start locked: for each, how many boxes open it, smallest first. Empty for none.</summary>
+        public int[] LockedSlots;
     }
 
     [Serializable]
@@ -158,8 +161,12 @@ namespace Game.Editor
                 types = types,
                 items = items,
                 boxes = config.Orders.Select(o => new BoxData { type = typeOf[o.Type], count = o.Count }).ToArray(),
-                drawers = drawers.ToArray()
+                drawers = drawers.ToArray(), lockedSlots = config.LockedSlots ?? Array.Empty<int>()
             };
+
+            for (var k = 0; k < data.lockedSlots.Length; k++)
+                if (data.lockedSlots[k] < 1 || data.lockedSlots[k] >= data.boxes.Length || k > 0 && data.lockedSlots[k] < data.lockedSlots[k - 1])
+                    throw Fail(config, $"LockedSlots must be 1 to {data.boxes.Length - 1}, smallest first");
 
             foreach (var s in Sizes)
             {
@@ -215,7 +222,7 @@ namespace Game.Editor
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, drawers = data.drawers,
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, drawers = data.drawers, lockedSlots = data.lockedSlots,
                 items = data.items.Select(i => new ItemData
                 {
                     type = i.type, x = i.x, y = i.y, rot = i.rot, variant = i.variant, scale = Round(i.scale * size), flip = i.flip, art = i.art

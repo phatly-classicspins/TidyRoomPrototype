@@ -25,5 +25,8 @@ namespace Game.Editor
 
         /// <summary>Cabinets to stand in the generated room (designer GDD 1.4), empty for none.</summary>
         public DrawerSpot[] drawers;
+
+        /// <summary>Tray places that start locked (designer GDD 1.4): boxes to clear for each, smallest first; empty for none.</summary>
+        public int[] lockedSlots;
     }
 }

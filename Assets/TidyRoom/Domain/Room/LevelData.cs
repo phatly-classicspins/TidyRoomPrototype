@@ -27,6 +27,10 @@ namespace Game.Domain
         /// <summary>Fixed queue. The first two are open when the level starts.</summary>
         public BoxData[] boxes;
 
+        /// <summary>Tray places that start locked (designer GDD 1.4 Locked slot), one number each: how many boxes must be cleared to
+        /// open it, smallest first. They are the last of the base tray's places; none in most levels.</summary>
+        public int[] lockedSlots = Array.Empty<int>();
+
         /// <summary>Items lying on item i are covers[coverStart[i] .. coverStart[i + 1] - 1].</summary>
         public int[] coverStart;
         public int[] covers;

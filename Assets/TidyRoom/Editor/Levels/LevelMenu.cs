@@ -31,7 +31,7 @@ namespace Game.Editor
                     var size = 1f;
                     var data = File.Exists(config)
                         ? LevelConfigImporter.Build(JsonUtility.FromJson<LevelConfig>(File.ReadAllText(config)), catalog, out size)
-                        : WithDrawers(LevelGenerator.Build(spec), spec);
+                        : WithElements(LevelGenerator.Build(spec), spec);
                     if (data.level != spec.level) throw new InvalidOperationException($"{config} says it is level {data.level}.");
                     data = ApplyBoard(data, out var board);
                     File.WriteAllText($"{LevelFolder}/level{spec.level:00}.json", JsonUtility.ToJson(data));
@@ -47,8 +47,17 @@ namespace Game.Editor
             AssetDatabase.Refresh();
         }
 
-        public static LevelData WithDrawers(LevelData data, LevelSpec spec) =>
-            DrawerLayout.Put(data, spec.drawers, item => ShapeLibrary.Get(data.types[item.type].shape));
+        /// <summary>The spec's locked tray places and cabinets put into a generated level, and the level solved again with them.</summary>
+        public static LevelData WithElements(LevelData data, LevelSpec spec)
+        {
+            data.lockedSlots = spec.lockedSlots ?? Array.Empty<int>();
+            data = DrawerLayout.Put(data, spec.drawers, item => ShapeLibrary.Get(data.types[item.type].shape));
+            if (data.lockedSlots.Length == 0) return data;
+            if (!RoomLayout.Solve(data)) throw new InvalidOperationException($"Level {data.level}: the auto player cannot win it with its locked slots.");
+            var problems = LevelCheck.Problems(data);
+            if (problems.Count > 0) throw new InvalidOperationException($"Level {data.level}: {string.Join("; ", problems)}.");
+            return data;
+        }
 
         /// <summary>
         /// What the art board set for the level: its item layout (Layouts/levelNN.json) and the outlines of item pictures it

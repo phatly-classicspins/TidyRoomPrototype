@@ -15,6 +15,11 @@ namespace Game.Domain
             for (var t = 0; t < perType.Length; t++)
                 if (perType[t] != 0) problems.Add($"{d.types[t].name}: items minus box places = {perType[t]}");
 
+            if (d.lockedSlots.Length >= LevelState.BaseTraySlots) problems.Add("every tray place is locked");
+            for (var k = 0; k < d.lockedSlots.Length; k++)
+                if (d.lockedSlots[k] < 1 || d.lockedSlots[k] >= d.boxes.Length || k > 0 && d.lockedSlots[k] < d.lockedSlots[k - 1])
+                    problems.Add($"locked slot {k + 1} asks for {d.lockedSlots[k]} boxes: each needs 1 to {d.boxes.Length - 1}, smallest first");
+
             var end = 0;   // cabinets lie in item order and share no item
             foreach (var drawer in d.drawers)
             {

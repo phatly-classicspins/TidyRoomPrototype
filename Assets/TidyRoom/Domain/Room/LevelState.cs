@@ -16,6 +16,8 @@ namespace Game.Domain
         SlotClosed,
         ExtraSlotOpened,
         TraySlotAdded,
+        /// <summary>A locked tray place opened: enough boxes were cleared. Slot is its index in LevelData.lockedSlots.</summary>
+        LockedSlotOpened,
         TrayFilled,
         /// <summary>A cabinet's drawer was pulled out; Slot is the cabinet's index.</summary>
         DrawerOpened,
@@ -103,7 +105,7 @@ namespace Game.Domain
             for (var i = 0; i < _inRoom.Length; i++) _inRoom[i] = true;
             _drawerOpen = new bool[data.drawers?.Length ?? 0];
             InRoomCount = _inRoom.Length;
-            TraySlots = BaseTraySlots;
+            TraySlots = BaseTraySlots - (data.lockedSlots?.Length ?? 0);
             for (var s = 0; s < SlotCount; s++) _openBox[s] = -1;
             for (var s = 0; s < LockedSlot && _nextBox < data.boxes.Length; s++) _openBox[s] = _nextBox++;   // the locked and the extra place start empty
             LockedSlotVisible = _nextBox < data.boxes.Length;
@@ -112,7 +114,21 @@ namespace Game.Domain
         public LevelData Data { get; }
         public LevelStatus Status { get; private set; }
         public int InRoomCount { get; private set; }
+        /// <summary>Open tray places: what the lose limit counts. A locked one is not open.</summary>
         public int TraySlots { get; private set; }
+        /// <summary>Places opened with an ad in this attempt.</summary>
+        public int AdTraySlots { get; private set; }
+        public int BoxesCleared { get; private set; }
+
+        /// <summary>Boxes still to clear for each tray place that is locked now, the next to open first.</summary>
+        public int[] LockedSlots()
+        {
+            var left = new List<int>();
+            foreach (var n in Data.lockedSlots ?? Array.Empty<int>())
+                if (n > BoxesCleared) left.Add(n - BoxesCleared);
+            return left.ToArray();
+        }
+
         public int Revives { get; private set; }
         /// <summary>The attempt's score so far (designer GDD 1.2): <see cref="ItemPoints"/> per item put in its box, n times that for
         /// the n-th item a new box pulls from the tray. Stars and the Leaderboard are not built.</summary>
@@ -208,7 +224,7 @@ namespace Game.Domain
                 case LevelAction.UnlockSlot:
                     return Status == LevelStatus.Playing && !SlotUnlocked && LockedSlotVisible;
                 case LevelAction.AddTraySlot:
-                    return Status == LevelStatus.Playing && TraySlots < BaseTraySlots + ExtraTraySlots;
+                    return Status == LevelStatus.Playing && AdTraySlots < ExtraTraySlots;
                 case LevelAction.Magnet:
                     return Status == LevelStatus.Playing && MagnetSlot() >= 0;
                 case LevelAction.ExtraBasket:
@@ -235,6 +251,7 @@ namespace Game.Domain
             else if (action == LevelAction.AddTraySlot)
             {
                 TraySlots++;
+                AdTraySlots++;
                 facts.Add(new Fact(FactKind.TraySlotAdded, slot: TraySlots - 1));
             }
             else PlayOn(action == LevelAction.PlayOnWithAd, facts);
@@ -439,6 +456,14 @@ namespace Game.Domain
             facts.Add(new Fact(FactKind.ItemBoxed, item, slot, box, combo));
             if (_filled[slot] < Data.boxes[box].count) return;
             facts.Add(new Fact(FactKind.BoxCompleted, slot: slot, box: box));
+            BoxesCleared++;
+            for (var k = 0; k < (Data.lockedSlots?.Length ?? 0); k++)
+            {
+                if (Data.lockedSlots[k] != BoxesCleared) continue;
+                TraySlots++;
+                facts.Add(new Fact(FactKind.LockedSlotOpened, slot: k));
+            }
+
             OpenNext(slot, facts);
         }
 

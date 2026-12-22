@@ -17,7 +17,7 @@ namespace Game.Views
     {
         private const float FlySeconds = 0.32f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f;
         // the tooltip is a smaller copy of the toast; "+20" and "Combo ×n!" rise from the box (designer GDD 1.2 / 3.2)
-        private const float TipScale = 0.62f, TipGap = 12f, TipSeconds = 1.4f, PopSeconds = 0.75f, PopRise = 70f;
+        private const float TipScale = 0.62f, TipGap = 12f, TipSeconds = 1.4f, PopSeconds = 0.75f, PopRise = 70f, StarSeconds = 0.35f;
 
         [SerializeField] private RoomView _room;
         [SerializeField] private RectTransform _roomArea;      // stretched; its bottom rises over the ad banner
@@ -29,7 +29,7 @@ namespace Game.Views
         [SerializeField] private GameObject _toast;
         [SerializeField] private TextMeshProUGUI _toastText;
 
-        private int _flying;
+        private int _flying, _builds;
         private float _bannerRest;
         private bool _started;
         private Coroutine _banner, _toastRoutine;
@@ -46,6 +46,9 @@ namespace Game.Views
         /// <summary>Designer GDD 1.2: a finger rests on a room item (then lifts), a waiting item or a box is tapped.</summary>
         public event Action<int> ItemHeld, TrayItemTapped, BoxTapped;
         public event Action HoldEnded;
+        /// <summary>A locked tray place was tapped (boxes it waits for), and one opened.</summary>
+        public event Action<int> LockTapped;
+        public event Action LockOpened;
         /// <summary>A cabinet was pressed.</summary>
         public event Action<int> DrawerTapped;
         /// <summary>The moments that sound: an item landed in its box or in the tray, a full box leaves.</summary>
@@ -77,6 +80,8 @@ namespace Game.Views
             _room.DrawerTapped += drawer => DrawerTapped?.Invoke(drawer);
             _room.HoldEnded += () => HoldEnded?.Invoke();
             _tray.AddPressed += () => TraySlotTapped?.Invoke();
+            _tray.LockTapped += left => LockTapped?.Invoke(left);
+            _tray.LockOpened += () => LockOpened?.Invoke();
             _tray.ItemTapped += item => TrayItemTapped?.Invoke(item);
             AddExtraBoxPlace();
             _boosters = new BoosterBar((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1, _toastText.font,
@@ -87,7 +92,7 @@ namespace Game.Views
                 int slot = i;
                 _boxes[i].FillPressed += () => FillTapped?.Invoke(slot);
                 _boxes[i].UnlockPressed += () => UnlockTapped?.Invoke();
-                _boxes[i].Completed += () => BoxCompleted?.Invoke();
+                _boxes[i].Completed += () => { BoxCompleted?.Invoke(); SendStars(slot); };
                 _boxes[i].Tapped += () => BoxTapped?.Invoke(slot);
                 _boxes[i].Closed += LayoutBoxes;
             }
@@ -119,6 +124,7 @@ namespace Game.Views
             Begin();
             for (int i = _flyLayer.childCount - 1; i >= 0; i--) Destroy(_flyLayer.GetChild(i).gameObject);
             _flying = 0;
+            _builds++;
             if (_banner != null) StopCoroutine(_banner);
             _cleanBanner.gameObject.SetActive(false);
             _toast.SetActive(false);
@@ -132,7 +138,7 @@ namespace Game.Views
 
         public void BeginBox(int slot, BoxVisual box, bool locked) => _boxes[slot].Begin(box, locked);
 
-        public void BeginTray(int open, Func<int, string> binLabel) => _tray.Begin(open, binLabel);
+        public void BeginTray(int ads, int[] locks, Func<int, string> binLabel) => _tray.Begin(ads, locks, binLabel);
 
         /// <summary>Put an item where a resumed attempt left it, without motion.</summary>
         public void PlaceInTray(int item) => _tray.Add(Take(item), 0f, null);
@@ -235,7 +241,46 @@ namespace Game.Views
             if (!shown) LayoutBoxes();   // a place that showed nothing (the Extra Basket's) joins the row
         }
         public void CloseBox(int slot) => _boxes[slot].ShowNext(null);
-        public void SetTrayOpen(int open) => _tray.SetOpen(open);
+        public void SetTrayAds(int opened) => _tray.SetAds(opened);
+
+        // designer GDD 3.3: a star flies from the cleared box to each locked place, whose number then goes down
+        private void SendStars(int slot)
+        {
+            if (_tray.Locks.Count == 0) return;
+            var stars = new List<(RectTransform Star, Vector3 To)>();
+            Vector3 from = _flyLayer.InverseTransformPoint(_boxes[slot].Mouth.position);
+            foreach (var one in _tray.Locks)
+                stars.Add((TrayLock.NewImage("Star", _flyLayer, BoosterArt.Star, 52f, Vector2.zero).rectTransform,
+                    _flyLayer.InverseTransformPoint(one.Badge.position)));
+            StartCoroutine(FlyStars(stars, from, _builds));
+        }
+
+        private IEnumerator FlyStars(List<(RectTransform Star, Vector3 To)> stars, Vector3 from, int build)
+        {
+            for (float t = 0f; t < 1f && build == _builds; t += Time.deltaTime / StarSeconds)
+            {
+                foreach (var (star, to) in stars)
+                {
+                    star.localPosition = Vector3.Lerp(from, to, t * t * (3f - 2f * t)) + new Vector3(0f, 40f * Mathf.Sin(t * Mathf.PI), 0f);
+                    star.localEulerAngles = new Vector3(0f, 0f, -200f * t);
+                }
+
+                yield return null;
+            }
+
+            if (build != _builds) yield break;   // another level: its stars went with the room
+            foreach (var (star, _) in stars) Destroy(star.gameObject);
+            _tray.CountDown();
+        }
+
+        /// <summary>The next locked tray place to open, for its tooltip and the guide's spotlight.</summary>
+        public Rect LockRect() => WorldRect((RectTransform)_tray.Locks[0].transform);
+        /// <summary>The tooltip under the locked place that waits for <paramref name="left"/> boxes.</summary>
+        public void ShowLockTip(int left, string text)
+        {
+            foreach (var one in _tray.Locks)
+                if (one.Left == left) { ShowTip(text, (RectTransform)one.transform, true, false); return; }
+        }
 
         // an item still in the room moves to the layer above boxes and tray; one from the tray is there already
         private RoomItemView Take(int item)

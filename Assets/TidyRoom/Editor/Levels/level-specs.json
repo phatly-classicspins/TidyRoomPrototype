@@ -3395,7 +3395,8 @@
      "type": 3,
      "count": 3
     }
-   ]
+   ],
+   "lockedSlots": [ 4, 10 ]
   },
   {
    "level": 18,
