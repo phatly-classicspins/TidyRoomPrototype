@@ -120,6 +120,9 @@ namespace Game.Composition
             builder.Register<AdPacing>(Lifetime.Singleton);
             builder.Register<GameplayBanner>(Lifetime.Singleton);   // the bottom banner during play (IBannerAds: framework fake or pf-ads-max)
             builder.Register<OfferSchedule>(Lifetime.Singleton);   // when the offer popups show (session state: Root)
+            builder.Register<CollectionEvents>(Lifetime.Singleton);   // designer GDD 7.5
+            builder.Register<Leaderboard>(Lifetime.Singleton);        // designer GDD 7.6
+            builder.Register<Game.Presentation.LiveOpsFlow>(Lifetime.Singleton);
             // offline players without Remove Ads wait behind the No Internet popup (Root: it covers every screen)
             builder.Register<UnityNetworkStatus>(Lifetime.Singleton).AsSelf().As<INetworkStatus>();
             builder.Register<OnlineGate>(Lifetime.Singleton);

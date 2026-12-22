@@ -90,6 +90,29 @@ namespace Game.Views
             RefreshLocks();
         }
 
+        /// <summary>Opens the reserved tab as a real one: it takes the look of <paramref name="like"/> with its own picture and
+        /// caption. Returns the tab's node, for a badge.</summary>
+        public RectTransform OpenTab(MoneySortHomeTab tab, MoneySortHomeTab like, Sprite icon, string label)
+        {
+            TabView view = Array.Find(_tabs, v => v != null && v.tab == tab), from = Array.Find(_tabs, v => v != null && v.tab == like);
+            if (view?.selected == null || from?.selected == null || from.deselected == null) return null;
+            SetLocked(tab, false);
+            var place = view.selected.transform.parent;
+            var art = from.deselected.GetComponent<Image>()?.sprite;
+            view.selected.SetActive(false);
+            if (view.deselected != null) view.deselected.SetActive(false);
+            view.selected = Instantiate(from.selected, place, false);
+            view.deselected = Instantiate(from.deselected, place, false);
+            view.selected.SetActive(false);
+            view.deselected.SetActive(true);
+            foreach (var copy in new[] { view.selected, view.deselected })
+            foreach (var image in copy.GetComponentsInChildren<Image>(true))
+                if (image.sprite == art) { image.sprite = icon; image.preserveAspect = true; }
+            view.label = view.selected.GetComponentInChildren<TMP_Text>(true);
+            if (view.label != null) view.label.text = label;
+            return (RectTransform)place;
+        }
+
         public bool IsLocked(MoneySortHomeTab tab)
         {
             foreach (var view in _tabs)

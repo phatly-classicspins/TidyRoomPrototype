@@ -93,6 +93,10 @@ namespace Game.Views
         [SerializeField] private TextMeshProUGUI _garageGiftTimerText;
         private HomePresentation _presentation;
 
+        /// <summary>The Play label's font for what is built in code, and the node the offer icons sit on.</summary>
+        public TextMeshProUGUI FaceText => _levelText;
+        public Transform IconsRoot => _garageGiftButton.transform.parent;
+
         public override void Init(object manager)
         {
             if (_moneySortInitialized) return;
@@ -215,6 +219,25 @@ namespace Game.Views
             else if (_moneyText != null)
                 _moneyText.text = Mathf.Max(0, amount).ToString("N0");
         }
+
+        private RectTransform _rankingTab;
+        private GameObject _rankingBadge;
+
+        /// <summary>The footer's third tab becomes the Leaderboard once that is unlocked.</summary>
+        public void OpenRankingTab(string label, bool badge)
+        {
+            if (_footer == null) return;
+            if (_rankingTab == null)
+            {
+                _rankingTab = _footer.OpenTab(MoneySortHomeTab.Locked, MoneySortHomeTab.Main, BoosterArt.Podium, label);
+                if (_rankingTab == null) return;
+                _rankingBadge = LiveOpsKit.Picture("Badge", _rankingTab, BoosterArt.CountBadge, Color.white, 52f, 18f, 34f, 34f).gameObject;
+            }
+            _rankingBadge.SetActive(badge);
+        }
+
+        /// <summary>How much of the screen's bottom the footer covers.</summary>
+        public float FooterHeight => _footer != null ? ((RectTransform)_footer.transform).rect.height : 0f;
 
         public void SetFooterVisible(bool visible) { if (_footer != null) _footer.gameObject.SetActive(visible); }
 

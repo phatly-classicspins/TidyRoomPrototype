@@ -152,7 +152,7 @@ namespace Game.Views
     /// The booster pictures, drawn once from signed distances (the same way the stand-in items are): a tile, the three icons, the
     /// badges and a padlock. Stand-ins until the art comes (GDD 3.4: a magnifying glass, a horseshoe magnet, a basket with a plus).
     /// </summary>
-    internal static class BoosterArt
+    internal static partial class BoosterArt
     {
         private static Sprite _tile, _countBadge, _plusBadge, _padlock;
         private static readonly Sprite[] Icons = new Sprite[3];

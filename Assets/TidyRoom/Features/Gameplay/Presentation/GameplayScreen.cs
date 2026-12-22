@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using ClassicSpins.PrototypeFramework.Application;
 using ClassicSpins.PrototypeFramework.Domain;
@@ -73,6 +75,9 @@ namespace Game.Presentation
         private readonly GoldBrickFlow _goldBrick;
         private readonly NoAdsPopup _noAds;
         private readonly ILog _log;
+        private readonly LiveOpsFlow _liveOps;       // designer GDD 7.5, 7.6
+        private ItemColor? _eventColor;              // what this level collects for the event, and how many are in their boxes
+        private int _eventItems;
         private readonly CancellationTokenSource _cts = new CancellationTokenSource();
 
         private GameObject _boardPrefab, _boardInstance;
@@ -106,6 +111,7 @@ namespace Game.Presentation
 
         private const float DialogBeat = 0.3f;   // the beat between the last item landing and a result popup (CardSlot)
         private const float MinExcellentSeconds = 1.2f;   // the "Excellent!" beat lasts at least this long, confetti or not
+        private const float EventFlyAfter = 0.35f;
         private const double AdRecheckSeconds = 0.5;
         private const float HintCheckSeconds = 0.25f;
         private const string Rv = "RV", Inter = "inter";   // the tracking plan's iaa_type values
@@ -114,13 +120,13 @@ namespace Game.Presentation
             IAssetService assets, IRenderLayerRegistry layers, ILevelCatalog levels, RoomSessions rooms, ILocalizationService loc,
             IClock clock, EconomyTuning tuning, SettingsPopup settings, ShopPurchases shop, PopupUi popups, IAdsService ads,
             AdPacing adPacing, GameplayBanner banner, GameFeedback feedback, TidyRoomRating rating, IGameTracking tracking,
-            OfferSchedule offers, StarterPackPopup starter, RemoveAdsPopup removeAds, GoldBrickFlow goldBrick, NoAdsPopup noAds, IRoomBackdrops backdrops, IItemArt art, ILog log)
+            OfferSchedule offers, StarterPackPopup starter, RemoveAdsPopup removeAds, GoldBrickFlow goldBrick, NoAdsPopup noAds, LiveOpsFlow liveOps, IRoomBackdrops backdrops, IItemArt art, ILog log)
         {
             _param = param; _scenes = scenes; _progress = progress; _cheats = cheats; _assets = assets; _layers = layers;
             _levels = levels; _rooms = rooms; _loc = loc; _clock = clock; _tuning = tuning; _settings = settings; _shop = shop;
             _popups = popups; _ads = ads; _adPacing = adPacing; _banner = banner; _feedback = feedback; _rating = rating;
             _tracking = tracking; _offers = offers; _starter = starter; _removeAds = removeAds; _goldBrick = goldBrick;
-            _noAds = noAds; _backdrops = backdrops; _art = art; _log = log;
+            _noAds = noAds; _liveOps = liveOps; _backdrops = backdrops; _art = art; _log = log;
         }
 
         private LevelState State => _session.State;
@@ -247,7 +253,31 @@ namespace Game.Presentation
             _board.HideTooltip();
             _presenter.Show(_session);
             Draw();
+            StartEventCounter();
             _hud.SetShown(true);                               // the HUD now carries this level's values
+        }
+
+        // designer GDD 7.5: each cleared item of the event's colour flies to a counter; they count only once the level is won
+        private void StartEventCounter()
+        {
+            _eventColor = _liveOps.ActiveColor;
+            _eventItems = 0;
+            if (_eventColor != null)
+                for (int i = 0; i < Data.items.Length; i++)
+                    if (!State.InRoom(i) && !State.Tray.Contains(i) && ItemColors.Of(Data, i) == _eventColor) _eventItems++;
+            _hud.SetEventCounter(_eventColor is ItemColor c ? (int)c : -1, _loc.Get(LocKeys.EventNumber, _eventItems));
+        }
+
+        private void CountEventItems(IReadOnlyList<Fact> facts)
+        {
+            if (_eventColor == null) return;
+            float wait = EventFlyAfter;   // the item lands in its box first
+            foreach (var fact in facts)
+            {
+                if (fact.Kind != FactKind.ItemBoxed || ItemColors.Of(Data, fact.Item) != _eventColor) continue;
+                _hud.FlyToEventCounter(_board.BoxRect(fact.Slot), wait, _loc.Get(LocKeys.EventNumber, ++_eventItems));
+                wait += 0.12f;
+            }
         }
 
         private void ReserveBannerSpace(bool bannerUp) => _board.SetBottomInset(_hud.ReserveBannerSpace(bannerUp));
@@ -427,7 +457,9 @@ namespace Game.Presentation
         private void Act(int action)
         {
             int waiting = State.Tray.Count;
-            _presenter.Play(_session.Do(action));
+            var facts = _session.Do(action);
+            _presenter.Play(facts);
+            CountEventItems(facts);
             if (State.Status != LevelStatus.Playing) { OnLevelEnded(State.Status); return; }
             // designer GDD 1.2: the tray has just reached its last free place; or it is full, and only items for a box are left
             if (State.Tray.Count > waiting && State.Tray.Count == State.TraySlots - 1)
@@ -717,6 +749,7 @@ namespace Game.Presentation
             if (skipped == null && _level == 1) _progress.MarkFtueDone(FtueL1Done);   // the level 1 guide does not come back
             if (skipped == null && _level == 2) _progress.MarkFtueDone(FtueL2Done);   // nor the level 2 one
             var win = skipped ?? _progress.CompleteLevel(_level, _levels.Count, Data.Difficulty);   // progress + the plain reward persisted first (G19)
+            var gains = win.Saved ? _liveOps.LevelWon(Data.items.Length, ItemColors.CountIn(Data), skipped != null) : default;
             if (skipped != null) _tracking.LevelSkipped(_level, _level + 1);
             else _tracking.LevelCompleted(_level, _level + 1, win.Reward);
             await AnimationsDone();
@@ -748,8 +781,8 @@ namespace Game.Presentation
             }
 
             var result = await ShowLevelUp(win.Reward, next, screen != WinScreen.ExcellentOnly, bonus ? bonusMultiplier : 0, adReady,
-                nextHard, PayBonus);
-            if (result.Choice == WinChoice.Home) { GoHome(); return; }
+                nextHard, PayBonus, gains.Board, gains.Event);
+            if (result.Choice == WinChoice.Home || _liveOps.MustGoHome) { GoHome(); return; }
             Draw();
             await LevelCompleteOffer(interstitial);
             // a win costs nothing; only a stored 0 (unlimited lives ran out during the level) sends the player to Out of Lives on Home
@@ -828,7 +861,7 @@ namespace Game.Presentation
         /// <param name="panel">False: the "Excellent!" beat alone, then the next level (GDD §2.2, levels 1–5).</param>
         /// <param name="bonusMultiplier">The Bonus reward's coin multiplier; 0 hides the Bonus button.</param>
         private async UniTask<WinPick> ShowLevelUp(int reward, string next, bool panel, int bonusMultiplier, bool adReady, bool nextHard,
-            Func<int, UniTask<bool>> payBonus)
+            Func<int, UniTask<bool>> payBonus, BoardGain board, CollectionGain gain)
         {
             var ct = _cts.Token;
             var prefab = await _assets.LoadAsync(AssetKeys.UI.LevelUpUI, ct);
@@ -871,7 +904,12 @@ namespace Game.Presentation
                     ct.ThrowIfCancellationRequested();
                 if (panel)
                 {
+                    // designer GDD 7.6: the Leaderboard first, then the event (its popup the first time, else a banner under the card)
+                    if (board != null) await _liveOps.ShowBoardGainAsync(ui.Face, board, ct);
+                    bool eventShown = gain != null && await _liveOps.ShowFirstEventGainAsync(ui.Face, gain, ct);
                     ui.SetCelebrating(false);
+                    if (gain != null && !eventShown) _liveOps.ShowEventBanner(ui.transform, ui.Face, gain);
+
                     _popupBack = back;
                     if (offerBonus) WatchAd().Forget();
                 }
@@ -1271,6 +1309,7 @@ namespace Game.Presentation
         private void SpendLeaveLife()
         {
             _rooms.Forget();
+            _liveOps.AttemptLost();            // both win streaks end
             _progress.DropFreeExtraBasket();   // a Retry with Booster gift does not outlive its attempt
             var now = _clock.UtcNow;
             if (_progress.Lives(now) > 0 && !_progress.TrySpendLife(now))

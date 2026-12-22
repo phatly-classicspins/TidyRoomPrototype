@@ -64,6 +64,29 @@ namespace Game.Application
         public int RetryBoosterMaxPerDay = 3;   // retry_booster_max_per_day
         public int RetryBoosterFromLevel = 4;   // retry_booster_from_level
         public int SkipLevelCoinCost = 900;
+        // designer GDD 7.5 Collection Event and 7.6 Leaderboard (lists: ConfigLists; a malformed one falls back to these)
+        public int EventUnlockLevel = 18;   // collection_event_unlock_level
+        public int EventDurationHours = 72;   // collection_event_duration_hours
+        public int EventCooldownHours = 24;   // collection_event_cooldown_hours
+        public string EventFirstSet = "easy";   // collection_event_first_set
+        public int EventSetThreshold = 50;   // collection_event_set_threshold
+        public int EventStreakMax = 5;   // collection_event_streak_max
+        public string EventColorsEasy = "Y,R,B,P,B,R,Y,B,R,P,R,B,Y,P,R,Y,B,P,Y,P";   // collection_event_colors_easy
+        public string EventColorsMedium = "R,Y,P,R,P,B,P,Y,P,Y,B,R,P,B,Y,B,Y,R,B,R";   // collection_event_colors_medium
+        public string EventColorsHard = "B,P,Y,B,R,Y,B,R,B,R,Y,P,R,Y,P,R,P,Y,P,B";   // collection_event_colors_hard
+        public string EventMilestonesEasy = "5,10,10,15,20,20,25,25,30,30,35,40,40,45,45,50,55,55,60,60";   // collection_event_milestones_easy
+        public string EventMilestonesMedium = "10,15,20,25,30,40,45,50,50,55,65,70,70,75,80,85,90,90,90,95";   // collection_event_milestones_medium
+        public string EventMilestonesHard = "15,25,30,40,50,60,70,75,80,85,100,105,110,115,120,140,145,150,150,155";   // collection_event_milestones_hard
+        public int BoardUnlockLevel = 10;   // leaderboard_unlock_level
+        public int BoardRoundDays = 7;   // leaderboard_round_days
+        public int BoardStreakMax = 5;   // leaderboard_streak_max
+        public string BoardBotGroups = "3,7,10,15,10,4";   // leaderboard_bot_groups
+        public string BoardBotDailyPoints = "8000-12000,4000-8000,1500-4000,400-1500,50-200,0";   // leaderboard_bot_daily_points
+        public int BoardBotUpdatesPerDay = 6;   // leaderboard_bot_updates_per_day
+        public string BoardBotUpdateShare = "0.5-1.5";   // leaderboard_bot_update_share
+        public string BoardBotHourWeights = "1,0.5,0.3,0.3,0.3,0.5,1,2,2.5,2,1.5,1.5,2.5,2,1.5,1.5,1.5,2,2.5,3,3.5,3.5,3,2";   // leaderboard_bot_hour_weights
+        public string BoardRewardCoins = "1500,1000,600,300,150,50";   // leaderboard_reward_coins
+        public string BoardRewardBoosters = "5,3,1";   // leaderboard_reward_boosters
         // D-067 Shop (features/shop.md §8): the Starter Pack window and the Remove Ads popup unlock
         public int StarterPackUnlockLevel = 12;
         public int StarterPackDurationHours = 72;
@@ -170,6 +193,15 @@ namespace Game.Application
             RetryBoosterMaxPerDay = Math.Max(0, RetryBoosterMaxPerDay);
             RetryBoosterFromLevel = Math.Max(1, RetryBoosterFromLevel);
             SkipLevelCoinCost = Math.Max(1, SkipLevelCoinCost);
+            EventUnlockLevel = Math.Max(1, EventUnlockLevel);
+            EventDurationHours = Math.Max(1, EventDurationHours);
+            EventCooldownHours = Math.Max(0, EventCooldownHours);
+            EventSetThreshold = Math.Max(0, EventSetThreshold);
+            EventStreakMax = Math.Max(1, EventStreakMax);
+            BoardUnlockLevel = Math.Max(1, BoardUnlockLevel);
+            BoardRoundDays = Math.Max(1, BoardRoundDays);
+            BoardStreakMax = Math.Max(1, BoardStreakMax);
+            BoardBotUpdatesPerDay = Math.Max(1, BoardBotUpdatesPerDay);
             StarterPackUnlockLevel = Math.Max(1, StarterPackUnlockLevel);
             StarterPackDurationHours = Math.Max(1, StarterPackDurationHours);
             RemoveAdsUnlockLevel = Math.Max(1, RemoveAdsUnlockLevel);

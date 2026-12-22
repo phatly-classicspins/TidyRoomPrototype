@@ -31,9 +31,42 @@ namespace Game.Views
         [SerializeField] private TMP_FontAsset _font;
 
         public event Action PlayPressed, SettingsPressed;
-        /// <summary>A footer tab was tapped (the locked tab never raises it).</summary>
+        /// <summary>A footer tab was tapped (<see cref="HomeTab.Locked"/>: the Leaderboard, once it is unlocked).</summary>
         public event Action<HomeTab> TabPressed;
         public event Action StarterPressed, RemoveAdsPressed, GiftPressed;   // D-069, D-070
+
+        /// <summary>The Collection Event icon.</summary>
+        public event Action EventPressed;
+        private LiveOpsIcons _liveOps;
+        private bool _homeTab = true;
+
+        /// <summary>The font of popups built in code over Home.</summary>
+        public TextFace Face => new TextFace(SourceHome.FaceText);
+
+        public void SetLiveOps(in LiveOpsIconsVisual icons)
+        {
+            if (_moneySortHome == null) return;
+            if (_liveOps == null)
+            {
+                if (icons.EventTimer == null) return;
+                _liveOps = LiveOpsIcons.Create(SourceHome.IconsRoot, Face);
+                _liveOps.EventPressed += () => EventPressed?.Invoke();
+                _liveOps.gameObject.SetActive(_homeTab);
+            }
+
+            _liveOps.Set(icons);
+        }
+
+        /// <summary>Opens the footer's Ranking tab (the Leaderboard is unlocked).</summary>
+        public void OpenRankingTab(string label, bool badge)
+        {
+            if (_moneySortHome != null) SourceHome.OpenRankingTab(label, badge);
+        }
+
+        public float FooterHeight => _moneySortHome != null ? SourceHome.FooterHeight : 0f;
+
+        private static MoneySortHomeTab Source(HomeTab tab) =>
+            tab == HomeTab.Shop ? MoneySortHomeTab.Shop : tab == HomeTab.Locked ? MoneySortHomeTab.Locked : MoneySortHomeTab.Main;
 
         private RectTransform _root;
         private TextMeshProUGUI _title, _tagline, _play, _note, _coins, _lives, _livesNext;
@@ -150,7 +183,7 @@ namespace Game.Views
         /// <summary>Lights a footer tab only; Home's content stays as it is.</summary>
         public void SetFooterTab(HomeTab tab)
         {
-            if (_moneySortHome != null) SourceHome.SetFooterTab(tab == HomeTab.Shop ? MoneySortHomeTab.Shop : MoneySortHomeTab.Main);
+            if (_moneySortHome != null) SourceHome.SetFooterTab(Source(tab));
         }
 
         public void SetFooterVisible(bool visible)
@@ -161,7 +194,9 @@ namespace Game.Views
 
         public void SetFooter(HomeTab selected, string shopLabel, string homeLabel)
         {
-            if(_moneySortHome!=null){SourceHome.SetFooterLabels(shopLabel,homeLabel);SourceHome.SetSelectedTab(selected==HomeTab.Shop?MoneySortHomeTab.Shop:MoneySortHomeTab.Main);return;}
+            _homeTab = selected == HomeTab.Home;
+            if (_liveOps != null) _liveOps.gameObject.SetActive(_homeTab);
+            if(_moneySortHome!=null){SourceHome.SetFooterLabels(shopLabel,homeLabel);SourceHome.SetSelectedTab(Source(selected));return;}
 
             EnsureBuilt();
             _footer.Set(selected, shopLabel, homeLabel);
@@ -172,7 +207,7 @@ namespace Game.Views
 
         public void Show(string title, string tagline, string playLabel, string note, string coins)
         {
-            if(_moneySortHome!=null){var ui=SourceHome;ui.SetData(new HomePresentation(MoneySortUiValue.Number(playLabel),MoneySortUiValue.Number(coins),0,5,0,()=>PlayPressed?.Invoke(),()=>SettingsPressed?.Invoke(),()=>TabPressed?.Invoke(HomeTab.Shop),()=>TabPressed?.Invoke(HomeTab.Home),null,0,()=>StarterPressed?.Invoke(),()=>RemoveAdsPressed?.Invoke(),()=>GiftPressed?.Invoke(),()=>TabPressed?.Invoke(HomeTab.Shop)));ui.SetLabel("_moneyText",coins);return;}
+            if(_moneySortHome!=null){var ui=SourceHome;ui.SetData(new HomePresentation(MoneySortUiValue.Number(playLabel),MoneySortUiValue.Number(coins),0,5,0,()=>PlayPressed?.Invoke(),()=>SettingsPressed?.Invoke(),()=>TabPressed?.Invoke(HomeTab.Shop),()=>TabPressed?.Invoke(HomeTab.Home),()=>TabPressed?.Invoke(HomeTab.Locked),0,()=>StarterPressed?.Invoke(),()=>RemoveAdsPressed?.Invoke(),()=>GiftPressed?.Invoke(),()=>TabPressed?.Invoke(HomeTab.Shop)));ui.SetLabel("_moneyText",coins);return;}
 
             EnsureBuilt();
             _coins.SetText(coins ?? string.Empty);

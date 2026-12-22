@@ -104,6 +104,11 @@ namespace Game.Composition
                     .Button("Remove Ads popup", () => _removeAds.ShowAsync(System.Threading.CancellationToken.None).Forget())
                     .Button("Gold Brick ready", () => Changed(_cheats.GoldBrickReady(), $"Gold Brick Package! on the next level complete (level {_tuning.GoldBrickUnlockLevel}+) or app start"));
 
+            _registry.Group("Events")
+                .Button("New event", () => Changed(_cheats.EventReady(), "A Collection Event starts on Home"))
+                .Button("End event", () => Changed(_cheats.EndEvent(_clock.UtcNow), "The Collection Event is over: its end popup comes on Home"))
+                .Button("End leaderboard round", () => Changed(_cheats.EndRound(_clock.UtcNow), "The round is over: its reward comes on Home (with any points)"));
+
             // D-125 (Chipsaway feedback 10, 11): the SDK's own debuggers (MAX Mediation Debugger to check every network) and
             // a native crash, to see it reach Firebase Crashlytics (reopen the app: the report is sent on the next launch)
             var sdk = _registry.Group("SDK");

@@ -90,6 +90,32 @@ namespace Game.Presentation
             }
         }
 
+        /// <summary>The same for a popup built in code: <paramref name="build"/> makes it on the Popup layer; it closes at once.</summary>
+        public async UniTask<T> ShowBuiltAsync<TUi, T>(Func<Transform, TUi> build, Func<T> back, Action<TUi, PopupHandle<T>> bind, CancellationToken ct)
+            where TUi : Component
+        {
+            ct.ThrowIfCancellationRequested();
+            GameObject instance = null;
+            using var open = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            var handle = new PopupHandle<T>(open.Token) { BackResult = back };
+            Action onBack = handle.Back;
+            _back.Add(onBack);
+            try
+            {
+                var ui = build(_layers.GetHost(RenderLayers.Popup));
+                instance = ui.gameObject;
+                _layers.Stamp(instance, RenderLayers.Popup);
+                bind(ui, handle);
+                return await handle.Choice.Task.AttachExternalCancellation(ct);
+            }
+            finally
+            {
+                open.Cancel();
+                _back.Remove(onBack);
+                if (instance != null) Object.Destroy(instance);
+            }
+        }
+
         /// <summary>Re-runs <paramref name="tick"/> once a second (unscaled) until the popup closes — a countdown, a refill check.</summary>
         public static async UniTaskVoid EverySecond(CancellationToken token, Action tick)
         {

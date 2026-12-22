@@ -459,6 +459,23 @@ namespace Game.Application
             return true;
         }
 
+        /// <summary>A Collection Event or Leaderboard reward, in one save with <paramref name="mark"/> (what records it as given). False
+        /// if saving failed: nothing is given then.</summary>
+        public bool GrantReward(RewardBundle reward, DateTimeOffset now, string placement, Action<ProgressModel> mark)
+        {
+            long t = now.ToUnixTimeSeconds();
+            if (!Transact(p =>
+                {
+                    mark(p);
+                    foreach (Booster id in Enum.GetValues(typeof(Booster))) Add(p, id, reward.Of(id));
+                    if (reward.LifeMinutes > 0) p.UnlimitedLivesUntilUtc = Math.Max(p.UnlimitedLivesUntilUtc, t) + reward.LifeMinutes * 60L;
+                }, reward.Coins)) return false;
+            if (reward.Coins > 0) _facts.Earned(TrackingNames.Coins, reward.Coins, placement);
+            foreach (Booster id in Enum.GetValues(typeof(Booster)))
+                if (reward.Of(id) > 0) _facts.Earned(TrackingNames.Booster(id), reward.Of(id), placement);
+            return true;
+        }
+
         public bool MarkFtueDone(string step)
         {
             if (_store.Progress.FtueCompleted.Contains(step)) return true;

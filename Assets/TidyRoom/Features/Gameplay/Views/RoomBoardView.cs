@@ -326,6 +326,7 @@ namespace Game.Views
         public bool HintAreaShown => _room.AreaShown;
 
         /// <summary>An item on screen as a rectangle in world space (what the tutorial's spotlight takes).</summary>
+        public Rect BoxRect(int slot) => WorldRect(_boxes[slot].Body);
         public Rect ItemRect(int item) => WorldRect(_room.Item(item).Rect);
 
         private static Rect WorldRect(RectTransform rect)

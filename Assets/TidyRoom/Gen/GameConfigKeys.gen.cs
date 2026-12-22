@@ -70,5 +70,27 @@ namespace Game.Gen
         public static readonly ConfigKey<int> GoldBrickExtraBaskets          = new("gold_brick_extra_baskets");
         public static readonly ConfigKey<int> RetryBoosterMaxPerDay          = new("retry_booster_max_per_day");
         public static readonly ConfigKey<int> RetryBoosterFromLevel          = new("retry_booster_from_level");
+        public static readonly ConfigKey<int> EventUnlockLevel               = new("collection_event_unlock_level");
+        public static readonly ConfigKey<int> EventDurationHours             = new("collection_event_duration_hours");
+        public static readonly ConfigKey<int> EventCooldownHours             = new("collection_event_cooldown_hours");
+        public static readonly ConfigKey<string> EventFirstSet                  = new("collection_event_first_set");
+        public static readonly ConfigKey<int> EventSetThreshold              = new("collection_event_set_threshold");
+        public static readonly ConfigKey<int> EventStreakMax                 = new("collection_event_streak_max");
+        public static readonly ConfigKey<string> EventColorsEasy                = new("collection_event_colors_easy");
+        public static readonly ConfigKey<string> EventColorsMedium              = new("collection_event_colors_medium");
+        public static readonly ConfigKey<string> EventColorsHard                = new("collection_event_colors_hard");
+        public static readonly ConfigKey<string> EventMilestonesEasy            = new("collection_event_milestones_easy");
+        public static readonly ConfigKey<string> EventMilestonesMedium          = new("collection_event_milestones_medium");
+        public static readonly ConfigKey<string> EventMilestonesHard            = new("collection_event_milestones_hard");
+        public static readonly ConfigKey<int> BoardUnlockLevel               = new("leaderboard_unlock_level");
+        public static readonly ConfigKey<int> BoardRoundDays                 = new("leaderboard_round_days");
+        public static readonly ConfigKey<int> BoardStreakMax                 = new("leaderboard_streak_max");
+        public static readonly ConfigKey<string> BoardBotGroups                 = new("leaderboard_bot_groups");
+        public static readonly ConfigKey<string> BoardBotDailyPoints            = new("leaderboard_bot_daily_points");
+        public static readonly ConfigKey<int> BoardBotUpdatesPerDay          = new("leaderboard_bot_updates_per_day");
+        public static readonly ConfigKey<string> BoardBotUpdateShare            = new("leaderboard_bot_update_share");
+        public static readonly ConfigKey<string> BoardBotHourWeights            = new("leaderboard_bot_hour_weights");
+        public static readonly ConfigKey<string> BoardRewardCoins               = new("leaderboard_reward_coins");
+        public static readonly ConfigKey<string> BoardRewardBoosters            = new("leaderboard_reward_boosters");
     }
 }

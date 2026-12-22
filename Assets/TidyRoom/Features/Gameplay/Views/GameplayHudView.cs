@@ -75,6 +75,27 @@ namespace Game.Views
             _moneySortTutorial.ShowExternal(new Rect(min, max - min), text);
         }
 
+        private EventCounterView _eventCounter;
+
+        /// <summary>The Collection Event's counter: its colour and the items cleared so far; <paramref name="color"/> -1 hides it.</summary>
+        public void SetEventCounter(int color, string count)
+        {
+            if (_eventCounter == null)
+            {
+                if (color < 0) return;
+                var safe = _moneySortHud.transform.Find("SafeArea");
+                _eventCounter = EventCounterView.Create(safe != null ? safe : transform, transform,
+                    new TextFace(_moneySortHud.GetComponentInChildren<TMPro.TMP_Text>(true)));
+            }
+
+            _eventCounter.gameObject.SetActive(color >= 0);
+            if (color >= 0) _eventCounter.Set(color, count);
+        }
+
+        /// <summary>One item flies from its box (world rect) into the counter, which then shows <paramref name="count"/>.</summary>
+        public void FlyToEventCounter(Rect from, float wait, string count) =>
+            _eventCounter.Fly(new Vector3(from.center.x, from.center.y, transform.position.z), wait, count);
+
         public void HideTutorial()
         {
             _moneySortTutorial.CancelTutorial();

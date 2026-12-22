@@ -89,6 +89,9 @@ namespace Game.Views
         }
         private Tween _bonusAmountPunch;
 
+        /// <summary>The Next label's font, for what is built in code.</summary>
+        public Game.Views.TextFace Face => new Game.Views.TextFace(_continueButton.GetComponentInChildren<TMP_Text>(true));
+
         // Money Sort's level complete coin fly (CoinRewardFlyAnimation): coins burst out of the pressed button and stream into
         // the wallet in the corner. onCoinLanded gets (landed, flying); onFinished always runs once, also when killed early.
         public void PlayCoinFly(bool fromBonus, int amount, Action<int, int> onCoinLanded, Action onFinished)

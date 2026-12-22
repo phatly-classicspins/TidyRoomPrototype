@@ -33,6 +33,12 @@ namespace Game.Views
         /// when the tray fills it, and the "Combo ×n!" under it.</summary>
         public static readonly Color ItemGlow = Hex("FFF06A", 0.95f);
         public static readonly Color Ribbon = Hex("E8476A"), RibbonShine = Hex("FF9DB2");
+        /// <summary>The Collection Event and Leaderboard: the popup's body, list rows (plain, peak, done, the player's or active), bars,
+        /// the event's colours (yellow, red, blue, purple), the medals and the avatars (0 is the default red).</summary>
+        public static readonly Color PanelFace = Hex("FFF3DC"), RowFace = Hex("F6DFB8"), RowPeak = Hex("FFD98A"), RowDone = Hex("D9E8C4"),
+            RowActive = Hex("FFE08A"), StripLine = Hex("C98AA4", 0.7f), TrackOff = Hex("4B3A63"), TrackBack = Hex("CFE9FF"), Online = Hex("43B84F"), Offline = Hex("9C93AC"), BarBack = Hex("B08A62"), CounterBack = Hex("5A3415", 0.8f);
+        public static readonly Color[] EventColors = { Hex("FFC21F"), Hex("F0433A"), Hex("3FA9F5"), Hex("A06BFF") };
+        public static readonly Color[] Avatars = { Hex("F0433A"), Hex("3FA9F5"), Hex("43B84F"), Hex("FFC21F"), Hex("A06BFF"), Hex("F58A3C") };
         public static readonly Color ScorePop = OnColor;
         public static readonly Color ComboPop = Hex("FFEF48");
 

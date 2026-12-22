@@ -60,6 +60,26 @@ namespace Game.Application
             }
         });
 
+        /// <summary>The next Collection Event starts on coming Home, whatever the level; the last one's progress picks its set.</summary>
+        public bool EventReady() => Transact(p =>
+        {
+            p.Collection.Number = Math.Max(1, p.Collection.Number);
+            p.Collection.StartUtc = 0;
+            p.Collection.EndClosed = true;
+        });
+
+        /// <summary>The running event's timer ends now.</summary>
+        public bool EndEvent(DateTimeOffset now) => Transact(p =>
+        {
+            if (p.Collection.Number > 0) p.Collection.StartUtc = Math.Min(p.Collection.StartUtc, now.ToUnixTimeSeconds() - _tuning.EventDurationHours * 3600L);
+        });
+
+        /// <summary>The Leaderboard round ends now.</summary>
+        public bool EndRound(DateTimeOffset now) => Transact(p =>
+        {
+            if (p.Board.Round > 0) p.Board.StartUtc = Math.Min(p.Board.StartUtc, now.ToUnixTimeSeconds() - _tuning.BoardRoundDays * 86400L);
+        });
+
         /// <summary>Show the level 1 tutorial again.</summary>
         public bool ResetTutorial() => Transact(p =>
         {

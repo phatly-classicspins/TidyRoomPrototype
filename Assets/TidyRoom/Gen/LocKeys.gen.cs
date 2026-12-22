@@ -11,6 +11,12 @@ namespace Game.Gen
     {
         public static readonly LocKey AdsErrorBody           = new("ads.error.body");
         public static readonly LocKey AdsErrorTitle          = new("ads.error.title");
+        public static readonly LocKey BoardContinue          = new("board.continue");
+        public static readonly LocKey BoardHowto             = new("board.howto");
+        public static readonly LocKey BoardOffline           = new("board.offline");
+        public static readonly LocKey BoardOnline            = new("board.online");
+        public static readonly LocKey BoardResult            = new("board.result");
+        public static readonly LocKey BoardTitle             = new("board.title");
         public static readonly LocKey BoosterBuy             = new("booster.buy");
         public static readonly LocKey BoosterExtraBasketName = new("booster.extra_basket.name");
         public static readonly LocKey BoosterExtraBasketNone = new("booster.extra_basket.none");
@@ -23,6 +29,22 @@ namespace Game.Gen
         public static readonly LocKey BoosterMagnetName      = new("booster.magnet.name");
         public static readonly LocKey BoosterMagnetNone      = new("booster.magnet.none");
         public static readonly LocKey BoosterMagnetTip       = new("booster.magnet.tip");
+        public static readonly LocKey EventAmount            = new("event.amount");
+        public static readonly LocKey EventBanner            = new("event.banner");
+        public static readonly LocKey EventClaim             = new("event.claim");
+        public static readonly LocKey EventCount             = new("event.count");
+        public static readonly LocKey EventDone              = new("event.done");
+        public static readonly LocKey EventEndBody           = new("event.end_body");
+        public static readonly LocKey EventEndTitle          = new("event.end_title");
+        public static readonly LocKey EventHours             = new("event.hours");
+        public static readonly LocKey EventHowto             = new("event.howto");
+        public static readonly LocKey EventInfo              = new("event.info");
+        public static readonly LocKey EventMinutes           = new("event.minutes");
+        public static readonly LocKey EventMultiplier        = new("event.multiplier");
+        public static readonly LocKey EventNext              = new("event.next");
+        public static readonly LocKey EventNumber            = new("event.number");
+        public static readonly LocKey EventOk                = new("event.ok");
+        public static readonly LocKey EventTitle             = new("event.title");
         public static readonly LocKey FtueDrawer             = new("ftue.drawer");
         public static readonly LocKey FtueL1Goal             = new("ftue.l1.goal");
         public static readonly LocKey FtueL1Tap              = new("ftue.l1.tap");
@@ -42,6 +64,7 @@ namespace Game.Gen
         public static readonly LocKey HomeMoreSoon           = new("home.more_soon");
         public static readonly LocKey HomePlay               = new("home.play");
         public static readonly LocKey HomeTabHome            = new("home.tab.home");
+        public static readonly LocKey HomeTabRanking         = new("home.tab.ranking");
         public static readonly LocKey HomeTabShop            = new("home.tab.shop");
         public static readonly LocKey HomeTagline            = new("home.tagline");
         public static readonly LocKey HomeTitle              = new("home.title");

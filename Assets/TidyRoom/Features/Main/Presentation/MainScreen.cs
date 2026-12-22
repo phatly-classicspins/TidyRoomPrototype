@@ -37,6 +37,7 @@ namespace Game.Presentation
         private readonly OfferSchedule _offers;     // D-069: the session-start Starter Pack, the Home offer icons
         private readonly ShopPurchases _shop;       // D-069: Remove Ads owned, the Starter countdown
         private readonly GoldBrickFlow _goldBrick;  // D-070
+        private readonly LiveOpsFlow _liveOps;      // designer GDD 7.5, 7.6
         private readonly ILog _log;
         private readonly CancellationTokenSource _cts = new CancellationTokenSource();
 
@@ -44,15 +45,16 @@ namespace Game.Presentation
         private HomeView _view;
         private bool _busy;
         private bool _shopTabBuying;
-        private UniTaskCompletionSource _shopTabClose;
+        private UniTaskCompletionSource _shopTabClose, _boardTabClose;
+        private HomeTab _nextTab = HomeTab.Home;   // the footer tab to open once the open page is closed
         private int _levelCount;
 
         public MainScreen(MainParam param, IAssetService assets, IRenderLayerRegistry layers, ISceneService scenes,
             ILocalizationService loc, LevelProgressService progress, ILevelCatalog levels, LifeGate lifeGate, IClock clock, GameFeedback feedback,
-            IGameTracking tracking, PopupUi popups, SettingsPopup settings, StarterPackPopup starter, RemoveAdsPopup removeAds, OfferSchedule offers, ShopPurchases shop, GoldBrickFlow goldBrick, ILog log)
+            IGameTracking tracking, PopupUi popups, SettingsPopup settings, StarterPackPopup starter, RemoveAdsPopup removeAds, OfferSchedule offers, ShopPurchases shop, GoldBrickFlow goldBrick, LiveOpsFlow liveOps, ILog log)
         {
             _param = param; _assets = assets; _layers = layers; _scenes = scenes; _loc = loc; _progress = progress;
-            _levels = levels; _lifeGate = lifeGate; _clock = clock; _feedback = feedback; _tracking = tracking; _popups = popups; _settings = settings; _starter = starter; _removeAds = removeAds; _offers = offers; _shop = shop; _goldBrick = goldBrick; _log = log;
+            _levels = levels; _lifeGate = lifeGate; _clock = clock; _feedback = feedback; _tracking = tracking; _popups = popups; _settings = settings; _starter = starter; _removeAds = removeAds; _offers = offers; _shop = shop; _goldBrick = goldBrick; _liveOps = liveOps; _log = log;
         }
 
         public override async UniTask OnLoadAsync(CancellationToken ct)
@@ -68,6 +70,7 @@ namespace Game.Presentation
             _view.StarterPressed += () => Offer(_starter.ShowAsync).Forget();   // D-069
             _view.RemoveAdsPressed += () => Offer(_removeAds.ShowAsync).Forget();
             _view.GiftPressed += () => OfferGift().Forget();   // D-070
+            _view.EventPressed += () => OpenEvent().Forget();
             if (_levelCount > 0)
             {
                 var level = _levels.GetLevel(_progress.HomeContentLevel(_levelCount));
@@ -107,12 +110,88 @@ namespace Game.Presentation
             // D-069 / D-070 (GDD Block Sort 7.2 "new session"): at app start one offer — the Starter Pack while its 72-hour window lasts
             // (the window opens on a level complete screen, GameplayScreen), else the Gold Brick Package! when its cooldown is over
             ReportExpiredGift();
-            if (_param.OutOfLives != null) { OutOfLivesAsync(_param.OutOfLives).Forget(); return; }   // the last life just went (Money Sort)
-            if (!_param.ColdBoot) return;
+            Arrive().Forget();
+        }
+
+        // Out of Lives when the last life just went (Money Sort); then what the Leaderboard and the event have to show (designer GDD 7.5
+        // "Popup timing"); then, at app start with nothing shown, one offer
+        private async UniTaskVoid Arrive()
+        {
+            if (_param.OutOfLives != null) await OutOfLivesAsync(_param.OutOfLives);
+            if (_cts.IsCancellationRequested || _busy) return;
+            bool shown = false;
+            _busy = true;
+            try { shown = await _liveOps.ShowPendingAsync(_view.Face, _cts.Token); }
+            catch (OperationCanceledException) { return; }
+            catch (Exception e) { _log.Warn("[MainScreen] event popups: " + e.Message); }
+            finally { _busy = false; }
+            ShowHome();
+            if (shown || _param.OutOfLives != null || !_param.ColdBoot) return;
             var offer = _offers.AtSessionStart(_progress, _progress.HighestCleared, _clock.UtcNow);
             if (offer == LevelCompleteOffer.Starter) Offer(_starter.ShowAsync).Forget();
             else if (offer == LevelCompleteOffer.GoldBrick) OfferGift().Forget();
         }
+
+        private async UniTaskVoid OpenEvent()
+        {
+            if (_busy) return;
+            _busy = true;
+            try { await _liveOps.ShowEventAsync(_view.Face, _cts.Token); }
+            catch (OperationCanceledException) { }
+            finally { _busy = false; ShowHome(); }
+        }
+
+        // the footer's Ranking tab: the Leaderboard inside Home, under the shared footer, like the Shop page
+        private async UniTask BoardTabAsync()
+        {
+            if (_busy) return;
+            _busy = true;
+            LeaderboardView page = null;
+            using var open = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
+            try
+            {
+                if (_liveOps.BoardRoundOver) { await _liveOps.ShowPendingAsync(_view.Face, _cts.Token); return; }
+                _boardTabClose = new UniTaskCompletionSource();
+                page = _liveOps.CreateBoardPage(_layers.GetHost(RenderLayers.Ui), _view.Face, _view.FooterHeight, () => _boardTabClose?.TrySetResult(), open.Token);
+                _layers.Stamp(page.gameObject, RenderLayers.Ui);
+                _view.MountPage(page.transform);
+                _liveOps.FillBoardPage(page);
+                _view.SetFooterTab(HomeTab.Locked);
+                await Fade(true);
+                Footer(HomeTab.Locked);
+                ShowOffers();                       // its badge goes
+                await _liveOps.BoardHowToOnceAsync(_view.Face, _cts.Token);
+                await _boardTabClose.Task.AttachExternalCancellation(_cts.Token);
+                Footer(HomeTab.Home);
+                ShowHome();
+                await Fade(false);
+                if (_liveOps.BoardRoundOver) await _liveOps.ShowPendingAsync(_view.Face, _cts.Token);   // it ended while it was open
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception e) { _log.Warn("[Home Ranking tab] " + e.Message); }
+            finally
+            {
+                open.Cancel();
+                _boardTabClose = null;
+                if (page != null) UnityEngine.Object.Destroy(page.gameObject);
+                _busy = false;
+                if (_view != null && !_cts.IsCancellationRequested)
+                {
+                    Footer(HomeTab.Home);
+                    ShowHome();
+                    OpenNextTab();
+                }
+            }
+
+            async UniTask Fade(bool shown)
+            {
+                var faded = new UniTaskCompletionSource();
+                page.Fade(shown, () => faded.TrySetResult());
+                await faded.Task.AttachExternalCancellation(_cts.Token);
+            }
+        }
+
+        private void Footer(HomeTab tab) => _view.SetFooter(tab, _loc.Get(LocKeys.HomeTabShop), _loc.Get(LocKeys.HomeTabHome));
 
         public override void OnExit() => _log.Info("[MainScreen] exited.");
 
@@ -132,6 +211,8 @@ namespace Game.Presentation
             if (_view == null) return;
             bool starter = _progress.StarterOfferLeft(_clock.UtcNow) > TimeSpan.Zero;
             _view.SetOffers(_offers.RemoveAdsIconVisible(_shop.RemoveAdsOwned), _loc.Get(LocKeys.PackStarterPack), starter ? _shop.StarterCountdown() : null);
+            _view.SetLiveOps(_liveOps.HomeIcons());
+            if (_liveOps.BoardUnlocked) _view.OpenRankingTab(_loc.Get(LocKeys.HomeTabRanking), _liveOps.BoardBadge);
             ReportExpiredGift();
             var gift = _offers.GoldBrickLeft(_clock.UtcNow);   // D-070: the badge while a gift waits to be claimed
             _view.SetGift(gift > TimeSpan.Zero ? _loc.Get(LocKeys.GoldbrickTimer, (int)gift.TotalMinutes, gift.Seconds) : null);
@@ -167,10 +248,11 @@ namespace Game.Presentation
                 if (!_shopTabBuying) _shopTabClose.TrySetResult();
                 return;
             }
+            if (_boardTabClose != null) { _nextTab = HomeTab.Home; _boardTabClose.TrySetResult(); return; }
             _lifeGate.CloseUI();
         }
 
-        private async UniTaskVoid OutOfLivesAsync(string trigger)
+        private async UniTask OutOfLivesAsync(string trigger)
         {
             _busy = true;
             try
@@ -196,8 +278,24 @@ namespace Game.Presentation
         // the Home footer (Money Sort): Home is this screen; the Shop tab lights while the Store (D-067) is open over it
         private void TabPressed(HomeTab tab)
         {
+            if (_shopTabBuying) return;
+            if (_shopTabClose != null) { if (tab != HomeTab.Shop) { _nextTab = tab; _shopTabClose.TrySetResult(); } }
+            else if (_boardTabClose != null) { if (tab != HomeTab.Locked) { _nextTab = tab; _boardTabClose.TrySetResult(); } }
+            else OpenTab(tab);
+        }
+
+        private void OpenTab(HomeTab tab)
+        {
             if (tab == HomeTab.Shop) ShopTabAsync().Forget();
-            else if (_shopTabClose != null && !_shopTabBuying) _shopTabClose.TrySetResult();   // the shared footer's Home tab
+            else if (tab == HomeTab.Locked) BoardTabAsync().Forget();
+        }
+
+        // from one page straight to the other
+        private void OpenNextTab()
+        {
+            var next = _nextTab;
+            _nextTab = HomeTab.Home;
+            OpenTab(next);
         }
 
         // The footer switches pages using the authored ShopUI, without joining the dialog stack.
@@ -252,6 +350,7 @@ namespace Game.Presentation
                 {
                     _view.SetFooter(HomeTab.Home, _loc.Get(LocKeys.HomeTabShop), _loc.Get(LocKeys.HomeTabHome));
                     ShowHome();
+                    OpenNextTab();
                 }
             }
 

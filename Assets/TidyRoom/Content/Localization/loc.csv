@@ -5,6 +5,7 @@ home.play,Level {0},Level {0}
 home.more_soon,More levels coming soon,More levels coming soon
 home.tab.shop,Shop,Shop
 home.tab.home,Home,Home
+home.tab.ranking,Ranking,Ranking
 gameplay.level,Level {0},Level {0}
 gameplay.count,{0}/{1},{0}/{1}
 win.title,WELL DONE!,HOÀN THÀNH!
@@ -139,3 +140,35 @@ booster.buy,"Get {0} for coins, or {1} free with a video","Get {0} for coins, or
 booster.magnet.none,No open box can use it now,No open box can use it now
 booster.extra_basket.none,No box is waiting to open,No box is waiting to open
 booster.extra_basket.used,Only one Extra Basket per level,Only one Extra Basket per level
+event.title,Collection,Collection
+event.banner,Collection,Collection
+event.info,i,i
+event.ok,OK,OK
+event.claim,Claim,Claim
+event.count,{0}/{1},{0}/{1}
+event.number,{0},{0}
+event.amount,×{0},×{0}
+event.multiplier,×{0},×{0}
+event.minutes,{0}m,{0}m
+event.hours,{0}h,{0}h
+event.done,All done!,All done!
+event.howto,"Play to collect items of the shown color!
+Fill the bar to win rewards.
+Win in a row for up to ×{0}.","Play to collect items of the shown color!
+Fill the bar to win rewards.
+Win in a row for up to ×{0}."
+event.end_title,Event over!,Event over!
+event.end_body,You filled {0} of {1} milestones.,You filled {0} of {1} milestones.
+event.next,The next event starts in {0}.,The next event starts in {0}.
+board.title,Leaderboard,Leaderboard
+board.result,"The round is over!
+You finished at rank {0}.","The round is over!
+You finished at rank {0}."
+board.howto,"Every item you sort in a won level is a point.
+Win in a row for up to ×{0}.
+Reach the top before time runs out!","Every item you sort in a won level is a point.
+Win in a row for up to ×{0}.
+Reach the top before time runs out!"
+board.online,Online,Online
+board.offline,Offline,Offline
+board.continue,Tap to continue,Tap to continue
