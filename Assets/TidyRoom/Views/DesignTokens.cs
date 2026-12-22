@@ -32,6 +32,7 @@ namespace Game.Views
         /// <summary>Designer GDD 1.2 / 3.2: the glow round an item held or flashing (it lies on the one tapped), the "+20" a box shows
         /// when the tray fills it, and the "Combo ×n!" under it.</summary>
         public static readonly Color ItemGlow = Hex("FFF06A", 0.95f);
+        public static readonly Color Ribbon = Hex("E8476A"), RibbonShine = Hex("FF9DB2");
         public static readonly Color ScorePop = OnColor;
         public static readonly Color ComboPop = Hex("FFEF48");
 

@@ -93,10 +93,12 @@ namespace Game.Presentation
         private const string FtueL2Done = "ftue.l2.done";
         private const string FtueDrawerDone = "ftue.drawer.done";
         private const string FtueLockDone = "ftue.locked_slot.done";
+        private const string FtuePairDone = "ftue.tied_pair.done";
         private const int FtueL1Taps = 2;            // guided taps before the goal bubble (CardSlot: two)
         private const float FtueSettleSeconds = 0.45f;
         private int _guidedItem = -1;                // the only item that takes a tap; -1 = every item
         private bool _guiding;                       // a guided step is coming or up
+        private bool _guidedPair;                    // the guided item is one of a tied pair: either takes the tap
         private bool _guidedLock;                    // the guide points at a locked tray place
         private int _guidedDrawer = -1;              // the cabinet the guide points at, -1 = none
         private int _heldItem = -1;                  // the room item a finger rests on (designer GDD 1.2), -1 = none
@@ -259,6 +261,7 @@ namespace Game.Presentation
             UnlockBoosters();
             StartDrawerGuide();
             StartLockGuide();
+            StartPairGuide();
         }
 
         private async UniTask ShowHardLevelIntro(CancellationToken ct)
@@ -294,23 +297,29 @@ namespace Game.Presentation
         private void OnItemTapped(int item)
         {
             if (_busy || _session == null || State.Status != LevelStatus.Playing) return;
-            if (_guidedItem >= 0 ? item != _guidedItem : _guiding) return;   // the guide takes only the tap it points at
+            if (_guidedItem >= 0 ? item != _guidedItem && (!_guidedPair || State.Partner(item) != _guidedItem) : _guiding) return;   // the guide takes only the tap it points at
             if (_boosterGuide != null) return;                                // the unlock pointer waits for its tile
-            if (State.IsCovered(item))
+            if (State.IsBlocked(item))
             {
                 _feedback.ItemCovered();
                 _presenter.ShowCovered(item);
                 return;
             }
 
-            if (State.TrayFull && State.SlotFor(Data.items[item].type) < 0)   // only a tap into a box is left
+            if (!State.CanTake(item))   // no tray place for it (a tied pair may need two): only a tap into a box is left
             {
                 _feedback.ItemCovered();
                 _presenter.ShowTrayFull(item);
                 return;
             }
 
-            if (_goalShown) EndGuide();
+            if (_goalShown || _guidedPair) EndGuide();
+            if (State.Partner(item) >= 0)
+            {
+                _progress.MarkFtueDone(FtuePairDone);
+                _feedback.RibbonSnapped();
+            }
+
             bool inHint = _board.IsInHintArea(item);   // GDD 1.5: the circle goes once an item inside it is taken
             _feedback.ItemPicked();
             _tracking.Tapped();
@@ -349,6 +358,30 @@ namespace Game.Presentation
             if (!CanShowTip) return;
             _feedback.ItemCovered();
             _presenter.ShowLockTip(left);
+        }
+
+        // designer GDD 2.4: the first tied pair that can be taken is pointed at; a tap on either item goes on
+        private void StartPairGuide()
+        {
+            if (_guiding || _boosterGuide != null || Data.pairs.Length == 0 || _progress.IsFtueDone(FtuePairDone)) return;
+            int pair = Array.FindIndex(Data.pairs, p => State.Partner(p.a) >= 0 && State.CanTake(p.a));
+            if (pair < 0) return;
+            _guiding = true;
+            _board.LockDrag(true);
+            ShowPairGuide(_session, Data.pairs[pair].a, Data.pairs[pair].b).Forget();
+        }
+
+        private async UniTaskVoid ShowPairGuide(RoomSession session, int a, int b)
+        {
+            _board.ScrollTo(a);
+            if (await UniTask.Delay(TimeSpan.FromSeconds(FtueSettleSeconds), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token)
+                    .SuppressCancellationThrow()) return;
+            if (await UniTask.WaitUntil(() => !_guiding || _session != session || !_board.IsScrolling, cancellationToken: _cts.Token)
+                    .SuppressCancellationThrow()) return;
+            if (!_guiding || _session != session) return;
+            _guidedItem = a;
+            _guidedPair = true;
+            _hud.ShowTutorial(_board.ItemsRect(a, b), _loc.Get(LocKeys.FtueTiedPair));
         }
 
         // designer GDD 2.4: the first locked place the player meets is pointed at; a tap on it goes on
@@ -1085,7 +1118,7 @@ namespace Game.Presentation
 
         private void EndGuide()
         {
-            _guiding = _goalShown = _guidedLock = false;
+            _guiding = _goalShown = _guidedLock = _guidedPair = false;
             _guidedItem = _guidedDrawer = -1;
             if (_board != null) _board.LockDrag(false);
             if (_hud != null) _hud.HideTutorial();

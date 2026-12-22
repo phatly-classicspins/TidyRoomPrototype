@@ -25,9 +25,15 @@ namespace Game.Domain
         /// <summary>A free item that fits an open box, or -1. The topmost one wins.</summary>
         public static int FindMatch(LevelState state)
         {
+            var costly = -1;   // it fits, but the item tied to it takes a tray place
             for (var i = state.Data.items.Length - 1; i >= 0; i--)
-                if (state.InRoom(i) && state.SlotFor(state.Data.items[i].type) >= 0 && !state.IsCovered(i)) return i;
-            return -1;
+            {
+                if (!state.InRoom(i) || state.SlotFor(state.Data.items[i].type) < 0 || !state.CanTake(i)) continue;
+                if (state.TrayNeed(i) == 0) return i;
+                if (costly < 0) costly = i;
+            }
+
+            return costly;
         }
 
         /// <summary>
@@ -44,7 +50,7 @@ namespace Game.Domain
                 if (!state.InRoom(i)) continue;
                 var slot = state.SlotFor(data.items[i].type);
                 if (slot < 0) continue;
-                var covers = state.CoverCount(i);
+                var covers = state.CoverCount(i) + (state.Partner(i) >= 0 ? state.CoverCount(state.Partner(i)) : 0);
                 var ratio = (float)state.Filled(slot) / data.boxes[state.OpenBox(slot)].count;
                 bool better = covers == 0
                     ? bestCovers > 0 || ratio > bestRatio
@@ -74,11 +80,15 @@ namespace Game.Domain
                 var cost = 0;
                 var free = -1;
                 stack.Push(i);
+                seen[i] = i + 1;
+                CountPartner(i);
                 while (stack.Count > 0)
                 {
                     var at = stack.Pop();
                     var covered = false;
-                    for (var k = data.coverStart[at]; k < data.coverStart[at + 1]; k++)
+                    var partner = state.Partner(at);   // what lies on the tied item has to go too
+                    for (var one = at; one >= 0; one = one == at ? partner : -1)
+                    for (var k = data.coverStart[one]; k < data.coverStart[one + 1]; k++)
                     {
                         var above = data.covers[k];
                         if (!state.InRoom(above)) continue;
@@ -86,15 +96,25 @@ namespace Game.Domain
                         if (seen[above] == i + 1) continue;
                         seen[above] = i + 1;
                         if (state.SlotFor(data.items[above].type) < 0) cost++;
+                        CountPartner(above);
                         stack.Push(above);
                     }
 
                     if (!covered) free = at;
                 }
 
-                if (cost >= bestCost) continue;
+                if (cost >= bestCost || free < 0 || !state.CanTake(free)) continue;
                 bestCost = cost;
                 best = free;
+
+                // a tied item comes along: it costs a tray place too when no box takes it
+                void CountPartner(int item)
+                {
+                    var other = state.Partner(item);
+                    if (other < 0 || seen[other] == i + 1) return;
+                    seen[other] = i + 1;
+                    if (state.SlotFor(data.items[other].type) < 0) cost++;
+                }
             }
 
             return best;
@@ -112,9 +132,8 @@ namespace Game.Domain
             int best = -1, bestCost = int.MaxValue;
             for (var i = data.items.Length - 1; i >= 0; i--)
             {
-                if (!state.InRoom(i) || state.IsCovered(i)) continue;
-                var slot = state.SlotFor(data.items[i].type);
-                if (slot < 0 && state.TrayFull) continue;   // not allowed
+                if (!state.CanTake(i)) continue;
+                var slot = state.TrayNeed(i) > 0 ? -1 : state.SlotFor(data.items[i].type);
                 // tray items first while there is room; then what keeps the boxes and the free fitting items fewest
                 var cost = (slot < 0 ? 0 : 100)
                            + (slot >= 0 && state.Filled(slot) + 1 >= data.boxes[state.OpenBox(slot)].count ? 10 : 0)

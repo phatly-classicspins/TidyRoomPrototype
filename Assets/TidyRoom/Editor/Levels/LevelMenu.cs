@@ -47,13 +47,14 @@ namespace Game.Editor
             AssetDatabase.Refresh();
         }
 
-        /// <summary>The spec's locked tray places and cabinets put into a generated level, and the level solved again with them.</summary>
+        /// <summary>The spec's locked tray places, cabinets and tied pairs put into a generated level, and the level solved again with them.</summary>
         public static LevelData WithElements(LevelData data, LevelSpec spec)
         {
             data.lockedSlots = spec.lockedSlots ?? Array.Empty<int>();
             data = DrawerLayout.Put(data, spec.drawers, item => ShapeLibrary.Get(data.types[item.type].shape));
-            if (data.lockedSlots.Length == 0) return data;
-            if (!RoomLayout.Solve(data)) throw new InvalidOperationException($"Level {data.level}: the auto player cannot win it with its locked slots.");
+            data = PairLayout.Tie(data, spec.tiedPairs);
+            if (data.lockedSlots.Length == 0 && data.pairs.Length == 0) return data;
+            if (!RoomLayout.Solve(data)) throw new InvalidOperationException($"Level {data.level}: the auto player cannot win it with its elements.");
             var problems = LevelCheck.Problems(data);
             if (problems.Count > 0) throw new InvalidOperationException($"Level {data.level}: {string.Join("; ", problems)}.");
             return data;

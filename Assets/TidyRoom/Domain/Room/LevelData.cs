@@ -27,6 +27,9 @@ namespace Game.Domain
         /// <summary>Fixed queue. The first two are open when the level starts.</summary>
         public BoxData[] boxes;
 
+        /// <summary>Items tied two by two (designer GDD 1.4 Tied pair); none in most levels.</summary>
+        public PairData[] pairs = Array.Empty<PairData>();
+
         /// <summary>Tray places that start locked (designer GDD 1.4 Locked slot), one number each: how many boxes must be cleared to
         /// open it, smallest first. They are the last of the base tray's places; none in most levels.</summary>
         public int[] lockedSlots = Array.Empty<int>();
@@ -95,6 +98,14 @@ namespace Game.Domain
         public int count;
 
         public float Scale => scale > 0f ? scale : 1f;
+    }
+
+    /// <summary>Two items, by index, that are picked together while both are in the room.</summary>
+    [Serializable]
+    public sealed class PairData
+    {
+        public int a;
+        public int b;
     }
 
     [Serializable]

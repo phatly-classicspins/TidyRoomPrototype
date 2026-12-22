@@ -222,10 +222,11 @@ namespace Game.Views
             run();
         }
 
-        public void SendToTray(int item)
+        /// <summary><paramref name="late"/>: seconds it lands after the item it was tied to.</summary>
+        public void SendToTray(int item, float late = 0f)
         {
             _flying++;
-            _tray.Add(Take(item), FlySeconds, () => { _flying--; ItemTrayed?.Invoke(); });
+            _tray.Add(Take(item), FlySeconds + late, () => { _flying--; ItemTrayed?.Invoke(); });
         }
 
         public void SendToBin(int item)
@@ -295,6 +296,16 @@ namespace Game.Views
         /// <summary>Show a cabinet as the rules have it; <paramref name="top"/> is the item standing in it, -1 for none.</summary>
         public void SetDrawer(int drawer, bool open, bool empty, int top, string count, bool animate) =>
             _room.Drawer(drawer).Set(open, empty, top < 0 ? null : _room.Item(top), count, animate);
+
+        public void CutRibbon(int pair, bool animate) { if (animate) _room.Ribbon(pair).Cut(); else _room.Ribbon(pair).Hide(); }
+        public void WobbleRibbon(int pair) => _room.Ribbon(pair).Wobble();
+
+        /// <summary>Two items as one rectangle in world space.</summary>
+        public Rect ItemsRect(int a, int b)
+        {
+            Rect one = ItemRect(a), two = ItemRect(b);
+            return Rect.MinMaxRect(Mathf.Min(one.xMin, two.xMin), Mathf.Min(one.yMin, two.yMin), Mathf.Max(one.xMax, two.xMax), Mathf.Max(one.yMax, two.yMax));
+        }
 
         public void BumpDrawer(int drawer) => _room.Drawer(drawer).Bump();
         public Rect DrawerRect(int drawer) => WorldRect(_room.Drawer(drawer).Rect);

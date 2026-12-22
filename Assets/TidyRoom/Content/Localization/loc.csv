@@ -108,6 +108,9 @@ Only the top item comes out first"
 ftue.locked_slot,"Fill boxes
 to open this slot","Fill boxes
 to open this slot"
+ftue.tied_pair,"Tied items
+leave together","Tied items
+leave together"
 gameplay.super_hard,SUPER HARD,SUPER HARD
 room.fill,Fill,Fill
 room.unlock,Unlock,Unlock
@@ -118,6 +121,8 @@ room.points,+{0},+{0}
 room.combo,Combo ×{0}!,Combo ×{0}!
 room.locked_slot,Fill {0} more boxes,Fill {0} more boxes
 room.locked_slot_one,Fill 1 more box,Fill 1 more box
+room.pair,{0} + {1},{0} + {1}
+room.pair_no_room,Not enough tray space for both!,Not enough tray space for both!
 room.last_slot,Last tray slot left!,Last tray slot left!
 room.tray_full,"Tray is full!
 Put an item in its box.","Tray is full!

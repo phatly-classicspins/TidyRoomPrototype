@@ -21,6 +21,8 @@ namespace Game.Domain
         TrayFilled,
         /// <summary>A cabinet's drawer was pulled out; Slot is the cabinet's index.</summary>
         DrawerOpened,
+        /// <summary>A tied pair was picked: Item is the tapped one, Slot the pair's index. Both items' own facts follow.</summary>
+        PairCut,
         LevelWon
     }
 
@@ -93,6 +95,7 @@ namespace Game.Domain
         private readonly int[] _filled = new int[SlotCount];
         private readonly int[] _combo = new int[SlotCount];   // tray items pulled by the box now in each place
         private readonly bool[] _drawerOpen;
+        private readonly int[] _partner;   // the item tied to each, -1 for none
         private readonly List<int> _tray = new List<int>();
         private readonly List<int> _bin = new List<int>();
         private readonly List<int> _actions = new List<int>();
@@ -103,6 +106,14 @@ namespace Game.Domain
             Data = data ?? throw new ArgumentNullException(nameof(data));
             _inRoom = new bool[data.items.Length];
             for (var i = 0; i < _inRoom.Length; i++) _inRoom[i] = true;
+            _partner = new int[data.items.Length];
+            for (var i = 0; i < _partner.Length; i++) _partner[i] = -1;
+            foreach (var pair in data.pairs ?? Array.Empty<PairData>())
+            {
+                _partner[pair.a] = pair.b;
+                _partner[pair.b] = pair.a;
+            }
+
             _drawerOpen = new bool[data.drawers?.Length ?? 0];
             InRoomCount = _inRoom.Length;
             TraySlots = BaseTraySlots - (data.lockedSlots?.Length ?? 0);
@@ -196,6 +207,38 @@ namespace Game.Domain
             return false;
         }
 
+        /// <summary>The item still tied to this one, or -1: a pair holds while both are in the room.</summary>
+        public int Partner(int item) => _partner[item] >= 0 && _inRoom[item] && _inRoom[_partner[item]] ? _partner[item] : -1;
+
+        /// <summary>Something lies on it, or on the item tied to it.</summary>
+        public bool IsBlocked(int item) => IsCovered(item) || Partner(item) >= 0 && IsCovered(Partner(item));
+
+        /// <summary>Tray places a tap on this item uses (with a tied one, both items'): 0, 1 or 2.</summary>
+        public int TrayNeed(int item)
+        {
+            var type = Data.items[item].type;
+            var slot = SlotFor(type);
+            var need = slot < 0 ? 1 : 0;
+            var partner = Partner(item);
+            if (partner < 0) return need;
+            var other = Data.items[partner].type;
+            // two of a type for a box with one place left: the second does not fit it any more
+            if (SlotFor(other) < 0 || other == type && Room(type) < 2) need++;
+            return need;
+        }
+
+        // free places for a type in the open boxes
+        private int Room(int type)
+        {
+            var n = 0;
+            for (var s = 0; s < SlotCount; s++)
+                if (_openBox[s] >= 0 && Data.boxes[_openBox[s]].type == type) n += Data.boxes[_openBox[s]].count - _filled[s];
+            return n;
+        }
+
+        /// <summary>A tap on it works now: free, its tied item too, and the tray has the places they need.</summary>
+        public bool CanTake(int item) => _inRoom[item] && !IsBlocked(item) && TrayNeed(item) <= Math.Max(0, TraySlots - _tray.Count);
+
         /// <summary>Slot of an open box that takes this type, or -1.</summary>
         public int SlotFor(int type)
         {
@@ -207,8 +250,7 @@ namespace Game.Domain
         public bool CanApply(int action)
         {
             if (action >= 0)
-                return Status == LevelStatus.Playing && action < _inRoom.Length && _inRoom[action] && !IsCovered(action)
-                    && (!TrayFull || SlotFor(Data.items[action].type) >= 0);   // a full tray takes nothing more
+                return Status == LevelStatus.Playing && action < _inRoom.Length && CanTake(action);   // a full tray takes nothing more
             if (LevelAction.IsOpenDrawer(action))
             {
                 var drawer = LevelAction.Drawer(action);
@@ -262,19 +304,19 @@ namespace Game.Domain
         /// <summary>Every place of the tray holds an item: only a tap into an open box is left.</summary>
         public bool TrayFull => _tray.Count >= TraySlots;
 
-        /// <summary>A free item in the room fits an open box.</summary>
-        public bool HasBoxMove()
+        /// <summary>Some item in the room can be taken.</summary>
+        public bool HasMove()
         {
             for (var i = 0; i < _inRoom.Length; i++)
-                if (_inRoom[i] && SlotFor(Data.items[i].type) >= 0 && !IsCovered(i)) return true;
+                if (CanTake(i)) return true;
             return false;
         }
 
         // The level is lost once the tray is full and no free item fits an open box (changed 2026-12-21 from "lost as the tray
-        // fills"): with a full tray the player may still tap items straight into their boxes.
+        // fills"): with a full tray the player may still tap items straight into their boxes. A tied pair may need two places, so with only such pairs left it can be lost one place earlier.
         private void LoseIfStuck(List<Fact> facts)
         {
-            if (Status != LevelStatus.Playing || !TrayFull || HasBoxMove()) return;
+            if (Status != LevelStatus.Playing || HasMove()) return;
             Status = LevelStatus.Lost;
             facts.Add(new Fact(FactKind.TrayFilled));
         }
@@ -289,7 +331,16 @@ namespace Game.Domain
         {
             var drawer = DrawerOf(item);
             if (drawer >= 0 && !_drawerOpen[drawer]) PullOut(drawer, facts);
+            var partner = Partner(item);
+            if (partner >= 0) facts.Add(new Fact(FactKind.PairCut, item, Array.FindIndex(Data.pairs, p => p.a == item || p.b == item)));
             TakeFromRoom(item);
+            if (partner >= 0) TakeFromRoom(partner);
+            Place(item, facts);
+            if (partner >= 0) Place(partner, facts);
+        }
+
+        private void Place(int item, List<Fact> facts)
+        {
             var slot = SlotFor(Data.items[item].type);
             if (slot >= 0)
             {

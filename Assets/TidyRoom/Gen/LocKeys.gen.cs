@@ -29,6 +29,7 @@ namespace Game.Gen
         public static readonly LocKey FtueL2Goal             = new("ftue.l2.goal");
         public static readonly LocKey FtueL2Tray             = new("ftue.l2.tray");
         public static readonly LocKey FtueLockedSlot         = new("ftue.locked_slot");
+        public static readonly LocKey FtueTiedPair           = new("ftue.tied_pair");
         public static readonly LocKey GameplayCount          = new("gameplay.count");
         public static readonly LocKey GameplayHard           = new("gameplay.hard");
         public static readonly LocKey GameplayLevel          = new("gameplay.level");
@@ -102,6 +103,8 @@ namespace Game.Gen
         public static readonly LocKey RoomLastSlot           = new("room.last_slot");
         public static readonly LocKey RoomLockedSlot         = new("room.locked_slot");
         public static readonly LocKey RoomLockedSlotOne      = new("room.locked_slot_one");
+        public static readonly LocKey RoomPair               = new("room.pair");
+        public static readonly LocKey RoomPairNoRoom         = new("room.pair_no_room");
         public static readonly LocKey RoomPoints             = new("room.points");
         public static readonly LocKey RoomTrayFull           = new("room.tray_full");
         public static readonly LocKey RoomUnlock             = new("room.unlock");

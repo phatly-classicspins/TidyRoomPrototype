@@ -52,6 +52,9 @@ namespace Game.Editor
 
         /// <summary>A drawer's 2 to 4 item ids, the top one first.</summary>
         public string[] Inside;
+
+        /// <summary>0 for none; two items with the same number are tied together (designer GDD 1.4 Tied pair).</summary>
+        public int Tie;
         public float X;
         public float Y;
 
@@ -161,7 +164,7 @@ namespace Game.Editor
                 types = types,
                 items = items,
                 boxes = config.Orders.Select(o => new BoxData { type = typeOf[o.Type], count = o.Count }).ToArray(),
-                drawers = drawers.ToArray(), lockedSlots = config.LockedSlots ?? Array.Empty<int>()
+                drawers = drawers.ToArray(), lockedSlots = config.LockedSlots ?? Array.Empty<int>(), pairs = Pairs(config)
             };
 
             for (var k = 0; k < data.lockedSlots.Length; k++)
@@ -180,6 +183,11 @@ namespace Game.Editor
         }
 
         private const string Drawer = "drawer";
+
+        private static PairData[] Pairs(LevelConfig config) => Contents(config).Select((item, i) => (item.Tie, i)).Where(t => t.Tie != 0)
+            .GroupBy(t => t.Tie).Select(g => g.Count() == 2
+                ? new PairData { a = g.First().i, b = g.Last().i }
+                : throw Fail(config, $"Tie {g.Key} is on {g.Count()} items, not 2")).ToArray();
 
         /// <summary>Every item, a drawer's in its place, bottom one first.</summary>
         private static IEnumerable<LevelItem> Contents(LevelConfig config) => config.Items.SelectMany(i => i.Kind != Drawer
@@ -222,7 +230,7 @@ namespace Game.Editor
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, drawers = data.drawers, lockedSlots = data.lockedSlots,
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, drawers = data.drawers, lockedSlots = data.lockedSlots, pairs = data.pairs,
                 items = data.items.Select(i => new ItemData
                 {
                     type = i.type, x = i.x, y = i.y, rot = i.rot, variant = i.variant, scale = Round(i.scale * size), flip = i.flip, art = i.art

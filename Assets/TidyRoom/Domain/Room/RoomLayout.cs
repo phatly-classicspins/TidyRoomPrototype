@@ -125,14 +125,14 @@ namespace Game.Domain
         /// </summary>
         public static LevelData Build(LevelData data, LayoutFile layout, Func<string, Shape> pictureOf)
         {
-            if (layout != null && data.drawers.Length > 0)
-                throw new InvalidOperationException("the level has drawers, which the art board cannot lay out yet");
+            if (layout != null && (data.drawers.Length > 0 || data.pairs.Length > 0))
+                throw new InvalidOperationException("the level has drawers or tied pairs, which the art board cannot lay out yet");
             var withTypes = layout?.types != null && layout.types.Length > 0;
             var items = layout == null ? data.items.Select(Copy).ToArray() : withTypes ? NewItems(layout) : Items(data, layout);
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, drawers = data.drawers, lockedSlots = data.lockedSlots
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, drawers = data.drawers, lockedSlots = data.lockedSlots, pairs = data.pairs
             };
             if (withTypes)
             {

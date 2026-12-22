@@ -190,7 +190,23 @@ namespace Game.Views
             p.Fill((x, y) => Circle(x, y, 0f, -10f, 6f), Line);
         });
 
-        private static Sprite _lid, _star;
+        private static Sprite _lid, _star, _bow;
+
+        /// <summary>The bow on each item of a tied pair.</summary>
+        public static Sprite Bow => _bow ??= Paint(96, p =>
+        {
+            Func<float, float, float> loops = (x, y) => Math.Max(Math.Abs(x) - 40f, Math.Abs(y - 6f) - (4f + 0.42f * Math.Abs(x)));
+            Func<float, float, float> tails = (x, y) => Math.Min(Rod(x, y, -4f, 0f, -20f, -32f, 7f), Rod(x, y, 4f, 0f, 20f, -32f, 7f));
+            Func<float, float, float> knot = (x, y) => Circle(x, y, 0f, 5f, 11f);
+            var edge = DesignTokens.Hex("8E1F3C");
+            p.Outline(tails, 4f, edge);
+            p.Fill(tails, DesignTokens.Ribbon);
+            p.Outline(loops, 4f, edge);
+            p.Fill(loops, DesignTokens.Ribbon);
+            p.Fill((x, y) => Math.Max(Math.Abs(Math.Abs(x) - 26f) - 9f, Math.Abs(y - 6f) - 5f), DesignTokens.RibbonShine);
+            p.Outline(knot, 4f, edge);
+            p.Fill(knot, DesignTokens.Ribbon);
+        });
 
         /// <summary>The wooden lid on a locked tray place.</summary>
         public static Sprite Lid => _lid ??= Paint(96, p =>

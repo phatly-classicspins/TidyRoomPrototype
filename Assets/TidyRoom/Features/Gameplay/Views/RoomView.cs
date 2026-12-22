@@ -29,8 +29,9 @@ namespace Game.Views
 
         private RoomItemView[] _items = Array.Empty<RoomItemView>();
         private DrawerView[] _drawers = Array.Empty<DrawerView>();
+        private RibbonView[] _ribbons = Array.Empty<RibbonView>();
         private Image[] _painted = Array.Empty<Image>();
-        private readonly List<GameObject> _drawerParts = new List<GameObject>();
+        private readonly List<GameObject> _extras = new List<GameObject>();
         private RoomItemView _hinted;
         private const float AreaFade = 0.4f, AreaMinRadius = 150f, AreaPulse = 0.8f;   // GDD 3.4: dim over 0.4 s, ring 1 ↔ 1.07 every 0.8 s
         private Image _dim, _areaRing;
@@ -68,26 +69,29 @@ namespace Game.Views
 
         public RoomItemView Item(int id) => _items[id];
         public DrawerView Drawer(int id) => _drawers[id];
+        public RibbonView Ribbon(int pair) => _ribbons[pair];
 
         public void Build(in RoomVisual room, Action<int> itemTapped)
         {
             HideHint();
             foreach (var item in _items) if (item != null) Destroy(item.gameObject);
-            foreach (var part in _drawerParts) if (part != null) Destroy(part);
-            _drawerParts.Clear();
+            foreach (var part in _extras) if (part != null) Destroy(part);
+            _extras.Clear();
             _size = new Vector2(room.Width, room.Height);
             _content.sizeDelta = _size;
             Paint(room);
             _items = new RoomItemView[room.Items.Length];
             var drawers = room.Drawers ?? Array.Empty<DrawerVisual>();
             _drawers = new DrawerView[drawers.Length];
+            var pairs = room.Pairs ?? Array.Empty<(int A, int B)>();
+            _ribbons = new RibbonView[pairs.Length];
             for (int i = 0; i < _items.Length; i++)
             {
                 int drawer = Array.FindIndex(drawers, d => i >= d.First && i < d.First + d.Count);
                 if (drawer >= 0 && i == drawers[drawer].First)
                 {
                     _drawers[drawer] = DrawerView.Create(drawer, drawers[drawer], _itemLayer, id => DrawerTapped?.Invoke(id));
-                    _drawerParts.Add(_drawers[drawer].gameObject);
+                    _extras.Add(_drawers[drawer].gameObject);
                 }
 
                 _items[i] = Instantiate(_itemTemplate, _itemLayer, false);
@@ -96,11 +100,18 @@ namespace Game.Views
                     if (_swallowTap) { _swallowTap = false; return; }
                     itemTapped(id);
                 });
+                int pair = Array.FindIndex(pairs, p => Mathf.Max(p.A, p.B) == i);   // over both items, under what lies on them
+                if (pair >= 0)
+                {
+                    _ribbons[pair] = RibbonView.Create(_items[pairs[pair].A], _items[pairs[pair].B], _itemLayer);
+                    _extras.Add(_ribbons[pair].gameObject);
+                }
+
                 if (drawer < 0) continue;
                 _items[i].gameObject.SetActive(false);   // inside until the drawer shows it
                 if (i < drawers[drawer].First + drawers[drawer].Count - 1) continue;
                 _drawers[drawer].AddFront(_itemLayer, _itemTemplate.Label.font, _itemTemplate.Label.fontSharedMaterial);
-                _drawerParts.Add(_itemLayer.GetChild(_itemLayer.childCount - 1).gameObject);
+                _extras.Add(_itemLayer.GetChild(_itemLayer.childCount - 1).gameObject);
             }
 
             _maxZoom = Mathf.Max(1f, room.MaxZoom);

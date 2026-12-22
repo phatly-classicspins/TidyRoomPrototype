@@ -43,6 +43,23 @@ namespace Game.Domain
                 if (System.Math.Abs(item.x) > d.roomWidth / 2 || System.Math.Abs(item.y) > d.roomHeight / 2)
                     problems.Add($"a {d.types[item.type].name} lies outside the room");
 
+            var tied = new HashSet<int>();
+            foreach (var pair in d.pairs)
+            {
+                if (pair.a < 0 || pair.b < 0 || pair.a >= n || pair.b >= n || !tied.Add(pair.a) || !tied.Add(pair.b))
+                {
+                    problems.Add($"tied pair {pair.a}-{pair.b} names an item that is missing or tied already");
+                    continue;
+                }
+
+                foreach (var drawer in d.drawers)
+                    if (pair.a >= drawer.first && pair.a < drawer.first + drawer.count || pair.b >= drawer.first && pair.b < drawer.first + drawer.count)
+                        problems.Add($"tied pair {pair.a}-{pair.b} has an item inside a drawer");
+                int low = System.Math.Min(pair.a, pair.b), high = System.Math.Max(pair.a, pair.b);
+                for (var k = d.coverStart[low]; k < d.coverStart[low + 1]; k++)
+                    if (d.covers[k] == high) problems.Add($"tied pair {pair.a}-{pair.b} can never be picked: one lies on the other");
+            }
+
             if (problems.Count > 0) return problems;
             var report = AutoPlayer.Replay(d, d.solution);
             if (!report.Won) problems.Add("the stored solution does not win");

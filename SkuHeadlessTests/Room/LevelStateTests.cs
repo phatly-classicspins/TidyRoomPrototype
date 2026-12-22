@@ -129,7 +129,7 @@ namespace TidyRoom.SkuHeadlessTests.Room
             // 2026-12-21: a full tray is not lost while a free item fits an open box; only such taps are allowed then
             var state = Level("ABCCDDEEFG", "A1 B1 C2 D2 E2 F1 G1");
             Do(state, 2, 3, 4, 5, 6, 7, 8);
-            Assert.That((state.Status, state.TrayFull, state.HasBoxMove()), Is.EqualTo((LevelStatus.Playing, true, true)));
+            Assert.That((state.Status, state.TrayFull, state.HasMove()), Is.EqualTo((LevelStatus.Playing, true, true)));
             Assert.That(Do(state, 9), Is.False, "G fits no open box and the tray has no place left");
             Assert.That(state.InRoom(9), Is.True);
             Do(state, 0);   // A's box closes, C opens and empties the tray, and so on

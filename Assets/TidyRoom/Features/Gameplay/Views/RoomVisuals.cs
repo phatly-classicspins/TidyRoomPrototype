@@ -53,6 +53,8 @@ namespace Game.Views
         public Rect Safe;
         public RoomItemVisual[] Items;
         public DrawerVisual[] Drawers;
+        /// <summary>Items tied two by two, by index.</summary>
+        public (int A, int B)[] Pairs;
     }
 
     /// <summary>One box on screen. <see cref="CountLabel"/> turns how many items lie in it into its label ("2/5");

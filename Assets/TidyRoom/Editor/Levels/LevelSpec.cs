@@ -28,5 +28,8 @@ namespace Game.Editor
 
         /// <summary>Tray places that start locked (designer GDD 1.4): boxes to clear for each, smallest first; empty for none.</summary>
         public int[] lockedSlots;
+
+        /// <summary>How many pairs of neighbours to tie together (designer GDD 1.4).</summary>
+        public int tiedPairs;
     }
 }

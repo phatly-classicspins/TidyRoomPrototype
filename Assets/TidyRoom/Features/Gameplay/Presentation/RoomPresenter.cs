@@ -14,6 +14,7 @@ namespace Game.Presentation
     internal sealed class RoomPresenter : IDisposable
     {
         private static readonly int[] CleanSteps = { 25, 50, 75, 90 };   // percent (GDD §5)
+        private const float PairGap = 0.15f;    // designer GDD 1.4: the tied item leaves this long after the tapped one
         private const float ComboGap = 0.12f;   // designer GDD 3.2: the tray's items fly into a new box one by one
 
         private readonly RoomBoardView _view;
@@ -23,7 +24,8 @@ namespace Game.Presentation
         private readonly Func<int, string> _binLabel;
         private RoomSession _session;
         private RoomShapes _shapes;
-        private int _cleanStep;
+        private int _cleanStep, _heldPartner = -1;
+        private bool[] _tied;                       // pairs whose ribbon is drawn whole
         private (bool Open, int Left)[] _drawers;   // as last drawn
 
         public RoomPresenter(RoomBoardView view, ILocalizationService loc, IRoomBackdrops backdrops, IItemArt art)
@@ -72,11 +74,17 @@ namespace Game.Presentation
                 };
             }
 
+            var pairs = new (int A, int B)[data.pairs.Length];
+            for (int p = 0; p < pairs.Length; p++) pairs[p] = (data.pairs[p].a, data.pairs[p].b);
+
             _view.BuildRoom(new RoomVisual
             {
                 Width = data.roomWidth, Height = data.roomHeight, Hue = Mathf.Repeat(data.level * 0.137f + 0.08f, 1f),
-                Backdrop = _backdrops.For(data.level), MaxZoom = _backdrops.MaxZoom(data.level), Safe = _backdrops.SafeArea(data.level), Items = items, Drawers = drawers,
+                Backdrop = _backdrops.For(data.level), MaxZoom = _backdrops.MaxZoom(data.level), Safe = _backdrops.SafeArea(data.level), Items = items, Drawers = drawers, Pairs = pairs,
             });
+            _tied = new bool[pairs.Length];
+            for (int p = 0; p < pairs.Length; p++) _tied[p] = true;
+            CutRibbons(animate: false);
             _drawers = new (bool, int)[drawers.Length];
             for (int d = 0; d < drawers.Length; d++) DrawDrawer(d, animate: false);
             old?.Dispose();
@@ -121,27 +129,54 @@ namespace Game.Presentation
         /// <summary>Show what an action did.</summary>
         public void Play(IReadOnlyList<Fact> facts)
         {
+            int late = -1;   // the item that was tied to the tapped one
             foreach (var fact in facts)
                 switch (fact.Kind)
                 {
+                    case FactKind.PairCut:
+                        var pair = State.Data.pairs[fact.Slot];
+                        late = pair.a == fact.Item ? pair.b : pair.a;
+                        break;
                     case FactKind.ItemBoxed:
-                        if (fact.Combo <= 0) _view.SendToBox(fact.Item, fact.Slot, fact.Box);
+                        if (fact.Combo <= 0) _view.SendToBox(fact.Item, fact.Slot, fact.Box, fact.Item == late ? PairGap : 0f);
                         else _view.SendToBox(fact.Item, fact.Slot, fact.Box, (fact.Combo - 1) * ComboGap,
                             _loc.Get(LocKeys.RoomPoints, LevelState.ItemPoints * fact.Combo),
                             fact.Combo >= 2 ? _loc.Get(LocKeys.RoomCombo, fact.Combo) : null);
                         break;
-                    case FactKind.ItemTrayed: _view.SendToTray(fact.Item); break;
+                    case FactKind.ItemTrayed: _view.SendToTray(fact.Item, fact.Item == late ? PairGap : 0f); break;
                     case FactKind.ItemBinned: _view.SendToBin(fact.Item); break;
                     case FactKind.BoxOpened: _view.ShowNextBox(fact.Slot, Box(fact.Box, 0)); break;
                     case FactKind.SlotClosed: _view.CloseBox(fact.Slot); break;
                     case FactKind.TraySlotAdded: _view.SetTrayAds(State.AdTraySlots); break;
                 }
 
+            CutRibbons(animate: true);
             for (int d = 0; d < _drawers.Length; d++)
                 if (_drawers[d] != (State.IsDrawerOpen(d), State.DrawerLeft(d))) DrawDrawer(d, animate: true);
 
             int clean = PassedCleanStep();
             if (clean > 0 && State.Status != LevelStatus.Won) _view.ShowClean(_loc.Get(LocKeys.RoomClean, clean));
+        }
+
+        // a ribbon goes once either item has left: both by a tap, or one by a Magnet or Fill
+        private void CutRibbons(bool animate)
+        {
+            for (int p = 0; p < _tied.Length; p++)
+            {
+                if (!_tied[p] || State.Partner(State.Data.pairs[p].a) >= 0) continue;
+                _tied[p] = false;
+                _view.CutRibbon(p, animate);
+            }
+        }
+
+        // the item shakes, and a tied one with it
+        private void Shake(int item)
+        {
+            _view.ShakeItem(item);
+            int partner = State.Partner(item);
+            if (partner < 0) return;
+            _view.ShakeItem(partner);
+            _view.WobbleRibbon(Array.FindIndex(State.Data.pairs, p => p.a == item || p.b == item));
         }
 
         // closed: how many are inside. Open: the top item stands in the drawer, and the number counts those still under it
@@ -173,8 +208,9 @@ namespace Game.Presentation
         /// <summary>Designer GDD 1.2: the tapped item shakes and the items still lying on it flash.</summary>
         public void ShowCovered(int item)
         {
-            _view.ShakeItem(item);
+            Shake(item);
             var on = State.CoveredBy(item);
+            if (State.Partner(item) >= 0) on.AddRange(State.CoveredBy(State.Partner(item)));
             _view.FlashItems(on);
             for (int d = 0; d < State.DrawerCount; d++)   // a cabinet lies on it: its items are out of sight, so the cabinet moves
                 if (on.Contains(State.DrawerTop(d))) _view.BumpDrawer(d);
@@ -183,13 +219,17 @@ namespace Game.Presentation
         /// <summary>A held room item glows and names its box's type until let go.</summary>
         public void ShowHeld(int item)
         {
+            _heldPartner = State.Partner(item);
             _view.SetHeld(item, true);
-            _view.ShowItemTip(item, TypeName(item), stay: true);
+            if (_heldPartner >= 0) _view.SetHeld(_heldPartner, true);
+            _view.ShowItemTip(item, _heldPartner >= 0 ? _loc.Get(LocKeys.RoomPair, TypeName(item), TypeName(_heldPartner)) : TypeName(item), stay: true);
         }
 
         public void HideHeld(int item)
         {
             _view.SetHeld(item, false);
+            if (_heldPartner >= 0) _view.SetHeld(_heldPartner, false);
+            _heldPartner = -1;
             _view.HideTooltip();
         }
 
@@ -211,8 +251,9 @@ namespace Game.Presentation
         /// <summary>The tray is full, so only an item for an open box can be taken; <paramref name="item"/> (when ≥ 0) was refused.</summary>
         public void ShowTrayFull(int item)
         {
-            if (item >= 0) _view.ShakeItem(item);
-            _view.ShowToast(_loc.Get(LocKeys.RoomTrayFull));
+            if (item >= 0) Shake(item);
+            // a pair may need two places while one is still free
+            _view.ShowToast(_loc.Get(State.TrayFull ? LocKeys.RoomTrayFull : LocKeys.RoomPairNoRoom));
         }
 
         private string TypeName(int item) => State.Data.types[State.Data.items[item].type].name;
