@@ -23,6 +23,7 @@ namespace Game.Gen
         public static readonly LocKey BoosterMagnetName      = new("booster.magnet.name");
         public static readonly LocKey BoosterMagnetNone      = new("booster.magnet.none");
         public static readonly LocKey BoosterMagnetTip       = new("booster.magnet.tip");
+        public static readonly LocKey FtueDrawer             = new("ftue.drawer");
         public static readonly LocKey FtueL1Goal             = new("ftue.l1.goal");
         public static readonly LocKey FtueL1Tap              = new("ftue.l1.tap");
         public static readonly LocKey FtueL2Goal             = new("ftue.l2.goal");

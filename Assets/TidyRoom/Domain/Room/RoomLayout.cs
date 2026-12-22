@@ -125,12 +125,14 @@ namespace Game.Domain
         /// </summary>
         public static LevelData Build(LevelData data, LayoutFile layout, Func<string, Shape> pictureOf)
         {
+            if (layout != null && data.drawers.Length > 0)
+                throw new InvalidOperationException("the level has drawers, which the art board cannot lay out yet");
             var withTypes = layout?.types != null && layout.types.Length > 0;
             var items = layout == null ? data.items.Select(Copy).ToArray() : withTypes ? NewItems(layout) : Items(data, layout);
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, drawers = data.drawers
             };
             if (withTypes)
             {
@@ -238,10 +240,13 @@ namespace Game.Domain
 
             for (var i = 0; i < data.items.Length; i++)
             {
-                var item = data.items[i];
+                // a cabinet is one thing in the pile, laid where its first item is; its items stand for it together
+                var drawer = Array.Find(data.drawers, d => i >= d.first && i < d.first + d.count);
+                if (drawer != null && i > drawer.first) continue;
+                var item = drawer == null ? data.items[i] : new ItemData { x = drawer.x, y = drawer.y, scale = drawer.Scale, flip = drawer.flip };
                 var overlap = new Dictionary<int, int>();
                 int ox = (int)((item.x + data.roomWidth / 2f) / Cell), oy = (int)((item.y + data.roomHeight / 2f) / Cell);
-                foreach (var (x, y) in Mask(shapeOf(item), item))
+                foreach (var (x, y) in Mask(drawer == null ? shapeOf(item) : DrawerLayout.Outline, item))
                 {
                     areas[i]++;
                     int cx = ox + x, cy = oy + y;
@@ -252,8 +257,17 @@ namespace Game.Domain
                 }
 
                 foreach (var pair in overlap)
-                    if (Blocks(pair.Value, areas[pair.Key], areas[i])) coveredBy[pair.Key].Add(i);
+                {
+                    if (!Blocks(pair.Value, areas[pair.Key], areas[i])) continue;
+                    var under = Array.Find(data.drawers, d => d.first == pair.Key);
+                    for (var below = 0; below < (under?.count ?? 1); below++)
+                    for (var above = 0; above < (drawer?.count ?? 1); above++) coveredBy[pair.Key + below].Add(i + above);
+                }
             }
+
+            foreach (var drawer in data.drawers)   // inside, each lies under those above it
+                for (var below = drawer.first; below < drawer.first + drawer.count; below++)
+                for (var above = below + 1; above < drawer.first + drawer.count; above++) coveredBy[below].Add(above);
 
             var start = new int[data.items.Length + 1];
             var covers = new List<int>();

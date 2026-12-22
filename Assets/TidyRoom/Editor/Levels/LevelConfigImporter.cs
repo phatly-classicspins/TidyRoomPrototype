@@ -44,8 +44,11 @@ namespace Game.Editor
         /// <summary>"type-picture": "12-2" is a catalog type 12 drawn with its picture 2.</summary>
         public string Id;
 
-        /// <summary>Reserved for special items; empty for now.</summary>
+        /// <summary>Empty for an item; "drawer" for a cabinet (designer GDD 1.4), which has no Id but <see cref="Inside"/>.</summary>
         public string Kind;
+
+        /// <summary>A drawer's 2 to 4 item ids, the top one first.</summary>
+        public string[] Inside;
         public float X;
         public float Y;
 
@@ -89,7 +92,6 @@ namespace Game.Editor
         private const float Top = 330f;
         private const float Bottom = -750f;
         private const float Edge = 30f;
-        private const float Cell = 4f;
 
         /// <summary>Placeholder sizes tried, largest first, as a share of the config's size.</summary>
         public static readonly float[] Sizes = { 1f, 0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f };
@@ -108,7 +110,20 @@ namespace Game.Editor
             var bottom = Math.Min(Bottom, config.Items.Min(i => i.Y) - Edge);
             var middle = (top + bottom) / 2f;
 
-            var items = config.Items.Select(item =>
+            var drawers = new List<DrawerData>();
+            var at = 0;
+            foreach (var item in config.Items)
+            {
+                if (item.Kind != Drawer) { at++; continue; }
+                drawers.Add(new DrawerData
+                {
+                    x = Round(item.X * Units), y = Round((item.Y - middle) * Units), scale = item.ScaleX == 0f ? 1f : Math.Abs(item.ScaleX),
+                    flip = item.ScaleX < 0f, first = at, count = item.Inside.Length
+                });
+                at += item.Inside.Length;
+            }
+
+            var items = Contents(config).Select(item =>
             {
                 var (type, picture) = Parse(config, item.Id);
                 // upside down is mirrored left to right and turned half a turn
@@ -142,7 +157,8 @@ namespace Game.Editor
                 roomHeight = (float)Math.Ceiling((top - bottom) * Units),
                 types = types,
                 items = items,
-                boxes = config.Orders.Select(o => new BoxData { type = typeOf[o.Type], count = o.Count }).ToArray()
+                boxes = config.Orders.Select(o => new BoxData { type = typeOf[o.Type], count = o.Count }).ToArray(),
+                drawers = drawers.ToArray()
             };
 
             foreach (var s in Sizes)
@@ -156,13 +172,22 @@ namespace Game.Editor
             throw Fail(config, $"the auto player cannot win it, even with items at {Sizes[Sizes.Length - 1]:0.##} of their size");
         }
 
+        private const string Drawer = "drawer";
+
+        /// <summary>Every item, a drawer's in its place, bottom one first.</summary>
+        private static IEnumerable<LevelItem> Contents(LevelConfig config) => config.Items.SelectMany(i => i.Kind != Drawer
+            ? new[] { i }
+            : Enumerable.Reverse(i.Inside ?? Array.Empty<string>()).Select(id => new LevelItem { Id = id, X = i.X, Y = i.Y, ScaleX = 1f, ScaleY = 1f }));
+
         /// <summary>Every item has a box place, and every box place an item.</summary>
         private static void Check(LevelConfig config, Dictionary<int, int> typeOf)
         {
             if (config.Difficulty < 0 || config.Difficulty > 2) throw Fail(config, $"difficulty {config.Difficulty} is not 0, 1 or 2");
+            if (config.Items.Any(i => i.Kind == Drawer && (i.Inside == null || i.Inside.Length < DrawerLayout.MinItems || i.Inside.Length > DrawerLayout.MaxItems)))
+                throw Fail(config, $"a drawer needs {DrawerLayout.MinItems} to {DrawerLayout.MaxItems} item ids in Inside");
             if (config.Orders.Any(o => o.Count <= 0)) throw Fail(config, "a box holds nothing");
             var have = new Dictionary<int, int>();
-            foreach (var item in config.Items)
+            foreach (var item in Contents(config))
             {
                 var (type, _) = Parse(config, item.Id);
                 if (!typeOf.ContainsKey(type)) throw Fail(config, $"item {item.Id} has no box");
@@ -190,78 +215,22 @@ namespace Game.Editor
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes,
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, drawers = data.drawers,
                 items = data.items.Select(i => new ItemData
                 {
                     type = i.type, x = i.x, y = i.y, rot = i.rot, variant = i.variant, scale = Round(i.scale * size), flip = i.flip, art = i.art
                 }).ToArray()
             };
+            foreach (var d in copy.drawers)
+                for (var i = d.first; i < d.first + d.count; i++) DrawerLayout.Seat(copy.items[i], d, ShapeLibrary.Get(copy.types[copy.items[i].type].shape));
             Cover(copy);
             return copy;
         }
 
         // ---- what covers what --------------------------------------------------------------------------
 
-        /// <summary>Later items lie on earlier ones; a large enough overlap blocks, by the generator's rule.</summary>
-        private static void Cover(LevelData data)
-        {
-            int cols = (int)Math.Ceiling(data.roomWidth / Cell), rows = (int)Math.Ceiling(data.roomHeight / Cell);
-            var layers = new List<int>[cols * rows];
-            var areas = new int[data.items.Length];
-            var coveredBy = new List<int>[data.items.Length];
-            for (var i = 0; i < coveredBy.Length; i++) coveredBy[i] = new List<int>();
-
-            for (var i = 0; i < data.items.Length; i++)
-            {
-                var item = data.items[i];
-                var overlap = new Dictionary<int, int>();
-                int ox = (int)((item.x + data.roomWidth / 2f) / Cell), oy = (int)((item.y + data.roomHeight / 2f) / Cell);
-                foreach (var (x, y) in Mask(ShapeLibrary.Get(data.types[item.type].shape), item))
-                {
-                    areas[i]++;
-                    int cx = ox + x, cy = oy + y;
-                    if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) continue;
-                    var layer = layers[cy * cols + cx] ?? (layers[cy * cols + cx] = new List<int>());
-                    foreach (var below in layer) overlap[below] = overlap.TryGetValue(below, out var c) ? c + 1 : 1;
-                    layer.Add(i);
-                }
-
-                foreach (var pair in overlap)
-                    if (LevelGenerator.Blocks(pair.Value, areas[pair.Key], areas[i])) coveredBy[pair.Key].Add(i);
-            }
-
-            var start = new int[data.items.Length + 1];
-            var covers = new List<int>();
-            for (var i = 0; i < coveredBy.Length; i++)
-            {
-                start[i] = covers.Count;
-                coveredBy[i].Sort();
-                covers.AddRange(coveredBy[i]);
-            }
-
-            start[coveredBy.Length] = covers.Count;
-            data.coverStart = start;
-            data.covers = covers.ToArray();
-        }
-
-        /// <summary>Grid cells inside the item's silhouette, relative to its centre: mirrored, sized, then turned.</summary>
-        private static List<(int X, int Y)> Mask(Shape shape, ItemData item)
-        {
-            var scale = item.Scale;
-            var reach = (int)Math.Ceiling(Math.Sqrt(shape.Width * shape.Width + shape.Height * shape.Height) * scale / 2 / Cell);
-            var angle = item.rot * Math.PI / 180.0;
-            float cos = (float)Math.Cos(angle), sin = (float)Math.Sin(angle);
-            var cells = new List<(int X, int Y)>();
-            for (var y = -reach; y <= reach; y++)
-            for (var x = -reach; x <= reach; x++)
-            {
-                float dx = x * Cell, dy = y * Cell;
-                float lx = (dx * cos + dy * sin) / scale, ly = (dy * cos - dx * sin) / scale;
-                if (shape.Outline(item.flip ? -lx : lx, ly) <= 0) cells.Add((x, y));
-            }
-
-            return cells;
-        }
+        /// <summary>By the placeholder silhouettes, the same rule the art board's layouts use.</summary>
+        private static void Cover(LevelData data) => RoomLayout.Cover(data, item => ShapeLibrary.Get(data.types[item.type].shape));
 
         /// <summary>Stores the auto player's winning taps; false when it needs help.</summary>
         private static bool Solve(LevelData data)

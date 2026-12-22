@@ -22,7 +22,7 @@ namespace Game.Views
         private Vector3 _restAngles;
         private float _mirror = 1f;   // -1: a painted picture lying mirrored
         private Outline _glow;        // made on first use: the held / flashing look
-        private Coroutine _flash;
+        private Coroutine _flash, _popUp;
         private bool _held;
 
         public int Id { get; private set; }
@@ -56,6 +56,9 @@ namespace Game.Views
             gameObject.SetActive(item.InRoom);
         }
 
+        /// <summary>The label's face, for the numbers drawn next to items.</summary>
+        public TextMeshProUGUI Label => _name;
+
         public void OnPointerClick(PointerEventData eventData)
         {
             if (!eventData.dragging) _tapped(Id);
@@ -65,6 +68,7 @@ namespace Game.Views
         public void Detach(Transform layer)
         {
             _held = false;
+            if (_popUp != null) { StopCoroutine(_popUp); _popUp = null; _rect.localScale = Scale(1f); }
             if (_glow != null) _glow.enabled = false;
             gameObject.SetActive(true);
             _image.raycastTarget = false;
@@ -126,6 +130,28 @@ namespace Game.Views
             _rect.localScale = Scale(held ? 1.08f : 1f);
         }
 
+        /// <summary>It comes up out of a drawer: a hop with a small overshoot, 0.25 s (designer GDD 3.3).</summary>
+        public void PopUp()
+        {
+            gameObject.SetActive(true);
+            if (!isActiveAndEnabled) return;
+            _popUp = StartCoroutine(PopUpRoutine());
+        }
+
+        private IEnumerator PopUpRoutine()
+        {
+            const float seconds = 0.25f;
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                float k = t / seconds;
+                _rect.localScale = Scale(Mathf.Lerp(0.3f, 1f, k) + 0.2f * Mathf.Sin(k * Mathf.PI));
+                yield return null;
+            }
+
+            _rect.localScale = Scale(_held ? 1.08f : 1f);
+            _popUp = null;
+        }
+
         /// <summary>It lies on the item the player tapped (designer GDD 1.2): it blinks twice, 0.4 s.</summary>
         public void Flash()
         {
@@ -163,7 +189,8 @@ namespace Game.Views
         public void Shake()
         {
             StopAllCoroutines();
-            _flash = null;
+            _flash = _popUp = null;
+            _rect.localScale = Scale(_held ? 1.08f : 1f);
             Glow(_held);
             StartCoroutine(ShakeRoutine());
         }

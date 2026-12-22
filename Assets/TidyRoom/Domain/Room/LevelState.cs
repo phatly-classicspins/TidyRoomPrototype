@@ -17,6 +17,8 @@ namespace Game.Domain
         ExtraSlotOpened,
         TraySlotAdded,
         TrayFilled,
+        /// <summary>A cabinet's drawer was pulled out; Slot is the cabinet's index.</summary>
+        DrawerOpened,
         LevelWon
     }
 
@@ -58,6 +60,12 @@ namespace Game.Domain
         /// <summary>Booster: a fourth box place opens with the next box of the queue, for the rest of the level.</summary>
         public const int ExtraBasket = -6;
         private const int FillBase = -10;
+        private const int DrawerBase = -20;
+
+        /// <summary>Pull out a cabinet's drawer: free, costs no move. A tap on its top item does it too.</summary>
+        public static int OpenDrawer(int drawer) => DrawerBase - drawer;
+        public static bool IsOpenDrawer(int action) => action <= DrawerBase;
+        public static int Drawer(int action) => DrawerBase - action;
 
         public static int Fill(int slot) => FillBase - slot;
         public static bool IsFill(int action) => action <= FillBase && action > FillBase - LevelState.SlotCount;
@@ -82,6 +90,7 @@ namespace Game.Domain
         private readonly int[] _openBox = new int[SlotCount];
         private readonly int[] _filled = new int[SlotCount];
         private readonly int[] _combo = new int[SlotCount];   // tray items pulled by the box now in each place
+        private readonly bool[] _drawerOpen;
         private readonly List<int> _tray = new List<int>();
         private readonly List<int> _bin = new List<int>();
         private readonly List<int> _actions = new List<int>();
@@ -92,6 +101,7 @@ namespace Game.Domain
             Data = data ?? throw new ArgumentNullException(nameof(data));
             _inRoom = new bool[data.items.Length];
             for (var i = 0; i < _inRoom.Length; i++) _inRoom[i] = true;
+            _drawerOpen = new bool[data.drawers?.Length ?? 0];
             InRoomCount = _inRoom.Length;
             TraySlots = BaseTraySlots;
             for (var s = 0; s < SlotCount; s++) _openBox[s] = -1;
@@ -125,6 +135,35 @@ namespace Game.Domain
         public int Filled(int slot) => _filled[slot];
         public bool InRoom(int item) => _inRoom[item];
 
+        public int DrawerCount => _drawerOpen.Length;
+        public bool IsDrawerOpen(int drawer) => _drawerOpen[drawer];
+
+        /// <summary>The cabinet an item started in, or -1.</summary>
+        public int DrawerOf(int item)
+        {
+            for (var d = 0; d < _drawerOpen.Length; d++)
+                if (item >= Data.drawers[d].first && item < Data.drawers[d].first + Data.drawers[d].count) return d;
+            return -1;
+        }
+
+        /// <summary>The cabinet's top item, or -1 once it is empty.</summary>
+        public int DrawerTop(int drawer)
+        {
+            var data = Data.drawers[drawer];
+            for (var i = data.first + data.count - 1; i >= data.first; i--)
+                if (_inRoom[i]) return i;
+            return -1;
+        }
+
+        /// <summary>How many items are still inside.</summary>
+        public int DrawerLeft(int drawer)
+        {
+            var n = 0;
+            for (var i = 0; i < Data.drawers[drawer].count; i++)
+                if (_inRoom[Data.drawers[drawer].first + i]) n++;
+            return n;
+        }
+
         /// <summary>The items in the room still lying on <paramref name="item"/> (designer GDD 1.2: they flash when it is tapped).</summary>
         public List<int> CoveredBy(int item)
         {
@@ -154,6 +193,14 @@ namespace Game.Domain
             if (action >= 0)
                 return Status == LevelStatus.Playing && action < _inRoom.Length && _inRoom[action] && !IsCovered(action)
                     && (!TrayFull || SlotFor(Data.items[action].type) >= 0);   // a full tray takes nothing more
+            if (LevelAction.IsOpenDrawer(action))
+            {
+                var drawer = LevelAction.Drawer(action);
+                if (Status != LevelStatus.Playing || drawer >= _drawerOpen.Length || _drawerOpen[drawer]) return false;
+                var top = DrawerTop(drawer);
+                return top >= 0 && !IsCovered(top);
+            }
+
             if (LevelAction.IsFill(action))
                 return Status == LevelStatus.Playing && _openBox[LevelAction.FillSlot(action)] >= 0;
             switch (action)
@@ -180,6 +227,7 @@ namespace Game.Domain
             if (!CanApply(action)) return false;
             _actions.Add(action);
             if (action >= 0) Tap(action, facts);
+            else if (LevelAction.IsOpenDrawer(action)) PullOut(LevelAction.Drawer(action), facts);
             else if (LevelAction.IsFill(action)) Fill(LevelAction.FillSlot(action), facts);
             else if (action == LevelAction.UnlockSlot) Unlock(facts);
             else if (action == LevelAction.Magnet) Magnet(MagnetSlot(), facts);
@@ -214,8 +262,16 @@ namespace Game.Domain
             facts.Add(new Fact(FactKind.TrayFilled));
         }
 
+        private void PullOut(int drawer, List<Fact> facts)
+        {
+            _drawerOpen[drawer] = true;
+            facts.Add(new Fact(FactKind.DrawerOpened, slot: drawer));
+        }
+
         private void Tap(int item, List<Fact> facts)
         {
+            var drawer = DrawerOf(item);
+            if (drawer >= 0 && !_drawerOpen[drawer]) PullOut(drawer, facts);
             TakeFromRoom(item);
             var slot = SlotFor(Data.items[item].type);
             if (slot >= 0)

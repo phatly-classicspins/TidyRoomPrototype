@@ -21,6 +21,15 @@ namespace TidyRoom.SkuHeadlessTests.Room
         public void A_level_laid_out_as_it_is_stays_valid([NUnit.Framework.Range(1, 40)] int level)
         {
             var data = LevelFileTests.Load(level);
+            // the art board does not know cabinets yet: such a level is refused rather than laid out without them
+            if (data.drawers.Length > 0)
+            {
+                Assert.That(() => RoomLayout.Build(data, LayoutOf(data), _ => null), Throws.InvalidOperationException);
+                data = RoomLayout.Build(data, null, _ => null);
+                Assert.That((data.drawers.Length, LevelCheck.Problems(data).Count), Is.EqualTo((1, 0)));
+                return;
+            }
+
             var built = RoomLayout.Build(data, LayoutOf(data), _ => null);
             Assert.That(LevelCheck.Problems(built), Is.Empty);
             Assert.That(built.items.Length, Is.EqualTo(data.items.Length));

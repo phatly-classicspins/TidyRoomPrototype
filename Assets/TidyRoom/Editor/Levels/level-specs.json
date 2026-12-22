@@ -2299,6 +2299,9 @@
      "type": 21,
      "count": 5
     }
+   ],
+   "drawers": [
+    { "x": 50, "y": -250, "flip": false, "scale": 1, "count": 4 }
    ]
   },
   {

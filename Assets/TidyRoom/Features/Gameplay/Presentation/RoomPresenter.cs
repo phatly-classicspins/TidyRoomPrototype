@@ -24,6 +24,7 @@ namespace Game.Presentation
         private RoomSession _session;
         private RoomShapes _shapes;
         private int _cleanStep;
+        private (bool Open, int Left)[] _drawers;   // as last drawn
 
         public RoomPresenter(RoomBoardView view, ILocalizationService loc, IRoomBackdrops backdrops, IItemArt art)
         {
@@ -59,11 +60,25 @@ namespace Game.Presentation
                 };
             }
 
+            var drawers = new DrawerVisual[State.DrawerCount];
+            for (int d = 0; d < drawers.Length; d++)
+            {
+                var drawer = data.drawers[d];
+                drawers[d] = new DrawerVisual
+                {
+                    Closed = _art.For("drawer_closed"), Open = _art.For("drawer_open"), Inner = _art.For("drawer_inner"),
+                    Front = _art.For("drawer_front"), Mask = _art.For("drawer_mask"),
+                    X = drawer.x, Y = drawer.y, Scale = drawer.Scale, Flip = drawer.flip, First = drawer.first, Count = drawer.count,
+                };
+            }
+
             _view.BuildRoom(new RoomVisual
             {
                 Width = data.roomWidth, Height = data.roomHeight, Hue = Mathf.Repeat(data.level * 0.137f + 0.08f, 1f),
-                Backdrop = _backdrops.For(data.level), MaxZoom = _backdrops.MaxZoom(data.level), Safe = _backdrops.SafeArea(data.level), Items = items,
+                Backdrop = _backdrops.For(data.level), MaxZoom = _backdrops.MaxZoom(data.level), Safe = _backdrops.SafeArea(data.level), Items = items, Drawers = drawers,
             });
+            _drawers = new (bool, int)[drawers.Length];
+            for (int d = 0; d < drawers.Length; d++) DrawDrawer(d, animate: false);
             old?.Dispose();
 
             _view.SetLabels(_loc.Get(LocKeys.RoomFill), _loc.Get(LocKeys.RoomUnlock));
@@ -122,8 +137,29 @@ namespace Game.Presentation
                     case FactKind.TraySlotAdded: _view.SetTrayOpen(State.TraySlots); break;
                 }
 
+            for (int d = 0; d < _drawers.Length; d++)
+                if (_drawers[d] != (State.IsDrawerOpen(d), State.DrawerLeft(d))) DrawDrawer(d, animate: true);
+
             int clean = PassedCleanStep();
             if (clean > 0 && State.Status != LevelStatus.Won) _view.ShowClean(_loc.Get(LocKeys.RoomClean, clean));
+        }
+
+        // closed: how many are inside. Open: the top item stands in the drawer, and the number counts those still under it
+        private void DrawDrawer(int drawer, bool animate)
+        {
+            bool open = State.IsDrawerOpen(drawer);
+            int left = State.DrawerLeft(drawer), inside = open ? left - 1 : left;
+            _drawers[drawer] = (open, left);
+            _view.SetDrawer(drawer, open, left == 0, open ? State.DrawerTop(drawer) : -1,
+                inside > 0 ? _loc.Get(LocKeys.HudCoins, inside) : null, animate);
+        }
+
+        /// <summary>The pressed cabinet does not open: it wiggles, and what lies on it flashes.</summary>
+        public void ShowDrawerStuck(int drawer)
+        {
+            _view.BumpDrawer(drawer);
+            int top = State.DrawerTop(drawer);
+            if (top >= 0) _view.FlashItems(State.CoveredBy(top));
         }
 
         // the highest step reached since the last call, or 0
@@ -138,7 +174,10 @@ namespace Game.Presentation
         public void ShowCovered(int item)
         {
             _view.ShakeItem(item);
-            _view.FlashItems(State.CoveredBy(item));
+            var on = State.CoveredBy(item);
+            _view.FlashItems(on);
+            for (int d = 0; d < State.DrawerCount; d++)   // a cabinet lies on it: its items are out of sight, so the cabinet moves
+                if (on.Contains(State.DrawerTop(d))) _view.BumpDrawer(d);
         }
 
         /// <summary>A held room item glows and names its box's type until let go.</summary>

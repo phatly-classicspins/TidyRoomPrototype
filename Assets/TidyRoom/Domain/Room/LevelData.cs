@@ -21,6 +21,9 @@ namespace Game.Domain
         /// <summary>Drawn in array order: a later item lies on top of an earlier one.</summary>
         public ItemData[] items;
 
+        /// <summary>Cabinets that hold some of the items (designer GDD 1.4 Drawer); none in most levels.</summary>
+        public DrawerData[] drawers = Array.Empty<DrawerData>();
+
         /// <summary>Fixed queue. The first two are open when the level starts.</summary>
         public BoxData[] boxes;
 
@@ -70,6 +73,22 @@ namespace Game.Domain
 
         /// <summary>The picture the config names ("12-2": type 12, picture 2), empty for a generated level.</summary>
         public string art = "";
+
+        public float Scale => scale > 0f ? scale : 1f;
+    }
+
+    /// <summary>A cabinet: items[first .. first + count - 1] are inside, bottom first, so the last one still there is on top.
+    /// Each is covered by those above it and by whatever lies on the cabinet; the cabinet itself lies where its items are in the
+    /// drawing order. x, y, scale and flip place its picture.</summary>
+    [Serializable]
+    public sealed class DrawerData
+    {
+        public float x;
+        public float y;
+        public float scale = 1f;
+        public bool flip;
+        public int first;
+        public int count;
 
         public float Scale => scale > 0f ? scale : 1f;
     }

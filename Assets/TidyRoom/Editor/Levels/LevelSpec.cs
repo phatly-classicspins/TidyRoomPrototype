@@ -22,5 +22,8 @@ namespace Game.Editor
         public int trayPicks;
         public string[] types;
         public BoxData[] boxes;
+
+        /// <summary>Cabinets to stand in the generated room (designer GDD 1.4), empty for none.</summary>
+        public DrawerSpot[] drawers;
     }
 }

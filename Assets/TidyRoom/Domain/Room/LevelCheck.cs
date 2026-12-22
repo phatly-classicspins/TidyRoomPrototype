@@ -15,6 +15,15 @@ namespace Game.Domain
             for (var t = 0; t < perType.Length; t++)
                 if (perType[t] != 0) problems.Add($"{d.types[t].name}: items minus box places = {perType[t]}");
 
+            var end = 0;   // cabinets lie in item order and share no item
+            foreach (var drawer in d.drawers)
+            {
+                if (drawer.count < DrawerLayout.MinItems || drawer.count > DrawerLayout.MaxItems)
+                    problems.Add($"a drawer holds {drawer.count} items, not {DrawerLayout.MinItems} to {DrawerLayout.MaxItems}");
+                if (drawer.first < end || drawer.first + drawer.count > n) problems.Add("a drawer names items it cannot hold");
+                end = drawer.first + drawer.count;
+            }
+
             if (d.coverStart.Length != n + 1 || d.coverStart[n] != d.covers.Length)
             {
                 problems.Add("cover table has the wrong size");

@@ -91,10 +91,12 @@ namespace Game.Presentation
         // the guide of levels 1 and 2, until each is won once
         private const string FtueL1Done = "ftue.l1.done";
         private const string FtueL2Done = "ftue.l2.done";
+        private const string FtueDrawerDone = "ftue.drawer.done";
         private const int FtueL1Taps = 2;            // guided taps before the goal bubble (CardSlot: two)
         private const float FtueSettleSeconds = 0.45f;
         private int _guidedItem = -1;                // the only item that takes a tap; -1 = every item
         private bool _guiding;                       // a guided step is coming or up
+        private int _guidedDrawer = -1;              // the cabinet the guide points at, -1 = none
         private int _heldItem = -1;                  // the room item a finger rests on (designer GDD 1.2), -1 = none
         private bool _goalShown;                     // the bubble without a target: the next tap closes it
 
@@ -133,6 +135,7 @@ namespace Game.Presentation
             _board.BoosterTapped += OnBoosterTapped;
             _board.ItemHeld += OnItemHeld;
             _board.HoldEnded += OnHoldEnded;
+            _board.DrawerTapped += OnDrawerTapped;
             _board.TrayItemTapped += OnTrayItemTapped;
             _board.BoxTapped += OnBoxTapped;
             _board.ItemBoxed += _feedback.ItemBoxed;
@@ -250,6 +253,7 @@ namespace Game.Presentation
             if (State.Status == LevelStatus.Lost) { _pendingEnd = LevelStatus.Lost; return; }   // closed on the lose popup: it comes back
             StartGuide();
             UnlockBoosters();
+            StartDrawerGuide();
         }
 
         private async UniTask ShowHardLevelIntro(CancellationToken ct)
@@ -308,6 +312,46 @@ namespace Game.Presentation
             Act(item);
             if (inHint) EndHint();
             if (_guidedItem >= 0) NextGuideStep();
+        }
+
+        // designer GDD 1.4, opened by a press (the user's rule): the drawer comes out and its top item stands in it
+        private void OnDrawerTapped(int drawer)
+        {
+            if (_busy || _session == null || State.Status != LevelStatus.Playing || _boosterGuide != null) return;
+            if (_guiding && drawer != _guidedDrawer) return;
+            if (!State.CanApply(LevelAction.OpenDrawer(drawer)))
+            {
+                _feedback.ItemCovered();
+                _presenter.ShowDrawerStuck(drawer);
+                return;
+            }
+
+            if (_goalShown || _guidedDrawer >= 0) EndGuide();
+            _progress.MarkFtueDone(FtueDrawerDone);
+            _feedback.DrawerOpened();
+            Act(LevelAction.OpenDrawer(drawer));
+        }
+
+        // designer GDD 2.4: the first cabinet the player meets is pointed at, with its line
+        private void StartDrawerGuide()
+        {
+            if (_guiding || _boosterGuide != null || State.DrawerCount == 0 || _progress.IsFtueDone(FtueDrawerDone)) return;
+            if (!State.CanApply(LevelAction.OpenDrawer(0))) return;
+            _guiding = true;
+            _board.LockDrag(true);
+            ShowDrawerGuide(_session).Forget();
+        }
+
+        private async UniTaskVoid ShowDrawerGuide(RoomSession session)
+        {
+            _board.ScrollTo(State.DrawerTop(0));
+            if (await UniTask.Delay(TimeSpan.FromSeconds(FtueSettleSeconds), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token)
+                    .SuppressCancellationThrow()) return;
+            if (await UniTask.WaitUntil(() => !_guiding || _session != session || !_board.IsScrolling, cancellationToken: _cts.Token)
+                    .SuppressCancellationThrow()) return;
+            if (!_guiding || _session != session) return;
+            _guidedDrawer = 0;
+            _hud.ShowTutorial(_board.DrawerRect(0), _loc.Get(LocKeys.FtueDrawer));
         }
 
         private void Act(int action)
@@ -1005,7 +1049,7 @@ namespace Game.Presentation
         private void EndGuide()
         {
             _guiding = _goalShown = false;
-            _guidedItem = -1;
+            _guidedItem = _guidedDrawer = -1;
             if (_board != null) _board.LockDrag(false);
             if (_hud != null) _hud.HideTutorial();
         }

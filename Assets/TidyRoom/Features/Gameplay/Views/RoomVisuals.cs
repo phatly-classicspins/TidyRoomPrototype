@@ -20,6 +20,17 @@ namespace Game.Views
         public bool Mirror;
     }
 
+    /// <summary>One cabinet: its pictures (same size, laid on each other: the body closed and open, the
+    /// pulled-out drawer behind and before its item, and where that drawer can be seen as it slides), where it stands, and the run of
+    /// <see cref="RoomVisual.Items"/> that starts inside it.</summary>
+    public struct DrawerVisual
+    {
+        public Sprite Closed, Open, Inner, Front, Mask;
+        public float X, Y, Scale;
+        public bool Flip;
+        public int First, Count;
+    }
+
     /// <summary>One painted picture under the items, in room units from the room's centre, as the art board placed it.</summary>
     public struct RoomBackdropLayer
     {
@@ -41,6 +52,7 @@ namespace Game.Views
         /// <summary>Where a zoomed view may pan, in room units (centre-origin, y up); zero size for the whole room.</summary>
         public Rect Safe;
         public RoomItemVisual[] Items;
+        public DrawerVisual[] Drawers;
     }
 
     /// <summary>One box on screen. <see cref="CountLabel"/> turns how many items lie in it into its label ("2/5");

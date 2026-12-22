@@ -102,6 +102,9 @@ purchase.processing,Processing Purchase,Processing Purchase
 gameplay.hard,HARD,HARD
 ftue.l2.tray,No box for it yet? It waits in the tray.,No box for it yet? It waits in the tray.
 ftue.l2.goal,Don't let the tray fill up!,Don't let the tray fill up!
+ftue.drawer,"Tap to open the drawer.
+Only the top item comes out first","Tap to open the drawer.
+Only the top item comes out first"
 gameplay.super_hard,SUPER HARD,SUPER HARD
 room.fill,Fill,Fill
 room.unlock,Unlock,Unlock

@@ -46,6 +46,8 @@ namespace Game.Views
         /// <summary>Designer GDD 1.2: a finger rests on a room item (then lifts), a waiting item or a box is tapped.</summary>
         public event Action<int> ItemHeld, TrayItemTapped, BoxTapped;
         public event Action HoldEnded;
+        /// <summary>A cabinet was pressed.</summary>
+        public event Action<int> DrawerTapped;
         /// <summary>The moments that sound: an item landed in its box or in the tray, a full box leaves.</summary>
         public event Action ItemBoxed, ItemTrayed, BoxCompleted;
 
@@ -72,6 +74,7 @@ namespace Game.Views
             _toast.SetActive(false);
             _room.Dragged += () => Dragged?.Invoke();
             _room.ItemHeld += item => ItemHeld?.Invoke(item);
+            _room.DrawerTapped += drawer => DrawerTapped?.Invoke(drawer);
             _room.HoldEnded += () => HoldEnded?.Invoke();
             _tray.AddPressed += () => TraySlotTapped?.Invoke();
             _tray.ItemTapped += item => TrayItemTapped?.Invoke(item);
@@ -244,6 +247,13 @@ namespace Game.Views
 
         // ── pointers ────────────────────────────────────────────────────────────
 
+        /// <summary>Show a cabinet as the rules have it; <paramref name="top"/> is the item standing in it, -1 for none.</summary>
+        public void SetDrawer(int drawer, bool open, bool empty, int top, string count, bool animate) =>
+            _room.Drawer(drawer).Set(open, empty, top < 0 ? null : _room.Item(top), count, animate);
+
+        public void BumpDrawer(int drawer) => _room.Drawer(drawer).Bump();
+        public Rect DrawerRect(int drawer) => WorldRect(_room.Drawer(drawer).Rect);
+
         public void ShakeItem(int item) => _room.Item(item).Shake();
         public void FlashItems(IEnumerable<int> items) { foreach (int item in items) _room.Item(item).Flash(); }
         public void SetHeld(int item, bool held) => _room.Item(item).SetHeld(held);
@@ -260,10 +270,12 @@ namespace Game.Views
         public bool HintAreaShown => _room.AreaShown;
 
         /// <summary>An item on screen as a rectangle in world space (what the tutorial's spotlight takes).</summary>
-        public Rect ItemRect(int item)
+        public Rect ItemRect(int item) => WorldRect(_room.Item(item).Rect);
+
+        private static Rect WorldRect(RectTransform rect)
         {
             var corners = new Vector3[4];
-            _room.Item(item).Rect.GetWorldCorners(corners);
+            rect.GetWorldCorners(corners);
             Vector2 min = corners[0], max = corners[0];
             foreach (var corner in corners) { min = Vector2.Min(min, corner); max = Vector2.Max(max, corner); }
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
