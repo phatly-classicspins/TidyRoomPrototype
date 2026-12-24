@@ -15,7 +15,7 @@ namespace Game.Views
     /// </summary>
     public sealed class RoomBoardView : MonoBehaviour
     {
-        private const float FlySeconds = 0.32f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f;
+        private const float FlySeconds = 0.52f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f;
         // the tooltip is a smaller copy of the toast; "+20" and "Combo ×n!" rise from the box (designer GDD 1.2 / 3.2)
         private const float TipScale = 0.62f, TipGap = 12f, TipSeconds = 1.4f, PopSeconds = 0.75f, PopRise = 70f, StarSeconds = 0.35f;
 
@@ -23,6 +23,7 @@ namespace Game.Views
         [SerializeField] private RectTransform _roomArea;      // stretched; its bottom rises over the ad banner
         [SerializeField] private BoxSlotView[] _boxes;
         [SerializeField] private TrayView _tray;
+        [SerializeField] private ItemFlightEffects _itemEffects;
         [SerializeField] private RectTransform _flyLayer;
         [SerializeField] private RectTransform _cleanBanner;
         [SerializeField] private TextMeshProUGUI _cleanText;
@@ -84,6 +85,8 @@ namespace Game.Views
             _tray.LockOpened += () => LockOpened?.Invoke();
             _tray.ItemTapped += item => TrayItemTapped?.Invoke(item);
             AddExtraBoxPlace();
+            foreach (var box in _boxes) box.SetEffects(_itemEffects);
+            _tray.SetEffects(_itemEffects);
             _boosters = new BoosterBar((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1, _toastText.font,
                 _toastText.fontSharedMaterial, i => BoosterTapped?.Invoke(i));
             SetBottomInset(0f);
@@ -128,6 +131,7 @@ namespace Game.Views
             _pops.Clear();
             for (int i = _flyLayer.childCount - 1; i >= 0; i--) Destroy(_flyLayer.GetChild(i).gameObject);
             _flying = 0;
+            if (_itemEffects != null) _itemEffects.ClearEffects();
             _builds++;
             if (_banner != null) StopCoroutine(_banner);
             _cleanBanner.gameObject.SetActive(false);
@@ -293,6 +297,7 @@ namespace Game.Views
         private RoomItemView Take(int item)
         {
             var view = _room.Item(item);
+            view.SetFlightEffects(_itemEffects);
             if (view.transform.parent != _flyLayer) view.Detach(_flyLayer);
             return view;
         }

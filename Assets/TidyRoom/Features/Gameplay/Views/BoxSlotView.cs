@@ -34,6 +34,9 @@ namespace Game.Views
         private BoxVisual _box;
         private int _landed;
         private bool _busy;
+        private Coroutine _pop;
+        private ItemFlightEffects _effects;
+        public void SetEffects(ItemFlightEffects effects) => _effects = effects;
 
         public event Action FillPressed, UnlockPressed, Completed, Closed;
         /// <summary>The box itself was tapped (designer GDD 1.2: it names its type); not the lock, not Fill.</summary>
@@ -72,6 +75,7 @@ namespace Game.Views
         public void Begin(BoxVisual box, bool locked)
         {
             StopAllCoroutines();
+            _pop = null;
             _upcoming.Clear();
             _waiting.Clear();
             _busy = false;
@@ -103,7 +107,9 @@ namespace Game.Views
         {
             _landed++;
             Refresh();
-            StartCoroutine(Pop());
+            if (_pop != null) StopCoroutine(_pop);
+            if (_effects != null) _effects.Burst(_mouth);
+            _pop = StartCoroutine(Pop());
             Advance();
         }
 
@@ -119,11 +125,20 @@ namespace Game.Views
             _busy = true;
             if (_shows == Shows.Box)
             {
+                if (_pop != null) { StopCoroutine(_pop); _pop = null; }
+                if (_effects != null) _effects.Burst(_mouth, true);
                 Completed?.Invoke();
-                yield return new WaitForSeconds(0.12f);
+                for (float t = 0f; t < 1f;)
+                {
+                    t = Mathf.Min(1f, t + Time.deltaTime / MotionTokens.BasketComplete);
+                    float pulse = Mathf.Sin(t * Mathf.PI);
+                    _body.localScale = new Vector3(1f + .12f * pulse, 1f + .18f * pulse, 1f);
+                    yield return null;
+                }
+                _body.localScale = Vector3.one;
             }
 
-            yield return Scale(1f, 0f, 0.14f);
+            yield return Scale(1f, 0f, MotionTokens.BasketExit);
             _box = _upcoming.Dequeue();
             _shows = _box != null ? Shows.Box : Shows.Nothing;
             _landed = _box?.Filled ?? 0;
@@ -136,7 +151,7 @@ namespace Game.Views
             }
 
             Refresh();
-            yield return Scale(0f, 1f, 0.16f);
+            yield return Scale(0f, 1f, MotionTokens.BasketEnter);
             _busy = false;
             for (int i = 0; i < _waiting.Count;)
             {
@@ -154,7 +169,8 @@ namespace Game.Views
             for (float t = 0f; t < 1f;)
             {
                 t = Mathf.Min(1f, t + Time.deltaTime / seconds);
-                transform.localScale = _fit * new Vector3(Mathf.Lerp(from, to, t), Mathf.Lerp(0.7f + 0.3f * from, 0.7f + 0.3f * to, t), 1f);
+                float k = to > from ? 1f + 2.70158f * Mathf.Pow(t - 1f, 3f) + 1.70158f * Mathf.Pow(t - 1f, 2f) : t * t;
+                transform.localScale = _fit * new Vector3(Mathf.LerpUnclamped(from, to, k), Mathf.LerpUnclamped(0.7f + 0.3f * from, 0.7f + 0.3f * to, k), 1f);
                 yield return null;
             }
         }
@@ -163,10 +179,17 @@ namespace Game.Views
         {
             for (float t = 0f; t < 1f;)
             {
-                t = Mathf.Min(1f, t + Time.deltaTime / 0.14f);
-                _body.localScale = Vector3.one * Mathf.Lerp(1.07f, 1f, t);
+                t = Mathf.Min(1f, t + Time.deltaTime / MotionTokens.BasketReceive);
+                float squash = Mathf.Sin(t * Mathf.PI * 3f) * (1f - t) * (1f - t);
+                _body.localScale = new Vector3(1f + .14f * squash, 1f - .18f * squash, 1f);
                 yield return null;
             }
+        }
+
+        private void OnDisable()
+        {
+            _pop = null;
+            if (_body != null) _body.localScale = Vector3.one;
         }
 
         private void Refresh()

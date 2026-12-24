@@ -4496,11 +4496,82 @@ MonoBehaviour:
   - {fileID: 363793613202500553}
   - {fileID: 1402508750489354089}
   _tray: {fileID: 1027736396017259723}
+  _itemEffects: {fileID: 1781173619178141091}
   _flyLayer: {fileID: 5885252322281147953}
   _cleanBanner: {fileID: 1950342740988242678}
   _cleanText: {fileID: 5958839187114707182}
   _toast: {fileID: 148350340690377491}
   _toastText: {fileID: 4730316670354703092}
+--- !u!1 &4959537932191372454
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7555918855612420277}
+  - component: {fileID: 6230176285222651038}
+  - component: {fileID: 1781173619178141091}
+  m_Layer: 5
+  m_Name: ItemFlightEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7555918855612420277
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4959537932191372454}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9081938061699855876}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6230176285222651038
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4959537932191372454}
+  m_CullTransparentMesh: 1
+--- !u!114 &1781173619178141091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4959537932191372454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a369fd7f463c3e47b656d4421be2085, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Views::Game.Views.ItemFlightEffects
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 0.97, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _sparkColor: {r: 0.05, g: 0.85, b: 1, a: 1}
+  _sparkLifetime: 0.27
+  _emissionRate: 95
+  _spread: 16
+  _particleSize: 12
 --- !u!1 &5007319267646537821
 GameObject:
   m_ObjectHideFlags: 0
@@ -6157,6 +6228,7 @@ RectTransform:
   - {fileID: 5730526798256067952}
   - {fileID: 1676363821601192005}
   - {fileID: 2811544281126823232}
+  - {fileID: 7555918855612420277}
   - {fileID: 5885252322281147953}
   - {fileID: 1950342740988242678}
   - {fileID: 990212515695896936}

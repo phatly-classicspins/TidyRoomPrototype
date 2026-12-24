@@ -4,6 +4,13 @@ namespace Game.Views
     /// reward-card pop.</summary>
     public static class MotionTokens
     {
+        public const float ItemPickup = .12f;
+        public const float ItemSettle = .24f;
+        public const float ItemReveal = .3f;
+        public const float BasketReceive = .28f;
+        public const float BasketComplete = .3f;
+        public const float BasketExit = .18f;
+        public const float BasketEnter = .24f;
         public const float WinHeadingPop = 0.32f;
         public const float WinHeadingExit = 0.24f;
         public const float WinPopupPop = 0.28f;

@@ -24,6 +24,9 @@ namespace Game.Views
         private Func<int, string> _binLabel;
         private readonly List<TrayLock> _locks = new List<TrayLock>();   // on the last base places, the next to open first
         private int _ads;
+        private ItemFlightEffects _effects;
+        private Coroutine[] _landing;
+        public void SetEffects(ItemFlightEffects effects) => _effects = effects;
 
         private int Base => _slots.Length - _adds.Length;
         private int Open => Base - _locks.Count + _ads;
@@ -53,6 +56,9 @@ namespace Game.Views
 
         public void Begin(int ads, int[] locks, Func<int, string> binLabel)
         {
+            StopAllCoroutines();
+            _landing = new Coroutine[_slots.Length];
+            foreach (var slot in _slots) slot.localScale = Vector3.one;
             _items.Clear();
             _binned.Clear();
             _binLabel = binLabel;
@@ -93,7 +99,39 @@ namespace Game.Views
             _items.Add(item);
             // the rules run ahead of the picture: a place that is open by now opens on screen too
             while (_items.Count > Open && _locks.Count > 0) OpenLock();
-            item.FlyTo(Place(_items.Count - 1), ItemSize, seconds, arrived);
+            var target = Place(_items.Count - 1);
+            item.FlyTo(target, ItemSize, seconds, () =>
+            {
+                // Restoring a save is a placement, not a landing effect.
+                if (seconds > 0f && _items.Contains(item))
+                {
+                    item.SettleInTray();
+                    if (_effects != null) _effects.Burst(target);
+                    int index = System.Array.IndexOf(_slots, target);
+                    if (_landing[index] != null) StopCoroutine(_landing[index]);
+                    _landing[index] = StartCoroutine(Land(target, index));
+                }
+                arrived?.Invoke();
+            });
+        }
+
+        private System.Collections.IEnumerator Land(RectTransform target, int index)
+        {
+            for (float t = 0f; t < 1f;)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime / MotionTokens.BasketReceive);
+                float wave = Mathf.Sin(t * Mathf.PI * 3f) * (1f - t) * (1f - t);
+                target.localScale = new Vector3(1f + .1f * wave, 1f - .13f * wave, 1f);
+                yield return null;
+            }
+            target.localScale = Vector3.one;
+            _landing[index] = null;
+        }
+
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            foreach (var slot in _slots) if (slot != null) slot.localScale = Vector3.one;
         }
 
         public void MoveToBin(RoomItemView item, float seconds, Action arrived)

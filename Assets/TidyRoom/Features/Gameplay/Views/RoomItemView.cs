@@ -19,10 +19,14 @@ namespace Game.Views
         private RectTransform _rect;
         private Coroutine _move;
         private Action _arrive;
+        private ItemFlightEffects _effects;
+        private int _trail = -1;
+
+        public void SetFlightEffects(ItemFlightEffects effects) => _effects = effects;
         private Vector3 _restAngles;
         private float _mirror = 1f;   // -1: a painted picture lying mirrored
         private Outline _glow;        // made on first use: the held / flashing look
-        private Coroutine _flash, _popUp;
+        private Coroutine _flash, _popUp, _pose, _shake;
         private bool _held;
 
         public int Id { get; private set; }
@@ -68,6 +72,7 @@ namespace Game.Views
         public void Detach(Transform layer)
         {
             _held = false;
+            StopPose();
             if (_popUp != null) { StopCoroutine(_popUp); _popUp = null; _rect.localScale = Scale(1f); }
             if (_glow != null) _glow.enabled = false;
             gameObject.SetActive(true);
@@ -81,6 +86,8 @@ namespace Game.Views
         public void FlyTo(RectTransform target, float fit, float seconds, Action arrived)
         {
             if (_move != null) StopCoroutine(_move);
+            StopPose();
+            if (_popUp != null) { StopCoroutine(_popUp); _popUp = null; }
             Arrive();
             _arrive = arrived;
             if (seconds <= 0f || !isActiveAndEnabled) { Place(target, fit); Arrive(); return; }
@@ -89,6 +96,8 @@ namespace Game.Views
 
         private void Arrive()
         {
+            if (_effects != null) _effects.StopFollowing(_trail);
+            _trail = -1;
             var arrive = _arrive;
             _move = null;
             _arrive = null;
@@ -105,19 +114,67 @@ namespace Game.Views
         private IEnumerator Fly(RectTransform target, float fit, float seconds)
         {
             var from = _rect.position;
+            if (_effects != null) _trail = _effects.Follow(_rect);
+            float lift = Mathf.Min(80f, Vector3.Distance(from, target.position) / Mathf.Max(.001f, _rect.lossyScale.y) * .12f);
+            var up = _rect.parent.TransformVector(Vector3.up * lift);
             float angle = Mathf.DeltaAngle(0f, _rect.localEulerAngles.z);
             float startScale = _rect.localScale.y, endScale = Mathf.Min(1f, fit / Size);
             for (float t = 0f; t < 1f;)
             {
                 t = Mathf.Min(1f, t + Time.deltaTime / seconds);
-                float k = t * t * (3f - 2f * t);
-                _rect.position = Vector3.LerpUnclamped(from, target.position, k);
+                // Brief lift, then accelerate toward the destination and brake on contact.
+                float travel = Mathf.Clamp01((t - .12f) / .88f);
+                float k = travel < .5f ? 4f * travel * travel * travel : 1f - Mathf.Pow(-2f * travel + 2f, 3f) / 2f;
+                _rect.position = Vector3.LerpUnclamped(from, target.position, k) + up * Mathf.Sin(t * Mathf.PI);
                 _rect.localEulerAngles = new Vector3(0f, 0f, angle * (1f - k));
-                _rect.localScale = Scale(Mathf.Lerp(startScale, endScale, k) + 0.18f * Mathf.Sin(t * Mathf.PI) * endScale);
+                float pickup = Mathf.Sin(Mathf.Clamp01(t / .3f) * Mathf.PI) * .1f * startScale;
+                _rect.localScale = Scale(Mathf.Lerp(startScale, endScale, k) + pickup);
                 yield return null;
             }
 
+            Place(target, fit);
             Arrive();
+        }
+
+        private void OnDisable()
+        {
+            if (_effects != null) _effects.StopFollowing(_trail);
+            _trail = -1;
+            StopAllCoroutines();
+            _pose = _shake = _popUp = _flash = null;
+        }
+
+        private void StopPose()
+        {
+            if (_pose != null) { StopCoroutine(_pose); _pose = null; }
+            if (_shake != null)
+            {
+                StopCoroutine(_shake); _shake = null;
+                _rect.anchoredPosition = _shakeOrigin;
+                _rect.localEulerAngles = _restAngles;
+            }
+        }
+
+        /// <summary>The object itself compresses on contact with a waiting place; its slot remains still.</summary>
+        public void SettleInTray()
+        {
+            if (!isActiveAndEnabled) return;
+            StopPose();
+            _pose = StartCoroutine(Settle());
+        }
+
+        private IEnumerator Settle()
+        {
+            float rest = _rect.localScale.y;
+            for (float t = 0f; t < 1f;)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime / MotionTokens.ItemSettle);
+                float squash = Mathf.Sin(t * Mathf.PI * 3f) * (1f - t) * (1f - t);
+                _rect.localScale = new Vector3(_mirror * rest * (1f + .13f * squash), rest * (1f - .16f * squash), 1f);
+                yield return null;
+            }
+            _rect.localScale = Scale(rest);
+            _pose = null;
         }
 
         private Vector3 Scale(float size) => new Vector3(size * _mirror, size, 1f);
@@ -127,7 +184,24 @@ namespace Game.Views
         {
             _held = held;
             Glow(held);
-            _rect.localScale = Scale(held ? 1.08f : 1f);
+            if (_move != null) return;
+            if (_popUp != null) { StopCoroutine(_popUp); _popUp = null; }
+            StopPose();
+            if (isActiveAndEnabled) _pose = StartCoroutine(HeldPose(held ? 1.08f : 1f));
+            else _rect.localScale = Scale(held ? 1.08f : 1f);
+        }
+
+        private IEnumerator HeldPose(float to)
+        {
+            float from = _rect.localScale.y;
+            for (float t = 0f; t < 1f;)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime / MotionTokens.ItemPickup);
+                float k = 1f - Mathf.Pow(1f - t, 3f);
+                _rect.localScale = Scale(Mathf.Lerp(from, to, k));
+                yield return null;
+            }
+            _pose = null;
         }
 
         /// <summary>It comes up out of a drawer: a hop with a small overshoot, 0.25 s (designer GDD 3.3).</summary>
@@ -135,16 +209,19 @@ namespace Game.Views
         {
             gameObject.SetActive(true);
             if (!isActiveAndEnabled) return;
+            StopPose();
+            if (_popUp != null) StopCoroutine(_popUp);
             _popUp = StartCoroutine(PopUpRoutine());
         }
 
         private IEnumerator PopUpRoutine()
         {
-            const float seconds = 0.25f;
+            const float seconds = MotionTokens.ItemReveal;
             for (float t = 0f; t < seconds; t += Time.deltaTime)
             {
                 float k = t / seconds;
-                _rect.localScale = Scale(Mathf.Lerp(0.3f, 1f, k) + 0.2f * Mathf.Sin(k * Mathf.PI));
+                float eased = 1f + 2.70158f * Mathf.Pow(k - 1f, 3f) + 1.70158f * Mathf.Pow(k - 1f, 2f);
+                _rect.localScale = Scale(Mathf.LerpUnclamped(.3f, _held ? 1.08f : 1f, eased));
                 yield return null;
             }
 
@@ -188,23 +265,33 @@ namespace Game.Views
         /// <summary>Something still lies on it: it wiggles and stays.</summary>
         public void Shake()
         {
-            StopAllCoroutines();
+            if (_move != null || !isActiveAndEnabled) return;
+            StopPose();
+            if (_flash != null) StopCoroutine(_flash);
+            if (_popUp != null) StopCoroutine(_popUp);
             _flash = _popUp = null;
             _rect.localScale = Scale(_held ? 1.08f : 1f);
             Glow(_held);
-            StartCoroutine(ShakeRoutine());
+            _shakeOrigin = _rect.anchoredPosition;
+            _shake = StartCoroutine(ShakeRoutine());
         }
+
+        private Vector2 _shakeOrigin;
 
         private IEnumerator ShakeRoutine()
         {
             const float seconds = 0.3f;
             for (float t = 0f; t < seconds; t += Time.deltaTime)
             {
-                _rect.localEulerAngles = _restAngles + new Vector3(0f, 0f, Mathf.Sin(t * 60f) * 5f * (1f - t / seconds));
+                float wave = Mathf.Sin(t * 60f) * (1f - t / seconds);
+                _rect.localEulerAngles = _restAngles + new Vector3(0f, 0f, wave * 5f);
+                _rect.anchoredPosition = _shakeOrigin + new Vector2(wave * 4f, 0f);
                 yield return null;
             }
 
             _rect.localEulerAngles = _restAngles;
+            _rect.anchoredPosition = _shakeOrigin;
+            _shake = null;
         }
     }
 }
