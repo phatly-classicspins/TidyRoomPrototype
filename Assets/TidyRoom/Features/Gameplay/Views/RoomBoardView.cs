@@ -122,6 +122,10 @@ namespace Game.Views
         public void BuildRoom(in RoomVisual room)
         {
             Begin();
+            // the tooltip and the score pops live in the fly layer and go with it: keep no reference to them
+            HideTooltip();
+            _tip = null;
+            _pops.Clear();
             for (int i = _flyLayer.childCount - 1; i >= 0; i--) Destroy(_flyLayer.GetChild(i).gameObject);
             _flying = 0;
             _builds++;
@@ -193,6 +197,7 @@ namespace Game.Views
         {
             var view = Take(item);
             var target = _boxes[slot];
+            int build = _builds;
             _flying++;
             target.WhenShowing(box, () =>
             {
@@ -202,6 +207,7 @@ namespace Game.Views
 
             void Go()
             {
+                if (build != _builds) return;   // another level: its items went with the room
                 _tray.Release(view);
                 view.FlyTo(target.Mouth, BoxItemSize, FlySeconds, () =>
                 {
@@ -452,6 +458,7 @@ namespace Game.Views
 
         private IEnumerator Rise(TextMeshProUGUI pop, Vector3 from)
         {
+            int build = _builds;
             for (float t = 0f; t < PopSeconds; t += Time.deltaTime)
             {
                 float k = t / PopSeconds;
@@ -459,6 +466,7 @@ namespace Game.Views
                 pop.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(k * 4f));
                 pop.alpha = k < 0.6f ? 1f : 1f - (k - 0.6f) / 0.4f;
                 yield return null;
+                if (build != _builds) yield break;   // another level: the pop went with the room
             }
 
             pop.gameObject.SetActive(false);
