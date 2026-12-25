@@ -881,7 +881,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: UNITY_MCP_READY;UNITY_MCP_DEPS_63
+    Android: CS_CHEATS;UNITY_MCP_READY;UNITY_MCP_DEPS_63
     EmbeddedLinux: UNITY_MCP_READY;UNITY_MCP_DEPS_63
     GameCoreScarlett: UNITY_MCP_READY;UNITY_MCP_DEPS_63
     GameCoreXboxOne: UNITY_MCP_READY;UNITY_MCP_DEPS_63
