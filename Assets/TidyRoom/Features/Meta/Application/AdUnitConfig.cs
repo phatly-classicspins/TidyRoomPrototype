@@ -14,16 +14,19 @@ namespace Game.Application
     /// </summary>
     public static class AdUnitConfig
     {
-        // TidyRoom's own MAX ad units go here (AppLovin dashboard ▸ MAX ▸ Ad Units) — never another game's units. Empty until that
-        // MAX app exists.
-        private const string AndroidRewarded = "", AndroidInter = "", AndroidBanner = "";
-        private const string IosRewarded = "", IosInter = "", IosBanner = "";
-        // 1 = pf-ads-max's unit-id preflight is waived (logged as a warning) so builds pass before the MAX app exists; every show
-        // of an empty unit resolves Failed ("No ads available"). Set 0 once the unit ids above are real.
-        private const int AllowMissingUnitIds = 1;
-        // TidyRoom's Adjust app token goes here (Adjust dashboard ▸ app ▸ App Token). Empty until that Adjust app exists.
+        // Bunny Tidy's own MAX ad units (tech doc P16 ▸ Configuration ▸ MAX SDK) — never another game's units.
+        private const string AndroidRewarded = "8088e1477135f907", AndroidInter = "7f8e1355d9da67c4", AndroidBanner = "24ba969b681eac7a";
+        private const string IosRewarded = "30739e9c4fb9b469", IosInter = "fc611f519526d482", IosBanner = "c330c4eaa0bf6bdf";
+        // 0 = pf-ads-max's build preflight fails on a missing unit id; 1 waives it (a warning only). Every unit id above is real.
+        private const int AllowMissingUnitIds = 0;
+        // Bunny Tidy's Adjust app token (tech doc P16). The doc has the iOS app only: Android stays empty until it has its own, so
+        // Android installs never count in the iOS app.
+#if UNITY_ANDROID
         private const string AdjustAppToken = "";
-        // Sandbox until TidyRoom has its own Adjust app; SqadSort ships "production".
+#else
+        private const string AdjustAppToken = "1dsnlgfs0r5s";
+#endif
+        // Sandbox while the Adjust module is off and its event tokens are missing; set "production" for the release build.
         private const string AdjustEnvironment = "sandbox";
         // D-124 (Chipsaway feedback 5): MAX pauses Unity while a fullscreen ad is up (iOS UnityPause in didDisplayAd, Android
         // onPause), so the module's display signal is only delivered after the ad closes — by then its realtime display timeout

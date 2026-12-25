@@ -270,7 +270,18 @@ namespace TidyRoom.SkuHeadlessTests.Analytics
             foreach (int level in AdjustEvents.LevelUpLevels)
                 Assert.That(defaults.ContainsKey(AdjustEvents.TokenKey("level_up_" + level)), Is.True, $"level_up_{level}");
             Assert.That(defaults.ContainsKey(AdjustEvents.TokenKey("purchase_completed")), Is.True, "Tidy Room's own tokens are still to come: the keys are there, empty");
-            Assert.That(defaults["analytics.adjust.environment"], Is.EqualTo("sandbox"), "production comes with Tidy Room's own app token");
+            Assert.That(defaults["analytics.adjust.environment"], Is.EqualTo("sandbox"), "production comes with the release build");
+        }
+
+        [Test]
+        public void Every_MAX_format_has_its_own_unit_on_both_platforms()
+        {
+            var defaults = AdUnitConfig.With(new ConfigDefaults(new Dictionary<string, object>())).Values;
+            var units = AdUnitConfig.UnitIds();
+            Assert.That(units.Count, Is.EqualTo(6));
+            Assert.That(units.Values, Is.All.Match("^[0-9a-f]{16}$"));
+            Assert.That(units.Values, Is.Unique);
+            Assert.That(defaults["ads.max.allowMissingUnitIds"], Is.EqualTo(0), "the build preflight checks the units");
         }
 
         [Test]
