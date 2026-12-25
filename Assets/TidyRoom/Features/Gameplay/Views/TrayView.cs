@@ -25,7 +25,6 @@ namespace Game.Views
         private readonly List<TrayLock> _locks = new List<TrayLock>();   // on the last base places, the next to open first
         private int _ads;
         private ItemFlightEffects _effects;
-        private Coroutine[] _landing;
         public void SetEffects(ItemFlightEffects effects) => _effects = effects;
 
         private int Base => _slots.Length - _adds.Length;
@@ -57,7 +56,6 @@ namespace Game.Views
         public void Begin(int ads, int[] locks, Func<int, string> binLabel)
         {
             StopAllCoroutines();
-            _landing = new Coroutine[_slots.Length];
             foreach (var slot in _slots) slot.localScale = Vector3.one;
             _items.Clear();
             _binned.Clear();
@@ -83,7 +81,7 @@ namespace Game.Views
             _locks[0].Open();
             _locks.RemoveAt(0);
             for (int i = 0; i < _items.Count; i++)   // an item in an ad's place moves into the freed one
-                if (i >= Base - _locks.Count - 1) _items[i].FlyTo(Place(i), ItemSize, CloseGapSeconds, null);
+                if (i >= Base - _locks.Count - 1) _items[i].SlideTo(Place(i), CloseGapSeconds);
             LockOpened?.Invoke();
         }
 
@@ -106,26 +104,10 @@ namespace Game.Views
                 if (seconds > 0f && _items.Contains(item))
                 {
                     item.SettleInTray();
-                    if (_effects != null) _effects.Burst(target);
-                    int index = System.Array.IndexOf(_slots, target);
-                    if (_landing[index] != null) StopCoroutine(_landing[index]);
-                    _landing[index] = StartCoroutine(Land(target, index));
+                    if (_effects != null) _effects.Burst(item.Rect);
                 }
                 arrived?.Invoke();
             });
-        }
-
-        private System.Collections.IEnumerator Land(RectTransform target, int index)
-        {
-            for (float t = 0f; t < 1f;)
-            {
-                t = Mathf.Min(1f, t + Time.deltaTime / MotionTokens.BasketReceive);
-                float wave = Mathf.Sin(t * Mathf.PI * 3f) * (1f - t) * (1f - t);
-                target.localScale = new Vector3(1f + .1f * wave, 1f - .13f * wave, 1f);
-                yield return null;
-            }
-            target.localScale = Vector3.one;
-            _landing[index] = null;
         }
 
         private void OnDisable()
@@ -160,7 +142,7 @@ namespace Game.Views
             if (at < 0) return;
             _items.RemoveAt(at);
             for (int i = at; i < _items.Count; i++)
-                _items[i].FlyTo(Place(i), ItemSize, CloseGapSeconds, null);
+                _items[i].SlideTo(Place(i), CloseGapSeconds);
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -196,16 +178,16 @@ namespace Game.Views
 
         private void Update()
         {
-            // one place left (designer GDD 1.2 / 3.2) or none: the whole tray pulses red, the last place the strongest
+            // Only the last usable place pulses when the tray has at most one free place.
             int open = Open;
-            bool warn = _items.Count >= open - 1;
-            var last = Place(open - 1);
+            bool warn = open > 0 && _items.Count >= open - 1;
+            var last = warn ? Place(open - 1) : null;
             float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * WarnRate);
             for (int i = 0; i < _warnings.Length; i++)
             {
-                bool locked = i < Base && i >= Base - _locks.Count, on = warn && !locked && i < Base + _ads;
+                bool locked = i < Base && i >= Base - _locks.Count, on = warn && !locked && _slots[i] == last;
                 _warnings[i].enabled = on;
-                if (on) _warnings[i].canvasRenderer.SetAlpha(_slots[i] == last ? 0.5f + 0.5f * wave : 0.2f + 0.25f * wave);
+                if (on) _warnings[i].canvasRenderer.SetAlpha(0.5f + 0.5f * wave);
             }
         }
     }

@@ -13,6 +13,7 @@ namespace Game.Editor
         private const string ConfigFolder = "Assets/TidyRoom/Editor/Levels/Configs";
         private const string CatalogPath = "Assets/TidyRoom/Editor/Levels/item-catalog.json";
         private const string LayoutFolder = "Assets/TidyRoom/Editor/Levels/Layouts";
+        private const string BackdropFolder = "Assets/TidyRoom/Resources/Backgrounds";
         private const string MaskFolder = "Assets/TidyRoom/Editor/Levels/ItemMasks";
 
         /// <summary>A level with a config (Configs/level_000NN.json) is built from it; any other is generated from its spec.</summary>
@@ -60,6 +61,13 @@ namespace Game.Editor
             return data;
         }
 
+        /// <summary>The level's backdrop file as the game has it, or null.</summary>
+        internal static RoomBackdropFile BackdropOf(int level)
+        {
+            var path = $"{BackdropFolder}/level{level:00}.json";
+            return File.Exists(path) ? JsonUtility.FromJson<RoomBackdropFile>(File.ReadAllText(path)) : null;
+        }
+
         /// <summary>
         /// What the art board set for the level: its item layout (Layouts/levelNN.json) and the outlines of item pictures it
         /// has (ItemMasks). With either, what covers what and the solution are worked out again from them (RoomLayout).
@@ -79,11 +87,13 @@ namespace Game.Editor
             var pictured = 0;
             foreach (var item in data.items)
                 if (PictureOf(ItemArt.Key(data, item)) != null) pictured++;
-            if (layout == null && pictured == 0) { note = ""; return data; }
+            var backdrop = BackdropOf(data.level);
+            var sameBoxes = backdrop == null || new LevelData { openBoxes = backdrop.openBoxes }.OpenBoxes == data.OpenBoxes;
+            if (layout == null && pictured == 0 && sameBoxes) { note = ""; return data; }
             try
             {
-                var built = RoomLayout.Build(data, layout, PictureOf);
-                note = $", art board: {(layout != null ? "its layout, " : "")}{pictured} item(s) with a picture";
+                var built = RoomLayout.Build(data, layout, PictureOf, backdrop);
+                note = $", art board: {(layout != null ? "its layout, " : "")}{pictured} item(s) with a picture, {built.OpenBoxes} boxes open at the start";
                 return built;
             }
             catch (InvalidOperationException e)

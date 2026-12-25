@@ -10,7 +10,7 @@ Board data (collections of the artifact's db):
 
 | path | written by | fields |
 | --- | --- | --- |
-| `levels/<n>` | board (artist) | `layers[] {id, sprite, asset, iw, ih, x, y, w, h, rot, flip}`, `items[] {i, type, variant, art, key, x, y, rot, scale, flip}` or null (never moved), `sentAt`, `sentBy`, `sentSig`, `by`, `at` |
+| `levels/<n>` | board (artist) | `layers[] {id, sprite, asset, iw, ih, x, y, w, h, rot, flip}`, `items[] {i, type, variant, art, key, x, y, rot, scale, flip}` or null (never moved), `maxZoom`, `safe`, `openBoxes` (2 or 3), `sentAt`, `sentBy`, `sentSig`, `by`, `at` |
 | `art/<key>` | board (artist) | `asset` (empty: picture taken away), `iw`, `ih` (already cut to its drawn pixels), `size` (long side in room units at scale 1), `sentAt`, `sentBy`, `sentSig` |
 | `jobs/<n>` | Claude (this procedure) | `st` (`running`/`done`/`error`), `for` (= the `sentAt` it answers), `ver`, `msg`, `at`, `hist[]` |
 | `artjobs/<key>` | Claude (this procedure) | the same fields as `jobs` |
@@ -18,6 +18,9 @@ Board data (collections of the artifact's db):
 
 Units: level-file room units, origin at the room's centre, y up (the same as `LevelData.items`). An art key is
 `ItemArt.Key`: `"12-2"` for a config item, `"candle-1"` for a generated one.
+
+An item's centre must lie inside the room. A safe area wider or taller than the level's room makes the room that big
+(`RoomLayout.Build`), so items may stand anywhere in the yellow frame.
 
 Where it lands in the game:
 
@@ -29,6 +32,10 @@ Where it lands in the game:
   runs, so a Rebuild keeps the board's work)
 
 A changed level file resets players' saved attempt at that level (its stamp changes). That is expected.
+
+**Số giỏ mở sẵn** (`openBoxes`, 2 or 3): the boxes open when the level starts. The locked place (ad) and the Extra Basket's
+come after them, so 3 can show 5. It is kept in `Resources/Backgrounds/levelNN.json` (0 = 2) and `RoomLayout.Build` puts it
+in the level file, with a new solution. Fewer boxes may make a level unwinnable, and then the send is refused.
 
 ## Without Claude: one press in Unity
 
@@ -67,11 +74,23 @@ Never edit the board's `levels/*` or `art/*` documents.
 ## Item library (groups)
 
 The board's items are a library of **groups**; a group is one kind of item in the game (one box), its pictures are
-`<group>-<n>` art keys. Groups come from the 40 levels (catalog id, or the generated type's name) plus the ones artists
-make, stored in the `groups/<gid>` collection (`{name}`; ids start with `g_`). A level whose items the board changed
+`<group>-<n>` art keys. The library shows only the groups artists make, stored in the `groups/<gid>` collection
+(`{name}`; ids start with `g_`). The original game's groups (catalog ids and generated type names, still used by levels
+nobody has laid out again) are left out of the library. A level whose items the board changed
 sends `types` (group, name, placeholder shape, hue, id) with its items; the game writes a `tidyroom-layout/v2` layout and
 `RoomLayout.Boxes` works the box queue out again: an unchanged type keeps its boxes, a changed one gets one box of all its
 items, a new group gets one box at the end, a group with no items left loses its boxes.
+
+**Deleting** (library: **Xoá** under a picture, **Xoá nhóm**) is refused while a level on the board uses the picture or group.
+It only marks: `art/<key>` becomes `{asset: "", del: true, was: <old asset id>}` and `groups/<gid>` `{name: null, was: <name>,
+del: true}`. A picture sent before then waits to be sent again like any change; the sync sees the empty asset and deletes the
+game's file. To put one back, if someone asks: set `asset` back to `was` (with `iw`/`ih` of that picture) and drop `del`.
+
+## Background library
+
+`bgs/<id>` = `{name, no, asset, iw, ih, th}` (`no`: the level it is in, guessed from the file name; uploading or changing it places the picture there; `th`: a small
+preview; `del: true`: taken off the shelf). It is only a shelf: putting a background in a level copies its asset id into
+that level's `layers`, and only `levels/<n>` is synced. The sync never reads `bgs`.
 
 ## Upscale (Claude, on the PC with Upscayl)
 
@@ -91,3 +110,10 @@ st:"queued", by, at}`. Nothing happens until someone asks Claude to "upscale t�
 The old picture stays among the artifact's assets; the board's **Về ảnh cũ** points `art/<key>` back at `prev`. The game
 draws a picture at `size` pixels on its long side, so upscaling helps a picture smaller than that, or one drawn larger by
 zoom; a picture already bigger than `size`×zoom gains nothing.
+
+## Standard item size
+
+Since 2026-12-24 every item is drawn with its long side at 220.44 / 1240 of the safe area's height (220 room units in a
+1240-high room), the size the user picked on the board. `stdScale` in index.html gives it to items added from the library.
+Levels 12 and 22 (cabinet, tied pairs) and 34 (not winnable at that size) keep their old sizes. The level files from before
+are in `backup-2026-12-24-item-size/`.

@@ -197,7 +197,7 @@ namespace TidyRoom.SkuHeadlessTests.Room
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Lost));
             Do(state, LevelAction.PlayOnWithAd);
             Assert.That((state.Status, state.Revives, state.AdRevives), Is.EqualTo((LevelStatus.Playing, 1, 1)));
-            Assert.That(state.OpenBox(LevelState.ExtraSlot), Is.EqualTo(2), "the extra place still holds C");
+            Assert.That(state.OpenBox(state.ExtraSlot), Is.EqualTo(2), "the extra place still holds C");
             Assert.That(state.InRoom(0), Is.False, "the Magnet filled the A box, so D, E, F and G took the tray");
             Assert.That(state.Tray, Is.Empty);
         }
@@ -288,11 +288,11 @@ namespace TidyRoom.SkuHeadlessTests.Room
             var state = Level("ABCDE", "A1 B1 C1 D1 E1");
             Do(state, 3);                         // D waits in the tray
             Do(state, LevelAction.ExtraBasket);
-            Assert.That(state.OpenBox(LevelState.ExtraSlot), Is.EqualTo(2), "the next box of the queue: C");
+            Assert.That(state.OpenBox(state.ExtraSlot), Is.EqualTo(2), "the next box of the queue: C");
             Assert.That(state.ExtraBasketUsed, Is.True);
             Assert.That(Do(state, LevelAction.ExtraBasket), Is.False, "once per level");
             Do(state, 2);                         // C fills the extra place; D opens there and takes the tray D
-            Assert.That(state.OpenBox(LevelState.ExtraSlot), Is.EqualTo(4), "E, after D filled at once");
+            Assert.That(state.OpenBox(state.ExtraSlot), Is.EqualTo(4), "E, after D filled at once");
             Assert.That(state.Tray, Is.Empty);
             Do(state, 0, 1, 4);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Won));

@@ -334,7 +334,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 4, y: 2, z: 4, w: 2}
+  m_margin: {x: 8, y: 2, z: 8, w: 2}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -619,7 +619,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f80197b3cb076ee4283224cd7556c046, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bcfb4f591216f7747a24c6388676a9f5, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1207,7 +1207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2950202769432919161, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_margin.x
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2950202769432919161, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_margin.y
@@ -1215,7 +1215,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2950202769432919161, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_margin.z
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2950202769432919161, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_fontStyle
@@ -1820,7 +1820,7 @@ PrefabInstance:
     - target: {fileID: 5637488709866680375, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: f80197b3cb076ee4283224cd7556c046, type: 3}
+      objectReference: {fileID: 21300000, guid: bcfb4f591216f7747a24c6388676a9f5, type: 3}
     - target: {fileID: 5637488709866680375, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
@@ -2316,7 +2316,7 @@ PrefabInstance:
     - target: {fileID: 8412471176102331554, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e8f5a0a8ba29fbf40b563d90d8e7725f, type: 3}
+      objectReference: {fileID: 21300000, guid: f8a4090e90769d54385bce299c0c8224, type: 3}
     - target: {fileID: 8412471176102331554, guid: e1e2fe244354fd148aa2d0d79779a6e0, type: 3}
       propertyPath: m_PreserveAspect
       value: 1

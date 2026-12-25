@@ -45,7 +45,7 @@ namespace Game.Views
         public RectTransform Mouth => _mouth;
         public RectTransform Body => _body;
 
-        /// <summary>How much the row shrank this place to fit (four places with the Extra Basket); every scale here is times it.</summary>
+        /// <summary>How much the row shrank this place to fit (four or five places); every scale here is times it.</summary>
         public float Fit
         {
             get => _fit;

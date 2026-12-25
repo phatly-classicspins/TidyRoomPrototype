@@ -133,7 +133,7 @@ def pending(job, sent_at):
 def vi(msg):
     """The tool's reasons, as the board shows them."""
     if "cannot win" in msg:
-        return "level không còn thắng được với 5 ô khay: đồ vật đè lên nhau quá nhiều, dời bớt ra"
+        return "level không còn thắng được với 7 ô khay: đồ vật đè lên nhau quá nhiều, dời bớt ra"
     m = re.search(r"item (\d+) \((.+?)\) has its centre outside the room", msg)
     if m:
         return f"món thứ {m.group(1)} ({m.group(2)}) có tâm nằm ngoài phòng"
@@ -155,7 +155,7 @@ def relayout(stage, numbers):
         return {}
     out = stage / "try"
     shutil.rmtree(out, ignore_errors=True)
-    rows = json.loads(tool("relayout", stage / "levels", stage / "layouts", stage / "masks", out, *sorted(numbers)) or "[]")
+    rows = json.loads(tool("relayout", stage / "levels", stage / "layouts", stage / "masks", stage / "backdrops", out, *sorted(numbers)) or "[]")
     return {r["level"]: (r["ok"], r.get("msg", "")) for r in rows}
 
 
@@ -205,7 +205,7 @@ def main():
 
     # ---- staging: copies of what the game has now; only what passes is copied back ----
     stage = pathlib.Path(tempfile.mkdtemp(prefix="boardsync_"))
-    for name, src in (("levels", LEVELS), ("layouts", LAYOUTS), ("masks", MASKS)):
+    for name, src in (("levels", LEVELS), ("layouts", LAYOUTS), ("masks", MASKS), ("backdrops", OUT)):
         (stage / name).mkdir()
         if src.exists():
             for f in src.iterdir():
@@ -287,6 +287,12 @@ def main():
             others = {s: o for s, o in taken.items() if o[0] != n}
             pictures, layers = plan_level(n, data, asset_dir, others)
             moved = ""
+            open_boxes = int(num(data.get("openBoxes")) or 2)
+            if open_boxes not in (2, 3):
+                raise ValueError(f"số giỏ mở sẵn phải là 2 hoặc 3, không phải {open_boxes}")
+            was_open = json.loads((stage / "levels" / f"level{n:02d}.json").read_text(encoding="utf-8")).get("openBoxes") or 2
+            # the level is checked against the safe area and boxes sent with it, not those the game has now
+            sent = {"level": n, "safe": data.get("safe") or [], "openBoxes": 3 if open_boxes == 3 else 0}
             if isinstance(data.get("items"), list):
                 lay = stage / "layouts" / f"level{n:02d}.json"
                 before = lay.read_text(encoding="utf-8") if lay.exists() else None
@@ -297,6 +303,7 @@ def main():
                           "hue": num(t.get("hue")), "id": int(t.get("id") or 0)} for t in data.get("types") or [] if isinstance(t, dict)]
                 lay.write_text(json.dumps({"schema": "tidyroom-layout/v2" if types else "tidyroom-layout/v1", "level": n,
                                            "types": types, "items": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                (stage / "backdrops" / f"level{n:02d}.json").write_text(json.dumps(sent), encoding="utf-8")
                 ok, m = relayout(stage, [n]).get(n, (False, "không chạy được LevelBuild"))
                 if not ok:
                     if before is None:
@@ -307,6 +314,15 @@ def main():
                 keep(stage, [n])
                 touched.add(n)
                 moved = f"; {len(items)} đồ vật theo bảng"
+            elif open_boxes != was_open:   # nothing moved: the same items, solved again with the new boxes
+                (stage / "backdrops" / f"level{n:02d}.json").write_text(json.dumps(sent), encoding="utf-8")
+                ok, m = relayout(stage, [n]).get(n, (False, "không chạy được LevelBuild"))
+                if not ok:
+                    raise ValueError(vi(m))
+                keep(stage, [n])
+                touched.add(n)
+            if open_boxes != was_open or open_boxes == 3:
+                moved += f"; {open_boxes} giỏ mở sẵn"
             target = OUT / f"level{n:02d}.json"
             if not dry:
                 OUT.mkdir(parents=True, exist_ok=True)
@@ -317,8 +333,8 @@ def main():
                 safe = [round(num(v), 2) for v in safe] if isinstance(safe, list) and len(safe) == 4 else []
                 if len(safe) == 4 and (safe[2] <= 0 or safe[3] <= 0):
                     raise ValueError("safe area phải rộng và cao hơn 0")
-                if layers or zoom > 1 or safe:
-                    doc = {"schema": "tidyroom-backdrop/v1", "level": n, "layers": layers, "maxZoom": round(zoom, 2), "safe": safe,
+                if layers or zoom > 1 or safe or open_boxes == 3:
+                    doc = {"schema": "tidyroom-backdrop/v1", "level": n, "layers": layers, "maxZoom": round(zoom, 2), "safe": safe, "openBoxes": sent["openBoxes"],
                            "board": {"sentAt": data["sentAt"], "assets": {s: a for s, (_, a) in pictures.items()}}}
                     target.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                 elif target.exists():

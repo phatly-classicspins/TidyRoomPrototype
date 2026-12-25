@@ -32,6 +32,10 @@ namespace Game.Domain
         /// pan until this area's edge meets the screen's edge.</summary>
         public float[] safe = Array.Empty<float>();
 
+        /// <summary>Boxes open when the level starts, as the board set it: 3, or 0 for the usual 2. The game does not read it here:
+        /// <see cref="RoomLayout.Build"/> puts it in the level file (<see cref="LevelData.openBoxes"/>).</summary>
+        public int openBoxes;
+
         /// <summary>True with the safe area when the file names a usable one.</summary>
         public bool TryGetSafe(out float x, out float y, out float width, out float height)
         {

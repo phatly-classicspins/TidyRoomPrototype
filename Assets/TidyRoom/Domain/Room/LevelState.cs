@@ -61,7 +61,7 @@ namespace Game.Domain
         public const int PlayOnWithAd = -4;
         /// <summary>Booster: up to <see cref="LevelState.MagnetItems"/> items of one open box fly into it, buried ones too.</summary>
         public const int Magnet = -5;
-        /// <summary>Booster: a fourth box place opens with the next box of the queue, for the rest of the level.</summary>
+        /// <summary>Booster: one more box place opens with the next box of the queue, for the rest of the level.</summary>
         public const int ExtraBasket = -6;
         private const int FillBase = -10;
         private const int DrawerBase = -20;
@@ -79,10 +79,12 @@ namespace Game.Domain
     /// <summary>All the rules of one level (GDD section 2). No Unity types.</summary>
     public sealed class LevelState
     {
-        public const int SlotCount = 4;
-        public const int LockedSlot = 2;
+        /// <summary>The most box places a level can show: those open at the start, the locked one and the Extra Basket's.</summary>
+        public const int SlotCount = LevelData.MaxOpenBoxes + 2;
+        /// <summary>The locked place, right after the boxes open at the start.</summary>
+        public int LockedSlot => Data.OpenBoxes;
         /// <summary>The place the Extra Basket booster opens; empty until then.</summary>
-        public const int ExtraSlot = 3;
+        public int ExtraSlot => Data.OpenBoxes + 1;
         public const int MagnetItems = 3;
         /// <summary>Tray places at the start of every attempt (designer GDD 1.2); a rewarded ad opens one more, up to 9.</summary>
         public const int BaseTraySlots = 7;
@@ -150,7 +152,7 @@ namespace Game.Domain
         public bool SlotUnlocked { get; private set; }
         public bool ExtraBasketUsed { get; private set; }
 
-        /// <summary>The locked third box is offered only while boxes are still waiting.</summary>
+        /// <summary>The locked box place is offered only while boxes are still waiting.</summary>
         public bool LockedSlotVisible { get; private set; }
 
         public IReadOnlyList<int> Tray => _tray;

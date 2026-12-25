@@ -65,6 +65,21 @@ namespace TidyRoom.SkuHeadlessTests.Room
             Assert.That(() => RoomLayout.Build(data, layout, _ => null), Throws.InvalidOperationException.With.Message.Contains("outside the room"));
         }
 
+        [Test]
+        public void An_item_beside_the_room_but_in_the_safe_area_is_kept_and_the_room_grows_to_it()
+        {
+            var data = LevelFileTests.Load(3);
+            var layout = LayoutOf(data);
+            layout.items[0].x = data.roomWidth / 2 + 200;
+            var backdrop = new RoomBackdropFile { level = 3, safe = new[] { 0f, 0f, data.roomWidth + 600, 100f } };
+            var built = RoomLayout.Build(data, layout, _ => null, backdrop);
+            Assert.That(built.roomWidth, Is.EqualTo(data.roomWidth + 600));
+            Assert.That(built.roomHeight, Is.EqualTo(data.roomHeight), "a smaller safe area never shrinks the room");
+            Assert.That(LevelCheck.Problems(built), Is.Empty);
+            layout.items[0].x = data.roomWidth;
+            Assert.That(() => RoomLayout.Build(data, layout, _ => null, backdrop), Throws.InvalidOperationException.With.Message.Contains("outside the room"));
+        }
+
         private static LayoutFile WithTypes(LevelData data) => new LayoutFile
         {
             schema = LayoutFile.SchemaWithTypes, level = data.level,

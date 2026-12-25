@@ -29,7 +29,7 @@ namespace Game.Editor
         private static readonly Regex ArtKey = new Regex("^[a-z0-9_-]{1,80}$");
 
         [Serializable] private sealed class Pack { public string schema; public string exportedAt; public PackLevel[] levels; public PackArt[] art; }
-        [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public LayoutType[] types; public LayoutItem[] items; }
+        [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public float[] safe; public int openBoxes; public LayoutType[] types; public LayoutItem[] items; }
         [Serializable] private sealed class PackArt { public string key; public float size; public string png; }
 
         [MenuItem("TidyRoom/Art Board/Sync And Play %&b", priority = 0)]
@@ -122,6 +122,7 @@ namespace Game.Editor
                         types = l.types ?? Array.Empty<LayoutType>(), items = l.items ?? Array.Empty<LayoutItem>()
                     });
                 var changedArt = new HashSet<string>(pictures.Keys.Where(k => Changed(k, pictures[k].Png)).Concat(removed.Where(k => File.Exists(ItemPath(k)))));
+                var safeOf = (pack.levels ?? Array.Empty<PackLevel>()).ToDictionary(l => l.level, l => new RoomBackdropFile { level = l.level, safe = l.safe, openBoxes = l.openBoxes });
                 var built = new Dictionary<int, LevelData>();
                 var problems = new List<string>();
                 var files = Directory.GetFiles(LevelFolder, "level*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
@@ -129,7 +130,8 @@ namespace Game.Editor
                 {
                     var data = JsonUtility.FromJson<LevelData>(File.ReadAllText(files[i]));
                     var newLayout = layouts.TryGetValue(data.level, out var layout) && !SameLayout(data.level, layout);
-                    if (!newLayout && !data.items.Any(it => changedArt.Contains(ItemArt.Key(data, it)))) continue;
+                    var newBoxes = safeOf.TryGetValue(data.level, out var sent) && new LevelData { openBoxes = sent.openBoxes }.OpenBoxes != data.OpenBoxes;
+                    if (!newLayout && !newBoxes && !data.items.Any(it => changedArt.Contains(ItemArt.Key(data, it)))) continue;
                     EditorUtility.DisplayProgressBar("TidyRoom art board", $"Level {data.level}", 0.3f + 0.6f * i / files.Length);
                     if (layout == null)
                     {
@@ -137,7 +139,8 @@ namespace Game.Editor
                         if (File.Exists(saved)) layout = JsonUtility.FromJson<LayoutFile>(File.ReadAllText(saved));
                     }
 
-                    try { built[data.level] = RoomLayout.Build(data, layout, PictureOf); }
+                    if (!safeOf.TryGetValue(data.level, out var backdrop)) backdrop = LevelMenu.BackdropOf(data.level);
+                    try { built[data.level] = RoomLayout.Build(data, layout, PictureOf, backdrop); }
                     catch (InvalidOperationException e) { problems.Add($"Level {data.level}: {Explain(e.Message)}"); }
                 }
 
@@ -175,8 +178,8 @@ namespace Game.Editor
                                  (pictures.Count > 0 ? ": " + string.Join(", ", pictures.Select(p => $"{p.Key} {p.Value.W}×{p.Value.H}")) : "") +
                                  (removed.Count > 0 ? $"; taken away: {string.Join(", ", removed)}" : ""));
                 lines.Append(built.Count > 0
-                    ? "Levels worked out again: " + string.Join(", ", built.Values.Select(d => $"{d.level} ({d.trayPicks} tray picks)"))
-                    : "No level's items changed.");
+                    ? "Levels worked out again: " + string.Join(", ", built.Values.Select(d => $"{d.level} ({d.trayPicks} tray picks, {d.OpenBoxes} boxes open)"))
+                    : "No level's items or boxes changed.");
                 report = "[ArtBoard] " + lines;
                 Debug.Log(report);
                 return true;

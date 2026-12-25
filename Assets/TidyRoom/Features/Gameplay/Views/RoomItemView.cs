@@ -18,6 +18,7 @@ namespace Game.Views
         private Action<int> _tapped;
         private RectTransform _rect;
         private Coroutine _move;
+        private RectTransform _flightTarget;
         private Action _arrive;
         private ItemFlightEffects _effects;
         private int _trail = -1;
@@ -28,6 +29,7 @@ namespace Game.Views
         private Outline _glow;        // made on first use: the held / flashing look
         private Coroutine _flash, _popUp, _pose, _shake;
         private bool _held;
+        private ItemEdgeEffect _edge;
 
         public int Id { get; private set; }
         public float Size { get; private set; }
@@ -48,6 +50,8 @@ namespace Game.Views
             _mirror = item.Painted && item.Mirror ? -1f : 1f;
             _rect.localScale = new Vector3(_mirror, 1f, 1f);
             _image.sprite = item.Sprite;
+            _edge = _image.GetComponent<ItemEdgeEffect>();
+            if (_edge != null) _edge.SetAvailable(true);
             _image.alphaHitTestMinimumThreshold = HitAlpha;
             _name.text = item.Name;
             // a tall, narrow item carries its name along its height
@@ -63,6 +67,11 @@ namespace Game.Views
         /// <summary>The label's face, for the numbers drawn next to items.</summary>
         public TextMeshProUGUI Label => _name;
 
+        public void SetAvailable(bool available)
+        {
+            if (_edge != null) _edge.SetAvailable(available);
+        }
+
         public void OnPointerClick(PointerEventData eventData)
         {
             if (!eventData.dragging) _tapped(Id);
@@ -72,6 +81,7 @@ namespace Game.Views
         public void Detach(Transform layer)
         {
             _held = false;
+            if (_edge != null) _edge.SetNeutral();
             StopPose();
             if (_popUp != null) { StopCoroutine(_popUp); _popUp = null; _rect.localScale = Scale(1f); }
             if (_glow != null) _glow.enabled = false;
@@ -90,6 +100,7 @@ namespace Game.Views
             if (_popUp != null) { StopCoroutine(_popUp); _popUp = null; }
             Arrive();
             _arrive = arrived;
+            _flightTarget = target;
             if (seconds <= 0f || !isActiveAndEnabled) { Place(target, fit); Arrive(); return; }
             _move = StartCoroutine(Fly(target, fit, seconds));
         }
@@ -125,15 +136,56 @@ namespace Game.Views
                 // Brief lift, then accelerate toward the destination and brake on contact.
                 float travel = Mathf.Clamp01((t - .12f) / .88f);
                 float k = travel < .5f ? 4f * travel * travel * travel : 1f - Mathf.Pow(-2f * travel + 2f, 3f) / 2f;
-                _rect.position = Vector3.LerpUnclamped(from, target.position, k) + up * Mathf.Sin(t * Mathf.PI);
+                _rect.position = Vector3.LerpUnclamped(from, _flightTarget.position, k) + up * Mathf.Sin(t * Mathf.PI);
                 _rect.localEulerAngles = new Vector3(0f, 0f, angle * (1f - k));
                 float pickup = Mathf.Sin(Mathf.Clamp01(t / .3f) * Mathf.PI) * .1f * startScale;
                 _rect.localScale = Scale(Mathf.Lerp(startScale, endScale, k) + pickup);
                 yield return null;
             }
 
-            Place(target, fit);
+            Place(_flightTarget, fit);
             Arrive();
+        }
+
+        /// <summary>Close a tray gap without lifting, rotating, resizing or emitting a flight trail.
+        /// An item still arriving keeps its original flight and lands in its updated slot.</summary>
+        public void SlideTo(RectTransform target, float seconds)
+        {
+            if (_move != null && _arrive != null)
+            {
+                _flightTarget = target;
+                return;
+            }
+            if (_move != null) StopCoroutine(_move);
+            if (_effects != null) _effects.StopFollowing(_trail);
+            _trail = -1;
+            if (seconds <= 0f || !isActiveAndEnabled)
+            {
+                var at = _rect.position;
+                at.x = target.position.x;
+                _rect.position = at;
+                _move = null;
+                return;
+            }
+            _move = StartCoroutine(Slide(target, seconds));
+        }
+
+        private IEnumerator Slide(RectTransform target, float seconds)
+        {
+            var from = _rect.position;
+            for (float t = 0f; t < 1f;)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime / seconds);
+                float k = 1f - Mathf.Pow(1f - t, 3f);
+                var at = from;
+                at.x = Mathf.Lerp(from.x, target.position.x, k);
+                _rect.position = at;
+                yield return null;
+            }
+            var end = from;
+            end.x = target.position.x;
+            _rect.position = end;
+            _move = null;
         }
 
         private void OnDisable()
@@ -251,6 +303,7 @@ namespace Game.Views
 
         private void Glow(bool on)
         {
+            if (_edge != null) { _edge.SetEmphasis(on); return; }
             if (_glow == null)
             {
                 if (!on) return;
@@ -272,6 +325,7 @@ namespace Game.Views
             _flash = _popUp = null;
             _rect.localScale = Scale(_held ? 1.08f : 1f);
             Glow(_held);
+            if (_edge != null) _edge.Reject();
             _shakeOrigin = _rect.anchoredPosition;
             _shake = StartCoroutine(ShakeRoutine());
         }

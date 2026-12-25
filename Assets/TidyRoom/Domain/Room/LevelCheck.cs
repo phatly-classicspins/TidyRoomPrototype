@@ -15,6 +15,8 @@ namespace Game.Domain
             for (var t = 0; t < perType.Length; t++)
                 if (perType[t] != 0) problems.Add($"{d.types[t].name}: items minus box places = {perType[t]}");
 
+            if (d.openBoxes != 0 && (d.openBoxes < LevelData.BaseOpenBoxes || d.openBoxes > LevelData.MaxOpenBoxes))
+                problems.Add($"{d.openBoxes} boxes open at the start: it takes {LevelData.BaseOpenBoxes} or {LevelData.MaxOpenBoxes}");
             if (d.lockedSlots.Length >= LevelState.BaseTraySlots) problems.Add("every tray place is locked");
             for (var k = 0; k < d.lockedSlots.Length; k++)
                 if (d.lockedSlots[k] < 1 || d.lockedSlots[k] >= d.boxes.Length || k > 0 && d.lockedSlots[k] < d.lockedSlots[k - 1])

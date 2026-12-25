@@ -24,8 +24,15 @@ namespace Game.Domain
         /// <summary>Cabinets that hold some of the items (designer GDD 1.4 Drawer); none in most levels.</summary>
         public DrawerData[] drawers = Array.Empty<DrawerData>();
 
-        /// <summary>Fixed queue. The first two are open when the level starts.</summary>
+        /// <summary>Fixed queue. The first <see cref="OpenBoxes"/> are open when the level starts.</summary>
         public BoxData[] boxes;
+
+        public const int BaseOpenBoxes = 2, MaxOpenBoxes = 3;
+
+        /// <summary>Boxes open from the start (the art board's "Số giỏ mở sẵn"): 3, or 0 for the usual 2. The locked place and
+        /// the Extra Basket's come after them, so a level with 3 can show 5.</summary>
+        public int openBoxes;
+        public int OpenBoxes => openBoxes == 0 ? BaseOpenBoxes : Math.Min(MaxOpenBoxes, Math.Max(BaseOpenBoxes, openBoxes));
 
         /// <summary>Items tied two by two (designer GDD 1.4 Tied pair); none in most levels.</summary>
         public PairData[] pairs = Array.Empty<PairData>();

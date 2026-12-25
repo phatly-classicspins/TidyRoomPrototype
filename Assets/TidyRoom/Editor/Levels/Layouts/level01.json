@@ -1,243 +1,243 @@
 {
- "schema": "tidyroom-layout/v2",
- "level": 1,
- "types": [
-  {
-   "group": "g_tableware",
-   "name": "Tableware",
-   "shape": "mug",
-   "hue": 99.0,
-   "id": 0
-  },
-  {
-   "group": "g_school_supplies",
-   "name": "School Supplies",
-   "shape": "book",
-   "hue": 56.0,
-   "id": 0
-  },
-  {
-   "group": "g_accessory",
-   "name": "Accessory",
-   "shape": "bow",
-   "hue": 330.0,
-   "id": 0
-  },
-  {
-   "group": "g_toy",
-   "name": "Toy",
-   "shape": "ball",
-   "hue": 246.0,
-   "id": 0
-  },
-  {
-   "group": "g_decor",
-   "name": "Decor",
-   "shape": "flower",
-   "hue": 333.0,
-   "id": 0
-  }
- ],
- "items": [
-  {
-   "type": 1,
-   "variant": 2,
-   "art": "g_school_supplies-3",
-   "x": 99.51,
-   "y": 642.61,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 1,
-   "art": "g_tableware-2",
-   "x": -419.26,
-   "y": 640.89,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 0,
-   "art": "g_tableware-1",
-   "x": -648.0,
-   "y": 639.45,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 0,
-   "art": "g_accessory-1",
-   "x": 414.07,
-   "y": 574.94,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 2,
-   "art": "g_tableware-3",
-   "x": 701.3,
-   "y": 561.98,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 0,
-   "art": "g_toy-1",
-   "x": -198.77,
-   "y": 295.87,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 1,
-   "art": "g_toy-2",
-   "x": 30.78,
-   "y": 152.73,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 0,
-   "art": "g_toy-4",
-   "x": -416.99,
-   "y": 134.01,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 4,
-   "variant": 0,
-   "art": "g_decor-4",
-   "x": 267.79,
-   "y": 39.26,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 4,
-   "variant": 1,
-   "art": "g_decor-2",
-   "x": -534.44,
-   "y": 12.48,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 0,
-   "art": "g_school_supplies-4",
-   "x": -288.68,
-   "y": -61.83,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 0,
-   "art": "g_accessory-4",
-   "x": -104.98,
-   "y": -33.31,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 4,
-   "variant": 0,
-   "art": "g_decor-1",
-   "x": -627.31,
-   "y": -140.74,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 1,
-   "art": "g_accessory-2",
-   "x": 15.34,
-   "y": -190.85,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 0,
-   "art": "g_school_supplies-1",
-   "x": 470.29,
-   "y": -240.39,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 0,
-   "art": "g_tableware-4",
-   "x": 539.3,
-   "y": -190.85,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 1,
-   "art": "g_school_supplies-2",
-   "x": 219.67,
-   "y": -305.76,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 2,
-   "art": "g_accessory-3",
-   "x": -428.98,
-   "y": -381.88,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 4,
-   "variant": 2,
-   "art": "g_decor-3",
-   "x": -217.57,
-   "y": -502.75,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 2,
-   "art": "g_toy-3",
-   "x": -468.83,
-   "y": -657.41,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  }
- ]
+    "schema": "tidyroom-layout/v2",
+    "level": 1,
+    "types": [
+        {
+            "group": "g_nh10",
+            "name": "NH10",
+            "shape": "mug",
+            "hue": 99.0,
+            "id": 0
+        },
+        {
+            "group": "g_nh05",
+            "name": "NH05",
+            "shape": "book",
+            "hue": 56.0,
+            "id": 0
+        },
+        {
+            "group": "g_nh07",
+            "name": "NH07",
+            "shape": "bow",
+            "hue": 330.0,
+            "id": 0
+        },
+        {
+            "group": "g_dc01",
+            "name": "DC01",
+            "shape": "ball",
+            "hue": 246.0,
+            "id": 0
+        },
+        {
+            "group": "g_vu08",
+            "name": "VU08",
+            "shape": "flower",
+            "hue": 333.0,
+            "id": 0
+        }
+    ],
+    "items": [
+        {
+            "type": 4,
+            "variant": 1,
+            "art": "g_vu08-2",
+            "x": 616.5700073242188,
+            "y": 520.760009765625,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 0,
+            "variant": 0,
+            "art": "g_nh10-10",
+            "x": -112.0999984741211,
+            "y": 615.0700073242188,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 1,
+            "variant": 0,
+            "art": "g_nh05-1",
+            "x": 56.04999923706055,
+            "y": 517.260009765625,
+            "rot": 8.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 4,
+            "variant": 0,
+            "art": "g_vu08-7",
+            "x": -1064.989990234375,
+            "y": -52.810001373291019,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 0,
+            "variant": 2,
+            "art": "g_nh10-15",
+            "x": 420.3900146484375,
+            "y": 447.3800048828125,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 1,
+            "variant": 0,
+            "art": "g_nh05-7",
+            "x": -560.52001953125,
+            "y": -530.2999877929688,
+            "rot": 4.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 2,
+            "variant": 1,
+            "art": "g_nh07-2",
+            "x": -700.6500244140625,
+            "y": -277.1400146484375,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 0,
+            "variant": 1,
+            "art": "g_nh10-5",
+            "x": 812.75,
+            "y": -427.6600036621094,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 1,
+            "variant": 2,
+            "art": "g_nh05-9",
+            "x": 532.489990234375,
+            "y": -434.25,
+            "rot": -5.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 4,
+            "variant": 2,
+            "art": "g_vu08-6",
+            "x": -392.3599853515625,
+            "y": 680.0900268554688,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 3,
+            "variant": 0,
+            "art": "g_dc01-7",
+            "x": -120.48999786376953,
+            "y": -54.91999816894531,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 2,
+            "variant": 0,
+            "art": "g_nh07-13",
+            "x": -784.72998046875,
+            "y": -710.510009765625,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 4,
+            "variant": 0,
+            "art": "g_vu08-1",
+            "x": -364.3399963378906,
+            "y": -594.510009765625,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 1,
+            "variant": 0,
+            "art": "g_nh05-4",
+            "x": 392.3599853515625,
+            "y": 331.0400085449219,
+            "rot": -5.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 3,
+            "variant": 0,
+            "art": "g_dc01-10",
+            "x": -56.04999923706055,
+            "y": -721.030029296875,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 2,
+            "variant": 2,
+            "art": "g_nh07-15",
+            "x": 896.8300170898438,
+            "y": -676.8900146484375,
+            "rot": -11.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 3,
+            "variant": 1,
+            "art": "g_dc01-5",
+            "x": 857.8499755859375,
+            "y": -129.02999877929688,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 0,
+            "variant": 0,
+            "art": "g_nh10-13",
+            "x": 140.1300048828125,
+            "y": -277.2300109863281,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 3,
+            "variant": 2,
+            "art": "g_dc01-6",
+            "x": 672.6199951171875,
+            "y": -186.32000732421876,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        },
+        {
+            "type": 2,
+            "variant": 0,
+            "art": "g_nh07-10",
+            "x": 278.0899963378906,
+            "y": 609.7899780273438,
+            "rot": 0.0,
+            "scale": 1.4800000190734864,
+            "flip": false
+        }
+    ]
 }

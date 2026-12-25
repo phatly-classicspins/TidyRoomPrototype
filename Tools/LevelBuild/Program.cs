@@ -14,7 +14,7 @@ using Game.Domain;
 ///     The board's copy of every level (tidyroom-board-levels/v3): room, types (library group, name, shape, hue), items
 ///     with their type, group, tone, art key and name,
 ///     and one white silhouette per placeholder shape.
-/// relayout &lt;levels-dir&gt; &lt;layouts-dir&gt; &lt;masks-dir&gt; &lt;out-dir&gt; &lt;level&gt;...
+/// relayout &lt;levels-dir&gt; &lt;layouts-dir&gt; &lt;masks-dir&gt; &lt;backdrops-dir&gt; &lt;out-dir&gt; &lt;level&gt;...
 ///     Each level from its current file, with the layout and item outlines found in the given folders, covers and solution
 ///     worked out again (RoomLayout). Writes levelNN.json to out-dir for each that works; prints one JSON result per level.
 /// </summary>
@@ -41,8 +41,8 @@ internal static class Program
             switch (args.FirstOrDefault())
             {
                 case "export": Export(args[1], args[2]); return 0;
-                case "relayout": return Relayout(args[1], args[2], args[3], args[4], args.Skip(5).Select(int.Parse).ToArray());
-                default: Console.Error.WriteLine("usage: export <levels-dir> <out.json> | relayout <levels> <layouts> <masks> <out> <level>..."); return 2;
+                case "relayout": return Relayout(args[1], args[2], args[3], args[4], args[5], args.Skip(6).Select(int.Parse).ToArray());
+                default: Console.Error.WriteLine("usage: export <levels-dir> <out.json> | relayout <levels> <layouts> <masks> <backdrops> <out> <level>..."); return 2;
             }
         }
         catch (Exception e)
@@ -54,7 +54,7 @@ internal static class Program
 
     private static LevelData Read(string path) => JsonSerializer.Deserialize<LevelData>(File.ReadAllText(path), Json);
 
-    private static int Relayout(string levels, string layouts, string masks, string outDir, int[] numbers)
+    private static int Relayout(string levels, string layouts, string masks, string backdrops, string outDir, int[] numbers)
     {
         Directory.CreateDirectory(outDir);
         var cache = new Dictionary<string, Shape>();
@@ -75,7 +75,9 @@ internal static class Program
                 var data = Read(Path.Combine(levels, name));
                 var layoutPath = Path.Combine(layouts, name);
                 var layout = File.Exists(layoutPath) ? JsonSerializer.Deserialize<LayoutFile>(File.ReadAllText(layoutPath), Json) : null;
-                var built = RoomLayout.Build(data, layout, PictureOf);
+                var backdropPath = Path.Combine(backdrops, name);
+                var backdrop = File.Exists(backdropPath) ? JsonSerializer.Deserialize<RoomBackdropFile>(File.ReadAllText(backdropPath), Json) : null;
+                var built = RoomLayout.Build(data, layout, PictureOf, backdrop);
                 File.WriteAllText(Path.Combine(outDir, name), JsonSerializer.Serialize(built, Json));
                 var pictured = built.items.Count(i => PictureOf(ItemArt.Key(built, i)) != null);
                 results.Add(new JsonObject

@@ -76,7 +76,7 @@ namespace Game.Editor
             var left = boxes.Select(b => b.count).ToArray();
             var open = new List<int>();
             var next = 0;
-            while (open.Count < LevelState.LockedSlot && next < boxes.Length) open.Add(next++);
+            while (open.Count < LevelData.BaseOpenBoxes && next < boxes.Length) open.Add(next++);
 
             var picks = new List<Pick>();
             var tray = new List<int>();

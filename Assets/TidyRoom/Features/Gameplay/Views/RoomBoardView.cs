@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace Game.Views
 {
     /// <summary>
-    /// The playing field under the HUD: the box places (two, the locked third, the Extra Basket's fourth), the waiting tray, the room
+    /// The playing field under the HUD: the box places (two or three open, the locked one, the Extra Basket's), the waiting tray, the room
     /// and the booster bar under it. It draws what it is told and relays taps
     /// as numbers; every decision is the controller's. Items in flight belong to it, so it knows when nothing moves.
     /// </summary>
@@ -18,6 +18,8 @@ namespace Game.Views
         private const float FlySeconds = 0.52f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f;
         // the tooltip is a smaller copy of the toast; "+20" and "Combo ×n!" rise from the box (designer GDD 1.2 / 3.2)
         private const float TipScale = 0.62f, TipGap = 12f, TipSeconds = 1.4f, PopSeconds = 0.75f, PopRise = 70f, StarSeconds = 0.35f;
+
+        private const int BoxPlaces = 5;   // LevelState.SlotCount
 
         [SerializeField] private RoomView _room;
         [SerializeField] private RectTransform _roomArea;      // stretched; its bottom rises over the ad banner
@@ -84,7 +86,7 @@ namespace Game.Views
             _tray.LockTapped += left => LockTapped?.Invoke(left);
             _tray.LockOpened += () => LockOpened?.Invoke();
             _tray.ItemTapped += item => TrayItemTapped?.Invoke(item);
-            AddExtraBoxPlace();
+            AddBoxPlaces();
             foreach (var box in _boxes) box.SetEffects(_itemEffects);
             _tray.SetEffects(_itemEffects);
             _boosters = new BoosterBar((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1, _toastText.font,
@@ -101,17 +103,22 @@ namespace Game.Views
             }
         }
 
-        // the prefab has three box places; the Extra Basket's fourth is a copy of the last one, laid out with the others
-        private void AddExtraBoxPlace()
+        // the prefab has three box places; the others a level can show (three open, the locked one, the Extra Basket's) are copies
+        // of the last one, laid out with the rest
+        private void AddBoxPlaces()
         {
-            if (_boxes.Length >= 4) return;
-            var last = _boxes[_boxes.Length - 1];
-            var extra = Instantiate(last, last.transform.parent, false);
-            extra.name = "Box4";
-            extra.transform.SetSiblingIndex(last.transform.GetSiblingIndex() + 1);
-            Array.Resize(ref _boxes, 4);
-            _boxes[3] = extra;
-            extra.Begin(null, false);
+            int had = _boxes.Length;
+            if (had >= BoxPlaces) return;
+            var last = _boxes[had - 1];
+            Array.Resize(ref _boxes, BoxPlaces);
+            for (int i = had; i < BoxPlaces; i++)
+            {
+                var extra = Instantiate(last, last.transform.parent, false);
+                extra.name = "Box" + (i + 1);
+                extra.transform.SetSiblingIndex(last.transform.GetSiblingIndex() + 1 + i - had);
+                _boxes[i] = extra;
+                extra.Begin(null, false);
+            }
         }
 
         // a finger is wider than the default 10 pixels of a dense screen: a tap must not turn into a drag of the room
@@ -158,7 +165,7 @@ namespace Game.Views
             int shown = 0;
             foreach (var box in _boxes) if (box.IsShown) shown++;
             if (shown == 0) return;
-            // four places (the Extra Basket's) do not fit the width at full size: the row shrinks to fit, all places alike
+            // four or five places do not fit the width at full size: the row shrinks to fit, all places alike
             float width = ((RectTransform)_boxes[0].transform.parent).rect.width - 2f * BoxRowMargin;
             float pitch = Mathf.Min(BoxPitch, width / shown), scale = pitch / BoxPitch;
             int at = 0;
@@ -323,6 +330,8 @@ namespace Game.Views
 
         public void ShakeItem(int item) => _room.Item(item).Shake();
         public void FlashItems(IEnumerable<int> items) { foreach (int item in items) _room.Item(item).Flash(); }
+        public void SetItemAvailable(int item, bool available) => _room.Item(item).SetAvailable(available);
+
         public void SetHeld(int item, bool held) => _room.Item(item).SetHeld(held);
         public void ScrollTo(int item) => _room.ScrollTo(item);
         public bool IsScrolling => _room.IsScrolling;

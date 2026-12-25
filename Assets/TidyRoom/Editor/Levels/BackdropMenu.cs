@@ -28,7 +28,7 @@ namespace Game.Editor
         // ---- board → game ---------------------------------------------------------------------------------
 
         [Serializable] private sealed class BoardFile { public string schema; public BoardLevel[] levels; }
-        [Serializable] private sealed class BoardLevel { public int level; public BoardLayer[] layers; public float maxZoom; public float[] safe; }
+        [Serializable] private sealed class BoardLevel { public int level; public BoardLayer[] layers; public float maxZoom; public float[] safe; public int openBoxes; }
 
         [Serializable]
         private sealed class BoardLayer
@@ -82,10 +82,13 @@ namespace Game.Editor
                 }
 
                 if (level.maxZoom > RoomBackdropFile.ZoomCeiling) throw new InvalidOperationException($"Level {level.level}: max zoom {level.maxZoom} is above {RoomBackdropFile.ZoomCeiling}.");
+                if (level.openBoxes != 0 && (level.openBoxes < LevelData.BaseOpenBoxes || level.openBoxes > LevelData.MaxOpenBoxes))
+                    throw new InvalidOperationException($"Level {level.level}: {level.openBoxes} boxes open at the start; it takes {LevelData.BaseOpenBoxes} or {LevelData.MaxOpenBoxes}.");
                 placements.Add(new RoomBackdropFile
                 {
                     schema = RoomBackdropFile.Schema, level = level.level, layers = layers.ToArray(), maxZoom = level.maxZoom > 1f ? Round(level.maxZoom) : 1f,
                     safe = level.safe != null && level.safe.Length == 4 ? level.safe.Select(Round).ToArray() : Array.Empty<float>(),
+                    openBoxes = level.openBoxes > LevelData.BaseOpenBoxes ? level.openBoxes : 0,
                 });
                 if (placements[placements.Count - 1].safe.Length == 4 && !placements[placements.Count - 1].TryGetSafe(out _, out _, out _, out _))
                     throw new InvalidOperationException($"Level {level.level}: the safe area must be wider and taller than 0.");
@@ -108,7 +111,7 @@ namespace Game.Editor
             var removed = RemoveUnused();
 
             return string.Join("\n", placements.Select(p =>
-                       $"Level {p.level}: {p.layers.Length} picture(s){(p.layers.Length == 0 ? " (stand-in backdrop)" : ": " + string.Join(", ", p.layers.Select(l => l.sprite)))}{(p.maxZoom > 1f ? $", max zoom ×{p.maxZoom}" : "")}"))
+                       $"Level {p.level}: {p.layers.Length} picture(s){(p.layers.Length == 0 ? " (stand-in backdrop)" : ": " + string.Join(", ", p.layers.Select(l => l.sprite)))}{(p.maxZoom > 1f ? $", max zoom ×{p.maxZoom}" : "")}{(p.openBoxes > 0 ? $", {p.openBoxes} boxes open at the start" : "")}"))
                    + (removed.Count > 0 ? $"\nRemoved pictures no level uses any more: {string.Join(", ", removed)}" : "");
         }
 

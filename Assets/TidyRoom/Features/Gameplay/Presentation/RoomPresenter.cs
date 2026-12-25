@@ -16,6 +16,7 @@ namespace Game.Presentation
         private static readonly int[] CleanSteps = { 25, 50, 75, 90 };   // percent (GDD §5)
         private const float PairGap = 0.15f;    // designer GDD 1.4: the tied item leaves this long after the tapped one
         private const float ComboGap = 0.12f;   // designer GDD 3.2: the tray's items fly into a new box one by one
+        private const int MaxGroupPictures = 30;   // how far a box looks for its group's first picture
 
         private readonly RoomBoardView _view;
         private readonly ILocalizationService _loc;
@@ -92,7 +93,7 @@ namespace Game.Presentation
             _view.SetLabels(_loc.Get(LocKeys.RoomFill), _loc.Get(LocKeys.RoomUnlock));
             for (int slot = 0; slot < LevelState.SlotCount; slot++)
             {
-                bool locked = slot == LevelState.LockedSlot && !State.SlotUnlocked && State.LockedSlotVisible;
+                bool locked = slot == State.LockedSlot && !State.SlotUnlocked && State.LockedSlotVisible;
                 int box = State.OpenBox(slot);
                 _view.BeginBox(slot, box < 0 ? null : Box(box, State.Filled(slot)), locked);
             }
@@ -102,6 +103,7 @@ namespace Game.Presentation
             foreach (int item in State.Tray) _view.PlaceInTray(item);
             foreach (int item in State.Bin) _view.PlaceInBin(item);
 
+            RefreshAvailability();
             _cleanStep = 0;
             PassedCleanStep();
         }
@@ -113,10 +115,18 @@ namespace Game.Presentation
                 landed => _loc.Get(LocKeys.GameplayCount, landed, data.count));
         }
 
-        // the box's picture: the first item of its type as the room draws it (painted art, else its stand-in), never mirrored
+        // the box's picture: picture 1 of its type's group on the art board, whichever pictures the level uses; the lowest number
+        // left if the board took 1 away, else the type's first item as the room draws it (never mirrored)
         private Sprite TypeIcon(int type)
         {
             var data = State.Data;
+            var group = ItemArt.Group(data, type);
+            for (int n = 1; n <= MaxGroupPictures; n++)
+            {
+                var picture = _art.For($"{group}-{n}");
+                if (picture != null) return picture;
+            }
+
             foreach (var item in data.items)
             {
                 if (item.type != type) continue;
@@ -154,8 +164,16 @@ namespace Game.Presentation
             for (int d = 0; d < _drawers.Length; d++)
                 if (_drawers[d] != (State.IsDrawerOpen(d), State.DrawerLeft(d))) DrawDrawer(d, animate: true);
 
+            RefreshAvailability();
             int clean = PassedCleanStep();
             if (clean > 0 && State.Status != LevelStatus.Won) _view.ShowClean(_loc.Get(LocKeys.RoomClean, clean));
+        }
+
+        // The rules own eligibility, including covers, tied partners and tray capacity.
+        private void RefreshAvailability()
+        {
+            for (int i = 0; i < State.Data.items.Length; i++)
+                if (State.InRoom(i)) _view.SetItemAvailable(i, State.CanTake(i));
         }
 
         // a ribbon goes once either item has left: both by a tap, or one by a Magnet or Fill

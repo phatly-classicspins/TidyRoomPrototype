@@ -1,0 +1,100 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Game.Views
+{
+    /// <summary>Sprite-alpha outline on an expanded UI quad. State is supplied by the presenter;
+    /// the mesh carries per-item settings so every item can share one material.</summary>
+    [DisallowMultipleComponent, RequireComponent(typeof(Image))]
+    public sealed class ItemEdgeEffect : BaseMeshEffect
+    {
+        [SerializeField, Min(0f)] private float _width = 6f;
+        [SerializeField] private Color _availableColor = Color.white;
+        [SerializeField] private Color _blockedColor = Color.gray;
+        [SerializeField] private Color _selectedColor = Color.white;
+        [SerializeField] private Color _rejectedColor = Color.white;
+        [SerializeField, Range(0f, 1f)] private float _blockedDesaturation = .22f;
+        private bool _available = true, _neutral, _emphasis, _rejected;
+        private Coroutine _reject;
+
+        public void SetAvailable(bool available)
+        {
+            if (_available == available && !_neutral) return;
+            _available = available; _neutral = false; Dirty();
+        }
+        public void SetNeutral()
+        {
+            _neutral = true; _emphasis = false; _rejected = false;
+            if (_reject != null) { StopCoroutine(_reject); _reject = null; }
+            Dirty();
+        }
+        public void SetEmphasis(bool on)
+        {
+            if (_emphasis == on) return;
+            _emphasis = on; Dirty();
+        }
+        public void Reject()
+        {
+            if (!isActiveAndEnabled) return;
+            if (_reject != null) StopCoroutine(_reject);
+            _reject = StartCoroutine(RejectRoutine());
+        }
+        private IEnumerator RejectRoutine()
+        {
+            _rejected = true; Dirty();
+            yield return new WaitForSeconds(.3f);
+            _rejected = false; _reject = null; Dirty();
+        }
+        private void Dirty() { if (graphic != null) graphic.SetVerticesDirty(); }
+        private void Channels()
+        {
+            if (graphic != null && graphic.canvas != null)
+                graphic.canvas.additionalShaderChannels |= AdditionalCanvasShaderChannels.TexCoord1 |
+                    AdditionalCanvasShaderChannels.TexCoord2 | AdditionalCanvasShaderChannels.TexCoord3;
+        }
+        protected override void OnEnable() { base.OnEnable(); Channels(); Dirty(); }
+        protected override void OnCanvasHierarchyChanged() { base.OnCanvasHierarchyChanged(); Channels(); }
+        protected override void OnDisable()
+        {
+            if (_reject != null) StopCoroutine(_reject);
+            _reject = null; _rejected = _emphasis = false;
+            base.OnDisable();
+        }
+
+        public override void ModifyMesh(VertexHelper mesh)
+        {
+            if (!IsActive() || mesh.currentVertCount != 4 || _width <= 0f) return;
+            var v = UIVertex.simpleVert;
+            Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = new Vector2(float.MinValue, float.MinValue);
+            Vector2 uvMin = min, uvMax = max;
+            for (int i = 0; i < 4; i++)
+            {
+                mesh.PopulateUIVertex(ref v, i);
+                min = Vector2.Min(min, v.position); max = Vector2.Max(max, v.position);
+                uvMin = Vector2.Min(uvMin, v.uv0); uvMax = Vector2.Max(uvMax, v.uv0);
+            }
+            var span = max - min;
+            if (span.x <= .001f || span.y <= .001f) return;
+            var uvPerUnit = new Vector2((uvMax.x - uvMin.x) / span.x, (uvMax.y - uvMin.y) / span.y);
+            var center = (min + max) * .5f;
+            float width = _width * (_emphasis || _rejected ? 1.25f : 1f);
+            var edge = _rejected ? _rejectedColor : _emphasis ? _selectedColor :
+                _neutral || _available ? _availableColor : _blockedColor;
+            var settings = new Vector4(uvPerUnit.x * width, uvPerUnit.y * width,
+                !_neutral && !_available ? _blockedDesaturation : 0f, _emphasis || _rejected ? 1f : 0f);
+            for (int i = 0; i < 4; i++)
+            {
+                mesh.PopulateUIVertex(ref v, i);
+                float dx = v.position.x < center.x ? -width : width;
+                float dy = v.position.y < center.y ? -width : width;
+                v.position += new Vector3(dx, dy, 0f);
+                v.uv0 += new Vector4(dx * uvPerUnit.x, dy * uvPerUnit.y, 0f, 0f);
+                v.uv1 = new Vector4(uvMin.x, uvMin.y, uvMax.x, uvMax.y);
+                v.uv2 = edge;
+                v.uv3 = settings;
+                mesh.SetUIVertex(v, i);
+            }
+        }
+    }
+}

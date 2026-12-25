@@ -14,7 +14,9 @@ namespace TidyRoom.SkuHeadlessTests.Room
         {
             public string Version = "a";
             public int Count => 40;
-            public LevelData GetLevel(int number) => LevelFileTests.Load(number);
+            /// <summary>Stands in for every level file when set, so a test does not hang on what a shipped level holds.</summary>
+            public LevelData? Own;
+            public LevelData GetLevel(int number) => Own ?? LevelFileTests.Load(number);
             public string Stamp(int number) => number + Version;
         }
 
@@ -62,14 +64,18 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void A_lost_attempt_comes_back_lost_so_play_on_is_offered_again()
         {
+            // seven Cs fill the tray while the last C still lies on the A and the B the open boxes want
+            _levels.Own = LevelStateTests.Level("ABCCCCCCCC", "A1 B1 C8", (0, 9), (1, 9)).Data;
             var session = _rooms.Open(5);
             while (session.State.Status == LevelStatus.Playing)
             {
                 int tap = AutoPlayer.NextLosingTap(session.State);
-                Assert.That(tap, Is.GreaterThanOrEqualTo(0), "level 5 ran out of items before it was lost");
+                Assert.That(tap, Is.GreaterThanOrEqualTo(0), "the level ran out of items before it was lost");
                 session.Do(tap);
             }
-            Assert.That(_rooms.Open(5).State.Status, Is.EqualTo(LevelStatus.Lost));
+            Assert.That(session.State.Status, Is.EqualTo(LevelStatus.Lost));
+            var again = _rooms.Open(5);
+            Assert.That((again.Resumed, again.State.Status), Is.EqualTo((true, LevelStatus.Lost)));
         }
 
         [Test]
