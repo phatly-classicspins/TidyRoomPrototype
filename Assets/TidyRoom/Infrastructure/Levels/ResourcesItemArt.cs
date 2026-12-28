@@ -13,6 +13,7 @@ namespace Game.Infrastructure
     {
         private const string Folder = "Items";
         private readonly Dictionary<string, Sprite> _loaded = new Dictionary<string, Sprite>();
+        private Dictionary<string, string> _codes;
 
         public Sprite For(string key)
         {
@@ -20,6 +21,15 @@ namespace Game.Infrastructure
             var sprite = Resources.Load<Sprite>($"{Folder}/{ItemArt.FileName(key)}");
             _loaded[key] = sprite;
             return sprite;
+        }
+
+        public string CodeOf(string key) => (_codes ??= LoadCodes()).TryGetValue(key, out var code) ? code : string.Empty;
+
+        private static Dictionary<string, string> LoadCodes()
+        {
+            var asset = Resources.Load<TextAsset>($"{Folder}/{ItemCodesFile.FileName}");
+            var file = asset != null ? JsonUtility.FromJson<ItemCodesFile>(asset.text) : null;
+            return (file ?? new ItemCodesFile()).ByKey();
         }
     }
 }

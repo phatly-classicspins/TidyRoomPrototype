@@ -20,6 +20,7 @@ namespace Game.Infrastructure
         private readonly Dictionary<int, float> _zoom = new Dictionary<int, float>();
         private readonly Dictionary<int, Rect> _safe = new Dictionary<int, Rect>();
         private readonly ILog _log;
+        private BoardUiFile _ui;   // null: not read yet
 
         public ResourcesRoomBackdrops(ILog log) => _log = log;
 
@@ -41,6 +42,20 @@ namespace Game.Infrastructure
         {
             if (!_loaded.ContainsKey(level)) For(level);
             return _zoom.TryGetValue(level, out var zoom) ? zoom : 1f;
+        }
+
+        public BoardUiFile Ui => _ui ??= LoadUi();
+
+        private BoardUiFile LoadUi()
+        {
+            var asset = Resources.Load<TextAsset>($"{Folder}/{BoardUiFile.FileName}");
+            if (asset == null) return new BoardUiFile();
+            try { return JsonUtility.FromJson<BoardUiFile>(asset.text) ?? new BoardUiFile(); }
+            catch (Exception e)
+            {
+                _log.Warn($"[Backdrops] {BoardUiFile.FileName}: unreadable file ({e.Message}); the boxes, the tray and the boosters stay as the prefab has them.");
+                return new BoardUiFile();
+            }
         }
 
         private RoomBackdropLayer[] Load(int level)

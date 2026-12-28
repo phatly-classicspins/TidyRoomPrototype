@@ -34,10 +34,14 @@ namespace Game.Views
 
         private int _flying, _builds;
         private float _bannerRest;
+        private float? _boxHomeY;   // the row's height in the prefab
         private bool _started;
         private Coroutine _banner, _toastRoutine;
         private int _boxedFrame = -1;
         private BoosterBar _boosters;
+        private BoardLayoutVisual _layout = new BoardLayoutVisual { BoxScale = 1f, TrayScale = 1f, BoosterScale = 1f };
+        private float? _trayHomeY, _roomHomeTop;
+        private float _bottomInset;
         private RectTransform _tip;
         private TextMeshProUGUI _tipText;
         private float _tipTextWidth;
@@ -159,22 +163,38 @@ namespace Game.Views
         public void PlaceInTray(int item) => _tray.Add(Take(item), 0f, null);
         public void PlaceInBin(int item) => _tray.MoveToBin(Take(item), 0f, null);
 
+        /// <summary>Set the size and height of the boxes, the tray and the boosters (canvas units up from their usual places).
+        /// The room is fitted between the tray and the boosters, so call it before <see cref="BuildRoom"/>.</summary>
+        public void SetLayout(in BoardLayoutVisual layout)
+        {
+            Begin();
+            _layout = layout;
+            var tray = (RectTransform)_tray.transform;
+            _trayHomeY ??= tray.anchoredPosition.y;
+            _roomHomeTop ??= _roomArea.offsetMax.y;
+            tray.localScale = new Vector3(layout.TrayScale, layout.TrayScale, 1f);
+            tray.anchoredPosition = new Vector2(tray.anchoredPosition.x, _trayHomeY.Value + layout.TrayLift);
+            _roomArea.offsetMax = new Vector2(_roomArea.offsetMax.x, _roomHomeTop.Value + layout.TrayLift + tray.rect.height / 2f * (1f - layout.TrayScale));
+            SetBottomInset(_bottomInset);
+        }
+
         /// <summary>Spread the box places that show something evenly over the screen's width.</summary>
         public void LayoutBoxes()
         {
+            _boxHomeY ??= ((RectTransform)_boxes[0].transform).anchoredPosition.y;
             int shown = 0;
             foreach (var box in _boxes) if (box.IsShown) shown++;
             if (shown == 0) return;
-            // four or five places do not fit the width at full size: the row shrinks to fit, all places alike
+            // the chosen size, the same whatever the number of places; only a row too wide for the screen shrinks to fit
             float width = ((RectTransform)_boxes[0].transform.parent).rect.width - 2f * BoxRowMargin;
-            float pitch = Mathf.Min(BoxPitch, width / shown), scale = pitch / BoxPitch;
+            float pitch = Mathf.Min(BoxPitch * _layout.BoxScale, width / shown), scale = pitch / BoxPitch;
             int at = 0;
             foreach (var box in _boxes)
             {
                 box.Fit = scale;
                 if (!box.IsShown) continue;
                 var rect = (RectTransform)box.transform;
-                rect.anchoredPosition = new Vector2((at++ - (shown - 1) / 2f) * pitch, rect.anchoredPosition.y);
+                rect.anchoredPosition = new Vector2((at++ - (shown - 1) / 2f) * pitch, _boxHomeY.Value + _layout.BoxLift);
             }
         }
 
@@ -182,11 +202,13 @@ namespace Game.Views
         /// and the room above the bar.</summary>
         public void SetBottomInset(float units)
         {
-            units = Mathf.Max(0f, units);
-            _boosters?.SetBottom(units);
+            units = _bottomInset = Mathf.Max(0f, units);
+            units += _layout.BoosterLift;
+            _boosters?.SetBottom(units, _layout.BoosterScale);
+            units += BoosterBar.Height * _layout.BoosterScale;   // the bar's top
             var toast = (RectTransform)_toast.transform;   // the toast floats just above the bar
-            toast.anchoredPosition = new Vector2(toast.anchoredPosition.x, units + BoosterBar.Height + toast.rect.height / 2f + 12f);
-            _roomArea.offsetMin = new Vector2(_roomArea.offsetMin.x, units + BoosterBar.Height);
+            toast.anchoredPosition = new Vector2(toast.anchoredPosition.x, units + toast.rect.height / 2f + 12f);
+            _roomArea.offsetMin = new Vector2(_roomArea.offsetMin.x, units);
             _room.Fit();
         }
 

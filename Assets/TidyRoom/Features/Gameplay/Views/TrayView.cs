@@ -27,6 +27,7 @@ namespace Game.Views
         private ItemFlightEffects _effects;
         public void SetEffects(ItemFlightEffects effects) => _effects = effects;
 
+        private float Scale => transform.localScale.x;   // items fly over the tray, not inside it: they take its size here
         private int Base => _slots.Length - _adds.Length;
         private int Open => Base - _locks.Count + _ads;
 
@@ -98,7 +99,7 @@ namespace Game.Views
             // the rules run ahead of the picture: a place that is open by now opens on screen too
             while (_items.Count > Open && _locks.Count > 0) OpenLock();
             var target = Place(_items.Count - 1);
-            item.FlyTo(target, ItemSize, seconds, () =>
+            item.FlyTo(target, ItemSize * Scale, seconds, () =>
             {
                 // Restoring a save is a placement, not a landing effect.
                 if (seconds > 0f && _items.Contains(item))
@@ -121,7 +122,7 @@ namespace Game.Views
             _items.Remove(item);
             _binned.Add(item);
             RefreshBin();
-            item.FlyTo(_bin, BinItemSize, seconds, () =>
+            item.FlyTo(_bin, BinItemSize * Scale, seconds, () =>
             {
                 item.gameObject.SetActive(false);
                 arrived?.Invoke();

@@ -154,9 +154,10 @@ namespace Game.Domain
                 copy.boxes = Boxes(data, copy);
             }
 
-            for (var i = 0; i < items.Length; i++)
-                if (Math.Abs(items[i].x) > copy.roomWidth / 2 || Math.Abs(items[i].y) > copy.roomHeight / 2)
-                    throw new InvalidOperationException($"item {i + 1} ({ItemArt.Key(copy, items[i])}) has its centre outside the room");
+            var outside = Enumerable.Range(0, items.Length)
+                .Where(i => Math.Abs(items[i].x) > copy.roomWidth / 2 || Math.Abs(items[i].y) > copy.roomHeight / 2)
+                .Select(i => $"item {i + 1} ({ItemArt.Key(copy, items[i])}) has its centre outside the room").ToArray();
+            if (outside.Length > 0) throw new InvalidOperationException(string.Join("; ", outside));
 
             Cover(copy, item => pictureOf(ItemArt.Key(copy, item)) ?? ShapeLibrary.Get(copy.types[item.type].shape));
             if (!Solve(copy)) throw new InvalidOperationException($"the auto player cannot win it with {LevelState.BaseTraySlots} tray slots: too many items lie on each other");

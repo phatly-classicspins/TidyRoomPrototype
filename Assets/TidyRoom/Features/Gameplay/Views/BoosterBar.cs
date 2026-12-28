@@ -16,6 +16,12 @@ namespace Game.Views
         public bool Active;
     }
 
+    /// <summary>The size (1 the usual) and height (canvas units up from the usual place) of the boxes, the tray and the boosters.</summary>
+    public struct BoardLayoutVisual
+    {
+        public float BoxScale, BoxLift, TrayScale, TrayLift, BoosterScale, BoosterLift;
+    }
+
     /// <summary>
     /// The three booster tiles under the room (designer GDD 1.5 / 3.4): Hint, Magnet, Extra Basket, in that order. Built in code
     /// under the board's safe area, drawn with <see cref="BoosterArt"/> until the boosters have painted art. It shows what it is
@@ -71,7 +77,11 @@ namespace Game.Views
         }
 
         /// <summary>Sit <paramref name="bottom"/> units above the safe bottom (the ad banner's top when one shows).</summary>
-        public void SetBottom(float bottom) => _root.anchoredPosition = new Vector2(0f, bottom);
+        public void SetBottom(float bottom, float scale)
+        {
+            _root.anchoredPosition = new Vector2(0f, bottom);
+            _root.localScale = new Vector3(scale, scale, 1f);
+        }
 
         public void Set(BoosterTileVisual[] tiles)
         {

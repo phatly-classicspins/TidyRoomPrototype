@@ -53,8 +53,8 @@ namespace Game.Editor
         }
 
         /// <summary>Writes the pictures and placements; returns one line per level. Throws before writing anything when the file
-        /// is not a board export or a picture is broken.</summary>
-        public static string Import(string json)
+        /// is not a board export or a picture is broken. Levels in <paramref name="skip"/> keep the backdrop they have.</summary>
+        public static string Import(string json, ICollection<int> skip = null)
         {
             var file = JsonUtility.FromJson<BoardFile>(json);
             if (file == null || file.schema != BoardSchema && file.schema != BoardSync.PackSchema) throw new InvalidOperationException($"Not a board export: schema is '{file?.schema}', expected '{BoardSchema}'.");
@@ -64,6 +64,7 @@ namespace Game.Editor
             var placements = new List<RoomBackdropFile>();
             foreach (var level in file.levels ?? Array.Empty<BoardLevel>())
             {
+                if (skip != null && skip.Contains(level.level)) continue;
                 if (level.level < 1) throw new InvalidOperationException($"Level number {level.level} is not 1 or more.");
                 var layers = new List<BackdropLayerData>();
                 foreach (var layer in level.layers ?? Array.Empty<BoardLayer>())

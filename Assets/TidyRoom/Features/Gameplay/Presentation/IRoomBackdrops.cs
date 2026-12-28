@@ -16,5 +16,8 @@ namespace Game.Presentation
         /// <summary>Level <paramref name="level"/>'s safe area in room units (centre from the room's centre, y up), or a zero-size
         /// rect for the whole room.</summary>
         UnityEngine.Rect SafeArea(int level);
+
+        /// <summary>The size and height of the boxes, the tray and the boosters on every level, as the art board set them.</summary>
+        Game.Domain.BoardUiFile Ui { get; }
     }
 }

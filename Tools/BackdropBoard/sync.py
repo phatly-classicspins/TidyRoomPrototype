@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write what the art board sent into the game. Deterministic half of the board's sync (SYNC.md has the whole procedure).
 
-    python Tools/BackdropBoard/sync.py <levels.json> <jobs.json> <art.json> <artjobs.json> <asset-dir> [--dry-run]
+    python Tools/BackdropBoard/sync.py <levels.json> <jobs.json> <art.json> <artjobs.json> <asset-dir> [--ui=<config.json>] [--dry-run]
 
 The four JSON files are the board's `levels`, `jobs`, `art` and `artjobs` collections as db_list saves them (as_file):
 one JSON document per line, {"id", "data", "version", ...}. <asset-dir> holds each picture a due send uses, saved by
@@ -17,6 +17,9 @@ Then levels. A level is due when it was sent (sentAt) and jobs/<n>.for != sentAt
 Resources/Backgrounds (<sprite>.png and levelNN.json, schema tidyroom-backdrop/v1; no pictures removes the file), and, when
 the board moved its items (data.items), its layout to Editor/Levels/Layouts/levelNN.json and the level file worked out
 again into Resources/Levels/levelNN.json. A level that fails any check writes nothing.
+
+--ui names the board's `config` collection, saved the same way: its `ui` document sets the size and height of the baskets, the tray and the boosters on every level,
+written to Resources/Backgrounds/board-ui.json whenever it differs (it has no send of its own).
 
 Prints one JSON object: {"due", "artDue", "results": [{"level", "st", "for", "ver", "msg"}],
 "artResults": [{"key", "st", "for", "ver", "msg"}], "removed"} (background PNGs no level names any more, deleted). The caller writes each into jobs/<level> or
@@ -134,9 +137,9 @@ def vi(msg):
     """The tool's reasons, as the board shows them."""
     if "cannot win" in msg:
         return "level không còn thắng được với 7 ô khay: đồ vật đè lên nhau quá nhiều, dời bớt ra"
-    m = re.search(r"item (\d+) \((.+?)\) has its centre outside the room", msg)
-    if m:
-        return f"món thứ {m.group(1)} ({m.group(2)}) có tâm nằm ngoài phòng"
+    out = re.findall(r"item (\d+) \(([^)]+)\) has its centre outside the room", msg)
+    if out:
+        return "có tâm nằm ngoài phòng: " + ", ".join(f"món thứ {n} ({k})" for n, k in out)
     if "not the level's items" in msg:
         return "danh sách đồ vật khác với level trong game (level đã đổi): bấm “Nạp level từ game” rồi đặt lại"
     m = re.search(r"type (.+?) has no item", msg)
@@ -194,9 +197,55 @@ def picture(src, size):
     return im, "\n".join(rows) + "\n"
 
 
+def basket_ui(path, dry):
+    """The board's size and height of the baskets, the tray and the boosters into the game; what changed, or None. A board that
+    never set them leaves the game alone. The limits are BoardUiFile's."""
+    ui = read_lines(path).get("ui") or {}
+    if num(ui.get("basketScale")) <= 0:
+        return None
+
+    def size(key, largest):
+        v = num(ui.get(key))
+        return round(min(largest, max(0.5, v)), 2) if v > 0 else 1.0
+
+    def lift(key, low, high):
+        return round(min(high, max(low, num(ui.get(key)))), 1)
+
+    basket, tray, booster = size("basketScale", 1.0), size("trayScale", 1.0), size("boosterScale", 1.15)
+    tray_lift = lift("trayLift", -200, 204 - 55 * tray - 148 * basket)
+    want = {"basketScale": basket, "basketLift": lift("basketLift", 74 * basket + 55 * tray + tray_lift - 129, 75 - 74 * basket),
+            "trayScale": tray, "trayLift": tray_lift, "boosterScale": booster, "boosterLift": lift("boosterLift", -16 * booster, 200)}
+    f = OUT / "board-ui.json"
+    old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    have = {k: round(old.get(k) or 1.0, 2) if k.endswith("Scale") else round(old.get(k) or 0.0, 1) for k in want}
+    if have == want:
+        return None
+    if not dry:
+        OUT.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"schema": "tidyroom-board-ui/v1", **want}, indent=2) + "\n", encoding="utf-8")
+    return {"from": have, "to": want}
+
+
+def item_codes(art, dry):
+    """The artist's code of each picture into Resources/Items/item-codes.json (ItemCodesFile); how many changed, or None. They are
+    labels, so they need no send: every sync takes them as they stand."""
+    if not art:
+        return None
+    want = {k: str(v["code"]).strip() for k, v in sorted(art.items()) if not v.get("del") and str(v.get("code") or "").strip()}
+    f = REPO / "Assets/TidyRoom/Resources/Items/item-codes.json"
+    have = {i["key"]: i["code"] for i in json.loads(f.read_text(encoding="utf-8")).get("items") or []} if f.exists() else {}
+    if have == want:
+        return None
+    if not dry:
+        f.write_text(json.dumps({"schema": "tidyroom-item-codes/v1", "items": [{"key": k, "code": c} for k, c in want.items()]},
+                                indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"codes": len(want), "changed": sum(have.get(k) != want.get(k) for k in {*have, *want})}
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
+    ui = next((a[5:] for a in sys.argv[1:] if a.startswith("--ui=")), None)
     if len(args) == 3:
         args = [args[0], args[1], None, None, args[2]]
     levels, jobs, asset_dir = read_lines(args[0]), read_lines(args[1]), args[4]
@@ -386,7 +435,9 @@ def main():
         for name in orphans:
             for f in (OUT / f"{name}.png", OUT / f"{name}.png.meta"):
                 f.unlink(missing_ok=True)
-    print(json.dumps({"due": due, "artDue": art_due, "dryRun": dry, "results": results, "artResults": art_results,
+    basket = basket_ui(ui, dry) if ui else None
+    codes = item_codes(art, dry)
+    print(json.dumps({"baskets": basket, "itemCodes": codes, "due": due, "artDue": art_due, "dryRun": dry, "results": results, "artResults": art_results,
                       "relaidLevels": sorted(touched), "removed" if not dry else "wouldRemove": orphans}, ensure_ascii=False, indent=1))
 
 

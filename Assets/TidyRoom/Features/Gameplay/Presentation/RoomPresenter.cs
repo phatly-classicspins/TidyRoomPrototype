@@ -78,6 +78,12 @@ namespace Game.Presentation
             var pairs = new (int A, int B)[data.pairs.Length];
             for (int p = 0; p < pairs.Length; p++) pairs[p] = (data.pairs[p].a, data.pairs[p].b);
 
+            var ui = _backdrops.Ui;   // before the room, which is fitted between the tray and the boosters
+            _view.SetLayout(new BoardLayoutVisual
+            {
+                BoxScale = ui.BasketScale, BoxLift = ui.BasketLift, TrayScale = ui.TrayScale, TrayLift = ui.TrayLift,
+                BoosterScale = ui.BoosterScale, BoosterLift = ui.BoosterLift,
+            });
             _view.BuildRoom(new RoomVisual
             {
                 Width = data.roomWidth, Height = data.roomHeight, Hue = Mathf.Repeat(data.level * 0.137f + 0.08f, 1f),

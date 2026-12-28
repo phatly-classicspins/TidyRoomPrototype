@@ -15,12 +15,14 @@ namespace Game.Editor
     /// background, item picture and item layout it holds, pictures embedded) into Downloads; <b>Sync</b> takes the newest one
     /// there and writes it in: backgrounds (Resources/Backgrounds), item pictures (Resources/Items, one pixel per room unit)
     /// with their tap outlines (ItemMasks), item layouts (Layouts), and every level they touch worked out again by
-    /// <see cref="RoomLayout"/>. Everything is checked first: if one level can no longer be won, nothing is written.
+    /// <see cref="RoomLayout"/>. Everything is checked first: a level that cannot
+    /// be taken (an item outside the room, no longer winnable) is skipped whole and keeps what the game has, the rest go in.
     /// </summary>
     public static class BoardSync
     {
         public const string PackSchema = "tidyroom-board-pack/v1";
         private const string LevelFolder = "Assets/TidyRoom/Resources/Levels";
+        private const string BackdropFolder = "Assets/TidyRoom/Resources/Backgrounds";
         private const string ItemFolder = "Assets/TidyRoom/Resources/Items";
         private const string MaskFolder = "Assets/TidyRoom/Editor/Levels/ItemMasks";
         private const string LayoutFolder = "Assets/TidyRoom/Editor/Levels/Layouts";
@@ -28,9 +30,9 @@ namespace Game.Editor
         private const int MaxArt = 2048;
         private static readonly Regex ArtKey = new Regex("^[a-z0-9_-]{1,80}$");
 
-        [Serializable] private sealed class Pack { public string schema; public string exportedAt; public PackLevel[] levels; public PackArt[] art; }
+        [Serializable] private sealed class Pack { public string schema; public string exportedAt; public float basketScale; public float basketLift, trayScale, trayLift, boosterScale, boosterLift; public PackLevel[] levels; public PackArt[] art; }
         [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public float[] safe; public int openBoxes; public LayoutType[] types; public LayoutItem[] items; }
-        [Serializable] private sealed class PackArt { public string key; public float size; public string png; }
+        [Serializable] private sealed class PackArt { public string key; public string code; public float size; public string png; }
 
         [MenuItem("TidyRoom/Art Board/Sync And Play %&b", priority = 0)]
         public static void SyncAndPlay()
@@ -50,20 +52,22 @@ namespace Game.Editor
                 return;
             }
 
-            if (Sync(Newest(), out _)) EditorApplication.EnterPlaymode();
+            if (!Sync(Newest(), out _, out var skipped)) return;
+            if (skipped.Length > 0) EditorUtility.DisplayDialog("TidyRoom art board", skipped, "Play");
+            EditorApplication.EnterPlaymode();
         }
 
         [MenuItem("TidyRoom/Art Board/Sync", priority = 1)]
         public static void SyncOnly()
         {
-            if (Sync(Newest(), out var report)) EditorUtility.DisplayDialog("TidyRoom art board", report, "OK");
+            if (Sync(Newest(), out var report, out _)) EditorUtility.DisplayDialog("TidyRoom art board", report, "OK");
         }
 
         [MenuItem("TidyRoom/Art Board/Sync From File…", priority = 2)]
         public static void SyncFromFile()
         {
             var path = EditorUtility.OpenFilePanel("Board pack (tidyroom-board-pack)", Downloads, "json");
-            if (!string.IsNullOrEmpty(path) && Sync(path, out var report)) EditorUtility.DisplayDialog("TidyRoom art board", report, "OK");
+            if (!string.IsNullOrEmpty(path) && Sync(path, out var report, out _)) EditorUtility.DisplayDialog("TidyRoom art board", report, "OK");
         }
 
         private static string Downloads => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
@@ -80,10 +84,11 @@ namespace Game.Editor
             return null;
         }
 
-        /// <summary>Writes the pack in; false (and a dialog saying why) when nothing was written.</summary>
-        public static bool Sync(string path, out string report)
+        /// <summary>Writes the pack in; false (and a dialog saying why) when nothing was written. <paramref name="skipped"/> names
+        /// the levels that were left as they are and why, "" for none.</summary>
+        public static bool Sync(string path, out string report, out string skipped)
         {
-            report = "";
+            report = skipped = "";
             if (path == null) return false;
             try
             {
@@ -124,7 +129,7 @@ namespace Game.Editor
                 var changedArt = new HashSet<string>(pictures.Keys.Where(k => Changed(k, pictures[k].Png)).Concat(removed.Where(k => File.Exists(ItemPath(k)))));
                 var safeOf = (pack.levels ?? Array.Empty<PackLevel>()).ToDictionary(l => l.level, l => new RoomBackdropFile { level = l.level, safe = l.safe, openBoxes = l.openBoxes });
                 var built = new Dictionary<int, LevelData>();
-                var problems = new List<string>();
+                var problems = new SortedDictionary<int, string>();
                 var files = Directory.GetFiles(LevelFolder, "level*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
                 for (var i = 0; i < files.Length; i++)
                 {
@@ -141,15 +146,31 @@ namespace Game.Editor
 
                     if (!safeOf.TryGetValue(data.level, out var backdrop)) backdrop = LevelMenu.BackdropOf(data.level);
                     try { built[data.level] = RoomLayout.Build(data, layout, PictureOf, backdrop); }
-                    catch (InvalidOperationException e) { problems.Add($"Level {data.level}: {Explain(e.Message)}"); }
+                    catch (InvalidOperationException e) { problems[data.level] = Explain(e.Message); }
+                }
+
+                // ---- a level that cannot be taken keeps its layout, backdrop and boxes, with the new item pictures where they still fit ----
+                foreach (var level in problems.Keys)
+                {
+                    layouts.Remove(level);
+                    var data = JsonUtility.FromJson<LevelData>(File.ReadAllText($"{LevelFolder}/level{level:00}.json"));
+                    var keys = data.items.Select(it => ItemArt.Key(data, it)).ToArray();
+                    removed.ExceptWith(keys);   // its pictures stay while it is still drawn with them
+                    foreach (var key in keys) masks.Remove(key);
+                    if (!keys.Any(changedArt.Contains)) continue;
+                    var saved = $"{LayoutFolder}/level{level:00}.json";
+                    var old = File.Exists(saved) ? JsonUtility.FromJson<LayoutFile>(File.ReadAllText(saved)) : null;
+                    try { built[level] = RoomLayout.Build(data, old, PictureOf, LevelMenu.BackdropOf(level)); }
+                    catch (InvalidOperationException) { }   // the level file as it stands is still a checked one
                 }
 
                 if (problems.Count > 0)
-                    throw new InvalidOperationException("Nothing was written. Fix these on the board, download the pack again, then sync:\n\n" + string.Join("\n", problems));
+                    skipped = "These levels were NOT taken and stay as they were in the game. Fix them on the board, download the pack again, then sync:\n\n" +
+                              string.Join("\n", problems.Select(p => $"Level {p.Key}: {p.Value}"));
 
                 // ---- backgrounds: BackdropMenu reads the same levels[].layers and checks before writing ----
                 EditorUtility.DisplayProgressBar("TidyRoom art board", "Backgrounds", 0.92f);
-                var backgrounds = BackdropMenu.Import(json);
+                var backgrounds = BackdropMenu.Import(json, problems.Keys);
 
                 // ---- write ----
                 Directory.CreateDirectory(ItemFolder);
@@ -166,14 +187,38 @@ namespace Game.Editor
                     AssetDatabase.DeleteAsset($"{MaskFolder}/{ItemArt.FileName(key)}.txt");
                 }
 
+                // 0: a pack from before the board had it, the game keeps its own
+                var set = new BoardUiFile
+                {
+                    basketScale = pack.basketScale, basketLift = pack.basketLift, trayScale = pack.trayScale, trayLift = pack.trayLift,
+                    boosterScale = pack.boosterScale, boosterLift = pack.boosterLift,
+                };
+                float Round(float value, int digits) => (float)Math.Round(value, digits);
+                var ui = new BoardUiFile
+                {
+                    schema = BoardUiFile.Schema, basketScale = Round(set.BasketScale, 2), basketLift = Round(set.BasketLift, 1),
+                    trayScale = Round(set.TrayScale, 2), trayLift = Round(set.TrayLift, 1),
+                    boosterScale = Round(set.BoosterScale, 2), boosterLift = Round(set.BoosterLift, 1),
+                };
+                if (pack.basketScale > 0f) File.WriteAllText($"{BackdropFolder}/{BoardUiFile.FileName}.json", JsonUtility.ToJson(ui, true));
+
+                var codesPath = $"{ItemFolder}/{ItemCodesFile.FileName}.json";
+                var codes = (pack.art ?? Array.Empty<PackArt>()).Where(a => !string.IsNullOrWhiteSpace(a.code))
+                    .Select(a => new ItemCode { key = a.key, code = a.code.Trim() }).OrderBy(c => c.key, StringComparer.Ordinal).ToArray();
+                if (codes.Length > 0 || File.Exists(codesPath))
+                    File.WriteAllText(codesPath, JsonUtility.ToJson(new ItemCodesFile { schema = ItemCodesFile.Schema, items = codes }, true));
+
                 if (layouts.Count > 0) Directory.CreateDirectory(LayoutFolder);
                 foreach (var pair in layouts) File.WriteAllText($"{LayoutFolder}/level{pair.Key:00}.json", JsonUtility.ToJson(pair.Value, true));
                 foreach (var pair in built) File.WriteAllText($"{LevelFolder}/level{pair.Key:00}.json", JsonUtility.ToJson(pair.Value));
                 AssetDatabase.Refresh();
 
                 var lines = new StringBuilder();
+                if (skipped.Length > 0) lines.AppendLine(skipped).AppendLine();
                 lines.AppendLine($"Board pack {pack.exportedAt} ({Path.GetFileName(path)}):");
                 lines.AppendLine(backgrounds);
+                if (pack.basketScale > 0f) lines.AppendLine($"Baskets: {ui.basketScale * 100f:0}% of full size, moved up {ui.basketLift:0.#}; tray {ui.trayScale * 100f:0}%, up {ui.trayLift:0.#}; boosters {ui.boosterScale * 100f:0}%, up {ui.boosterLift:0.#}");
+                if (codes.Length > 0) lines.AppendLine($"Item codes: {codes.Length}");
                 lines.AppendLine($"Item pictures: {pictures.Count} ({pictures.Count(p => changedArt.Contains(p.Key))} new or changed)" +
                                  (pictures.Count > 0 ? ": " + string.Join(", ", pictures.Select(p => $"{p.Key} {p.Value.W}×{p.Value.H}")) : "") +
                                  (removed.Count > 0 ? $"; taken away: {string.Join(", ", removed)}" : ""));
@@ -181,7 +226,8 @@ namespace Game.Editor
                     ? "Levels worked out again: " + string.Join(", ", built.Values.Select(d => $"{d.level} ({d.trayPicks} tray picks, {d.OpenBoxes} boxes open)"))
                     : "No level's items or boxes changed.");
                 report = "[ArtBoard] " + lines;
-                Debug.Log(report);
+                if (skipped.Length > 0) Debug.LogWarning(report);
+                else Debug.Log(report);
                 return true;
             }
             catch (Exception e)
