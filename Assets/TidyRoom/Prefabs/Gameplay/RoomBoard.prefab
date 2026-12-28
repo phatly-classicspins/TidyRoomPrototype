@@ -5780,9 +5780,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b3801d5256f2b14d9cfa8c07efa2236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Views::Game.Views.ItemEdgeEffect
-  _width: 4.5
-  _availableColor: {r: 1, g: 0.972549, b: 0.90588236, a: 1}
-  _blockedColor: {r: 0.4862745, g: 0.54509807, b: 0.6, a: 0.95}
+  _width: 1.2
+  _stateWidth: 5.625
+  _availableColor: {r: 0, g: 0, b: 0, a: 0.35}
+  _blockedColor: {r: 0, g: 0, b: 0, a: 0.35}
   _selectedColor: {r: 1, g: 0.9411765, b: 0.41568628, a: 1}
   _rejectedColor: {r: 1, g: 0.4627451, b: 0.4, a: 1}
   _blockedDesaturation: 0.22
@@ -6125,9 +6126,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b3801d5256f2b14d9cfa8c07efa2236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Views::Game.Views.ItemEdgeEffect
-  _width: 4.5
-  _availableColor: {r: 1, g: 0.972549, b: 0.90588236, a: 1}
-  _blockedColor: {r: 0.4862745, g: 0.54509807, b: 0.6, a: 0.95}
+  _width: 1.2
+  _stateWidth: 5.625
+  _availableColor: {r: 0, g: 0, b: 0, a: 0.35}
+  _blockedColor: {r: 0, g: 0, b: 0, a: 0.35}
   _selectedColor: {r: 1, g: 0.9411765, b: 0.41568628, a: 1}
   _rejectedColor: {r: 1, g: 0.4627451, b: 0.4, a: 1}
   _blockedDesaturation: 0.22
@@ -7230,9 +7232,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b3801d5256f2b14d9cfa8c07efa2236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Views::Game.Views.ItemEdgeEffect
-  _width: 4.5
-  _availableColor: {r: 1, g: 0.972549, b: 0.90588236, a: 1}
-  _blockedColor: {r: 0.4862745, g: 0.54509807, b: 0.6, a: 0.95}
+  _width: 1.2
+  _stateWidth: 5.625
+  _availableColor: {r: 0, g: 0, b: 0, a: 0.35}
+  _blockedColor: {r: 0, g: 0, b: 0, a: 0.35}
   _selectedColor: {r: 1, g: 0.9411765, b: 0.41568628, a: 1}
   _rejectedColor: {r: 1, g: 0.4627451, b: 0.4, a: 1}
   _blockedDesaturation: 0.22
@@ -7588,9 +7591,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b3801d5256f2b14d9cfa8c07efa2236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Views::Game.Views.ItemEdgeEffect
-  _width: 6
-  _availableColor: {r: 1, g: 0.972549, b: 0.90588236, a: 1}
-  _blockedColor: {r: 0.4862745, g: 0.54509807, b: 0.6, a: 0.95}
+  _width: 1.5
+  _stateWidth: 7.5
+  _availableColor: {r: 0, g: 0, b: 0, a: 0.35}
+  _blockedColor: {r: 0, g: 0, b: 0, a: 0.35}
   _selectedColor: {r: 1, g: 0.9411765, b: 0.41568628, a: 1}
   _rejectedColor: {r: 1, g: 0.4627451, b: 0.4, a: 1}
   _blockedDesaturation: 0.22

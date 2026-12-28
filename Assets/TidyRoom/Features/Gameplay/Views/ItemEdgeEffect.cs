@@ -9,9 +9,10 @@ namespace Game.Views
     [DisallowMultipleComponent, RequireComponent(typeof(Image))]
     public sealed class ItemEdgeEffect : BaseMeshEffect
     {
-        [SerializeField, Min(0f)] private float _width = 6f;
-        [SerializeField] private Color _availableColor = Color.white;
-        [SerializeField] private Color _blockedColor = Color.gray;
+        [SerializeField, Min(0f)] private float _width = 1.5f;
+        [SerializeField, Min(0f)] private float _stateWidth = 7.5f;   // selected / rejected: wider, so it reads over the thin resting line
+        [SerializeField] private Color _availableColor = new Color(0f, 0f, 0f, .35f);
+        [SerializeField] private Color _blockedColor = new Color(0f, 0f, 0f, .35f);
         [SerializeField] private Color _selectedColor = Color.white;
         [SerializeField] private Color _rejectedColor = Color.white;
         [SerializeField, Range(0f, 1f)] private float _blockedDesaturation = .22f;
@@ -78,7 +79,7 @@ namespace Game.Views
             if (span.x <= .001f || span.y <= .001f) return;
             var uvPerUnit = new Vector2((uvMax.x - uvMin.x) / span.x, (uvMax.y - uvMin.y) / span.y);
             var center = (min + max) * .5f;
-            float width = _width * (_emphasis || _rejected ? 1.25f : 1f);
+            float width = _emphasis || _rejected ? _stateWidth : _width;
             var edge = _rejected ? _rejectedColor : _emphasis ? _selectedColor :
                 _neutral || _available ? _availableColor : _blockedColor;
             var settings = new Vector4(uvPerUnit.x * width, uvPerUnit.y * width,
