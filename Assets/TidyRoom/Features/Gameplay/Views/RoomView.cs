@@ -16,6 +16,7 @@ namespace Game.Views
         private const float MaxScale = 2f / 3f;    // a level file's room units → canvas units (it counts 1080 to the screen's width)
         private const float Margin = 12f;          // air above and below the room
         private const float ItemMargin = 86f;      // an item this close to the screen's side is scrolled in before it is pointed at
+        private const float SpanSlop = 2f;         // room units a picture may fall short of the safe area's side and still span it
         private const float HoldSeconds = 0.42f;   // designer GDD 1.2: a finger resting this long on an item holds it
 
         [SerializeField] private RectTransform _viewport;   // the part of the screen the room may use
@@ -183,7 +184,7 @@ namespace Game.Views
             {
                 // a painted room pans inside its safe area: the free area's centre (room units) stays within |safe - free| / 2
                 // of the safe area's centre, so a safe area bigger than the free area always covers it (the pan stops when their
-                // edges meet) and a smaller one stays inside it
+                // edges meet) and a smaller one stays inside it; zoomed, it also pans into the picture above and below (RoomBeyond)
                 var safe = SafeOrRoom;
                 for (int axis = 0; axis < 2; axis++)
                 {
@@ -191,6 +192,8 @@ namespace Game.Views
                     _low[axis] = -(centre + slack) * Shown;
                     _high[axis] = -(centre - slack) * Shown;
                 }
+                _low.y -= RoomBeyond(safe, 1f);
+                _high.y += RoomBeyond(safe, -1f);
                 _scrollTarget = Clamp(_scrollTarget);
                 SetScroll(_scrollTarget);
                 return;
@@ -215,6 +218,36 @@ namespace Game.Views
             }
             _scrollTarget = Clamp(_scrollTarget);
             SetScroll(_scrollTarget);
+        }
+
+        /// <summary>How much further than the safe area a zoomed painted room may be looked at, canvas units: up
+        /// (<paramref name="side"/> 1) into the picture the boxes and the tray cover at the fitted size, or down (-1) into the
+        /// one behind the boosters. The picture's edge never comes further in than it is at the fitted size, nor inside the
+        /// screen's edge, so nothing empty shows there; the allowance shrinks to 0 on the way back to the fitted size, so the
+        /// room does not jump there.</summary>
+        private float RoomBeyond(Rect safe, float side)
+        {
+            if (_zoom <= 1f) return 0f;
+            float safeEdge = side * safe.center.y + safe.height / 2f;   // distances outward: up for 1, down for -1
+            float edge = safeEdge;   // the furthest edge of a picture that spans the safe area's width
+            foreach (var image in _painted)
+            {
+                if (image == null) continue;   // the room is being torn down
+                var rect = image.rectTransform;
+                Vector2 at = rect.anchoredPosition, half = rect.sizeDelta / 2f;
+                if (Mathf.Abs(Mathf.DeltaAngle(rect.localEulerAngles.z, 0f)) > 0.01f) continue;
+                if (at.x - half.x > safe.xMin + SpanSlop || at.x + half.x < safe.xMax - SpanSlop) continue;
+                edge = Mathf.Max(edge, side * at.y + half.y);
+            }
+
+            var canvas = _viewport.GetComponentInParent<Canvas>();
+            if (canvas == null) return 0f;
+            var screen = (RectTransform)canvas.rootCanvas.transform;
+            float screenY = side > 0f ? screen.rect.yMax : screen.rect.yMin;
+            float screenEdge = side * _viewport.InverseTransformPoint(screen.TransformPoint(new Vector3(0f, screenY, 0f))).y;
+            float freeEdge = side * _viewport.rect.center.y + _viewport.rect.height / 2f;
+            float beyond = edge - safeEdge, covered = Mathf.Max(screenEdge - freeEdge, beyond * _scale);
+            return Mathf.Max(0f, beyond * Shown - covered);
         }
 
         private Vector2 Clamp(Vector2 p) => new Vector2(Mathf.Clamp(p.x, _low.x, _high.x), Mathf.Clamp(p.y, _low.y, _high.y));
