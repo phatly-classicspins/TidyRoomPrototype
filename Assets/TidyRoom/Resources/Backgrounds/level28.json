@@ -1,7 +1,12 @@
 {
-    "schema": "tidyroom-backdrop/v1",
-    "level": 28,
-    "layers": [],
-    "maxZoom": 1.0,
-    "safe": []
+  "schema": "tidyroom-backdrop/v1",
+  "level": 28,
+  "layers": [],
+  "maxZoom": 1.75,
+  "safe": [],
+  "openBoxes": 0,
+  "board": {
+    "sentAt": 1798428736595,
+    "assets": {}
+  }
 }

@@ -1,0 +1,45 @@
+{
+  "schema": "tidyroom-item-codes/v1",
+  "items": [
+    {
+      "key": "g_nh01-1",
+      "code": "NH01-01"
+    },
+    {
+      "key": "g_nh01-2",
+      "code": "NH01-02"
+    },
+    {
+      "key": "g_nh01-3",
+      "code": "NH01-03"
+    },
+    {
+      "key": "g_nh01-4",
+      "code": "NH01-04"
+    },
+    {
+      "key": "g_nh01-5",
+      "code": "NH01-05"
+    },
+    {
+      "key": "g_nh01-6",
+      "code": "NH01-06"
+    },
+    {
+      "key": "g_nh02-1",
+      "code": "NH02-01"
+    },
+    {
+      "key": "g_nh02-2",
+      "code": "NH02-02"
+    },
+    {
+      "key": "g_nh02-3",
+      "code": "NH02-03"
+    },
+    {
+      "key": "g_nh02-4",
+      "code": "NH02-04"
+    }
+  ]
+}

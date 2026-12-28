@@ -1,22 +1,29 @@
 {
-    "schema": "tidyroom-backdrop/v1",
-    "level": 8,
-    "layers": [
-        {
-            "sprite": "bg_l08",
-            "x": 0.0,
-            "y": 130.8000030517578,
-            "width": 1961.9599609375,
-            "height": 2232.35009765625,
-            "rot": 0.0,
-            "flip": false
-        }
-    ],
-    "maxZoom": 1.0,
-    "safe": [
-        0.0,
-        0.0,
-        1961.9599609375,
-        1240.0
-    ]
+  "schema": "tidyroom-backdrop/v1",
+  "level": 8,
+  "layers": [
+    {
+      "sprite": "bg_l08",
+      "x": 0.0,
+      "y": 130.8,
+      "width": 1963.4,
+      "height": 2232.35,
+      "rot": 0.0,
+      "flip": false
+    }
+  ],
+  "maxZoom": 1.75,
+  "safe": [
+    0.0,
+    0.0,
+    1963.4,
+    1240.0
+  ],
+  "openBoxes": 0,
+  "board": {
+    "sentAt": 1798428736595,
+    "assets": {
+      "bg_l08": "57440915f03d8d27cfc9498cb2eb5e90"
+    }
+  }
 }

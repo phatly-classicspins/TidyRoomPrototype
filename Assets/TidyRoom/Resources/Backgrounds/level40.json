@@ -1,7 +1,29 @@
 {
-    "schema": "tidyroom-backdrop/v1",
-    "level": 40,
-    "layers": [],
-    "maxZoom": 1.0,
-    "safe": []
+  "schema": "tidyroom-backdrop/v1",
+  "level": 40,
+  "layers": [
+    {
+      "sprite": "bg_l40",
+      "x": 0.0,
+      "y": 130.8,
+      "width": 3961.88,
+      "height": 2232.35,
+      "rot": 0.0,
+      "flip": false
+    }
+  ],
+  "maxZoom": 1.75,
+  "safe": [
+    0.0,
+    0.0,
+    3961.88,
+    1240.0
+  ],
+  "openBoxes": 0,
+  "board": {
+    "sentAt": 1798429424218,
+    "assets": {
+      "bg_l40": "0249ca8756147bcc9a7e858fa482f629"
+    }
+  }
 }
