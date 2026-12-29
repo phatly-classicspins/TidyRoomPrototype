@@ -366,7 +366,7 @@ namespace Game.Presentation
             bool starter = kind == ShopCardKind.Starter;
             return new ShopCardVisual(pack.Id, kind, Name(pack), Icon(pack), Coins(pack), Lives(pack), Price(pack), badge, badgeText,
                 kind == ShopCardKind.RemoveAds ? RemoveAdsBenefits(pack) : null, kind == ShopCardKind.RemoveAds ? _loc.Get(LocKeys.ShopNoadsLabel) : null,
-                starter ? StarterCountdown() : null, starter ? _loc.Get(LocKeys.OfferLimitedCard) : null);
+                starter ? StarterCountdown() : null, starter ? _loc.Get(LocKeys.OfferLimitedCard) : null, pack.Boosters);
         }
 
         /// <summary>Time left in the Starter Pack window, "hh:mm:ss".</summary>

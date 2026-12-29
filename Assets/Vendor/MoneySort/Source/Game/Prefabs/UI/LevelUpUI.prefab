@@ -13605,8 +13605,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.5, y: 0}
-  m_SizeDelta: {x: 591, y: 460}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 460, y: 460}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7217769934244020473
 CanvasRenderer:
@@ -13636,7 +13636,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 75bef73c34662744da12f4b3dcfc8be7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 672a1a09eac9c1d49a51a2d1a56ea545, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -13658,7 +13658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6b02e6bb84446c438f6b5e012b399e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Views::Game.Views.RotatingGlowUI
-  rotationDuration: 12
+  rotationDuration: 5
 --- !u!1 &5823564698631167669
 GameObject:
   m_ObjectHideFlags: 0
@@ -16435,8 +16435,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -1.5}
-  m_SizeDelta: {x: 628, y: 210}
+  m_AnchoredPosition: {x: 0, y: 26}
+  m_SizeDelta: {x: 690, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7336776214580628421
 CanvasRenderer:
@@ -16466,7 +16466,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2c5af0d5c047b754d90659026e115cb7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3f89251018bf924591ea077c7042015, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -16907,16 +16907,10 @@ MonoBehaviour:
     Button: {fileID: 7023012226723385579}
   _celebrationArtwork: {fileID: 132600749345260727}
   _celebrationHeadings:
-  - {fileID: 21300000, guid: 2c5af0d5c047b754d90659026e115cb7, type: 3}
-  - {fileID: 21300000, guid: 88d519dad33d05942bc7dbaf4c4084b6, type: 3}
-  - {fileID: 21300000, guid: 9ed0424a7a1bd0042b2c4756ed7e4ddf, type: 3}
-  - {fileID: 21300000, guid: 16678c4d536832344ad063dc61e3b0fb, type: 3}
-  _featureIcons:
-  - {fileID: 21300000, guid: 19d53389640eb6a4d8130d1be29b180e, type: 3}
-  - {fileID: 21300000, guid: ce12766229f2f2b48b729b377ee24294, type: 3}
-  - {fileID: 21300000, guid: f75d443fec9b1354c94ff95c84091a6c, type: 3}
-  - {fileID: 21300000, guid: 9675c7f5b8f6f5747ba3be3b700052a8, type: 3}
-  _featureBoosters: {fileID: 11400000, guid: 576b46cf3eaf83e4994b9ef2387e23d8, type: 2}
+  - {fileID: 21300000, guid: b3f89251018bf924591ea077c7042015, type: 3}
+  - {fileID: 21300000, guid: b3f89251018bf924591ea077c7042015, type: 3}
+  - {fileID: 21300000, guid: b3f89251018bf924591ea077c7042015, type: 3}
+  - {fileID: 21300000, guid: b3f89251018bf924591ea077c7042015, type: 3}
   _levelText: {fileID: 4187628816427856576}
   _coinRewardText: {fileID: 8856361767485523239}
   _coinFlySprite: {fileID: 21300000, guid: 999ea7997f8e03d498496c45c1aa1d20, type: 3}
@@ -18798,7 +18792,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 628, y: 460}
+  m_SizeDelta: {x: 690, y: 460}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8930907879439886997
 CanvasRenderer:

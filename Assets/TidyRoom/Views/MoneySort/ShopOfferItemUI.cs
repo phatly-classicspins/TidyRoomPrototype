@@ -9,7 +9,7 @@ namespace Game.Views
     // the summary text and wire the per-reward labels and badges instead.
     public sealed class ShopOfferItemUI : MonoBehaviour
     {
-        public void BindCardSlotLabels(ShopCardVisual card){SetText(_titleText,card.Title);SetText(_priceText,card.Price);SetText(_coinsText,card.Coins);SetText(_infiniteLivesText,card.Lives);if(card.Timer!=null)SetText(_timerText,card.Timer);}
+        public void BindCardSlotLabels(ShopCardVisual card){SetText(_titleText,card.Title);SetText(_priceText,card.Price);foreach(var label in _boosterCounts){if(label!=null){label.gameObject.SetActive(card.BoosterCount>0);label.text=card.BoosterCount.ToString();}}SetText(_coinsText,card.Coins);SetText(_infiniteLivesText,card.Lives);if(card.Timer!=null)SetText(_timerText,card.Timer);}
         [Tooltip("ShopConfigSO product id this card sells.")]
         [SerializeField] private string _productId;
         [SerializeField] private TextMeshProUGUI _titleText;
@@ -21,6 +21,7 @@ namespace Game.Views
 
         [Header("Per-reward labels (optional)")]
         [SerializeField] private TextMeshProUGUI _coinsText;
+        [SerializeField] private TextMeshProUGUI[] _boosterCounts = System.Array.Empty<TextMeshProUGUI>();
         [Tooltip("{0} is replaced by the formatted coin amount, e.g. \"Plus {0} coins\".")]
         [SerializeField] private string _coinsFormat = "{0}";
         [SerializeField] private TextMeshProUGUI _infiniteLivesText;

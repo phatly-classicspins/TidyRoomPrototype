@@ -13,12 +13,13 @@ namespace Game.Views
     {
         public readonly string Id, Title, Icon, Coins, Lives, Price, Badge, BadgeText, IconLabel, Timer, TimerLabel;
         public readonly ShopCardKind Kind;
+        public readonly int BoosterCount;
         public readonly string[] Lines;
 
         public ShopCardVisual(string id, ShopCardKind kind, string title, string icon, string coins, string lives,
-            string price, string badge, string badgeText, string[] lines, string iconLabel, string timer = null, string timerLabel = null)
+            string price, string badge, string badgeText, string[] lines, string iconLabel, string timer = null, string timerLabel = null, int boosterCount = 0)
         {
-            Id = id; Kind = kind; Title = title; Icon = icon; Coins = coins; Lives = lives;
+            BoosterCount = Math.Max(0, boosterCount); Id = id; Kind = kind; Title = title; Icon = icon; Coins = coins; Lives = lives;
             Price = price; Badge = badge; BadgeText = badgeText; Lines = lines; IconLabel = iconLabel; Timer = timer; TimerLabel = timerLabel;
         }
     }
@@ -28,6 +29,7 @@ namespace Game.Views
     {
         public readonly string Header;
         public readonly ShopCardKind Kind;
+        public readonly int BoosterCount;
         public readonly IReadOnlyList<ShopCardVisual> Cards;
 
         public ShopSectionVisual(string header, ShopCardKind kind, IReadOnlyList<ShopCardVisual> cards) { Header = header; Kind = kind; Cards = cards; }

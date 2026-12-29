@@ -198,7 +198,7 @@ namespace Game.Views
             if (_garageGiftButton != null)
                 _garageGiftButton.gameObject.SetActive(remainingSeconds > 0);
             if (_garageGiftTimerText != null && remainingSeconds > 0)
-                _garageGiftTimerText.text = $"{remainingSeconds / 60}:{remainingSeconds % 60:00}";
+                _garageGiftTimerText.text = IapOfferPopupUI.FormatClock(remainingSeconds);
         }
 
         // Zero starter seconds hides the Starter Pack icon (not unlocked, bought or expired).
