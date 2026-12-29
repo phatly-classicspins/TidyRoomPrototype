@@ -19,12 +19,12 @@
     1700.0,
     1240.0
   ],
+  "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798477364806,
+    "sentAt": 1798540350716,
     "assets": {
       "bg_l24": "77747ed137022a328ac2e77be3788ab0"
     }
-  },
-  "safeOver": 60.0
+  }
 }

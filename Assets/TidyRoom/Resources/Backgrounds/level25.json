@@ -6,7 +6,7 @@
       "sprite": "bg_l25",
       "x": 0.0,
       "y": 81.4,
-      "width": 3434.99,
+      "width": 3439.15,
       "height": 1935.47,
       "rot": 0.0,
       "flip": false
@@ -22,9 +22,9 @@
   "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798533497729,
+    "sentAt": 1798541239639,
     "assets": {
-      "bg_l25": "7d33d0427790350fd4570bd24c8b79e3"
+      "bg_l25": "218ee5f88cf2539b7af7791affb31795"
     }
   }
 }
