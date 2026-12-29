@@ -19,6 +19,7 @@ namespace Game.Infrastructure
         private readonly Dictionary<int, RoomBackdropLayer[]> _loaded = new Dictionary<int, RoomBackdropLayer[]>();
         private readonly Dictionary<int, float> _zoom = new Dictionary<int, float>();
         private readonly Dictionary<int, Rect> _safe = new Dictionary<int, Rect>();
+        private readonly Dictionary<int, float> _safeOver = new Dictionary<int, float>();
         private readonly ILog _log;
         private BoardUiFile _ui;   // null: not read yet
 
@@ -36,6 +37,12 @@ namespace Game.Infrastructure
         {
             if (!_loaded.ContainsKey(level)) For(level);
             return _safe.TryGetValue(level, out var safe) ? safe : default;
+        }
+
+        public float SafeOver(int level)
+        {
+            if (!_loaded.ContainsKey(level)) For(level);
+            return _safeOver.TryGetValue(level, out var over) ? over : 0f;
         }
 
         public float MaxZoom(int level)
@@ -72,6 +79,7 @@ namespace Game.Infrastructure
             }
 
             if (file != null) _zoom[level] = file.MaxZoom;
+            if (file != null) _safeOver[level] = file.SafeOver;
             if (file != null && file.TryGetSafe(out var sx, out var sy, out var sw, out var sh))
                 _safe[level] = new Rect(sx - sw / 2f, sy - sh / 2f, sw, sh);
             var layers = new List<RoomBackdropLayer>();

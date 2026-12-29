@@ -21,9 +21,10 @@
   ],
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798428736595,
+    "sentAt": 1798442817368,
     "assets": {
       "bg_l05": "55153690a392a92c2ac6ab1b34abc95e"
     }
-  }
+  },
+  "safeOver": 60.0
 }

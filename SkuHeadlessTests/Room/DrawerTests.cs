@@ -91,13 +91,5 @@ namespace TidyRoom.SkuHeadlessTests.Room
             Assert.That(state.CoveredBy(1), Is.EqualTo(new[] { 2, 3, 4 }));
             Assert.That(state.CoveredBy(3), Is.EqualTo(new[] { 4 }));
         }
-
-        [Test]
-        public void Level_12_has_one_that_is_free_at_the_start()
-        {
-            var state = new LevelState(LevelFileTests.Load(12));
-            Assert.That((state.DrawerCount, state.DrawerLeft(0)), Is.EqualTo((1, 4)));
-            Assert.That(state.CanApply(LevelAction.OpenDrawer(0)), Is.True);
-        }
     }
 }

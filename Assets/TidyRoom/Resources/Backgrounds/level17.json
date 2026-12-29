@@ -25,5 +25,6 @@
     "assets": {
       "bg_l17": "c722b9e45ac7f1278ab16ed4aac7f55b"
     }
-  }
+  },
+  "safeOver": 60.0
 }

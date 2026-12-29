@@ -4,24 +4,25 @@
   "layers": [
     {
       "sprite": "bg_l32",
-      "x": 0.0,
-      "y": 130.8,
-      "width": 1963.4,
-      "height": 2232.35,
+      "x": 15.0,
+      "y": 80.45,
+      "width": 1705.28,
+      "height": 1938.87,
       "rot": 0.0,
       "flip": false
     }
   ],
   "maxZoom": 1.75,
   "safe": [
+    15.0,
     0.0,
-    0.0,
-    1963.4,
+    1690.0,
     1240.0
   ],
+  "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798428736595,
+    "sentAt": 1798515525720,
     "assets": {
       "bg_l32": "d8b7dcbbedc4090826cbd7e75f978030"
     }

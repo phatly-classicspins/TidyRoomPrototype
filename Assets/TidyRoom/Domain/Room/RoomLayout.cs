@@ -127,21 +127,23 @@ namespace Game.Domain
         /// </summary>
         public static LevelData Build(LevelData data, LayoutFile layout, Func<string, Shape> pictureOf, RoomBackdropFile backdrop = null)
         {
-            if (layout != null && (data.drawers.Length > 0 || data.pairs.Length > 0))
-                throw new InvalidOperationException("the level has drawers or tied pairs, which the art board cannot lay out yet");
             var withTypes = layout?.types != null && layout.types.Length > 0;
+            if (layout != null && !withTypes && (data.drawers.Length > 0 || data.pairs.Length > 0))
+                throw new InvalidOperationException("the level has drawers or tied pairs, which the art board cannot lay out yet");
             var items = layout == null ? data.items.Select(Copy).ToArray() : withTypes ? NewItems(layout) : Items(data, layout);
             var copy = new LevelData
             {
                 level = data.level, label = data.label, room = data.room, timeLimit = data.timeLimit,
-                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, drawers = data.drawers, lockedSlots = data.lockedSlots, pairs = data.pairs
+                roomWidth = data.roomWidth, roomHeight = data.roomHeight, types = data.types, boxes = data.boxes, items = items, lockedSlots = data.lockedSlots,
+                // they name items by number: a layout with items of its own (user, 2026-12-29) leaves them out
+                drawers = withTypes ? Array.Empty<DrawerData>() : data.drawers, pairs = withTypes ? Array.Empty<PairData>() : data.pairs
             };
             copy.openBoxes = backdrop != null ? backdrop.openBoxes : data.openBoxes;
             if (copy.openBoxes == LevelData.BaseOpenBoxes) copy.openBoxes = 0;
             if (backdrop != null && backdrop.TryGetSafe(out var safeX, out var safeY, out var safeWidth, out var safeHeight))
             {
                 copy.roomWidth = Math.Max(copy.roomWidth, 2f * Math.Abs(safeX) + safeWidth);   // the room is centred on 0, 0
-                copy.roomHeight = Math.Max(copy.roomHeight, 2f * Math.Abs(safeY) + safeHeight);
+                copy.roomHeight = Math.Max(copy.roomHeight, Math.Max(2f * Math.Abs(safeY) + safeHeight, 2f * (safeY + backdrop.SafeOver) + safeHeight));
             }
 
             if (withTypes)

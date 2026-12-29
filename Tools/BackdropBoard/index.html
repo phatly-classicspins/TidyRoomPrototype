@@ -234,10 +234,9 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border-radius:12px;
       <div class="tg" id="safebar" title="Vùng an toàn (khung vàng), theo đơn vị phòng, tâm tính từ giữa phòng. Khi người chơi phóng to, màn hình chỉ kéo được tới khi mép vùng này chạm mép màn hình; khi vùng nhỏ hơn màn hình thì nó luôn nằm trọn trong màn hình.">
         <span class="mut">Safe area: kéo cạnh hoặc góc khung vàng</span>
         <label class="mut">Rộng <input type="number" id="saw" min="100" step="10" style="width:76px"></label>
-        <label class="mut">Cao <input type="number" id="sah" min="100" step="10" style="width:76px"></label>
         <label class="mut">Tâm X <input type="number" id="sax" step="10" style="width:70px"></label>
-        <label class="mut">Tâm Y <input type="number" id="say" step="10" style="width:70px"></label>
-        <button id="safereset" title="Safe area = cả phòng">Cả phòng</button>
+        <label class="mut" title="Mép trên khung vàng vượt lên trên mép dưới khay chờ bao nhiêu đơn vị, chung cho mọi level; cỡ phòng không đổi">Vượt khay (mọi level) <input type="number" id="sao" min="0" step="10" style="width:70px"></label>
+        <button id="safereset" title="Safe area rộng bằng cả phòng">Cả phòng</button>
         <span class="mut">Bước 10 · giữ Shift: bước 1 · giữ Alt: đều hai bên</span>
       </div>
       <p class="mut" id="note"></p>
@@ -312,6 +311,10 @@ let LV={},SHAPES={},TINT={},cur=0,sel=null,ui={items:true,win:true,hud:true,dim:
 let L={};               // level -> [{id,sprite,asset,src,iw,ih,x,y,w,h,rot,flip}]
 let M={},J={};               // level -> {sentAt,sentBy,sentSig} (artist) / {st,for,ver,msg,at} (Claude)
 let MODE="bg",IT={},TY={},GR={},ART={},AJ={},UP={},isel=null,Z={},SA={},OB={},ZV=1,KZ=1,ZT=[0,0],ZP=[0,0],ZPAN=false,SPACE=false,pan=null;  // ZP: how far the zoomed view's centre was dragged, board px  // Z: level -> max zoom (1 = none); OB: level -> 3 when three boxes are open at the start (2 = none); ZV: the zoom the board is showing  // TY: level -> its types once items were added or taken away; GR: library groups the board made or renamed  // IT: level -> null | items in layer order; ART: art key -> picture; AJ: art key -> Claude's job
+/* the safe area is as high (SAFE_H, centred on 0) on every level, so every level has the same scale on the phone; OVER is how
+   far its top rises past the tray, room units, one for every level, kept in config/safe; it never rescales the room */
+const SAFE_H=1240;let OVER=0,overWas=0;
+let LO={};   // level -> the rise it was once sent with by itself: only so that it still counts as sent
 let DB=null,AS=null,DL=null,ME=null,RO=false,loaded=false;const WQ={},UND={},RED={};
 const lays=()=>L[cur]||(L[cur]=[]);
 const setSync=t=>{$("sync").textContent=t};
@@ -354,17 +357,24 @@ function library(){const g={};
  for(const n in TY)for(const t of TY[n])if(g[t.group])g[t.group].levels.add(+n);
  return Object.values(g).filter(e=>e.gid.startsWith("g_")&&GR[e.gid]).map(e=>({...e,keys:[...e.keys].sort((a,b)=>picNo(a)-picNo(b))})).sort((a,b)=>String(a.name).localeCompare(String(b.name),"vi"))}
 const groupName=gid=>gid&&GR[gid]&&GR[gid].name||"";
-/* English names of the design's 98 groups by code. A group still named with its bare code shows its English name; a name
+/* English names of the design's 99 groups by code. A group still named with its bare code shows its English name; a name
    typed by hand always wins. The code stays the group's id, so levels and pictures are untouched */
-const EN=Object.fromEntries(("NH01 Pillow|NH02 Blanket|NH03 Slippers|NH04 Clock|NH05 Book|NH06 T-Shirt|NH07 Hat|NH08 Night Light|NH09 Photo Frame|NH10 Mug|NH11 Bath Towel|NH12 Glasses|NH13 Backpack|NH14 Water Bottle|NH15 Handbag|DC01 Plush Toy|DC02 Ball|DC03 Toy Car|DC04 Toy Block|DC05 Doll|DC06 Spinning Top|DC07 Robot|DC08 Kite|DC09 Toy Plane|DC10 Rubber Duck|DC11 Toy Drum|DC12 Balloon|DC13 Gift Box|TP01 Apple|TP02 Banana|TP03 Carrot|TP04 Tomato|TP05 Bread|TP06 Egg|TP07 Milk Carton|TP08 Cheese|TP09 Cookie|TP10 Pastry|TP11 Jam Jar|TP12 Grapes|TP13 Ice Cream|TP14 Pumpkin|TP15 Watermelon|TP16 Soda Can|TP17 Candy|TP18 Sandwich|BE01 Plate|BE02 Bowl|BE03 Spoon|BE04 Fork|BE05 Cooking Pot|BE06 Teapot|BE07 Spice Jar|BE08 Tray|VU01 Plant Pot|VU02 Watering Can|VU03 Garden Trowel|VU04 Rake|VU05 Gloves|VU06 Rain Boots|VU07 Seed Packet|VU08 Flower|VU09 Garden Gnome|VU10 Basket|VU11 Frog|BI01 Sand Bucket|BI02 Sand Mold|BI03 Seashell|BI04 Starfish|BI05 Sunscreen|BI06 Swim Ring|BI07 Flip-Flops|BI08 Fishing Rod|BI09 Fish|BI10 Crab|BI11 Beach Umbrella|HT01 Pencil|HT02 Eraser|HT03 Pencil Sharpener|HT04 Ruler|HT05 Notebook|HT06 Pencil Case|HT07 Scissors|HT08 Glue|HT09 Crayon|HT10 Paintbrush|HT11 Paint Tube|HT12 Globe|HT13 Lunch Box|HT14 Chalk|YT01 Bandage|YT02 Thermometer|YT03 Stethoscope|YT04 Medicine Bottle|YT05 Face Mask|YT06 Cotton|YT07 Hot & Cold Pack|YT08 File Folder").split("|").map(x=>[x.slice(0,4),x.slice(5)]));
-const enName=(gid,name)=>{const c=String(gid).replace(/^g_/,"").toUpperCase();return EN[c]&&String(name).trim().toUpperCase()===c?EN[c]:name};
+const EN=Object.fromEntries(("NH01 Pillow|NH02 Blanket|NH03 Slippers|NH04 Clock|NH05 Book|NH06 T-Shirt|NH07 Hat|NH08 Night Light|NH09 Photo Frame|NH10 Mug|NH11 Bath Towel|NH12 Glasses|NH13 Backpack|NH14 Water Bottle|NH15 Handbag|DC01 Plush Toy|DC02 Ball|DC03 Toy Car|DC04 Toy Block|DC05 Doll|DC06 Spinning Top|DC07 Robot|DC08 Kite|DC09 Toy Plane|DC10 Rubber Duck|DC11 Toy Drum|DC12 Balloon|DC13 Gift Box|TP01 Apple|TP02 Banana|TP03 Carrot|TP04 Tomato|TP05 Bread|TP06 Egg|TP07 Milk Carton|TP08 Cheese|TP09 Cookie|TP10 Pastry|TP11 Jam Jar|TP12 Grapes|TP13 Ice Cream|TP14 Pumpkin|TP15 Watermelon|TP16 Soda Can|TP17 Candy|TP18 Sandwich|BE01 Plate|BE02 Bowl|BE03 Spoon|BE04 Fork|BE05 Cooking Pot|BE06 Teapot|BE07 Spice Jar|BE08 Tray|VU01 Plant Pot|VU02 Watering Can|VU03 Garden Trowel|VU04 Rake|VU05 Gloves|VU06 Rain Boots|VU07 Seed Packet|VU08 Flower|VU09 Garden Gnome|VU10 Basket|VU11 Frog|BI01 Sand Bucket|BI02 Sand Mold|BI03 Seashell|BI04 Starfish|BI05 Sunscreen|BI06 Swim Ring|BI07 Flip-Flops|BI08 Fishing Rod|BI09 Fish|BI10 Crab|BI11 Beach Umbrella|HT01 Pencil|HT02 Eraser|HT03 Pencil Sharpener|HT04 Ruler|HT05 Notebook|HT06 Pencil Case|HT07 Scissors|HT08 Glue|HT09 Crayon|HT10 Paintbrush|HT11 Paint Tube|HT12 Globe|HT13 Lunch Box|HT14 Sticky Note|HT15 Lab Flask|YT01 Bandage|YT02 Thermometer|YT03 Stethoscope|YT04 Medicine Bottle|YT05 Face Mask|YT06 Medical Scissor|YT07 Hot & Cold Pack|YT08 File Folder").split("|").map(x=>[x.slice(0,4),x.slice(5)]));
+const WAS={HT14:"CHALK",YT06:"COTTON"};   // renamed on 2026-12-28
+const enName=(gid,name)=>{const c=String(gid).replace(/^g_/,"").toUpperCase();const t=String(name).trim().toUpperCase();return EN[c]&&(t===c||t===WAS[c])?EN[c]:name};
 /* how many variants the design gives each group, in code order */
-const VN=Object.fromEntries("NH 646665665666466|DC 5554544643366|TP 664356436455666664|BE 65665456|VU 55336666565|BI 22635552245|HT 55446666333324|YT 55453354".split("|").map(x=>x.split(" "))),vnOf=c=>+VN[c.slice(0,2)][c.slice(2)-1];
-/* groups of the design the library has not got, has without a picture, or has with fewer pictures than the design's variants */
-function missNote(){if(!Object.keys(GR).length||!Object.keys(ART).length)return "";const by=Object.fromEntries(library().map(e=>[e.gid,e])),t=c=>`${c} ${EN[c]}`,g=c=>by["g_"+c.toLowerCase()];
- const no=Object.keys(EN).filter(c=>!g(c)),em=Object.keys(EN).filter(c=>g(c)&&!g(c).keys.some(k=>ART[k]&&ART[k].asset));
- const pics=c=>g(c).keys.filter(k=>ART[k]&&ART[k].asset).length,few=Object.keys(EN).filter(c=>g(c)&&pics(c)&&pics(c)<vnOf(c));
- return (no.length?`Thiếu ${no.length}/98 nhóm so với thiết kế: ${no.map(t).join(", ")}. `:"Đủ 98/98 nhóm so với thiết kế. ")+(em.length?`Có nhóm nhưng chưa có ảnh: ${em.map(t).join(", ")}. `:"")+(few.length?`Thiếu variant ở ${few.length} nhóm (đang có/thiết kế): ${few.map(c=>`${t(c)} ${pics(c)}/${vnOf(c)}`).join(", ")}. `:"Các nhóm đã có ảnh đều đủ variant. ")}
+const VN=Object.fromEntries("NH 646665665666466|DC 5554544644466|TP 664456546455666664|BE 65665456|VU 55446666565|BI 44645554445|HT 554466664444446|YT 55454454".split("|").map(x=>x.split(" "))),vnOf=c=>+VN[c.slice(0,2)][c.slice(2)-1];
+/* the design's variant numbers of a group: 1 to the count above, less the ones deleted here on 2026-12-28, plus the pictures the
+   library had beyond them, which the design took in */
+const VSET=s=>Object.fromEntries(s.split("|").map(x=>[x.slice(0,4),x.slice(5).split(",").map(Number)])),VOUT=VSET("NH04 1,5,6|NH05 1,2,3|NH07 1,4|NH09 2,3|NH10 1,3,4|NH11 3|NH12 6|TP01 3|TP17 6|VU08 4,5"),VIN=VSET("NH04 8,9,10|NH05 7,8,10|NH07 7,13|NH09 7,8|NH10 10,13,15|NH11 7|NH12 8,9,10,11,12|NH13 5,6|NH15 7|DC01 6,7,8,9,10|DC02 6,7|DC04 5|DC12 7,8|DC13 7,8|TP01 7|TP09 7,8|TP17 9,10|BE08 7|VU01 6,7|VU05 7,8,9,10|VU08 7,8,9,10,11,12|VU10 7,8,9,10|BI06 6|HT01 6,7|HT05 7,8|YT08 5,6,7");
+const dsOf=c=>[...Array.from({length:vnOf(c)},(_,i)=>i+1).filter(i=>!(VOUT[c]||[]).includes(i)),...(VIN[c]||[])];
+/* the library against the design: groups with more pictures than the design's variants, groups missing or short of pictures,
+   and groups the design has not got */
+function missNote(){if(!Object.keys(GR).length||!Object.keys(ART).length)return "";const C=Object.keys(EN),lib=library(),by=Object.fromEntries(lib.map(e=>[e.gid,e])),t=c=>`${c} ${EN[c]}`,g=c=>by["g_"+c.toLowerCase()];
+ const cnt=e=>e.keys.filter(k=>ART[k]&&ART[k].asset).length,pics=c=>cnt(g(c)),r=c=>`${t(c)} ${pics(c)}/${dsOf(c).length}`;
+ const no=C.filter(c=>!g(c)),em=C.filter(c=>g(c)&&!pics(c)),lack=c=>{const h=new Set(g(c).keys.filter(k=>ART[k]&&ART[k].asset).map(picNo));return dsOf(c).filter(i=>!h.has(i)).map(i=>c+"-"+String(i).padStart(2,"0"))},few=C.filter(c=>g(c)&&pics(c)&&lack(c).length),xtra=c=>g(c).keys.filter(k=>ART[k]&&ART[k].asset&&!dsOf(c).includes(picNo(k))).map(k=>c+"-"+String(picNo(k)).padStart(2,"0")),more=C.filter(c=>g(c)&&xtra(c).length),out=lib.filter(e=>!EN[e.gid.replace(/^g_/,"").toUpperCase()]);
+ const p=(h,a,f)=>`${h} (${a.length}): ${a.length?a.map(f).join(", "):"không có"}. `;
+ return `So với thiết kế ${C.length} nhóm (đang có/thiết kế). `+p("THỪA ẢNH",more,c=>`${r(c)}: ${xtra(c).join(" ")}`)+p("THIẾU ẢNH",few,c=>`${r(c)}: ${lack(c).join(" ")}`)+p("CHƯA CÓ ẢNH",em,t)+p("CHƯA CÓ NHÓM",no,t)+p("NGOÀI DANH SÁCH",out,e=>`${e.name} [${e.gid}] ${cnt(e)} ảnh`)+p("ĐÃ XÓA",Object.keys(ART).filter(k=>ART[k].del).map(k=>k.replace(/^g_/,"").toUpperCase().replace(/-(\d)$/,"-0$1")).sort(),x=>x)}
 const hueOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const slugVi=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,30);
 function moved(n,it){const b=it.i>=0&&base(n)[it.i];return !b||b.key!==it.key||r2(b.x)!==r2(it.x)||r2(b.y)!==r2(it.y)||r2(b.rot)!==r2(it.rot)||r2(b.scale||1)!==r2(it.scale)||!!b.flip!==!!it.flip}
@@ -385,7 +395,21 @@ function geo(){if(GF)return GF;const R=room(cur),V=view(cur),H=V.sh*1.1,fit=Math
  const W=Math.max(V.sh,H*($("wrap").clientWidth||1)/fit);return {R,V,W,H,ox:W/2-V.cx,oy:H/2+V.scy}}
 const toX=(x,G)=>G.ox+x,toY=(y,G)=>G.oy-y;
 /* the level's safe area in room units [centre x, centre y, width, height]; the whole room when the artist set none */
-const safeOf=n=>{const R=room(n);return SA[n]||[0,0,R.roomWidth,R.roomHeight]};
+const safeOf=n=>{const R=room(n);return SA[n]||[0,0,R.roomWidth,SAFE_H]};
+/* safeOf is the part that fits between the tray and the boosters (the room is scaled by it); the yellow frame, fullOf, may
+   rise above it. upReach: how much of that rise can be pulled down below the tray at zoom z (RoomView.RoomAbove): the
+   picture's top edge never comes inside the screen's */
+const topOf=()=>OVER,fullOf=n=>{const [x,y,w,h]=safeOf(n),t=topOf(n);return [x,y+t/2,w,h+t]};
+function setOver(v){OVER=Math.min(2000,Math.max(0,r2(v)||0))}
+function saveOver(){if(RO||OVER===overWas)return;overWas=OVER;const say=OVER?`Safe area vượt khay ${OVER}, cho mọi level: vào game ở lần sync tới`:"Safe area dừng ở khay chờ, cho mọi level: vào game ở lần sync tới";
+ if(!DB){toast(say);return}DB.doc("config/safe").set({over:OVER,by:ME||"",at:Date.now()}).then(()=>toast(say),e=>toast("Chưa lưu được: "+(e&&e.message||"lỗi")))}
+/* a level kept with another safe area height (before 2026-12-29, or by a page not reloaded since): the backdrop, the items and
+   the frame are scaled together and moved to SAFE_H, which looks the same on the phone */
+function evenOut(v){const s=v.safe;if(!Array.isArray(s)||s.length!==4||!(+s[3]>0)||Math.abs(s[3]-SAFE_H)<.01&&Math.abs(s[1])<.01)return v;
+ const f=SAFE_H/s[3],y0=+s[1],m=(o,...ks)=>{const c={...o,x:r2(num(o.x)*f),y:r2((num(o.y)-y0)*f)};for(const k of ks)c[k]=r2((num(o[k])||1)*f);return c};
+ return {...v,layers:(Array.isArray(v.layers)?v.layers:[]).filter(Boolean).map(l=>m(l,"w","h")),items:Array.isArray(v.items)?v.items.filter(Boolean).map(i=>m(i,"scale")):v.items,safe:[r2(s[0]*f),0,r2(s[2]*f),SAFE_H]}}
+function upReach(n,z){if(!topOf(n))return 0;const S=safeOf(n),V=view(n),t=S[1]+S[3]/2;let b=t;for(const l of L[n]||[])if(!(l.rot%360)&&l.x-l.w/2<=S[0]-S[2]/2+2&&l.x+l.w/2>=S[0]+S[2]/2-2)b=Math.max(b,l.y+l.h/2);
+ return Math.max(0,Math.min(topOf(n),b-t-(V.scy+V.sh/2-t)/z))}
 /* where the zoomed view's centre may go (room units): a safe area bigger than the view must cover it, a smaller one must stay
    inside it; both are "the centre within |safe/2 - view/2| of the safe area's centre" - the game uses the same rule */
 const keepIn=(c,sc,ss,vs)=>{const d=Math.abs(ss/2-vs/2);return Math.min(sc+d,Math.max(sc-d,c))};
@@ -421,12 +445,12 @@ function draw(){
  if(!GF){const V=view(cur);if(ZV===1)ZP=[0,0];
   // zoomed: the frames stay put; the room point (vx,vy) sits at the play area's centre, kept in by the game's rule
   const S=safeOf(cur);let vx=V.cx+ZP[0],vy=V.cy+ZP[1];
-  if(ZV>1){vx=keepIn(vx,S[0],S[2],V.vw/ZV);vy=keepIn(vy,S[1],S[3],V.vh/ZV);ZP=[vx-V.cx,vy-V.cy]}
+  if(ZV>1){vx=keepIn(vx,S[0],S[2],V.vw/ZV);const u=upReach(cur,ZV);vy=Math.min(Math.max(vy,S[1]-Math.abs(S[3]-V.vh/ZV)/2),S[1]+Math.abs(S[3]-V.vh/ZV)/2+u);ZP=[vx-V.cx,vy-V.cy]}
   KZ=K*ZV;ZT=[toX(V.cx,G)*K-toX(vx,G)*KZ,toY(V.cy,G)*K-toY(vy,G)*KZ]}
  $("zpan").hidden=ZV===1;$("zpan").setAttribute("aria-pressed",ZPAN);w.style.cursor=ZV>1&&(ZPAN||SPACE)?"grab":"";
  wd.style.transformOrigin="0 0";wd.style.transform=`translate(${ZT[0]}px,${ZT[1]}px) scale(${KZ})`;
- {const S=safeOf(cur);$("saw").value=r2(S[2]);$("sah").value=r2(S[3]);$("sax").value=r2(S[0]);$("say").value=r2(S[1]);
-  for(const id of ["saw","sah","sax","say","safereset"])$(id).disabled=RO;$("safereset").hidden=!SA[cur]}
+ {const S=safeOf(cur);$("saw").value=r2(S[2]);$("sax").value=r2(S[0]);$("sao").value=topOf(cur);
+  for(const id of ["saw","sax","sao","safereset"])$(id).disabled=RO;$("safereset").hidden=!SA[cur]}
  for(const id in U){const [a,b]=liftRange(id),q=k=>document.querySelector(`[data-${k}="${id}"]`),l=q("ul"),z=q("us"),A=document.activeElement;
   if(z!==A)z.value=Math.round(U[id][0]*100);l.min=a;l.max=b;if(l!==A)l.value=Math.round(liftOf(id));l.title=`Từ ${a} tới ${b}`;z.disabled=l.disabled=RO;q("ur").hidden=RO||U[id][0]===1&&!liftOf(id)}
  $("openboxes").value=OB[cur]||2;$("openboxes").disabled=RO;$("boxstate").textContent=`+ 1 chỗ quảng cáo + 1 chỗ booster: tối đa ${(OB[cur]||2)+2} giỏ trên màn hình`;
@@ -435,7 +459,7 @@ function draw(){
  for(const l of lays()){
   P.push(`<div class="lay${l.id===sel&&MODE==="bg"?" sel":""}" data-id="${esc(l.id)}" style="${MODE==="items"?"pointer-events:none;":""}left:${toX(l.x,G)-l.w/2}px;top:${toY(l.y,G)-l.h/2}px;width:${l.w}px;height:${l.h}px;transform:rotate(${-l.rot}deg) scaleX(${l.flip?-1:1})"><img alt="" src="${esc(l.src||"")}"></div>`);
  }
- const SF=safeOf(cur);
+ const SF=fullOf(cur);
  if(!RO)P.push(safeEdges(SF,G));
  const its=itemsOf(cur);
  if(MODE==="items"){
@@ -446,7 +470,7 @@ function draw(){
    return `<img alt="" src="${esc(q.u)}" style="left:${toX(it.x,G)-q.w/2}px;top:${toY(it.y,G)-q.h/2}px;width:${q.w}px;height:${q.h}px;transform:rotate(${-it.rot}deg) scaleX(${it.flip?-1:1})">`}).join("")+`</div>`);
  }
  // zoomed: the screen frame and the room frame stay where they are on the device; only the room's content grows under them
- const F=[];{const S=safeOf(cur);P.push(`<div class="room" title="Safe area" style="left:${toX(S[0]-S[2]/2,G)}px;top:${toY(S[1]+S[3]/2,G)}px;width:${S[2]}px;height:${S[3]}px;outline-width:${2/KZ}px"></div>`)}
+ const F=[];{const S=fullOf(cur);P.push(`<div class="room" title="Safe area" style="left:${toX(S[0]-S[2]/2,G)}px;top:${toY(S[1]+S[3]/2,G)}px;width:${S[2]}px;height:${S[3]}px;outline-width:${2/KZ}px"></div>`)}
  if(ui.win){const V=G.V,bx=toX(V.cx,G);
   (ZV>1?F:P).push(`<div class="win" title="Cả màn hình" style="left:${bx-V.vw/2}px;top:${toY(V.scy,G)-V.sh/2}px;width:${V.vw}px;height:${V.sh}px"></div>`)}
  if(ui.hud)(ZV>1?F:P).push(hudHtml(G));if(ui.hud&&!RO)(ZV>1?F:P).push(hudHits(G));
@@ -461,23 +485,24 @@ function draw(){
   P.push(hd("size",at(s.w/2+off,s.h/2+off),""),hd("rot",at(s.w/2+off,-s.h/2-off)," r"),hd("fliph",at(-s.w/2-off,-s.h/2-off)," f"),hd("flipv",at(-s.w/2-off,s.h/2+off)," f"))}
  wd.innerHTML=P.join("");
  $("note").textContent=R.none?`Level ${cur} chưa có trong file level đang nạp: khung phòng là cỡ mặc định 2160×1620, không có đồ vật. Nạp level từ game để thấy bố cục thật.`
-  :`${R.room||""} · phòng ${R.roomWidth}×${R.roomHeight} đơn vị (viền vàng). Game phóng phòng sao cho safe area (viền vàng) cao vừa khít từ khay chờ tới hàng booster. Khung trắng nét đứt: cả màn hình ${DEVS[DEV].n}; phần trên và dưới safe area bị giỏ, khay chờ và booster che (nút “Giỏ & UI game” để bật tắt; bấm vào giỏ, khay chờ hoặc booster để kéo cỡ và chỗ cho mọi level). Khung trắng luôn đứng yên: đổi cao safe area xong thì phòng to nhỏ theo bên dưới, đúng như trong game. Kéo “Cuộn phòng” để xem hai bên.`;
+  :`${R.room||""} · phòng ${R.roomWidth}×${R.roomHeight} đơn vị (viền vàng). Game phóng phòng sao cho safe area (viền vàng) cao vừa khít từ khay chờ tới hàng booster. Khung trắng nét đứt: cả màn hình ${DEVS[DEV].n}; phần trên và dưới safe area bị giỏ, khay chờ và booster che (nút “Giỏ & UI game” để bật tắt; bấm vào giỏ, khay chờ hoặc booster để kéo cỡ và chỗ cho mọi level). ${topOf(cur)?`Khung vàng đang vượt khay chờ ${topOf(cur)} đơn vị: người chơi kéo phần đó xuống dưới khay được ${Math.round(upReach(cur,1))} ở cỡ gốc, ${Math.round(upReach(cur,Z[cur]||1))} khi zoom hết cỡ (muốn hơn thì nền phải cao hơn); đồ cao hơn nữa nên đặt ở chỗ giỏ và khay không che. `:"Kéo mép trên khung vàng lên để vượt qua khay chờ, mọi level theo cùng, cỡ phòng giữ nguyên. "}Khung trắng luôn đứng yên; chiều cao safe area cố định như nhau ở mọi level nên cỡ phòng cũng vậy. Kéo “Cuộn phòng” để xem hai bên.`;
 }
 /* the safe area's frame is dragged like a rect in Unity: an edge or a corner moves and the opposite one stays, the round grip
    moves the whole frame. The edge strips lie under the items (an item on the edge is still picked), the handles over them. */
-const SCUR={l:"ew-resize",r:"ew-resize",t:"ns-resize",b:"ns-resize",lt:"nwse-resize",rb:"nwse-resize",rt:"nesw-resize",lb:"nesw-resize"};
+const SCUR={l:"ew-resize",r:"ew-resize",t:"ns-resize",lt:"nwse-resize",rt:"nesw-resize"};   // no bottom: the height is fixed
 function safeEdges(S,G){const d=7/KZ,x=toX(S[0]-S[2]/2,G),y=toY(S[1]+S[3]/2,G);
- return [["l",x-d,y,2*d,S[3]],["r",x+S[2]-d,y,2*d,S[3]],["t",x,y-d,S[2],2*d],["b",x,y+S[3]-d,S[2],2*d]].map(([k,l,t,w,h])=>`<div class="se" data-s="${k}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;cursor:${SCUR[k]}"></div>`).join("")}
+ return [["l",x-d,y,2*d,S[3]],["r",x+S[2]-d,y,2*d,S[3]],["t",x,y-d,S[2],2*d]].map(([k,l,t,w,h])=>`<div class="se" data-s="${k}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;cursor:${SCUR[k]}"></div>`).join("")}
 function safeHandles(S,G){const hs=4.5/KZ,x=k=>toX(S[0]+(k.includes("r")?1:k.includes("l")?-1:0)*S[2]/2,G),y=k=>toY(S[1]+(k.includes("t")?1:k.includes("b")?-1:0)*S[3]/2,G),ms=15/KZ,my=y("t")-34/KZ;
- return Object.keys(SCUR).map(k=>`<div class="sh" data-s="${k}" title="Kéo để đổi safe area (Shift: bước 1, Alt: đều hai bên)" style="left:${x(k)-hs}px;top:${y(k)-hs}px;width:${2*hs}px;height:${2*hs}px;border-width:${1.5/KZ}px;cursor:${SCUR[k]}"></div>`).join("")+
-  `<div class="sh m" data-s="m" title="Kéo để dời cả safe area" style="left:${x("")-ms}px;top:${my-ms}px;width:${2*ms}px;height:${2*ms}px;border-width:${2/KZ}px"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></div>`+
-  (drag&&drag.safe?`<div class="stag" style="left:${x("")}px;top:${y("t")+30/KZ}px;font-size:${15/KZ}px;padding:${3/KZ}px ${10/KZ}px;border-radius:${8/KZ}px">${r2(S[2])} × ${r2(S[3])} · tâm ${r2(S[0])}, ${r2(S[1])}</div>`:"")}
+ return Object.keys(SCUR).map(k=>`<div class="sh" data-s="${k}" title="${k==="t"?"Kéo lên để vượt khay chờ, cho mọi level (Shift: bước 1)":"Kéo để đổi safe area (Shift: bước 1, Alt: đều hai bên)"}" style="left:${x(k)-hs}px;top:${y(k)-hs}px;width:${2*hs}px;height:${2*hs}px;border-width:${1.5/KZ}px;cursor:${SCUR[k]}"></div>`).join("")+
+  `<div class="sh m" data-s="m" title="Kéo để dời safe area sang ngang" style="left:${x("")-ms}px;top:${my-ms}px;width:${2*ms}px;height:${2*ms}px;border-width:${2/KZ}px"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></div>`+
+  (drag&&drag.safe?`<div class="stag" style="left:${x("")}px;top:${y("t")+30/KZ}px;font-size:${15/KZ}px;padding:${3/KZ}px ${10/KZ}px;border-radius:${8/KZ}px">rộng ${r2(S[2])} · tâm ${r2(S[0])} · vượt khay ${OVER}</div>`:"")}
 /* one axis: centre c and size s after the edge on side dir (1 right or top, -1 left or bottom) was dragged by d */
 function safeAxis(c,s,d,dir,step,both){if(!dir)return [c,s];const q=v=>Math.round(v/step)*step;if(both)return [c,Math.max(100,q(s+2*dir*d))];
  const fixed=c-dir*s/2,n=Math.max(100,dir*(q(fixed+dir*s+d)-fixed));return [fixed+dir*n/2,n]}
-function dragSafe(e,p){const {safe:k,o}=drag,dx=p.x-drag.p.x,dy=p.y-drag.p.y,step=e.shiftKey?1:10,q=v=>Math.round(v/step)*step;
- if(k==="m"){setSafe([dx?q(o[0]+dx):o[0],dy?q(o[1]+dy):o[1],o[2],o[3]]);return}
- const [x,w]=safeAxis(o[0],o[2],dx,k.includes("r")?1:k.includes("l")?-1:0,step,e.altKey),[y,h]=safeAxis(o[1],o[3],dy,k.includes("t")?1:k.includes("b")?-1:0,step,e.altKey);setSafe([x,y,w,h])}
+function dragSafe(e,p){const dy=p.y-drag.p.y;const {safe:k,o}=drag,dx=p.x-drag.p.x,step=e.shiftKey?1:10,q=v=>Math.round(v/step)*step;
+ if(k==="m"){if(dx)setSafe([q(o[0]+dx),o[1],o[2],o[3]]);return}
+ if(k.includes("t"))setOver(q(drag.ov+dy));
+ const dir=k.includes("r")?1:k.includes("l")?-1:0;if(dir&&dx){const [x,w]=safeAxis(o[0],o[2],dx,dir,step,e.altKey);setSafe([x,o[1],w,o[3]])}}
 /* the whole room is kept as "none set" */
 function setSafe(v,n=cur){const R=room(n),a=v.map(r2);if(a[0]===0&&a[1]===0&&a[2]===r2(R.roomWidth)&&a[3]===r2(R.roomHeight))delete SA[n];else SA[n]=a}
 new ResizeObserver(()=>draw()).observe($("wrap"));addEventListener("resize",()=>draw());
@@ -558,6 +583,120 @@ function autoRun(all1){if(RO)return;const pick=its=>its.map((it,i)=>i).filter(i=
  AUTO=true;try{edit(()=>{const its=own();autoPlace(cur,its,pick(its),$("autoz").value==="low");isel=null})}finally{AUTO=false}
  toast(`Đã tự xếp ${c} món ở level ${cur}: bấm lại để ra kiểu khác, Ctrl+Z để lấy lại`)}
 $("auto1").onclick=()=>autoRun(true);$("auto2").onclick=()=>autoRun(false);
+/* ---------- the design's items on each level's own backdrop. DSN: per level its boxes, "pieces:item variants+item variants";
+   SURF: per level the places a thing can stand on, in % of the backdrop picture (x right, y down): two points are a shelf's
+   edge, more are a floor's, table's or bed's outline, ~ is water, for what floats. Drawn from the 40 backdrops sent
+   on 2026-12-28. Both come from board-design.json */
+let DSN=[],SURF=[];
+/* how big a group's things are against the tool's standard size (ITEM_STD), by what they are in life but squeezed: an egg .62,
+   a pillow 1.04, a backpack 1.18. From board-design.json too; a group it leaves out is 1. Only the design buttons use it */
+let SIZES={};
+const sizeOf=gid=>{const f=+SIZES[String(gid).replace(/^g_/,"").toUpperCase()];return f>=.3&&f<=3?f:1};
+/* the standard size goes by the long side, so a round, full picture looks bigger than a slim one: up to .15 off for it */
+const sizeSlim=a=>1-.3*Math.max(0,Math.min(a.iw,a.ih)/Math.max(a.iw,a.ih)-.5);
+const dsnOf=n=>(DSN[n-1]||"").split(";").filter(Boolean).map(b=>{const [c,r]=b.split(":");return {count:+c,parts:r.split("+").map(p=>{const [code,v]=p.split(" ");return {code,gid:"g_"+code.toLowerCase(),nos:v.split(",").map(Number)}})}});
+const FLOAT=new Set(["g_bi06","g_dc02","g_dc10"]);
+/* a level's pieces: every variant the level table lists, once each and no other; a variant without a picture is left out, to be
+   added later. find(code, number) gives the picture's key or "". Returns {ps: [{box, key, gid}], miss: [codes], types: [gid]} */
+function dsnPieces(n,find){const ps=[],miss=[],types=[];for(const b of dsnOf(n)){const got=[];
+  for(const p of b.parts)for(const no of new Set(p.nos)){const key=find(p.code,no);if(key)got.push({box:types.length,key,gid:p.gid});else miss.push(p.code+"-"+String(no).padStart(2,"0"))}
+  if(got.length){types.push(groupOf(got[0].key));ps.push(...got)}}
+ return {ps,miss,types}}
+/* which picture a variant of the level table is: the one whose Code reads NH05-04; else number 4 of group g_nh05 when that one
+   carries no other variant's code; else number 4 of a group with the item's English name, if g_nh05 has no picture at all;
+   else a picture of its group that has no Code and is no variant so far, in order: a new picture fills the group's gap */
+const varOf=k=>((/^([a-z]{2}\d{2}-\d{2})(?!\d)/i.exec(codeOf(k).trim())||[])[1]||"").toUpperCase();
+function dsnFinder(){const live=Object.keys(ART).filter(k=>ART[k]&&ART[k].asset&&!ART[k].del),on=new Set(live),by={},own={},named={};
+ for(const k of live){const g=groupOf(k),u=varOf(k),home="g_"+u.slice(0,4).toLowerCase();own[g]=1;if(!u)continue;
+  const rank=k===home+"-"+ +u.slice(5)?2:g===home?1:0;if(!by[u]||rank>by[u][1])by[u]=[k,rank]}
+ for(const g in own)if(!EN[g.slice(2).toUpperCase()])named[groupName(g).trim().toLowerCase()]=g;
+ const find=(code,no)=>{const u=code+"-"+String(no).padStart(2,"0");if(by[u])return by[u][0];const h="g_"+code.toLowerCase(),g=own[h]?h:named[String(EN[code]).toLowerCase()],k=g+"-"+no;return g&&on.has(k)&&!varOf(k)?k:""},gap={};
+ for(const c in DSNVARS){const h="g_"+c.toLowerCase(),used=new Set,no=[];for(const v of DSNVARS[c]){const k=find(c,v);if(k)used.add(k);else no.push(v)}if(!no.length)continue;
+  const free=live.filter(k=>groupOf(k)===h&&!used.has(k)&&!codeOf(k).trim()).sort((a,b)=>picNo(a)-picNo(b));no.slice(0,free.length).forEach((v,i)=>gap[c+" "+v]=free[i])}
+ return Object.assign((c,v)=>find(c,v)||gap[c+" "+v]||"",{gap})}
+/* the places of a level in room units: at(u,v) turns a place on the picture into the room. A thing stands with its foot on a
+   spot {x, y, l, r}: l..r is how far the surface reaches to both sides there; top: how high it may be before it meets the
+   shelf above; f: on water */
+function spotsOf(n,at,step){const out=[],lines=[];
+ for(const s0 of (SURF[n-1]||"").split("|")){const f=s0[0]==="~",P=(f?s0.slice(1):s0).split(" ").map(p=>at(...p.split(",").map(v=>v/100)));if(P.length<2)continue;
+  if(P.length===2){const [p,q]=P[0][0]<P[1][0]?P:[P[1],P[0]],m=Math.max(2,Math.ceil((q[0]-p[0])/step));lines.push([p,q]);
+   for(let i=0;i<=m;i++)out.push({x:p[0]+(q[0]-p[0])*i/m,y:p[1]+(q[1]-p[1])*i/m,l:p[0],r:q[0],s:lines.length});continue}
+  const ys=P.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.max(1,Math.round((y1-y0)/(step*.6)));
+  for(let j=0;j<k;j++){const y=y0+(y1-y0)*(j+.5)/k,X=[];for(let a=0,b=P.length-1;a<P.length;b=a++)if(P[a][1]>y!==P[b][1]>y)X.push((P[b][0]-P[a][0])*(y-P[a][1])/(P[b][1]-P[a][1])+P[a][0]);X.sort((a,b)=>a-b);
+   for(let a=0;a+1<X.length;a+=2){const m=Math.max(1,Math.round((X[a+1]-X[a])/step));for(let i=0;i<m;i++)out.push({x:X[a]+(X[a+1]-X[a])*(i+.5)/m,y,l:X[a],r:X[a+1],f})}}}
+ for(const s of out){s.top=1e9;if(s.s)lines.forEach(([p,q],i)=>{if(i+1===s.s||s.x<p[0]||s.x>q[0])return;const g=p[1]+(q[1]-p[1])*(s.x-p[0])/(q[0]-p[0])-s.y;if(g>0&&g<s.top)s.top=g})}
+ return out}
+/* stands the pieces ps ({w, h: size at scale 1, flo}) upright on the surfaces, side by side and never on top of each other, as in
+   the level the user set by hand: whole inside the safe area S, farther back a little smaller, all alike smaller when they are
+   many. Gives each x, y and k, its scale, and returns the order to draw them in: what stands nearer covers what is behind */
+function arrange(ps,spots,S,rnd){const L_=S[0]-S[2]/2,R_=S[0]+S[2]/2,T_=S[1]+S[3]/2,B_=S[1]-S[3]/2,PAD=.1;
+ const far=y=>1-.18*Math.min(1,Math.max(0,(y-B_)/S[3]-.3)/.6);
+ /* covered share of the smaller of two; pictures seldom fill their corners */
+ const cov=(a,x,y,w,h)=>{const u=Math.min(a.x+a.W/2,x+w/2)-Math.max(a.x-a.W/2,x-w/2)-PAD*Math.min(a.W,w),v=Math.min(a.y+a.H/2,y+h/2)-Math.max(a.y-a.H/2,y-h/2)-PAD*Math.min(a.H,h);return u>0&&v>0?u*v/Math.min(a.W*a.H,w*h):0};
+ const put=(p,fit,done)=>{let best=1e9,at=null;for(const s of spots){if(s.f&&!p.flo)continue;
+   let k=fit*far(s.y),H=p.h*k;const room=Math.min(s.top*.98,T_-s.y);if(H>room){k*=room/H;if(k<fit*.62)continue;H=p.h*k}
+   const W=p.w*k,half=Math.min(W*.36,(s.r-s.l)/2),x=Math.min(R_-W/2,Math.max(L_+W/2,Math.min(s.r-half,Math.max(s.l+half,s.x))));if(x<s.l||x>s.r||s.y<B_-1)continue;
+   const y=s.y+H*.47;let c=.25*(1-k/fit),near=9;if(W>(s.r-s.l)*1.5)c+=.3;
+   if(y-H/2<B_)continue;
+   for(const q of done){if(q===p)continue;const X=(x-q.x)/(W+q.W),Y=(y-q.y)/(H+q.H),d=X*X+Y*Y;if(d<near)near=d;if(X<.5&&X>-.5&&Y<.5&&Y>-.5){const o=cov(q,x,y,W,H);c+=o?.15+o+6*o*o:0}}
+   c+=.05/(Math.sqrt(near)+.12)+rnd()*.02;if(c<best){best=c;at=[x,y,k,W,H]}}
+  if(at)[p.x,p.y,p.k,p.W,p.H]=at;return at};
+ const rate=()=>{let t=0,m=0;for(let i=0;i<ps.length;i++)for(let j=0;j<i;j++){const o=cov(ps[i],ps[j].x,ps[j].y,ps[j].W,ps[j].H);t+=o*o;if(o>m)m=o}return [t,m]};
+ let keep=null;
+ for(let fit=1;;fit*=.92){for(let go=0;go<2;go++){const done=[],o=ps.map(p=>[p.w*p.h*(.75+.5*rnd()),p]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);
+   for(const p of o){if(!put(p,fit,done)){p.x=S[0];p.k=fit;p.W=p.w*fit;p.H=p.h*fit;p.y=B_+p.H/2}done.push(p)}
+   let [t,m]=rate();if(m<.3||fit<.7){for(const p of o)put(p,fit,done);[t,m]=rate();if(m>=.12){for(const p of o)put(p,fit,done);[t,m]=rate()}}
+   const v=t+(1-fit)*ps.length*.05;if(!keep||v<keep.v)keep={v,t,m,fit,at:ps.map(p=>[p.x,p.y,p.k,p.W,p.H])};if(m<.12||m>=.3)break}
+  if(keep.m<.12||fit<.7)break}
+ ps.forEach((p,i)=>[p.x,p.y,p.k,p.W,p.H]=keep.at[i]);ps.fit=keep.fit;ps.worst=keep.m;
+ return [...ps].sort((a,b)=>(b.y-b.H/2)-(a.y-a.H/2))}
+/* puts the design's pieces of level n on its backdrop, in place of what the level holds. A level without a backdrop or level
+   data is left as it is. {n, no: why not} or {n, c: pieces, miss: codes left out, odd: the backdrop is not the drawn one's shape} */
+function dsnFill(n){const bg=(L[n]||[]).reduce((a,l)=>!a||l.w*l.h>a.w*a.h?l:a,null);if(!dsnOf(n).length)return {n,no:"không có trong thiết kế"};if(!LV[n]||!hasKeys(n))return {n,no:"chưa có dữ liệu level"};if(!bg)return {n,no:"chưa có nền"};
+ const d=dsnPieces(n,dsnFinder());if(!d.ps.length)return {n,no:"chưa có ảnh nào"};const S=safeOf(n),lib=library(),std=ITEM_STD*S[3];
+ const cut=p=>sizeOf(p.gid)*sizeSlim(ART[p.key]);
+ for(const p of d.ps){const a=ART[p.key],g=p.gid;p.scale=r2(stdScale(n,p.key)*cut(p));const k=a.size/Math.max(a.iw,a.ih)*p.scale;p.w=a.iw*k;p.h=a.ih*k;p.flo=FLOAT.has(g)}
+ const at=(u,v)=>[bg.x+((bg.flip?1-u:u)-.5)*bg.w,bg.y+(.5-v)*bg.h],o=arrange(d.ps,spotsOf(n,at,std*.3),S,Math.random);
+ (UND[n]=UND[n]||[]).push(snapOf(n));RED[n]=[];
+ TY[n]=d.types.map(gid=>{const e=lib.find(x=>x.gid===gid)||{};return {group:gid,name:groupName(gid)||e.name||gid,shape:SHAPES[e.shape]?e.shape:"carton",hue:e.hue==null?hueOf(gid):e.hue,id:e.id|0}});
+ IT[n]=o.map(p=>({i:-1,type:p.box,variant:(Math.max(1,picNo(p.key))-1)%3,art:p.key,key:p.key,x:r2(p.x),y:r2(p.y),rot:0,scale:r2(p.scale*p.k),flip:false}));
+ return {n,c:o.length,miss:d.miss,odd:Math.abs(bg.w/bg.h/(n%5?.878:1.777)-1)>.1}}
+const dsnHeld=n=>itemsOf(n).some(i=>groupOf(i.key).startsWith("g_"));
+let dsnAsk1=0;
+$("auto2").insertAdjacentHTML("afterend",'<button id="dsn1" title="Bỏ đồ cũ của level này, lấy đúng item trong bảng thiết kế và đặt lên sàn, bàn, kệ… của nền; bấm lại để ra kiểu khác. Ctrl+Z để lấy lại">Xếp item thiết kế: level hiện tại</button><div id="dsnask" role="status" style="flex-basis:100%"></div>');
+const dsnReady=()=>{if(RO)toast("Bạn chỉ có quyền xem");else if(!DB||!loaded||!Object.keys(ART).length||!DSN.length)toast("Bảng chưa tải xong: đợi chút rồi bấm lại");else return true;return false};
+function dsnReport(rs){const ok=rs.filter(r=>!r.no),no=rs.filter(r=>r.no),ms=ok.filter(r=>r.miss.length),odd=ok.filter(r=>r.odd);
+ $("dsnask").innerHTML=`<p class="mut">Đã xếp ${ok.reduce((a,r)=>a+r.c,0)}/${ok.reduce((a,r)=>a+r.c+r.miss.length,0)} món của bảng level, ở ${ok.length} level.${ms.length?` Để trống món chưa có ảnh: ${ms.map(r=>`<b>level ${r.n}</b> ${esc(r.miss.join(" "))}`).join("; ")}.`:""}${no.length?` Bỏ qua: ${no.map(r=>`level ${r.n} (${esc(r.no)})`).join(", ")}.`:""}${odd.length?` Nền khác tỉ lệ ảnh nền đã gửi, nên xem lại chỗ đặt: level ${odd.map(r=>r.n).join(", ")}.`:""}</p>`}
+$("dsn1").onclick=()=>{if(!dsnReady())return;const b=$("dsn1"),off=()=>{dsnAsk1=0;b.textContent="Xếp item thiết kế: level hiện tại"};
+ if(dsnHeld(cur)&&dsnAsk1!==cur){dsnAsk1=cur;clearTimeout(dsnReady.t);dsnReady.t=setTimeout(off,6000);b.textContent=`Bấm lần nữa: thay ${itemsOf(cur).length} món của level ${cur}`;return}
+ clearTimeout(dsnReady.t);off();const r=dsnFill(cur);isel=null;if(!r.no)save(cur);all();dsnReport([r]);toast(r.no?`Level ${cur}: ${r.no}`:`Đã xếp ${r.c} món ở level ${cur}: bấm lại để ra kiểu khác, Ctrl+Z để lấy lại`)};
+$("dsnask").addEventListener("click",e=>{if(e.target.closest("[data-dsn]"))$("dsnask").innerHTML=""});
+/* compares what the tool holds now with the design: every variant of the item table against the library's pictures, and every
+   level's pieces against the level table, by the same picture for a variant as the arrange button takes. Changes nothing */
+let DSNVARS={};
+const dsnId=(c,v)=>c+"-"+String(v).padStart(2,"0");
+/* level n against the level table; is: picture -> variant. {h, w: pieces held and wanted, a: short of, b: too many} */
+function dsnDiff(n,is){const call=i=>ART[i.key]&&ART[i.key].asset&&!ART[i.key].del?is[i.key]||varOf(i.key)||(groupName(groupOf(i.key))||groupOf(i.key))+" #"+picNo(i.key):"ảnh đã xóa "+i.key,
+  cnt=a=>a.reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{}),less=(a,b)=>Object.keys(a).filter(k=>a[k]>(b[k]||0)).sort(),show=(a,b)=>less(a,b).map(k=>{const d=a[k]-(b[k]||0);return k+(d>1?" x"+d:"")}),
+  w=dsnPieces(n,dsnId).ps.map(p=>p.key),h=dsnHeld(n)?itemsOf(n).map(call):[],W=cnt(w),H=cnt(h);
+ return {h:h.length,w:w.length,a:show(W,H),b:show(H,W)}}
+const dsnIs=find=>{const is={};for(const c in DSNVARS)for(const v of DSNVARS[c]){const k=find(c,v);if(k)is[k]=dsnId(c,v)}return is};
+function dsnCheck(){const find=dsnFinder(),is=dsnIs(find),no=[],id=dsnId,nm=c=>EN[c]||c;let have=0,all_=0;
+ for(const c in DSNVARS){const m=[];for(const v of DSNVARS[c]){all_++;if(find(c,v))have++;else m.push(id(c,v))}if(m.length)no.push(`${nm(c)}: ${m.join(" ")}`)}
+ const more={},gaps=Object.keys(find.gap).map(k=>k.replace(" ","-").replace(/-(\d)$/,"-0$1")+" = #"+picNo(find.gap[k]));
+ for(const k of Object.keys(ART))if(/^g_/.test(k)&&ART[k]&&ART[k].asset&&!ART[k].del&&!is[k]){const g=groupOf(k),u=varOf(k);(more[g]=more[g]||[]).push("#"+picNo(k)+(u?` (mã ${u}${Object.values(is).includes(u)?", trùng":""})`:""))}
+ const same=[],diff=[],none=[];
+ for(let n=1;n<=DSN.length;n++){if(!dsnHeld(n)){none.push(n);continue}
+  const {h,w,a,b}=dsnDiff(n,is);
+  if(!a.length&&!b.length)same.push(n);else diff.push(`Level ${n} (${h}/${w} món)${a.length?" | thiếu: "+a.join(", "):""}${b.length?" | thừa: "+b.join(", "):""}`)}
+ const ex=Object.keys(more);
+ return [`LIBRARY: ${have}/${all_} variant của bảng item đã có ảnh`,`Thiếu ảnh (${all_-have}): ${no.join("; ")||"không"}`,`Ảnh không có trong bảng item (${ex.reduce((t,g)=>t+more[g].length,0)}): ${ex.map(g=>`${groupName(g)||g} [${g}] ${more[g].join(" ")}`).join("; ")||"không"}`,`Ảnh chưa ghi mã, tạm nhận là variant còn trống (${gaps.length}): ${gaps.join("; ")||"không"}`,
+  `LEVEL: ${same.length}/${DSN.length} level khớp bảng level`,`Khớp: ${same.join(", ")||"không"}`,`Chưa có item từ library: ${none.join(", ")||"không"}`,`Lệch (${diff.length}):${diff.length?"":" không"}`,...diff].join("\n")}
+$("dsn1").insertAdjacentHTML("afterend",'<button id="dsnchk" title="So ảnh trong library với bảng item, và đồ trong từng level với bảng level; không thay đổi gì">So tool với bảng thiết kế</button>');
+$("dsnchk").onclick=()=>{if(!loaded||!Object.keys(ART).length||!DSN.length||!Object.keys(DSNVARS).length){toast("Bảng chưa tải xong: đợi chút rồi bấm lại");return}
+ $("dsnask").innerHTML=`<textarea id="dsnout" readonly rows="10" aria-label="Kết quả so với bảng thiết kế" style="width:100%;box-sizing:border-box">${esc(dsnCheck())}</textarea><div class="btns"><button id="dsncopy">Sao chép kết quả</button><button data-dsn="">Đóng</button></div>`;
+ $("dsncopy").onclick=async()=>{const t=$("dsnout");try{await navigator.clipboard.writeText(t.value);toast("Đã sao chép")}catch(x){t.focus();t.select();toast("Đã chọn sẵn: bấm Ctrl+C")}}};
+fetch("board-design.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.items)&&Array.isArray(d.places)){DSN=d.items;SURF=d.places;SIZES=d.sizes||{};DSNVARS=d.variants||{}}}).catch(()=>{});
 /* take every item of one picture, or of one group, out of the level (Ctrl+Z brings them back) */
 function dropItems(test,what){if(RO)return;let n=0;
  edit(()=>{const its=own(),keep=its.filter(i=>!test(i));n=its.length-keep.length;
@@ -595,7 +734,7 @@ function insp(){if(MODE==="items"){iinsp();return}const l=lays().find(x=>x.id===
  </div>
  <p class="mut">Đơn vị phòng của file level, gốc ở giữa phòng, Y hướng lên. Ảnh ${l.iw}×${l.ih} px.</p>`}
 const hash=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;return h.toString(36)};
-const sig=n=>hash(JSON.stringify([...sigParts(n),...(SA[n]?[SA[n]]:[]),...(OB[n]?[{open:OB[n]}]:[])]));
+const sig=n=>hash(JSON.stringify([...sigParts(n),...(SA[n]?[SA[n]]:[]),...(OB[n]?[{open:OB[n]}]:[]),...(LO[n]?[{over:LO[n]}]:[])]));
 const sigParts=n=>([(L[n]||[]).map(l=>[l.sprite,l.asset,r2(l.x),r2(l.y),r2(l.w),r2(l.h),r2(l.rot),!!l.flip]),IT[n]?IT[n].map(i=>[i.type,i.variant,i.art,r2(i.x),r2(i.y),r2(i.rot),r2(i.scale),!!i.flip]):null,TY[n]?TY[n].map(t=>[t.group,t.name,t.shape]):null,Z[n]>1?Z[n]:null]);
 const artSig=k=>{const a=ART[k]||{};return hash(JSON.stringify([a.asset||"",r2(a.size||0)]))};
 /* upscale requests: the board asks, a Claude session on the artist's PC runs Upscayl and puts the bigger picture back */
@@ -644,7 +783,7 @@ function all(){tabs();list();jobBox();draw()}
 const snapOf=n=>JSON.stringify({l:(L[n]||[]).map(({src,...r})=>r),i:IT[n]||null,t:TY[n]||null,s:SA[n]||null,b:OB[n]||null}),snap=()=>snapOf(cur);
 let gBefore=null;
 function begin(){if(gBefore===null)gBefore=snap()}
-function end(){if(gBefore===null)return;const b=gBefore;gBefore=null;if(b===snap())return;
+function end(){saveOver();if(gBefore===null)return;const b=gBefore;gBefore=null;if(b===snap())return;
  if(!AUTO&&IT[cur]){const o=JSON.parse(b).i||[];if(o.length===IT[cur].length)IT[cur].forEach((it,k)=>{const a=o[k];if(it.n&&a.key===it.key&&["x","y","rot","scale","flip"].some(f=>a[f]!==it[f]))delete it.n})}
  (UND[cur]=UND[cur]||[]).push(b);RED[cur]=[];save(cur)}
 function restore(s){const srcs=Object.fromEntries(Object.values(L).flat().map(l=>[l.asset,l.src]));const d=JSON.parse(s);L[cur]=d.l.map(l=>({...l,src:srcs[l.asset]||src(l.asset)}));if(d.i)IT[cur]=d.i;else delete IT[cur];if(d.t)TY[cur]=d.t;else delete TY[cur];if(d.s)SA[cur]=d.s;else delete SA[cur];if(d.b)OB[cur]=d.b;else delete OB[cur];
@@ -652,7 +791,7 @@ function restore(s){const srcs=Object.fromEntries(Object.values(L).flat().map(l=
 function undo(redo){const a=redo?RED:UND,b=redo?UND:RED,st=a[cur]||[];if(!st.length){toast(redo?"Không còn gì để làm lại":"Không còn gì để hoàn tác");return}(b[cur]=b[cur]||[]).push(snap());restore(st.pop())}
 function edit(fn){if(RO)return;begin();fn();end();all()}
 const src=a=>a?(a.startsWith("data:")?a:"/_blob/"+a):"";
-const lvDoc=n=>({layers:(L[n]||[]).map(({src,...r})=>r),items:IT[n]||null,types:IT[n]?(TY[n]||typesOf(n)):null,maxZoom:Z[n]||1,safe:SA[n]||null,openBoxes:OB[n]||2,by:ME||"",at:Date.now(),...(M[n]||{})});
+const lvDoc=n=>({layers:(L[n]||[]).map(({src,...r})=>r),items:IT[n]||null,types:IT[n]?(TY[n]||typesOf(n)):null,maxZoom:Z[n]||1,safe:SA[n]||null,...(LO[n]?{safeOver:LO[n]}:{}),openBoxes:OB[n]||2,by:ME||"",at:Date.now(),...(M[n]||{})});
 function save(n,now){if(!DB||RO||!loaded)return;const w=WQ[n]=WQ[n]||{};clearTimeout(w.t);setSync("Đang lưu…");
  w.t=setTimeout(async()=>{w.t=0;try{await DB.doc("levels/"+n).set(lvDoc(n));setSync("Đã lưu chung ✓")}
   catch(e){const c=e&&e.code;if(c==="permission_denied"){RO=true;setSync("Bạn chỉ có quyền xem");all()}else setSync("Chưa lưu được: "+(e&&e.message||"lỗi"))}},typeof now==="number"?now:now?0:400)}
@@ -710,7 +849,7 @@ wrap.addEventListener("drop",e=>{e.preventDefault();wrap.classList.remove("over"
 let drag=null;
 function pt(e){const r=wrap.getBoundingClientRect(),G=geo();return {x:(e.clientX-r.left-ZT[0])/KZ-G.ox,y:G.oy-(e.clientY-r.top-ZT[1])/KZ}}
 wrap.addEventListener("pointerdown",e=>{if(RO||e.button)return;const h=e.target.closest("[data-h]"),ly=e.target.closest(".lay"),ie=e.target.closest(".it"),p=pt(e),sh=e.target.closest("[data-s]");
- if(sh){if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();begin();HX=view(cur).cx;GF=geo();drag={safe:sh.dataset.s,p,o:[...safeOf(cur)]};wrap.setPointerCapture(e.pointerId);e.preventDefault();draw();return}
+ if(sh){if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();begin();HX=view(cur).cx;GF=geo();drag={safe:sh.dataset.s,p,o:[...safeOf(cur)],ov:OVER};wrap.setPointerCapture(e.pointerId);e.preventDefault();draw();return}
  if(h&&(h.dataset.h==="fliph"||h.dataset.h==="flipv")){e.preventDefault();act((MODE==="items"?"i":"")+h.dataset.h);return}
  if(MODE==="items"){
   // the level gets its own item list (IT) only once something really moves: a tap just selects
@@ -832,8 +971,26 @@ function codeTwins(k){const c=codeOf(k).toLowerCase();return c?Object.keys(ART).
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.acode;if(!k||RO||!ART[k])return;const c=e.target.value.trim();e.target.value=c;if(c===codeOf(k))return;
  ART[k].code=c;saveArt(k);all();for(const i of document.querySelectorAll("[data-acode]"))i.classList.toggle("dup",!!codeTwins(i.dataset.acode).length);
  const t=codeTwins(k);toast(t.length?`Code ${c} đang trùng với ${t.join(", ")}`:c?`Đã lưu code ${c} cho ${k}: vào game ở lần sync tới`:`Đã bỏ code của ${k}`)});
+/* fills the variant codes (NH14-01): the group's code plus the picture's own number. A code that already starts with one of its
+   group's codes keeps just that code; any other code typed by hand stays. Groups the design has not got are left alone. */
+function codePlan(){const set=[],keep=[],off=[],has={},want=new Map();
+ for(const e of library()){const c=e.gid.replace(/^g_/,"").toUpperCase(),ks=e.keys.filter(k=>ART[k]&&ART[k].asset&&!ART[k].del);if(!ks.length)continue;if(!EN[c]){off.push(e.gid);continue}
+  for(const k of ks){const o=codeOf(k).trim(),m=/^([a-z]{2}\d{2}-\d{2})(?!\d)/i.exec(o),u=m&&m[1].toUpperCase();
+   if(u&&u.startsWith(c+"-")){has[u]=1;if(o!==u)want.set(k,u)}else if(o)keep.push(k);else want.set(k,"")}}
+ for(const [k,v] of want){const u=v||groupOf(k).slice(2).toUpperCase()+"-"+String(picNo(k)).padStart(2,"0");if(!v&&has[u]){keep.push(k);continue}has[u]=1;set.push([k,u])}
+ return {set,keep,off}}
+let CBUSY=false;$("lmk").insertAdjacentHTML("afterend",' <button id="lcode" title="Điền mã như NH14-01 vào ô Code của mọi ảnh đang trống; mã đã nhập tay giữ nguyên">Điền mã variant</button>');
+$("lcode").onclick=async()=>{if(CBUSY)return;if(RO){toast("Bạn chỉ có quyền xem");return}if(!DB){toast("Chưa nối bộ lưu chung: chưa điền được");return}
+ const p=codePlan();let n=0;CBUSY=true;$("lcode").disabled=true;
+ try{for(const [k,c] of p.set){const a=ART[k];if(!a||a.del)continue;const {src:_,...r}=a;await DB.doc("art/"+k).set({...r,code:c,key:k,by:ME||"",at:Date.now()});if(ART[k])ART[k].code=c;$("lcode").textContent=`Đang điền ${++n}/${p.set.length}`}
+  $("lcres").textContent=`Đã điền ${n} mã.${p.keep.length?` Giữ nguyên ${p.keep.length} ảnh có mã nhập tay hoặc bị trùng: ${p.keep.join(", ")}.`:""}${p.off.length?` Bỏ qua ${p.off.length} nhóm ngoài danh sách: ${p.off.join(", ")}.`:""}`}
+ catch(x){$("lcres").textContent=`Mới điền ${n}/${p.set.length} mã, bị dừng: ${x&&x.message||"lỗi"}. Bấm lại để điền tiếp.`}
+ CBUSY=false;$("lcode").disabled=false;$("lcode").textContent="Điền mã variant";all();libRender()};
+$("lcode").insertAdjacentHTML("afterend",' <button id="lcopy" title="Sao chép danh sách thừa, thiếu, ngoài danh sách so với thiết kế">Sao chép kết quả kiểm tra</button>');
+$("lcopy").onclick=async()=>{const s=missNote();if(!s){toast("Library chưa tải xong: đợi chút rồi bấm lại");return}try{await navigator.clipboard.writeText(s);toast("Đã sao chép kết quả kiểm tra")}catch(e){$("lcres").textContent=s;toast("Trình duyệt chặn sao chép: bôi đen dòng chữ vừa hiện rồi Ctrl+C")}};
+$("lnote").insertAdjacentHTML("afterend",'<p class="mut" id="lcres" role="status" style="margin:4px 16px 0"></p>');
 function libRender(){const q=slugVi($("lq").value),lib=library().filter(e=>!q||slugVi(e.name).includes(q)||e.gid.includes(q)||e.keys.some(k=>slugVi(codeOf(k)).includes(q))),inLv=new Set(typesOf(cur).map(t=>t.group));
- $("lnote").textContent=libAdd?`Bấm một ảnh để thêm 1 món vào level ${cur}: món mới nằm giữa phòng, trên cùng, và được chọn sẵn. Ảnh cùng nhóm vào chung một hộp; nhóm mới có thêm một hộp.`:`${lib.length} nhóm. ${missNote()}Đặt tên nhóm, thêm ảnh vào nhóm. Muốn thêm đồ vật vào level: chế độ Đồ vật → “+ Thêm đồ vật từ library”.`;
+ $("lnote").textContent=libAdd?`Bấm một ảnh để thêm 1 món vào level ${cur}: món mới nằm giữa phòng, trên cùng, và được chọn sẵn. Ảnh cùng nhóm vào chung một hộp; nhóm mới có thêm một hộp.`:`${lib.length} nhóm. Đặt tên nhóm, thêm ảnh vào nhóm. Muốn thêm đồ vật vào level: chế độ Đồ vật → “+ Thêm đồ vật từ library”.`;
  $("lbody").innerHTML=lib.map(e=>`<section class="grp${inLv.has(e.gid)?" inlv":""}"><div class="grpt">
    <input data-gname="${esc(e.gid)}" value="${esc(groupName(e.gid)||e.name)}" aria-label="Tên nhóm" ${RO?"disabled":""}>
    <span class="mut">${e.keys.length} ảnh · ${e.levels.size} level${inLv.has(e.gid)?` · có trong level ${cur}`:""}</span>
@@ -1029,9 +1186,10 @@ $("maxzoom").onchange=e=>{if(RO)return;let v=Math.round(Math.min(4,Math.max(1,+e
  toast(v>1?`Level ${cur}: người chơi phóng to được tới ×${v}`:`Level ${cur}: không cho phóng to`)};
 $("zin").onclick=()=>{ZV=Z[cur]||1;draw()};
 $("zout").onclick=()=>{ZV=1;ZPAN=false;draw()};
-for(const id of ["saw","sah","sax","say"])$(id).onchange=()=>{if(RO)return;const R=room(cur),v=k=>+$(k).value;
- const a=[v("sax")||0,v("say")||0,Math.max(100,v("saw")||R.roomWidth),Math.max(100,v("sah")||R.roomHeight)];HX=view(cur).cx;edit(()=>setSafe(a))};
+for(const id of ["saw","sax"])$(id).onchange=()=>{if(RO)return;const R=room(cur),v=k=>+$(k).value;
+ const a=[v("sax")||0,0,Math.max(100,v("saw")||R.roomWidth),SAFE_H];HX=view(cur).cx;edit(()=>setSafe(a))};
 $("safereset").onclick=()=>{HX=null;edit(()=>{delete SA[cur]})};
+$("sao").onchange=()=>{if(RO)return;setOver(+$("sao").value||0);saveOver();draw()};
 $("zpan").onclick=()=>{ZPAN=!ZPAN;draw()};
 addEventListener("keydown",e=>{if(e.code==="Space"&&ZV>1&&!/INPUT|TEXTAREA|BUTTON/.test((document.activeElement||{}).tagName||"")){e.preventDefault();if(!SPACE){SPACE=true;draw()}}});
 addEventListener("keyup",e=>{if(e.code==="Space"&&SPACE){SPACE=false;draw()}});
@@ -1093,7 +1251,7 @@ async function buildPack(){
  for(const n of [...new Set([...Object.keys(L),...Object.keys(IT),...Object.keys(Z),...Object.keys(SA),...Object.keys(OB)].map(Number))].filter(n=>n>=1).sort((a,b)=>a-b)){const layers=[];
   for(const l of L[n]||[]){setSync(`Đang gói ảnh ${l.sprite}…`);cache[l.asset]=cache[l.asset]||await png(l);
    layers.push({sprite:l.sprite,x:r2(l.x),y:r2(l.y),width:r2(l.w),height:r2(l.h),rot:r2(l.rot),flip:!!l.flip,png:cache[l.asset]})}
-  const its=IT[n];levels.push({level:n,layers,maxZoom:Z[n]||1,safe:SA[n]||null,openBoxes:OB[n]||2,hasItems:!!its,types:its?typesOf(n).map(t=>({group:t.group,name:groupName(t.group)||t.name,shape:t.shape,hue:r2(t.hue),id:t.id|0})):[],items:(its||[]).map(i=>({type:i.type,variant:i.variant,art:i.art||"",x:r2(i.x),y:r2(i.y),rot:r2(i.rot),scale:r2(i.scale),flip:!!i.flip}))})}
+  const its=IT[n];levels.push({level:n,layers,maxZoom:Z[n]||1,safe:SA[n]||(OVER?safeOf(n):null),safeOver:OVER,openBoxes:OB[n]||2,hasItems:!!its,types:its?typesOf(n).map(t=>({group:t.group,name:groupName(t.group)||t.name,shape:t.shape,hue:r2(t.hue),id:t.id|0})):[],items:(its||[]).map(i=>({type:i.type,variant:i.variant,art:i.art||"",x:r2(i.x),y:r2(i.y),rot:r2(i.rot),scale:r2(i.scale),flip:!!i.flip}))})}
  for(const k of Object.keys(ART).sort()){const a=ART[k];setSync(`Đang gói ảnh ${k}…`);
   art.push({key:k,code:a.del?"":codeOf(k),size:r2(a.size||200),png:a.asset?await readUrl(await blobOf(a.src)):""})}
  if(!levels.length&&!art.length)throw new Error("Bảng chưa có gì để đưa vào game");
@@ -1117,13 +1275,13 @@ $("lvfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
  toast("Đã nạp level từ game");all()}catch(err){toast(err.message||"Không đọc được file level")}};
 
 /* ---------- shared store ---------- */
-function applyLevels(snap){const n={},m={},it={},ty={},zm={},sa={},ob={};for(const d of snap.docs){const lv=+d.id;if(!(lv>=1))continue;const v=d.data()||{};
+function applyLevels(snap){const n={},m={},it={},ty={},zm={},sa={},ob={},lo={};for(const d of snap.docs){const lv=+d.id;if(!(lv>=1))continue;const v=evenOut(d.data()||{});
   if(typeof v.sentAt==="number")m[lv]={sentAt:v.sentAt,sentBy:typeof v.sentBy==="string"?v.sentBy:"",sentSig:typeof v.sentSig==="string"?v.sentSig:""};
   n[lv]=(Array.isArray(v.layers)?v.layers:[]).filter(l=>l&&typeof l.asset==="string"&&typeof l.sprite==="string").map(l=>({id:String(l.id||uid()),sprite:l.sprite.slice(0,64),asset:l.asset,src:src(l.asset),
    iw:num(l.iw)||1,ih:num(l.ih)||1,x:num(l.x),y:num(l.y),w:num(l.w)||1,h:num(l.h)||1,rot:num(l.rot),flip:!!l.flip}));
   if(num(v.maxZoom)>1)zm[lv]=Math.min(4,num(v.maxZoom));
   if(num(v.openBoxes)===3)ob[lv]=3;
-  if(Array.isArray(v.safe)&&v.safe.length===4&&v.safe.every(x=>Number.isFinite(+x))&&+v.safe[2]>0&&+v.safe[3]>0)sa[lv]=v.safe.map(x=>+x);
+  if(Array.isArray(v.safe)&&v.safe.length===4&&v.safe.every(x=>Number.isFinite(+x))&&+v.safe[2]>0&&+v.safe[3]>0){sa[lv]=v.safe.map(x=>+x);if(num(v.safeOver)>0)lo[lv]=num(v.safeOver)}
   if(Array.isArray(v.types))ty[lv]=v.types.filter(t=>t&&typeof t.shape==="string").map(t=>({group:String(t.group||""),name:String(t.name||""),shape:t.shape,hue:num(t.hue),id:t.id|0}));
   if(Array.isArray(v.items))it[lv]=v.items.filter(i=>i&&typeof i.key==="string"&&Number.isInteger(i.type)).map(i=>({i:Number.isInteger(i.i)?i.i:-1,type:i.type,variant:i.variant|0,art:typeof i.art==="string"?i.art:"",key:i.key.slice(0,80),
    x:num(i.x),y:num(i.y),rot:num(i.rot),scale:num(i.scale)||1,flip:!!i.flip}))}
@@ -1134,7 +1292,7 @@ function applyLevels(snap){const n={},m={},it={},ty={},zm={},sa={},ob={};for(con
  for(const k in WQ)if(WQ[k].t){if(IT[k])it[k]=IT[k];else delete it[k];if(TY[k])ty[k]=TY[k];else delete ty[k]}
  if(drag||gBefore!==null){if(IT[cur])it[cur]=IT[cur];else delete it[cur];if(TY[cur])ty[cur]=TY[cur];else delete ty[cur];if(SA[cur])sa[cur]=SA[cur];else delete sa[cur];if(OB[cur])ob[cur]=OB[cur];else delete ob[cur]}
  for(const k in it)if(!ty[k]||ty[k].length===0)delete ty[k];
- L=n;M=m;IT=it;TY=ty;Z=zm;SA=sa;OB=ob;if(!lays().some(l=>l.id===sel))sel=null;if(!itemsOf(cur)[isel])isel=null;
+ L=n;M=m;IT=it;TY=ty;Z=zm;SA=sa;OB=ob;LO=lo;if(!lays().some(l=>l.id===sel))sel=null;if(!itemsOf(cur)[isel])isel=null;
  const a=document.activeElement;if(a&&a.id&&a.id.startsWith("f-")){tabs();draw()}else all()}
 async function connect(){
  if(typeof claude==="undefined"||!claude||typeof claude.use!=="function"){setSync("Mở ngoài Claude: không gửi vào game được, chỉ tải JSON dự phòng");all();return}
@@ -1147,6 +1305,7 @@ async function connect(){
  db.doc("config/levels").onSnapshot(async s=>{const v=s.exists?s.data():null;if(!v||typeof v.asset!=="string")return;
   try{useLevels(await (await fetch(src(v.asset))).json());all()}catch(e){}},()=>{});
  db.doc("config/ui").onSnapshot(s=>{if(bsDrag)return;const u=s.exists&&s.data()||{};for(const [id,k] of [["basket","basket"],["tray","tray"],["boost","booster"]]){const v=num(u[k+"Scale"]);U[id]=[v>0?sizeIn(id,v):1,num(u[k+"Lift"])]}draw()},()=>{});
+ db.doc("config/safe").onSnapshot(s=>{if(drag&&drag.safe)return;setOver(num((s.exists&&s.data()||{}).over));overWas=OVER;draw()},()=>{});
  db.collection("jobs").onSnapshot(s=>{const n={};for(const d of s.docs){const lv=+d.id,v=d.data()||{};if(!(lv>=1)||!JST[v.st])continue;
   n[lv]={st:v.st,for:typeof v.for==="number"?v.for:0,ver:Number.isInteger(v.ver)?v.ver:0,msg:typeof v.msg==="string"?v.msg.slice(0,300):"",at:typeof v.at==="number"?v.at:0}}
   J=n;tabs();jobBox()},()=>{});

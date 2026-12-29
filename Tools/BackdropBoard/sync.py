@@ -8,9 +8,10 @@ one JSON document per line, {"id", "data", "version", ...}. <asset-dir> holds ea
 read_asset under its asset id (any extension).
 
 Item pictures first. An art key is due when art/<key> was sent (sentAt) and artjobs/<key>.for != sentAt. Its picture is
-cut to its drawn pixels and sized so its long side is `size` pixels (one pixel = one room unit), then written to
-Resources/Items/item_<key>.png with its tap outline in Editor/Levels/ItemMasks/item_<key>.txt; an empty asset removes
-both (the silhouette comes back). Every level with that kind of item is worked out again (Tools/LevelBuild: what covers
+cut to its drawn pixels and written to Resources/Items/item_<key>.png at its own resolution (never enlarged, long side at
+most 512 px), with its tap outline in Editor/Levels/ItemMasks/item_<key>.txt. The outline is in room units, its long side
+`size`, and also tells the game how large to draw the picture (BackdropImportSettings); an empty asset removes
+both, after the levels and only when no level uses the picture any more (else it is listed in "keptArt" and stays due). Every level with that kind of item is worked out again (Tools/LevelBuild: what covers
 what, a winning order); if one cannot be won any more, the picture is refused and nothing of it is written.
 
 Then levels. A level is due when it was sent (sentAt) and jobs/<n>.for != sentAt. Its backgrounds go to
@@ -22,7 +23,7 @@ again into Resources/Levels/levelNN.json. A level that fails any check writes no
 written to Resources/Backgrounds/board-ui.json whenever it differs (it has no send of its own).
 
 Prints one JSON object: {"due", "artDue", "results": [{"level", "st", "for", "ver", "msg"}],
-"artResults": [{"key", "st", "for", "ver", "msg"}], "removed"} (background PNGs no level names any more, deleted). The caller writes each into jobs/<level> or
+"artResults": [{"key", "st", "for", "ver", "msg"}], "keptArt": {key: [levels]}, "removed"} (background PNGs no level names any more, deleted). The caller writes each into jobs/<level> or
 artjobs/<key> on the board.
 """
 import json, os, re, shutil, subprocess, sys, pathlib, tempfile
@@ -38,6 +39,7 @@ LAYOUTS = REPO / "Assets/TidyRoom/Editor/Levels/Layouts"
 TOOL = pathlib.Path(__file__).resolve().parents[1] / "LevelBuild"
 KEY = re.compile(r"^[a-z0-9_-]{1,80}$")
 ART_MAX = 2048
+ITEM_PX = 512   # an item's long side on a 1080 px wide phone at full zoom is about 460 px; BoardSync.MaxItemPixels
 NAME = re.compile(r"^[a-z0-9_]{1,64}$")
 MAX = 4096
 
@@ -168,7 +170,8 @@ def keep(stage, numbers):
 
 
 def picture(src, size):
-    """The item picture as the game takes it: cut to its drawn pixels, long side `size` px, RGBA; and its tap mask."""
+    """The item picture as the game takes it: cut to its drawn pixels, its own resolution up to ITEM_PX, RGBA; and its tap
+    mask, whose long side is `size` room units."""
     with Image.open(src) as im:
         im.load()
         im = im.convert("RGBA")
@@ -176,11 +179,15 @@ def picture(src, size):
     if not box:
         raise ValueError("ảnh trong suốt hoàn toàn")
     im = im.crop(box)
-    long = max(8, min(ART_MAX, round(size)))
-    k = long / max(im.size)
-    im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-    a = im.getchannel("A")
-    w, h = im.size
+
+    def sized(k):
+        return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+
+    small = sized(max(8, min(ART_MAX, round(size))) / max(im.size))
+    if max(im.size) > ITEM_PX:
+        im = sized(ITEM_PX / max(im.size))
+    a = small.getchannel("A")
+    w, h = small.size
     px = a.load()
     rows = [f"{w} {h}"]
     for y in range(h):
@@ -224,6 +231,34 @@ def basket_ui(path, dry):
         OUT.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"schema": "tidyroom-board-ui/v1", **want}, indent=2) + "\n", encoding="utf-8")
     return {"from": have, "to": want}
+
+
+def shared_over(path):
+    """How far the safe area's top rises behind the tray, one for every level (`config/safe`), or None if the board never set it."""
+    doc = read_lines(path).get("safe") if path else None
+    return round(min(2000.0, max(0.0, num(doc.get("over")))), 2) if doc else None
+
+
+def with_room(safe, over, n, levels_dir):
+    """The game raises a safe area only when the level has one: the whole room stands in for none."""
+    if safe or not over:
+        return safe
+    d = json.loads((levels_dir / f"level{n:02d}.json").read_text(encoding="utf-8-sig"))
+    return [0.0, 0.0, d["roomWidth"], d["roomHeight"]]
+
+
+def raise_all(over, dry):
+    """The shared rise into every level's backdrop file, sent or not; the levels it changed. The room's scale and the items stay."""
+    changed = []
+    for f in sorted(OUT.glob("level*.json")) if over is not None and OUT.exists() else []:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        if round(num(doc.get("safeOver")), 2) == over:
+            continue
+        doc["safeOver"], doc["safe"] = over, with_room(doc.get("safe") or [], over, doc["level"], LEVELS)
+        changed.append(doc["level"])
+        if not dry:
+            f.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"to": over, "levels": changed} if changed else None
 
 
 def item_codes(art, dry):
@@ -271,9 +306,8 @@ def main():
     art_due = sorted(k for k, v in art.items()
                      if isinstance(v.get("sentAt"), (int, float)) and pending(artjobs.get(k), v["sentAt"]))
     art_results, put_items, drop_items, touched = [], {}, set(), set()
-    if art_due:
-        keys_of = level_keys()
-    for key in art_due:
+
+    def take_art(key):
         data, job = art[key], artjobs.get(key) or {}
         res = {"key": key, "for": data["sentAt"], "ver": int(job.get("ver") or 0)}
         fn = file_name(key)
@@ -317,6 +351,12 @@ def main():
             res.update(st="error", msg=str(e)[:300])
         art_results.append(res)
 
+    if art_due:
+        keys_of = level_keys()
+    for key in art_due:
+        if art[key].get("asset"):
+            take_art(key)
+
     # sprite names already in the game, from every level file there, so a send cannot overwrite another level's picture
     taken = {}
     for f in sorted(OUT.glob("level*.json")) if OUT.exists() else []:
@@ -328,6 +368,7 @@ def main():
 
     due = sorted(int(k) for k, v in levels.items()
                  if k.isdigit() and isinstance(v.get("sentAt"), (int, float)) and pending(jobs.get(k), v["sentAt"]))
+    over_all = shared_over(ui)
     results = []
     for n in due:
         data, job = levels[str(n)], jobs.get(str(n)) or {}
@@ -341,7 +382,8 @@ def main():
                 raise ValueError(f"số giỏ mở sẵn phải là 2 hoặc 3, không phải {open_boxes}")
             was_open = json.loads((stage / "levels" / f"level{n:02d}.json").read_text(encoding="utf-8")).get("openBoxes") or 2
             # the level is checked against the safe area and boxes sent with it, not those the game has now
-            sent = {"level": n, "safe": data.get("safe") or [], "openBoxes": 3 if open_boxes == 3 else 0}
+            over = over_all if over_all is not None else round(max(0.0, num(data.get("safeOver")) or 0.0), 2)
+            sent = {"level": n, "safe": with_room(data.get("safe") or [], over, n, stage / "levels"), "safeOver": over, "openBoxes": 3 if open_boxes == 3 else 0}
             if isinstance(data.get("items"), list):
                 lay = stage / "layouts" / f"level{n:02d}.json"
                 before = lay.read_text(encoding="utf-8") if lay.exists() else None
@@ -378,12 +420,12 @@ def main():
                 for sprite, (path, _) in pictures.items():
                     write_png(path, OUT / f"{sprite}.png")
                 zoom = min(4.0, max(1.0, num(data.get("maxZoom")) or 1.0))
-                safe = data.get("safe")
+                safe = sent["safe"]
                 safe = [round(num(v), 2) for v in safe] if isinstance(safe, list) and len(safe) == 4 else []
                 if len(safe) == 4 and (safe[2] <= 0 or safe[3] <= 0):
                     raise ValueError("safe area phải rộng và cao hơn 0")
                 if layers or zoom > 1 or safe or open_boxes == 3:
-                    doc = {"schema": "tidyroom-backdrop/v1", "level": n, "layers": layers, "maxZoom": round(zoom, 2), "safe": safe, "openBoxes": sent["openBoxes"],
+                    doc = {"schema": "tidyroom-backdrop/v1", "level": n, "layers": layers, "maxZoom": round(zoom, 2), "safe": safe, "safeOver": sent["safeOver"], "openBoxes": sent["openBoxes"],
                            "board": {"sentAt": data["sentAt"], "assets": {s: a for s, (_, a) in pictures.items()}}}
                     target.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                 elif target.exists():
@@ -398,6 +440,20 @@ def main():
         except Exception as e:
             res.update(st="error", msg=str(e)[:300])
         results.append(res)
+
+    # pictures taken away go last: a level that was refused above is still drawn with its old ones, so those stay in the game
+    # and their send stays due until no level uses them
+    kept = {}
+    if any(not art[k].get("asset") for k in art_due):
+        keys_of = level_keys()
+        for key in art_due:
+            if art[key].get("asset"):
+                continue
+            using = sorted(n for n, ks in keys_of.items() if key in ks)
+            if using:
+                kept[key] = using
+            else:
+                take_art(key)
 
     # ---- commit what passed: item pictures, outlines, layouts, level files ----
     if not dry:
@@ -436,9 +492,10 @@ def main():
             for f in (OUT / f"{name}.png", OUT / f"{name}.png.meta"):
                 f.unlink(missing_ok=True)
     basket = basket_ui(ui, dry) if ui else None
+    raised = raise_all(over_all, dry)
     codes = item_codes(art, dry)
-    print(json.dumps({"baskets": basket, "itemCodes": codes, "due": due, "artDue": art_due, "dryRun": dry, "results": results, "artResults": art_results,
-                      "relaidLevels": sorted(touched), "removed" if not dry else "wouldRemove": orphans}, ensure_ascii=False, indent=1))
+    print(json.dumps({"baskets": basket, "safeOver": raised, "itemCodes": codes, "due": due, "artDue": art_due, "dryRun": dry, "results": results, "artResults": art_results,
+                      "keptArt": kept, "relaidLevels": sorted(touched), "removed" if not dry else "wouldRemove": orphans}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

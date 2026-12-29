@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Game.Domain;
 using NUnit.Framework;
@@ -17,6 +18,13 @@ namespace TidyRoom.SkuHeadlessTests.Room
             }).ToArray()
         };
 
+        // the outline of the picture the game draws the item with; null (its silhouette) for none
+        private static Shape? PictureOf(string key)
+        {
+            var file = RepoLayout.Path("Assets", "TidyRoom", "Editor", "Levels", "ItemMasks", ItemArt.FileName(key) + ".txt");
+            return File.Exists(file) ? ItemArt.ParseMask(File.ReadAllText(file)) : null;
+        }
+
         [Test]
         public void A_level_laid_out_as_it_is_stays_valid([NUnit.Framework.Range(1, 40)] int level)
         {
@@ -31,9 +39,24 @@ namespace TidyRoom.SkuHeadlessTests.Room
                 return;
             }
 
-            var built = RoomLayout.Build(data, LayoutOf(data), _ => null);
+            var built = RoomLayout.Build(data, LayoutOf(data), PictureOf!);
             Assert.That(LevelCheck.Problems(built), Is.Empty);
             Assert.That(built.items.Length, Is.EqualTo(data.items.Length));
+            Assert.That(built.covers, Is.EqualTo(data.covers), "the level file was worked out from other pictures than the game's");
+        }
+
+        [Test]
+        public void A_layout_with_its_own_items_leaves_the_cabinets_and_tied_pairs_out()
+        {
+            var data = LevelFileTests.Load(1);
+            var layout = LayoutOf(data);
+            layout.types = data.types.Select(t => new LayoutType { name = t.name, shape = t.shape, hue = t.hue, id = t.id, group = t.group }).ToArray();
+            data.drawers = new[] { new DrawerData { first = 0, count = 2 } };
+            data.pairs = new[] { new PairData { a = 2, b = 3 } };
+            var built = RoomLayout.Build(data, layout, _ => null);
+            Assert.That(built.drawers, Is.Empty);
+            Assert.That(built.pairs, Is.Empty);
+            Assert.That(LevelCheck.Problems(built), Is.Empty);
         }
 
         [Test]
@@ -78,6 +101,18 @@ namespace TidyRoom.SkuHeadlessTests.Room
             Assert.That(LevelCheck.Problems(built), Is.Empty);
             layout.items[0].x = data.roomWidth;
             Assert.That(() => RoomLayout.Build(data, layout, _ => null, backdrop), Throws.InvalidOperationException.With.Message.Contains("outside the room"));
+        }
+
+        [Test]
+        public void An_item_behind_the_tray_is_kept_when_the_safe_area_rises_that_far()
+        {
+            var data = LevelFileTests.Load(3);
+            var layout = LayoutOf(data);
+            layout.items[0].y = data.roomHeight / 2 + 150;
+            var backdrop = new RoomBackdropFile { level = 3, safe = new[] { 0f, 0f, data.roomWidth, data.roomHeight } };
+            Assert.That(() => RoomLayout.Build(data, layout, _ => null, backdrop), Throws.InvalidOperationException.With.Message.Contains("outside the room"));
+            backdrop.safeOver = 200f;
+            Assert.That(LevelCheck.Problems(RoomLayout.Build(data, layout, _ => null, backdrop)), Is.Empty);
         }
 
         private static LayoutFile WithTypes(LevelData data) => new LayoutFile
@@ -165,9 +200,9 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void Art_keys_and_file_names()
         {
-            var data = LevelFileTests.Load(2);
-            var generated = data.items.First(i => string.IsNullOrEmpty(i.art));
-            Assert.That(ItemArt.Key(data, generated), Does.Match("^[a-z0-9_]+-[1-3]$"));
+            var data = new LevelData { types = new[] { new TypeData { name = "table clock" } } };
+            Assert.That(ItemArt.Key(data, new ItemData { variant = 1 }), Is.EqualTo("table_clock-2"));
+            Assert.That(ItemArt.Key(data, new ItemData { variant = 1, art = "12-2" }), Is.EqualTo("12-2"));
             Assert.That(ItemArt.FileName("12-2"), Is.EqualTo("item_12_2"));
             Assert.That(ItemArt.FileName("table_clock-1"), Is.EqualTo("item_table_clock_1"));
         }

@@ -41,7 +41,8 @@ namespace Game.Views
             _tapped = tapped;
             name = $"Item {id} {item.Name}";
             _rect = (RectTransform)transform;
-            var size = item.Sprite.rect.size * (item.Scale > 0f ? item.Scale : 1f);
+            // a picture has its own pixels per room unit; a placeholder silhouette is drawn one pixel per unit
+            var size = item.Sprite.rect.size / (item.Painted ? item.Sprite.pixelsPerUnit : 1f) * (item.Scale > 0f ? item.Scale : 1f);
             Size = Mathf.Max(size.x, size.y);
             _rect.sizeDelta = size;
             _rect.anchoredPosition = new Vector2(item.X, item.Y);

@@ -3,10 +3,16 @@
   "level": 25,
   "layers": [],
   "maxZoom": 1.75,
-  "safe": [],
+  "safe": [
+    0.0,
+    0.0,
+    1728,
+    1240
+  ],
   "openBoxes": 0,
   "board": {
     "sentAt": 1798429073607,
     "assets": {}
-  }
+  },
+  "safeOver": 60.0
 }

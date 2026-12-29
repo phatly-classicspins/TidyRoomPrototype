@@ -13,8 +13,8 @@ namespace Game.Editor
     /// <summary>
     /// One press from the art board to the game. The board's <b>Tải gói cho game</b> saves tidyroom-board-pack.json (every
     /// background, item picture and item layout it holds, pictures embedded) into Downloads; <b>Sync</b> takes the newest one
-    /// there and writes it in: backgrounds (Resources/Backgrounds), item pictures (Resources/Items, one pixel per room unit)
-    /// with their tap outlines (ItemMasks), item layouts (Layouts), and every level they touch worked out again by
+    /// there and writes it in: backgrounds (Resources/Backgrounds), item pictures (Resources/Items, at their own resolution)
+    /// with their tap outlines (ItemMasks, in room units), item layouts (Layouts), and every level they touch worked out again by
     /// <see cref="RoomLayout"/>. Everything is checked first: a level that cannot
     /// be taken (an item outside the room, no longer winnable) is skipped whole and keeps what the game has, the rest go in.
     /// </summary>
@@ -28,10 +28,11 @@ namespace Game.Editor
         private const string LayoutFolder = "Assets/TidyRoom/Editor/Levels/Layouts";
         private const string PackName = "tidyroom-board-pack";
         private const int MaxArt = 2048;
+        private const int MaxItemPixels = 512;   // an item's long side on a 1080 px wide phone at full zoom is about 460 px; ITEM_PX in sync.py
         private static readonly Regex ArtKey = new Regex("^[a-z0-9_-]{1,80}$");
 
         [Serializable] private sealed class Pack { public string schema; public string exportedAt; public float basketScale; public float basketLift, trayScale, trayLift, boosterScale, boosterLift; public PackLevel[] levels; public PackArt[] art; }
-        [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public float[] safe; public int openBoxes; public LayoutType[] types; public LayoutItem[] items; }
+        [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public float[] safe; public float safeOver; public int openBoxes; public LayoutType[] types; public LayoutItem[] items; }
         [Serializable] private sealed class PackArt { public string key; public string code; public float size; public string png; }
 
         [MenuItem("TidyRoom/Art Board/Sync And Play %&b", priority = 0)]
@@ -126,8 +127,8 @@ namespace Game.Editor
                         schema = l.types != null && l.types.Length > 0 ? LayoutFile.SchemaWithTypes : LayoutFile.Schema, level = l.level,
                         types = l.types ?? Array.Empty<LayoutType>(), items = l.items ?? Array.Empty<LayoutItem>()
                     });
-                var changedArt = new HashSet<string>(pictures.Keys.Where(k => Changed(k, pictures[k].Png)).Concat(removed.Where(k => File.Exists(ItemPath(k)))));
-                var safeOf = (pack.levels ?? Array.Empty<PackLevel>()).ToDictionary(l => l.level, l => new RoomBackdropFile { level = l.level, safe = l.safe, openBoxes = l.openBoxes });
+                var changedArt = new HashSet<string>(pictures.Keys.Where(k => Changed(k, pictures[k].Png, pictures[k].Mask)).Concat(removed.Where(k => File.Exists(ItemPath(k)))));
+                var safeOf = (pack.levels ?? Array.Empty<PackLevel>()).ToDictionary(l => l.level, l => new RoomBackdropFile { level = l.level, safe = l.safe, safeOver = l.safeOver, openBoxes = l.openBoxes });
                 var built = new Dictionary<int, LevelData>();
                 var problems = new SortedDictionary<int, string>();
                 var files = Directory.GetFiles(LevelFolder, "level*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
@@ -244,7 +245,12 @@ namespace Game.Editor
 
         private static string ItemPath(string key) => $"{ItemFolder}/{ItemArt.FileName(key)}.png";
 
-        private static bool Changed(string key, byte[] png) => !File.Exists(ItemPath(key)) || !File.ReadAllBytes(ItemPath(key)).SequenceEqual(png);
+        private static bool Changed(string key, byte[] png, string mask)
+        {
+            var outline = $"{MaskFolder}/{ItemArt.FileName(key)}.txt";
+            return !File.Exists(ItemPath(key)) || !File.Exists(outline) || !File.ReadAllBytes(ItemPath(key)).SequenceEqual(png) ||
+                   File.ReadAllText(outline).Replace("\r", "") != mask;
+        }
 
         private static bool SameLayout(int level, LayoutFile layout)
         {
@@ -257,8 +263,9 @@ namespace Game.Editor
             : why.Contains("not the level's items") ? "its items differ from the level in the game (the level changed): on the board press “Nạp level từ game”, then lay it out again"
             : why;
 
-        /// <summary>The picture as the game takes it: cut to its drawn pixels, long side <paramref name="size"/> pixels; its PNG
-        /// and its tap outline (alpha of one half or more, as RoomItemView counts a tap).</summary>
+        /// <summary>The picture as the game takes it: cut to its drawn pixels, at its own resolution up to
+        /// <see cref="MaxItemPixels"/>; its PNG and its tap outline, long side <paramref name="size"/> room units (alpha of one
+        /// half or more, as RoomItemView counts a tap).</summary>
         private static (byte[] Png, string Mask, int W, int H) Picture(string dataUrl, float size, string key)
         {
             const string head = "data:image/png;base64,";
@@ -278,8 +285,10 @@ namespace Game.Editor
                 int tw = Math.Max(1, Mathf.RoundToInt(cw * k)), th = Math.Max(1, Mathf.RoundToInt(ch * k));
                 var outPx = Resample(px, w, x0, y0, cw, ch, tw, th);
 
-                var dst = new Texture2D(tw, th, TextureFormat.RGBA32, false);
-                dst.SetPixels32(outPx);
+                var shrink = Math.Min(1f, MaxItemPixels / (float)Math.Max(cw, ch));
+                int pw = Math.Max(1, Mathf.RoundToInt(cw * shrink)), ph = Math.Max(1, Mathf.RoundToInt(ch * shrink));
+                var dst = new Texture2D(pw, ph, TextureFormat.RGBA32, false);
+                dst.SetPixels32(Resample(px, w, x0, y0, cw, ch, pw, ph));
                 dst.Apply();
                 var png = dst.EncodeToPNG();
                 UnityEngine.Object.DestroyImmediate(dst);
@@ -303,7 +312,7 @@ namespace Game.Editor
                     mask.Append('\n');
                 }
 
-                return (png, mask.ToString(), tw, th);
+                return (png, mask.ToString(), pw, ph);
             }
             finally
             {

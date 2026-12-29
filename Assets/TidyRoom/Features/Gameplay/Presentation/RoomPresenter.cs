@@ -87,7 +87,7 @@ namespace Game.Presentation
             _view.BuildRoom(new RoomVisual
             {
                 Width = data.roomWidth, Height = data.roomHeight, Hue = Mathf.Repeat(data.level * 0.137f + 0.08f, 1f),
-                Backdrop = _backdrops.For(data.level), MaxZoom = _backdrops.MaxZoom(data.level), Safe = _backdrops.SafeArea(data.level), Items = items, Drawers = drawers, Pairs = pairs,
+                Backdrop = _backdrops.For(data.level), MaxZoom = _backdrops.MaxZoom(data.level), Safe = _backdrops.SafeArea(data.level), SafeOver = _backdrops.SafeOver(data.level), Items = items, Drawers = drawers, Pairs = pairs,
             });
             _tied = new bool[pairs.Length];
             for (int p = 0; p < pairs.Length; p++) _tied[p] = true;

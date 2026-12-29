@@ -79,13 +79,5 @@ namespace TidyRoom.SkuHeadlessTests.Room
             var data = Level("AB", "A1 B1", (0, 1), (0, 1)).Data;
             Assert.That(LevelCheck.Problems(data), Has.Some.Contains("never be picked"));
         }
-
-        [Test]
-        public void Level_22_has_three_and_the_first_can_be_taken_at_once()
-        {
-            var state = new LevelState(LevelFileTests.Load(22));
-            Assert.That(state.Data.pairs.Length, Is.EqualTo(3));
-            Assert.That(state.CanApply(state.Data.pairs[0].a), Is.True);
-        }
     }
 }

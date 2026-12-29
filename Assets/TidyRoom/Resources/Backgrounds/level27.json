@@ -1,12 +1,30 @@
 {
   "schema": "tidyroom-backdrop/v1",
   "level": 27,
-  "layers": [],
+  "layers": [
+    {
+      "sprite": "bg_l27",
+      "x": 0.0,
+      "y": 81.4,
+      "width": 1703.39,
+      "height": 1935.47,
+      "rot": 0.0,
+      "flip": false
+    }
+  ],
   "maxZoom": 1.75,
-  "safe": [],
+  "safe": [
+    0.0,
+    0.0,
+    1700.0,
+    1240.0
+  ],
+  "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798429079172,
-    "assets": {}
+    "sentAt": 1798514462941,
+    "assets": {
+      "bg_l27": "31f0d2ce9ae36dafaffe896cdb0b9276"
+    }
   }
 }

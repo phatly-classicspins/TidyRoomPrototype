@@ -5,9 +5,9 @@
     {
       "sprite": "bg_l30",
       "x": 0.0,
-      "y": 130.8,
-      "width": 3961.88,
-      "height": 2232.35,
+      "y": 81.4,
+      "width": 3434.99,
+      "height": 1935.47,
       "rot": 0.0,
       "flip": false
     }
@@ -19,9 +19,10 @@
     3961.88,
     1240.0
   ],
+  "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798428736595,
+    "sentAt": 1798515414271,
     "assets": {
       "bg_l30": "c8d95c8761c34b9ae4a0f0c78f0b4dc5"
     }

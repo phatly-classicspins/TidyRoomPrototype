@@ -17,6 +17,9 @@ namespace Game.Presentation
         /// rect for the whole room.</summary>
         UnityEngine.Rect SafeArea(int level);
 
+        /// <summary>How far that safe area's top rises behind the tray, room units; it never changes the room's scale.</summary>
+        float SafeOver(int level);
+
         /// <summary>The size and height of the boxes, the tray and the boosters on every level, as the art board set them.</summary>
         Game.Domain.BoardUiFile Ui { get; }
     }

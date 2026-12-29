@@ -44,6 +44,7 @@ namespace Game.Views
         private float _scale = 1f;
         private Vector2 _scroll, _scrollTarget, _low, _high;
         private Rect _safe;
+        private float _safeOver;                      // how far the safe area's top rises past _safe, behind the tray; room units
         private bool _placed;                         // a painted room was put where the board puts it since it was built
         private bool _safeShown;                      // tester menu: the safe area is outlined over the room
         private RectTransform _safeFrame;             // that outline: four bars, drawn in room units so it zooms with the room
@@ -117,6 +118,7 @@ namespace Game.Views
 
             _maxZoom = Mathf.Max(1f, room.MaxZoom);
             _safe = room.Safe.width > 0f && room.Safe.height > 0f ? room.Safe : default;
+            _safeOver = _painted.Length > 0 && _safe.width > 0f ? Mathf.Max(0f, room.SafeOver) : 0f;
             _zoom = 1f;
             _fingers.Clear();
             _scroll = _scrollTarget = Vector2.zero;
@@ -224,10 +226,12 @@ namespace Game.Views
         /// (<paramref name="side"/> 1) into the picture the boxes and the tray cover at the fitted size, or down (-1) into the
         /// one behind the boosters. The picture's edge never comes further in than it is at the fitted size, nor inside the
         /// screen's edge, so nothing empty shows there; the allowance shrinks to 0 on the way back to the fitted size, so the
-        /// room does not jump there.</summary>
+        /// room does not jump there. The part of the safe area that rises behind the tray (<see cref="_safeOver"/>) may be pulled
+        /// down below it at any zoom, as far as the picture still covers the screen.</summary>
         private float RoomBeyond(Rect safe, float side)
         {
-            if (_zoom <= 1f) return 0f;
+            float over = side > 0f ? _safeOver : 0f;
+            if (_zoom <= 1f && over <= 0f) return 0f;
             float safeEdge = side * safe.center.y + safe.height / 2f;   // distances outward: up for 1, down for -1
             float edge = safeEdge;   // the furthest edge of a picture that spans the safe area's width
             foreach (var image in _painted)
@@ -247,7 +251,8 @@ namespace Game.Views
             float screenEdge = side * _viewport.InverseTransformPoint(screen.TransformPoint(new Vector3(0f, screenY, 0f))).y;
             float freeEdge = side * _viewport.rect.center.y + _viewport.rect.height / 2f;
             float beyond = edge - safeEdge, covered = Mathf.Max(screenEdge - freeEdge, beyond * _scale);
-            return Mathf.Max(0f, beyond * Shown - covered);
+            float zoomed = _zoom > 1f ? beyond * Shown - covered : 0f, raised = Mathf.Min(over * Shown, beyond * Shown - (screenEdge - freeEdge));
+            return Mathf.Max(0f, Mathf.Max(zoomed, raised));
         }
 
         private Vector2 Clamp(Vector2 p) => new Vector2(Mathf.Clamp(p.x, _low.x, _high.x), Mathf.Clamp(p.y, _low.y, _high.y));
@@ -348,6 +353,7 @@ namespace Game.Views
             if (!_safeFrame.gameObject.activeSelf) return;
             _safeFrame.SetAsLastSibling();
             var safe = SafeOrRoom;
+            safe.yMax += _safeOver;
             _safeFrame.anchorMin = _safeFrame.anchorMax = _safeFrame.pivot = new Vector2(0.5f, 0.5f);
             _safeFrame.anchoredPosition = safe.center;
             _safeFrame.sizeDelta = safe.size;

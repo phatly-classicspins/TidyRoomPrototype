@@ -5,9 +5,9 @@
     {
       "sprite": "bg_l13",
       "x": 0.0,
-      "y": 130.8,
-      "width": 1963.4,
-      "height": 2232.35,
+      "y": 82.21,
+      "width": 1702.29,
+      "height": 1935.47,
       "rot": 0.0,
       "flip": false
     }
@@ -16,14 +16,15 @@
   "safe": [
     0.0,
     0.0,
-    1963.4,
+    1700.0,
     1240.0
   ],
+  "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798428736595,
+    "sentAt": 1798515261279,
     "assets": {
-      "bg_l13": "158b667d07c64a0ddb18718968f03c64"
+      "bg_l13": "89c4dbe51a5a5fbdb6c37d9bbd00fcf4"
     }
   }
 }

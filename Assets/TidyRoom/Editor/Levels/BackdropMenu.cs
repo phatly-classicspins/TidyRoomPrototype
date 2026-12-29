@@ -28,7 +28,7 @@ namespace Game.Editor
         // ---- board → game ---------------------------------------------------------------------------------
 
         [Serializable] private sealed class BoardFile { public string schema; public BoardLevel[] levels; }
-        [Serializable] private sealed class BoardLevel { public int level; public BoardLayer[] layers; public float maxZoom; public float[] safe; public int openBoxes; }
+        [Serializable] private sealed class BoardLevel { public int level; public BoardLayer[] layers; public float maxZoom; public float[] safe; public float safeOver; public int openBoxes; }
 
         [Serializable]
         private sealed class BoardLayer
@@ -89,6 +89,7 @@ namespace Game.Editor
                 {
                     schema = RoomBackdropFile.Schema, level = level.level, layers = layers.ToArray(), maxZoom = level.maxZoom > 1f ? Round(level.maxZoom) : 1f,
                     safe = level.safe != null && level.safe.Length == 4 ? level.safe.Select(Round).ToArray() : Array.Empty<float>(),
+                    safeOver = level.safeOver > 0f ? Round(level.safeOver) : 0f,
                     openBoxes = level.openBoxes > LevelData.BaseOpenBoxes ? level.openBoxes : 0,
                 });
                 if (placements[placements.Count - 1].safe.Length == 4 && !placements[placements.Count - 1].TryGetSafe(out _, out _, out _, out _))

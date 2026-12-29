@@ -32,6 +32,13 @@ namespace Game.Domain
         /// pan until this area's edge meets the screen's edge.</summary>
         public float[] safe = Array.Empty<float>();
 
+        /// <summary>How far, in room units, the safe area's top rises past <see cref="safe"/>, up behind the tray and the boxes.
+        /// The room is still scaled by <see cref="safe"/> alone; the player can look and place items up there. 0 = none.</summary>
+        public float safeOver;
+
+        /// <summary><see cref="safeOver"/> as the game should use it.</summary>
+        public float SafeOver => safeOver > 0f && !float.IsInfinity(safeOver) ? safeOver : 0f;
+
         /// <summary>Boxes open when the level starts, as the board set it: 3, or 0 for the usual 2. The game does not read it here:
         /// <see cref="RoomLayout.Build"/> puts it in the level file (<see cref="LevelData.openBoxes"/>).</summary>
         public int openBoxes;

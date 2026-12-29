@@ -51,6 +51,9 @@ namespace Game.Views
 
         /// <summary>Where a zoomed view may pan, in room units (centre-origin, y up); zero size for the whole room.</summary>
         public Rect Safe;
+
+        /// <summary>How far the safe area's top rises past <see cref="Safe"/>, behind the tray; the room is not scaled by it.</summary>
+        public float SafeOver;
         public RoomItemVisual[] Items;
         public DrawerVisual[] Drawers;
         /// <summary>Items tied two by two, by index.</summary>

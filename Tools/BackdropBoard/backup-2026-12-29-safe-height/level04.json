@@ -1,0 +1,392 @@
+{
+ "id": "4",
+ "version": 242,
+ "data": {
+  "at": 1798464581631,
+  "by": "u_NhJtkN8fn_tDNHmgXLWbHQ",
+  "items": [
+   {
+    "art": "g_dc07-3",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc07-3",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 5,
+    "variant": 2,
+    "x": 112.2,
+    "y": 157.66
+   },
+   {
+    "art": "g_dc07-2",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc07-2",
+    "rot": 0,
+    "scale": 1.7,
+    "type": 5,
+    "variant": 1,
+    "x": 195.32,
+    "y": -158.74
+   },
+   {
+    "art": "g_dc07-1",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc07-1",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 5,
+    "variant": 0,
+    "x": 43.89,
+    "y": 604.25
+   },
+   {
+    "art": "g_dc05-2",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc05-2",
+    "rot": 15,
+    "scale": 1.18,
+    "type": 4,
+    "variant": 1,
+    "x": -220.47,
+    "y": -88.02
+   },
+   {
+    "art": "g_dc07-4",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc07-4",
+    "rot": 0,
+    "scale": 1.8,
+    "type": 5,
+    "variant": 0,
+    "x": -405.08,
+    "y": -143.41
+   },
+   {
+    "art": "g_dc05-3",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc05-3",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 4,
+    "variant": 2,
+    "x": 265.57,
+    "y": -542.38
+   },
+   {
+    "art": "g_dc05-1",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc05-1",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 4,
+    "variant": 0,
+    "x": -263.5,
+    "y": -392.13
+   },
+   {
+    "art": "g_dc04-4",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc04-4",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 3,
+    "variant": 0,
+    "x": -77.94,
+    "y": -173.92
+   },
+   {
+    "art": "g_dc04-2",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc04-2",
+    "rot": 0,
+    "scale": 1.27,
+    "type": 3,
+    "variant": 1,
+    "x": -865.69,
+    "y": -316.26
+   },
+   {
+    "art": "g_dc03-1",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc03-1",
+    "rot": -7,
+    "scale": 1.16,
+    "type": 2,
+    "variant": 0,
+    "x": -447.63,
+    "y": -309.29
+   },
+   {
+    "art": "g_dc03-2",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc03-2",
+    "rot": 4,
+    "scale": 1.48,
+    "type": 2,
+    "variant": 1,
+    "x": -534.86,
+    "y": -482.55
+   },
+   {
+    "art": "g_dc04-1",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc04-1",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 3,
+    "variant": 0,
+    "x": 406.34,
+    "y": -298.71
+   },
+   {
+    "art": "g_dc04-3",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc04-3",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 3,
+    "variant": 2,
+    "x": 291.31,
+    "y": -337.43
+   },
+   {
+    "art": "g_dc05-4",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc05-4",
+    "rot": 0,
+    "scale": 1.24,
+    "type": 4,
+    "variant": 0,
+    "x": 894.03,
+    "y": -312.81
+   },
+   {
+    "art": "g_dc03-5",
+    "flip": true,
+    "i": -1,
+    "key": "g_dc03-5",
+    "rot": 0,
+    "scale": 1.11,
+    "type": 2,
+    "variant": 1,
+    "x": -142.09,
+    "y": -259.43
+   },
+   {
+    "art": "g_dc03-4",
+    "flip": true,
+    "i": -1,
+    "key": "g_dc03-4",
+    "rot": -3,
+    "scale": 1.48,
+    "type": 2,
+    "variant": 0,
+    "x": 185.11,
+    "y": 545.5
+   },
+   {
+    "art": "g_dc02-2",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc02-2",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 1,
+    "variant": 1,
+    "x": -693.98,
+    "y": -289.64
+   },
+   {
+    "art": "g_dc01-3",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc01-3",
+    "rot": 0,
+    "scale": 1.73,
+    "type": 0,
+    "variant": 2,
+    "x": -789.78,
+    "y": -361.14
+   },
+   {
+    "art": "g_dc02-4",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc02-4",
+    "rot": 0,
+    "scale": 1.14,
+    "type": 1,
+    "variant": 0,
+    "x": 899.4,
+    "y": -585.97
+   },
+   {
+    "art": "g_dc01-5",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc01-5",
+    "rot": 0,
+    "scale": 1.28,
+    "type": 0,
+    "variant": 1,
+    "x": -54.7,
+    "y": -79.05
+   },
+   {
+    "art": "g_dc02-7",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc02-7",
+    "rot": 0,
+    "scale": 1.16,
+    "type": 1,
+    "variant": 0,
+    "x": -723.91,
+    "y": -515.88
+   },
+   {
+    "art": "g_dc01-7",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc01-7",
+    "rot": 0,
+    "scale": 1.48,
+    "type": 0,
+    "variant": 0,
+    "x": -66.59,
+    "y": 410.5
+   },
+   {
+    "art": "g_dc01-10",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc01-10",
+    "rot": 0,
+    "scale": 1.92,
+    "type": 0,
+    "variant": 0,
+    "x": 638.17,
+    "y": -371.34
+   },
+   {
+    "art": "g_dc01-6",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc01-6",
+    "rot": 0,
+    "scale": 1.07,
+    "type": 0,
+    "variant": 2,
+    "x": 296.66,
+    "y": -251.62
+   },
+   {
+    "art": "g_dc03-3",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc03-3",
+    "rot": 0,
+    "scale": 1.33,
+    "type": 2,
+    "variant": 2,
+    "x": 38.25,
+    "y": -394.49
+   },
+   {
+    "art": "g_dc02-1",
+    "flip": false,
+    "i": -1,
+    "key": "g_dc02-1",
+    "rot": 0,
+    "scale": 1.13,
+    "type": 1,
+    "variant": 0,
+    "x": -130.79,
+    "y": -502.73
+   }
+  ],
+  "layers": [
+   {
+    "asset": "46d9ffafab37e0b3b2315d8cad10cf5a",
+    "flip": false,
+    "h": 2232.35,
+    "id": "uu2j1zz3",
+    "ih": 3089,
+    "iw": 2723,
+    "rot": 0,
+    "sprite": "bg_l04",
+    "w": 1967.85,
+    "x": 0,
+    "y": 130.8
+   }
+  ],
+  "maxZoom": 1.75,
+  "openBoxes": 2,
+  "safe": [
+   0,
+   55,
+   1967.85,
+   1350
+  ],
+  "sentAt": 1798464581620,
+  "sentBy": "u_NhJtkN8fn_tDNHmgXLWbHQ",
+  "sentSig": "1g1gi1d",
+  "types": [
+   {
+    "group": "g_dc01",
+    "hue": 344,
+    "id": 0,
+    "name": "Gấu bông",
+    "shape": "robot"
+   },
+   {
+    "group": "g_dc02",
+    "hue": 345,
+    "id": 0,
+    "name": "Bóng",
+    "shape": "ball"
+   },
+   {
+    "group": "g_dc03",
+    "hue": 346,
+    "id": 0,
+    "name": "Ô tô đồ chơi",
+    "shape": "car"
+   },
+   {
+    "group": "g_dc04",
+    "hue": 347,
+    "id": 0,
+    "name": "Khối gỗ",
+    "shape": "carton"
+   },
+   {
+    "group": "g_dc05",
+    "hue": 348,
+    "id": 0,
+    "name": "Búp bê",
+    "shape": "robot"
+   },
+   {
+    "group": "g_dc07",
+    "hue": 350,
+    "id": 0,
+    "name": "Robot",
+    "shape": "robot"
+   }
+  ]
+ }
+}
