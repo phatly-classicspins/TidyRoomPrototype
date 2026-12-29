@@ -352,7 +352,7 @@
   },
   {
    "level": 4,
-   "label": "Hard",
+   "label": "Normal",
    "room": "Kitchen",
    "trayPicks": 10,
    "types": [
@@ -1446,7 +1446,7 @@
   },
   {
    "level": 9,
-   "label": "Super Hard",
+   "label": "Normal",
    "room": "Living Room",
    "trayPicks": 13,
    "types": [
@@ -1663,7 +1663,7 @@
   },
   {
    "level": 10,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Fast Food",
    "trayPicks": 12,
    "types": [
@@ -2527,7 +2527,7 @@
   },
   {
    "level": 14,
-   "label": "Hard",
+   "label": "Normal",
    "room": "Garage",
    "trayPicks": 22,
    "types": [
@@ -2729,7 +2729,7 @@
   },
   {
    "level": 15,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Train Platform",
    "trayPicks": 11,
    "types": [
@@ -3642,7 +3642,7 @@
   },
   {
    "level": 19,
-   "label": "Super Hard",
+   "label": "Normal",
    "room": "Billiard Room",
    "trayPicks": 14,
    "types": [
@@ -3881,7 +3881,7 @@
   },
   {
    "level": 20,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Campsite",
    "trayPicks": 16,
    "types": [
@@ -4846,7 +4846,7 @@
   },
   {
    "level": 24,
-   "label": "Hard",
+   "label": "Normal",
    "room": "Art Room",
    "trayPicks": 16,
    "types": [
@@ -5075,7 +5075,7 @@
   },
   {
    "level": 25,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Gym",
    "trayPicks": 11,
    "types": [
@@ -5961,7 +5961,7 @@
   },
   {
    "level": 29,
-   "label": "Super Hard",
+   "label": "Normal",
    "room": "Candy Shop",
    "trayPicks": 19,
    "types": [
@@ -6170,7 +6170,7 @@
   },
   {
    "level": 30,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Mini Mart",
    "trayPicks": 12,
    "types": [
@@ -7092,7 +7092,7 @@
   },
   {
    "level": 34,
-   "label": "Hard",
+   "label": "Normal",
    "room": "Meeting Room",
    "trayPicks": 20,
    "types": [
@@ -7315,7 +7315,7 @@
   },
   {
    "level": 35,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Tea Room",
    "trayPicks": 14,
    "types": [
@@ -8247,7 +8247,7 @@
   },
   {
    "level": 39,
-   "label": "Super Hard",
+   "label": "Normal",
    "room": "Warehouse",
    "trayPicks": 16,
    "types": [
@@ -8469,7 +8469,7 @@
   },
   {
    "level": 40,
-   "label": "Normal",
+   "label": "Hard",
    "room": "Bank",
    "trayPicks": 17,
    "types": [

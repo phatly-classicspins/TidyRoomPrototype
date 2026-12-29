@@ -71,13 +71,13 @@ namespace TidyRoom.SkuHeadlessTests.Room
         }
 
         [Test]
-        public void Every_fifth_level_is_hard_from_4_and_super_hard_from_9()
+        public void Every_fifth_level_is_hard_from_10()
         {
             var labels = Enumerable.Range(1, 40).Select(Load).Where(l => l.Difficulty != LevelDifficulty.Normal).Select(l => (l.level, l.Difficulty));
             Assert.That(labels, Is.EqualTo(new[]
             {
-                (4, LevelDifficulty.Hard), (9, LevelDifficulty.SuperHard), (14, LevelDifficulty.Hard), (19, LevelDifficulty.SuperHard),
-                (24, LevelDifficulty.Hard), (29, LevelDifficulty.SuperHard), (34, LevelDifficulty.Hard), (39, LevelDifficulty.SuperHard),
+                (10, LevelDifficulty.Hard), (15, LevelDifficulty.Hard), (20, LevelDifficulty.Hard), (25, LevelDifficulty.Hard),
+                (30, LevelDifficulty.Hard), (35, LevelDifficulty.Hard), (40, LevelDifficulty.Hard),
             }));
         }
     }
