@@ -5,9 +5,9 @@
     {
       "sprite": "bg_l04",
       "x": 0.0,
-      "y": 130.8,
-      "width": 1967.85,
-      "height": 2232.35,
+      "y": 69.62,
+      "width": 1807.51,
+      "height": 2050.45,
       "rot": 0.0,
       "flip": false
     }
@@ -15,16 +15,16 @@
   "maxZoom": 1.75,
   "safe": [
     0.0,
-    55.0,
-    1967.85,
-    1350.0
+    0.0,
+    1807.51,
+    1240.0
   ],
+  "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798464581620,
+    "sentAt": 1798533458683,
     "assets": {
       "bg_l04": "46d9ffafab37e0b3b2315d8cad10cf5a"
     }
-  },
-  "safeOver": 60.0
+  }
 }

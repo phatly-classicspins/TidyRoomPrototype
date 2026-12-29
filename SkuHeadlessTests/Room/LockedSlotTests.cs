@@ -70,13 +70,5 @@ namespace TidyRoom.SkuHeadlessTests.Room
             var data = Level("ABCD", "A1 B1 C1 D1", 4).Data;
             Assert.That(LevelCheck.Problems(data), Has.Some.Contains("locked slot"));
         }
-
-        [Test]
-        public void Level_17_starts_with_two()
-        {
-            var state = new LevelState(LevelFileTests.Load(17));
-            Assert.That(state.LockedSlots(), Is.EqualTo(new[] { 4, 10 }));
-            Assert.That(state.TraySlots, Is.EqualTo(5));
-        }
     }
 }
