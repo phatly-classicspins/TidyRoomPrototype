@@ -39,6 +39,7 @@ namespace Game.Presentation
                     new MoneySortShopReward
                     {
                         coins = MoneySortUiValue.Number(_shop.Coins(pack)),
+                        boosters = pack.Boosters,
                         infiniteLivesMinutes = MoneySortUiValue.Number(lives)
                     }, null, true, () => Buy(h, pack, placement, ct).Forget()),
                     title, _loc.Get(LocKeys.OfferLimited), null, () => { if (!h.Busy) h.Close(false); }));

@@ -36,6 +36,11 @@ namespace Game.Views
         [SerializeField] private GameObject _thankYouContent;
         [SerializeField] private TextMeshProUGUI _thankYouText;
         [SerializeField] private TextMeshProUGUI _titleText;
+        [SerializeField] private RectTransform _frame;
+        [SerializeField] private Vector2 _thankYouFramePosition;
+        [SerializeField] private float _thankYouTitleFontSize;
+        private Vector2 _ratingFramePosition;
+        private float _ratingTitleFontSize;
         [SerializeField] private Button[] _starButtons;
         [SerializeField] private Image[] _starImages;
         [SerializeField] private Sprite _selectedStar;
@@ -54,6 +59,8 @@ namespace Game.Views
             if (_moneySortInitialized) return;
             _moneySortInitialized = true;
             base.Init(manager);
+            if (_frame != null) _ratingFramePosition = _frame.anchoredPosition;
+            _ratingTitleFontSize = _titleText.fontSize;
             for (var i = 0; i < _starButtons.Length; i++)
             {
                 var rating = i + 1;
@@ -68,6 +75,8 @@ namespace Game.Views
             _ratingOffer = data.Length > 0 ? data[0] as RatingOffer : null;
             _thankYouOffer = data.Length > 0 ? data[0] as RatingThankYouOffer : null;
             var isThankYou = _thankYouOffer != null;
+            if (_frame != null) _frame.anchoredPosition = isThankYou ? _thankYouFramePosition : _ratingFramePosition;
+            if (_thankYouTitleFontSize > 0f) _titleText.fontSize = isThankYou ? _thankYouTitleFontSize : _ratingTitleFontSize;
             _ratingContent.SetActive(!isThankYou);
             _thankYouContent.SetActive(isThankYou);
             _titleText.text = isThankYou ? "Rating Submitted!" : "We'd like to hear from you";

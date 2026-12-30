@@ -1300,7 +1300,7 @@ MonoBehaviour:
   _lifeTimerText: {fileID: 6627874760230610145}
   _resourceGroup: {fileID: 9037116234923579349}
   _playButton: {fileID: 5318449394409154015}
-  _hardPlaySprite: {fileID: 21300000, guid: 6960ba786d9ca004fadd38ba92bd93a9, type: 3}
+  _hardPlaySprite: {fileID: 21300000, guid: 1b99355064cd3aa40a7da956ee6aea22, type: 3}
   _settingsButton: {fileID: 2824621763041242015}
   _moneyButton: {fileID: 4503121538655425901}
   _livesHud: {fileID: 8304187055289957805}

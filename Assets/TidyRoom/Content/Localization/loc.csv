@@ -9,8 +9,8 @@ home.tab.ranking,Ranking,Ranking
 gameplay.level,Level {0},Level {0}
 gameplay.count,{0}/{1},{0}/{1}
 win.title,WELL DONE!,HOÀN THÀNH!
-win.next,Next Level,Màn tiếp theo
-win.bonus,Bonus,Bonus
+win.next,Next level,Màn tiếp theo
+win.bonus,Free,Bonus
 win.play_again,Play again,Play again
 lose.play_on,Play On!,Play On!
 lose.play_on_message,"Your tray is full.
@@ -26,7 +26,7 @@ settings.music,Music,Music
 settings.haptics,Vibration,Vibration
 settings.terms,Terms of Service,Terms of Service
 settings.privacy,Privacy Policy,Privacy Policy
-ads.error.title,ERROR!,ERROR!
+ads.error.title,Error,Error
 ads.error.body,"No ads available at this time.
 Please try again later.","No ads available at this time.
 Please try again later."
@@ -50,8 +50,16 @@ ftue.l1.goal,Fill every box to tidy the room!,Fill every box to tidy the room!
 rating.title,We'd like to hear from you,We'd like to hear from you
 rating.submit,Submit,Submit
 rating.thanks_title,Rating Submitted!,Rating Submitted!
-rating.thanks_positive,Thanks for the love! Your support helps us bring you more great updates!,Thanks for the love! Your support helps us bring you more great updates!
-rating.thanks_negative,Thank you for helping us improve! We're working hard to make the game even better!,Thank you for helping us improve! We're working hard to make the game even better!
+rating.thanks_positive,"Thanks for the love!
+Your support helps us bring you
+more great updates!","Thanks for the love!
+Your support helps us bring you
+more great updates!"
+rating.thanks_negative,"Thank you for helping us improve!
+We're working hard to make
+the game even better!","Thank you for helping us improve!
+We're working hard to make
+the game even better!"
 rating.continue,Continue,Continue
 offline.title,No Internet,No Internet
 offline.body,"No Internet, please check
@@ -80,24 +88,26 @@ offer.timer,{0:00}:{1:00}:{2:00},{0:00}:{1:00}:{2:00}
 purchase.rewards,REWARDS!,REWARDS!
 purchase.continue,Continue,Continue
 purchase.restore.title,Restore Purchase,Restore Purchase
-purchase.restore.body,Your purchase has been successfully restored.,Your purchase has been successfully restored.
+purchase.restore.body,"Your purchase has been
+successfully restored.","Your purchase has been
+successfully restored."
 purchase.restore.ok,OK,OK
 purchase.failed.title,Purchase Failed,Purchase Failed
 purchase.failed.body,Your account wasn’t charged!,Your account wasn’t charged!
 goldbrick.desc,Grab your ultimate reward before they're gone!,Grab your ultimate reward before they're gone!
-goldbrick.no,No thanks,No thanks
+goldbrick.no,No Thanks,No Thanks
 goldbrick.get,Get Reward,Get Reward
 goldbrick.timer,{0}:{1:00},{0}:{1:00}
 goldbrick.extra_basket,+{0} Extra Basket,+{0} Extra Basket
-retry.title,Retry with a booster?,Retry with a booster?
-retry.body,"Watch a video and start again
-with a free Extra Basket!","Watch a video and start again
-with a free Extra Basket!"
-retry.action,Get it,Get it
+retry.title,Need a help?,Need a help?
+retry.body,"Retry the level
+with an Extra Basket booster.","Retry the level
+with an Extra Basket booster."
+retry.action,Get Booster,Get Booster
 skip.title,Skip this level?,Skip this level?
 skip.body,"Skip through this level
-and continue with the game","Skip through this level
-and continue with the game"
+and continue with the game.","Skip through this level
+and continue with the game."
 skip.action,Skip level,Skip level
 purchase.processing,Processing Purchase,Processing Purchase
 gameplay.hard,HARD,HARD
@@ -131,10 +141,10 @@ Put an item in its box."
 booster.hint.name,Hint,Hint
 booster.magnet.name,Magnet,Magnet
 booster.extra_basket.name,Extra Basket,Extra Basket
-booster.hint.tip,Not sure where to look? Tap Hint!,Not sure where to look? Tap Hint!
-booster.magnet.tip,Pull 3 items into a box!,Pull 3 items into a box!
-booster.extra_basket.tip,Open one more box!,Open one more box!
-booster.level,Lv {0},Lv {0}
+booster.hint.tip,Find an item to tidy. Tap the highlighted area.,Find an item to tidy. Tap the highlighted area.
+booster.magnet.tip,Pull matching items into an open basket.,Pull matching items into an open basket.
+booster.extra_basket.tip,Open one more basket to keep tidying.,Open one more basket to keep tidying.
+booster.level,Level {0},Lv {0}
 booster.locked,Unlocks at level {0},Unlocks at level {0}
 booster.buy,"Get {0} for coins, or {1} free with a video","Get {0} for coins, or {1} free with a video"
 booster.magnet.none,No open box can use it now,No open box can use it now
@@ -172,3 +182,6 @@ Reach the top before time runs out!"
 board.online,Online,Online
 board.offline,Offline,Offline
 board.continue,Tap to continue,Tap to continue
+booster.guide.tap,Tap on {0} booster,Tap on {0} booster
+booster.guide.item,Tap on highlighted item,Tap on highlighted item
+booster.buy.quantity,x{0},x{0}

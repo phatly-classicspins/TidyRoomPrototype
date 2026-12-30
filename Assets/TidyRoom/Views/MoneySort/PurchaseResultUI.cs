@@ -32,6 +32,8 @@ namespace Game.Views
         [SerializeField] private TextMeshProUGUI _coinsText;
         [SerializeField] private GameObject _bundleContent;
         [SerializeField] private ShopOfferItemUI _bundleRewards;
+        [SerializeField] private GameObject _boosterContent;
+        [SerializeField] private bool _heartIncludesInfinity;
 
         private PurchaseResultPresentation _presentation;
 
@@ -50,7 +52,8 @@ namespace Game.Views
             var reward = _presentation?.Reward;
             if (reward == null)
                 return;
-            bool bundle = reward.removeAds || reward.infiniteLivesMinutes > 0;
+            bool bundle = reward.removeAds || reward.infiniteLivesMinutes > 0 || reward.boosters > 0;
+            SetActive(_boosterContent, reward.boosters > 0);
             SetActive(_removeAdsContent, reward.removeAds);
             SetActive(_coinsContent, !bundle);
             SetActive(_bundleContent, bundle);
@@ -61,7 +64,7 @@ namespace Game.Views
             _bundleRewards.Bind(new ShopOfferView(null, null, null, default, reward, null, true, null));
             var content = _bundleContent.transform;
             foreach (var name in new[] { "Heart", "Infinity", "InfiniteLives" })
-                content.Find(name).gameObject.SetActive(reward.infiniteLivesMinutes > 0);
+                SetActive(content.Find(name)?.gameObject, reward.infiniteLivesMinutes > 0 && (name != "Infinity" || !_heartIncludesInfinity));
             foreach (var name in new[] { "CoinsIcon", "Coins" })
             {
                 var rect = (RectTransform)content.Find(name);

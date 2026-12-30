@@ -9,7 +9,7 @@ namespace Game.Views
     // the summary text and wire the per-reward labels and badges instead.
     public sealed class ShopOfferItemUI : MonoBehaviour
     {
-        public void BindCardSlotLabels(ShopCardVisual card){SetText(_titleText,card.Title);SetText(_priceText,card.Price);foreach(var label in _boosterCounts){if(label!=null){label.gameObject.SetActive(card.BoosterCount>0);label.text=card.BoosterCount.ToString();}}SetText(_coinsText,card.Coins);SetText(_infiniteLivesText,card.Lives);if(card.Timer!=null)SetText(_timerText,card.Timer);}
+        public void BindCardSlotLabels(ShopCardVisual card){SetText(_titleText,card.Title);SetText(_priceText,card.Price);foreach(var label in _boosterCounts){if(label!=null){label.gameObject.SetActive(card.BoosterCount>0);label.text=FormatBoosterCount(card.BoosterCount);}}SetText(_coinsText,card.Coins);SetText(_infiniteLivesText,card.Lives);if(card.Timer!=null)SetText(_timerText,card.Timer);}
         [Tooltip("ShopConfigSO product id this card sells.")]
         [SerializeField] private string _productId;
         [SerializeField] private TextMeshProUGUI _titleText;
@@ -22,6 +22,7 @@ namespace Game.Views
         [Header("Per-reward labels (optional)")]
         [SerializeField] private TextMeshProUGUI _coinsText;
         [SerializeField] private TextMeshProUGUI[] _boosterCounts = System.Array.Empty<TextMeshProUGUI>();
+        [SerializeField] private string _boosterCountFormat = "{0}";
         [Tooltip("{0} is replaced by the formatted coin amount, e.g. \"Plus {0} coins\".")]
         [SerializeField] private string _coinsFormat = "{0}";
         [SerializeField] private TextMeshProUGUI _infiniteLivesText;
@@ -54,6 +55,12 @@ namespace Game.Views
             // Keeps the art placed in the prefab unless the config overrides it.
             if (_icon != null && view.Icon != null)
                 _icon.sprite = view.Icon;
+            foreach (var label in _boosterCounts)
+            {
+                if (label == null) continue;
+                label.gameObject.SetActive(reward.boosters > 0);
+                label.text = FormatBoosterCount(reward.boosters);
+            }
             SetCount(_coinsText, reward.coins, string.Format(
                 string.IsNullOrEmpty(_coinsFormat) ? "{0}" : _coinsFormat, reward.coins.ToString("N0")));
             SetCount(_infiniteLivesText, reward.infiniteLivesMinutes, FormatDuration(reward.infiniteLivesMinutes));
@@ -102,6 +109,9 @@ namespace Game.Views
 
         public static string FormatDuration(int minutes) =>
             minutes >= 60 && minutes % 60 == 0 ? $"{minutes / 60}h" : $"{minutes}m";
+
+        private string FormatBoosterCount(int count) =>
+            string.Format(string.IsNullOrEmpty(_boosterCountFormat) ? "{0}" : _boosterCountFormat, count);
 
         private void OnBuy()
         {

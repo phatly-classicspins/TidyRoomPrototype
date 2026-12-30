@@ -4,6 +4,10 @@ Shader "Game/UI/ItemEdge"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
+        _ArtSaturation ("Art Saturation", Range(0,2)) = 1
+        _ArtContrast ("Art Contrast", Range(0.5,1.5)) = 1
+        _ArtExposure ("Art Exposure", Range(0.5,1.5)) = 1
+        [Toggle] _UseItemEdge ("Use Item Edge Mesh", Float) = 1
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -53,6 +57,7 @@ Shader "Game/UI/ItemEdge"
             sampler2D _MainTex;
             fixed4 _Color, _TextureSampleAdd;
             float4 _ClipRect;
+            float _ArtSaturation, _ArtContrast, _ArtExposure, _UseItemEdge;
             v2f vert(appdata v)
             {
                 v2f o;
@@ -72,7 +77,24 @@ Shader "Game/UI/ItemEdge"
             }
             fixed4 frag(v2f i) : SV_Target
             {
+                // Plain backdrop quads have no item-edge vertex channels.
+                if (_UseItemEdge < .5) { i.bounds = float4(0,0,1,1); i.settings = 0; i.edge = 0; }
                 fixed4 main = sampleSprite(i.uv, i.bounds);
+                // Grade painted art in perceptual sRGB, consistently in Linear and Gamma projects.
+                if (_ArtSaturation != 1 || _ArtContrast != 1 || _ArtExposure != 1)
+                {
+                    float3 art = main.rgb;
+                    #ifndef UNITY_COLORSPACE_GAMMA
+                    art = LinearToGammaSpace(art);
+                    #endif
+                    float gray = dot(art, float3(.299,.587,.114));
+                    art = lerp(gray.xxx, art, _ArtSaturation);
+                    art = saturate(((art - .5) * _ArtContrast + .5) * _ArtExposure);
+                    #ifndef UNITY_COLORSPACE_GAMMA
+                    art = GammaToLinearSpace(art);
+                    #endif
+                    main.rgb = art;
+                }
                 float2 d = i.settings.xy;
                 fixed a = main.a;
                 a = max(a, sampleSprite(i.uv + float2(d.x,0), i.bounds).a);

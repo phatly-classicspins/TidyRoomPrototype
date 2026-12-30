@@ -23,6 +23,9 @@ namespace Game.Views
         private ItemFlightEffects _effects;
         private int _trail = -1;
 
+        /// <summary>Level art preset; alpha hit testing, outlines and geometry stay unchanged.</summary>
+        public void SetArtMaterial(Material material) => _image.material = material;
+
         public void SetFlightEffects(ItemFlightEffects effects) => _effects = effects;
         private Vector3 _restAngles;
         private float _mirror = 1f;   // -1: a painted picture lying mirrored

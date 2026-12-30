@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e5b35caca18778e4dbe2fbaca43305b9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7c96ddf3ea5dabc4391a0f5bec545cb5, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1133,8 +1133,18 @@ MonoBehaviour:
   externalBubble: {fileID: 2615679277231469060}
   externalBubbleImage: {fileID: 6668235657616238535}
   externalLabel: {fileID: 2103541965419298962}
-  tapBubble: {fileID: 21300000, guid: e5b35caca18778e4dbe2fbaca43305b9, type: 3}
-  goalBubble: {fileID: 21300000, guid: e5b35caca18778e4dbe2fbaca43305b9, type: 3}
+  tapBubble: {fileID: 21300000, guid: 7c96ddf3ea5dabc4391a0f5bec545cb5, type: 3}
+  goalBubble: {fileID: 21300000, guid: 7c96ddf3ea5dabc4391a0f5bec545cb5, type: 3}
+  externalBubbleSize: {x: 0, y: 0}
+  externalBubbleMargins: {x: 0, y: 0, z: 0, w: 0}
+  externalFontSizeRange: {x: 0, y: 0}
+  externalBubbleBottom: 309
+  boosterBubble: {fileID: 0}
+  boosterBubbleFont: {fileID: 0}
+  boosterBubbleMaterial: {fileID: 0}
+  boosterBubbleColor: {r: 1, g: 1, b: 1, a: 1}
+  boosterBubbleSize: {x: 430, y: 155}
+  boosterBubbleTop: 335
   board: {fileID: 0}
   visualRoot: {fileID: 8561814618880226793}
   leftShade: {fileID: 3084826604789324990}
@@ -1411,14 +1421,14 @@ MonoBehaviour:
   m_text: Tap to send chip stack
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f08ffd8f227073d489f844e4a4ae4be7, type: 2}
-  m_sharedMaterial: {fileID: 5252018471787057653, guid: f08ffd8f227073d489f844e4a4ae4be7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 2fe5737bbaeda064fb792b34f531c2e7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0, g: 0.35686275, b: 0.8784314, a: 1}
+  m_fontColor: {r: 0.28, g: 0.18, b: 0.92, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1439,7 +1449,7 @@ MonoBehaviour:
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 23
+  m_fontSizeMin: 26
   m_fontSizeMax: 34
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -1474,7 +1484,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 45, y: 20, z: 45, w: 50}
+  m_margin: {x: 30, y: 18, z: 30, w: 28}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

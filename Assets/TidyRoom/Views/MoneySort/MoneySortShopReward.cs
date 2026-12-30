@@ -15,6 +15,7 @@ namespace Game.Views {
     {
         [Min(0)] public int coins;
         [Min(0)] public int infiniteLivesMinutes;
+        [Min(0)] public int boosters;
         // Removes banner + interstitial forever and lets the game run offline.
         public bool removeAds;
 

@@ -39,6 +39,8 @@ namespace Game.Views
             RowActive = Hex("FFE08A"), StripLine = Hex("C98AA4", 0.7f), TrackOff = Hex("4B3A63"), TrackBack = Hex("CFE9FF"), Online = Hex("43B84F"), Offline = Hex("9C93AC"), BarBack = Hex("B08A62"), CounterBack = Hex("5A3415", 0.8f);
         public static readonly Color[] EventColors = { Hex("FFC21F"), Hex("F0433A"), Hex("3FA9F5"), Hex("A06BFF") };
         public static readonly Color[] Avatars = { Hex("F0433A"), Hex("3FA9F5"), Hex("43B84F"), Hex("FFC21F"), Hex("A06BFF"), Hex("F58A3C") };
+        /// <summary>The stars that twinkle over the cleaned room.</summary>
+        public static readonly Color SparkleGold = Hex("FFE27A"), SparkleWhite = Hex("FFFDF0");
         public static readonly Color ScorePop = OnColor;
         public static readonly Color ComboPop = Hex("FFEF48");
 

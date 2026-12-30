@@ -240,6 +240,7 @@ namespace Game.Presentation
                 {
                     coins = (int)Math.Min(pack.Coins, int.MaxValue),
                     removeAds = pack.Id == ShopCatalog.RemoveAdsId,
+                    boosters = pack.Boosters,
                     infiniteLivesMinutes = pack.UnlimitedLivesHours * 60
                 }, () => close.TrySetResult()));
                 ui.SetLabel("@OfferCard/Title", _loc.Get(failed ? LocKeys.PurchaseFailedTitle : LocKeys.PurchaseRewards));

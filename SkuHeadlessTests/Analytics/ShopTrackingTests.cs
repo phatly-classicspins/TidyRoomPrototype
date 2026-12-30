@@ -32,7 +32,7 @@ namespace TidyRoom.SkuHeadlessTests.Analytics
             var e = sink.Last(TrackingNames.StoreEntered);
             Assert.That(e.Params.Select(p => p.Key), Is.EqualTo(new[] { "store_id", "store_name", "store_type", "store_items", "placement", "additional_data" }));
             Assert.That((V(e, "store_id"), V(e, "store_type"), V(e, "store_items"), V(e, "placement")),
-                Is.EqualTo(("shop", "iap", "[\"tidy.room.coins_1k\",\"tidy.room.pack_small\"]", "home_shop")));
+                Is.EqualTo(("shop", "iap", "[\"bunny.tidy.coins_1k\",\"bunny.tidy.pack_small\"]", "home_shop")));
         }
 
         [Test]
@@ -41,7 +41,7 @@ namespace TidyRoom.SkuHeadlessTests.Analytics
             t.IapStarted(P("pack_medium"), "Medium Pack", TrackingNames.HomeShop);
             var e = sink.Last(TrackingNames.IapStart);
             Assert.That((V(e, "product_id"), V(e, "product_name"), V(e, "balance"), V(e, "placement"), V(e, "real_currency_name"), V(e, "value")),
-                Is.EqualTo(("tidy.room.pack_medium", "Medium Pack", 560L, "home_shop", "USD", 9.99)));
+                Is.EqualTo(("bunny.tidy.pack_medium", "Medium Pack", 560L, "home_shop", "USD", 9.99)));
         }
 
         [Test]
@@ -49,7 +49,7 @@ namespace TidyRoom.SkuHeadlessTests.Analytics
         {
             t.IapCompleted(P("pack_medium"), "Medium Pack", TrackingNames.HomeShop);
             var adjust = sink.Events.OfType<PurchaseCompleted>().Single();
-            Assert.That((adjust.WireName(), adjust.ProductId, adjust.PriceUsd), Is.EqualTo(("purchase_completed", "tidy.room.pack_medium", 9.99)));
+            Assert.That((adjust.WireName(), adjust.ProductId, adjust.PriceUsd), Is.EqualTo(("purchase_completed", "bunny.tidy.pack_medium", 9.99)));
         }
 
         [Test]

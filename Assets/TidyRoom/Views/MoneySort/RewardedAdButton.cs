@@ -103,27 +103,17 @@ namespace Game.Views
         private void SetNoAdsContent(bool noAds)
         {
             if (noAds == _showingNoAds)
+            {
+                // Reward art may be configured after Bind while the ad is already unavailable.
+                if (noAds) HideContentForNoAds(GetOrCreateLabel());
                 return;
+            }
             _showingNoAds = noAds;
             if (noAds)
             {
                 var label = GetOrCreateLabel();
                 _hiddenContent.Clear();
-                foreach (Transform child in transform)
-                {
-                    if (child.gameObject == label.gameObject || !child.gameObject.activeSelf)
-                        continue;
-                    _hiddenContent.Add(child.gameObject);
-                    child.gameObject.SetActive(false);
-                }
-                foreach (var decoration in _decorations)
-                {
-                    if (decoration == null || !decoration.activeSelf)
-                        continue;
-                    _hiddenContent.Add(decoration);
-                    decoration.SetActive(false);
-                }
-                label.gameObject.SetActive(true);
+                HideContentForNoAds(label);
                 SetGray(true);
                 return;
             }
@@ -137,6 +127,23 @@ namespace Game.Views
             if (_noAdsLabel != null)
                 _noAdsLabel.gameObject.SetActive(false);
             SetGray(false);
+        }
+
+        private void HideContentForNoAds(TextMeshProUGUI label)
+        {
+            foreach (Transform child in transform)
+            {
+                if (child.gameObject == label.gameObject || !child.gameObject.activeSelf) continue;
+                if (!_hiddenContent.Contains(child.gameObject)) _hiddenContent.Add(child.gameObject);
+                child.gameObject.SetActive(false);
+            }
+            foreach (var decoration in _decorations)
+            {
+                if (decoration == null || !decoration.activeSelf) continue;
+                if (!_hiddenContent.Contains(decoration)) _hiddenContent.Add(decoration);
+                decoration.SetActive(false);
+            }
+            label.gameObject.SetActive(true);
         }
 
         // Greys the button's own background; the disabled tint is neutralised so the grey stays opaque.

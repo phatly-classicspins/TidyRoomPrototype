@@ -82,6 +82,11 @@ namespace Game.Infrastructure
             if (file != null) _safeOver[level] = file.SafeOver;
             if (file != null && file.TryGetSafe(out var sx, out var sy, out var sw, out var sh))
                 _safe[level] = new Rect(sx - sw / 2f, sy - sh / 2f, sw, sh);
+            // A level may override the approved shared art preset; both are cached with its backdrop.
+            var backdropMaterial = Resources.Load<Material>($"{Folder}/level{level:00}_BackdropColor")
+                ?? Resources.Load<Material>($"{Folder}/DefaultBackdropColor");
+            var itemMaterial = Resources.Load<Material>($"{Folder}/level{level:00}_ItemColor")
+                ?? Resources.Load<Material>($"{Folder}/DefaultItemColor");
             var layers = new List<RoomBackdropLayer>();
             foreach (var layer in file?.layers ?? Array.Empty<BackdropLayerData>())
             {
@@ -94,7 +99,7 @@ namespace Game.Infrastructure
 
                 layers.Add(new RoomBackdropLayer
                 {
-                    Sprite = sprite, X = layer.x, Y = layer.y, Width = layer.width, Height = layer.height, Angle = layer.rot, Flip = layer.flip,
+                    Sprite = sprite, BackdropMaterial = backdropMaterial, ItemMaterial = itemMaterial, X = layer.x, Y = layer.y, Width = layer.width, Height = layer.height, Angle = layer.rot, Flip = layer.flip,
                 });
             }
 

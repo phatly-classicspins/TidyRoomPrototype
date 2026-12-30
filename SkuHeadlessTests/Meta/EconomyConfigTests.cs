@@ -10,6 +10,22 @@ namespace TidyRoom.SkuHeadlessTests.Meta
     /// <summary>CR-012 G (D-043): every balance number is a <c>GameConfigKeys</c> entry, defaulting to <see cref="EconomyTuning"/>.</summary>
     public class EconomyConfigTests
     {
+        // Approved FTUE mockup shows the ad reward together with Next Level at levels 6–9 already.
+        [TestCase(1, WinScreen.ExcellentOnly)]
+        [TestCase(4, WinScreen.ExcellentOnly)]
+        [TestCase(5, WinScreen.ExcellentOnly)]
+        [TestCase(6, WinScreen.NextAndBonus)]
+        [TestCase(7, WinScreen.NextAndBonus)]
+        [TestCase(9, WinScreen.NextAndBonus)]
+        [TestCase(10, WinScreen.NextAndBonus)]
+        [TestCase(11, WinScreen.NextAndBonus)]
+        [TestCase(40, WinScreen.NextAndBonus)]
+        public void Approved_win_flow_offers_bonus_from_the_first_reward_popup(int level, WinScreen expected)
+        {
+            var tuning = EconomyConfig.Read(InMemoryConfig.Create(EconomyConfig.Defaults().Values));
+            Assert.That(tuning.WinScreenAt(level), Is.EqualTo(expected));
+        }
+
         [Test]
         public void With_no_remote_the_tuning_is_the_code_defaults()
         {

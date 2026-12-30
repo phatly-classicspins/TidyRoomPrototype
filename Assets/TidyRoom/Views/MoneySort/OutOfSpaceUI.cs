@@ -35,6 +35,8 @@ namespace Game.Views
         [SerializeField] private Button adButton;
         [SerializeField] private Sprite _availableAdButtonSprite;
         [SerializeField] private Sprite _unavailableAdButtonSprite;
+        [SerializeField] private Vector2 _unavailableAdButtonSize;
+        private Vector2 _availableAdButtonSize;
         [SerializeField] private Button closeButton;
         [SerializeField] private RectTransform introBanner;
         [SerializeField] private RectTransform popupCard;
@@ -43,6 +45,25 @@ namespace Game.Views
         [SerializeField, Min(0f)] private float bannerEnterDuration = 0.55f;
         [SerializeField, Min(0f)] private float bannerHoldDuration = 0.65f;
         [SerializeField, Min(0f)] private float bannerExitDuration = 0.3f;
+
+        [SerializeField] private Button _tutorialOkButton;
+        [SerializeField] private Image _boosterCoinIcon, _boosterAdIcon;
+        [SerializeField] private TMP_Text _boosterCoinQuantity, _boosterAdQuantity;
+        [SerializeField] private TMP_Text _offerTitle;
+        [SerializeField] private Material _boosterTitleMaterial;
+        [SerializeField] private TMP_ColorGradient _boosterTitleGradient;
+        [SerializeField] private RectTransform _coinSymbol;
+        [SerializeField] private Vector2 _boosterCoinSymbolPosition;
+        [SerializeField] private Vector2 _boosterCardPosition;
+        [SerializeField] private Vector4 _boosterCoinPriceMargin;
+        [SerializeField] private Vector4 _boosterAdLabelMargin;
+        [SerializeField] private float _boosterAdLabelFontSize;
+        [Header("Element explanation layout")]
+        [SerializeField] private Vector2 _elementCardPosition;
+        [SerializeField] private Vector4 _elementPreviewLayout;
+        [SerializeField] private Vector4 _elementMessageLayout;
+        [SerializeField] private Vector2 _elementOkPosition;
+        private Action _tutorialContinue;
 
         private OutOfSpaceOffer offer;
         private Image picture;
@@ -61,6 +82,7 @@ namespace Game.Views
             if (appearanceCached) return;
             bannerTargetPosition = introBanner.anchoredPosition;
             backdropAlpha = backdrop.color.a;
+            _availableAdButtonSize = ((RectTransform)adButton.transform).sizeDelta;
             appearanceCached = true;
         }
 
@@ -72,6 +94,7 @@ namespace Game.Views
             coinButton.onClick.AddListener(OnCoinClicked);
             adButton.onClick.AddListener(OnAdClicked);
             closeButton.onClick.AddListener(OnCloseClicked);
+            if (_tutorialOkButton != null) _tutorialOkButton.onClick.AddListener(OnTutorialContinue);
         }
 
         public override void SetData(params object[] data)
@@ -189,11 +212,70 @@ namespace Game.Views
 
         /// <summary>Show <paramref name="sprite"/> where the tray preview is (the booster purchase offer); null brings the
         /// preview back.</summary>
+        public void SetBoosterPresentation(Sprite sprite, string coinQuantity, string adQuantity)
+        {
+            SetPicture(sprite);
+            popupCard.anchoredPosition = _boosterCardPosition;
+            if (_boosterCoinIcon != null) { _boosterCoinIcon.sprite = sprite; _boosterCoinIcon.gameObject.SetActive(true); }
+            if (_boosterAdIcon != null) { _boosterAdIcon.sprite = sprite; _boosterAdIcon.gameObject.SetActive(true); }
+            if (_boosterCoinQuantity != null) _boosterCoinQuantity.text = coinQuantity;
+            if (_boosterAdQuantity != null) _boosterAdQuantity.text = adQuantity;
+            if (_offerTitle != null && _boosterTitleMaterial != null) _offerTitle.fontSharedMaterial = _boosterTitleMaterial;
+            if (_offerTitle != null && _boosterTitleGradient != null) _offerTitle.colorGradientPreset = _boosterTitleGradient;
+            if (_coinSymbol != null) _coinSymbol.anchoredPosition = _boosterCoinSymbolPosition;
+            coinPriceText.margin = _boosterCoinPriceMargin;
+            var adLabel = adButton.GetComponentInChildren<TMP_Text>(true);
+            if (adLabel != null && _boosterAdLabelFontSize > 0f)
+            {
+                adLabel.margin = _boosterAdLabelMargin;
+                adLabel.fontSize = _boosterAdLabelFontSize;
+                // The localized caption enables TMP auto-size; keep it inside this authored booster slot.
+                adLabel.fontSizeMax = _boosterAdLabelFontSize;
+                adLabel.fontSizeMin = Mathf.Min(adLabel.fontSizeMin, _boosterAdLabelFontSize);
+            }
+        }
+
+        /// <summary>The covered-item explanation uses the existing tutorial card and close/OK flow.</summary>
+        public void SetElementPresentation(Sprite sprite)
+        {
+            var preview = (RectTransform)FindDeep(popupCard, "SlotPreview");
+            if (preview != null)
+            {
+                preview.anchoredPosition = new Vector2(_elementPreviewLayout.x, _elementPreviewLayout.y);
+                preview.sizeDelta = new Vector2(_elementPreviewLayout.z, _elementPreviewLayout.w);
+            }
+            SetBoosterPresentation(sprite, string.Empty, string.Empty);
+            popupCard.anchoredPosition = _elementCardPosition;
+            if (sprite == null && preview != null)
+                foreach (Transform child in preview) child.gameObject.SetActive(false);
+            var message = FindDeep(popupCard, "Message") as RectTransform;
+            if (message != null)
+            {
+                message.anchoredPosition = new Vector2(_elementMessageLayout.x, _elementMessageLayout.y);
+                message.sizeDelta = new Vector2(_elementMessageLayout.z, _elementMessageLayout.w);
+            }
+            if (_tutorialOkButton != null)
+                ((RectTransform)_tutorialOkButton.transform).anchoredPosition = _elementOkPosition;
+        }
+
+        public void SetTutorialIntro(Action onContinue, string okLabel)
+        {
+            _tutorialContinue = onContinue;
+            coinButton.gameObject.SetActive(false);
+            adButton.gameObject.SetActive(false);
+            if (_tutorialOkButton == null) return;
+            _tutorialOkButton.gameObject.SetActive(true);
+            _tutorialOkButton.GetComponentInChildren<TMP_Text>(true).text = okLabel;
+        }
+
+        private void OnTutorialContinue() => _tutorialContinue?.Invoke();
+
         public void SetPicture(Sprite sprite)
         {
             var preview = FindDeep(popupCard, "SlotPreview");
             if (preview == null) return;
-            preview.gameObject.SetActive(sprite == null);
+            preview.gameObject.SetActive(true);
+            foreach (Transform child in preview) child.gameObject.SetActive(sprite == null);
             if (sprite == null)
             {
                 if (picture != null) picture.gameObject.SetActive(false);
@@ -240,6 +322,9 @@ namespace Game.Views
         public void SetAdAvailable(bool available)
         {
             if (adButton == null) return;
+            CacheAppearance();
+            if (_unavailableAdButtonSize.x > 0f)
+                ((RectTransform)adButton.transform).sizeDelta = available ? _availableAdButtonSize : _unavailableAdButtonSize;
             if (adButton.TryGetComponent(out RewardedAdButton rewarded)) rewarded.SetAvailability(available);
             var sprite = available ? _availableAdButtonSprite : _unavailableAdButtonSprite;
             if (sprite != null) adButton.image.sprite = sprite;
@@ -255,6 +340,7 @@ namespace Game.Views
             if (coinButton != null) coinButton.onClick.RemoveListener(OnCoinClicked);
             if (adButton != null) adButton.onClick.RemoveListener(OnAdClicked);
             if (closeButton != null) closeButton.onClick.RemoveListener(OnCloseClicked);
+            if (_tutorialOkButton != null) _tutorialOkButton.onClick.RemoveListener(OnTutorialContinue);
         }
     }
 }

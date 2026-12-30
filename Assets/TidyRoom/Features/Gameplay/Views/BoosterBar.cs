@@ -27,23 +27,30 @@ namespace Game.Views
     /// under the board's safe area, drawn with <see cref="BoosterArt"/> until the boosters have painted art. It shows what it is
     /// given and relays a press as the tile's index.
     /// </summary>
+    [Serializable] internal sealed class BoosterBarSkin { public Sprite[] Backgrounds = Array.Empty<Sprite>(); public Sprite[] Icons = Array.Empty<Sprite>(); public Sprite LockedBackground, Padlock, CountBadge, PlusBadge; public TMP_FontAsset LockedFont; public Material LockedMaterial; }
+
     internal sealed class BoosterBar
     {
         public const float Height = 176f;   // the strip the room gives up above the bottom banner
         private const float Tile = 148f, Step = 212f, Icon = 112f, BadgeSize = 58f, Bottom = 16f;
 
         private readonly RectTransform _root;
+        private readonly Sprite[] _normalBackgrounds = new Sprite[3];
+        private readonly Sprite _lockedBackground;
+        private readonly bool _customSkin;
         private readonly Image[] _tiles = new Image[3];
         private readonly Image[] _icons = new Image[3];
         private readonly GameObject[] _locks = new GameObject[3];
         private readonly TextMeshProUGUI[] _levels = new TextMeshProUGUI[3];
+        private readonly TextMeshProUGUI[] _lockTitles = new TextMeshProUGUI[3];
         private readonly Image[] _badges = new Image[3];
         private readonly TextMeshProUGUI[] _counts = new TextMeshProUGUI[3];
         private readonly GameObject[] _plus = new GameObject[3];
         private readonly bool[] _active = new bool[3];
 
-        public BoosterBar(RectTransform parent, int siblingIndex, TMP_FontAsset font, Material fontMaterial, Action<int> pressed)
+        public BoosterBar(RectTransform parent, int siblingIndex, TMP_FontAsset font, Material fontMaterial, Action<int> pressed, BoosterBarSkin art = null)
         {
+            _customSkin = art != null; _lockedBackground = art?.LockedBackground;
             _root = Node("Boosters", parent);
             _root.anchorMin = _root.anchorMax = _root.pivot = new Vector2(0.5f, 0f);
             _root.sizeDelta = new Vector2(3 * Step, Height);
@@ -62,17 +69,36 @@ namespace Game.Views
                 button.onClick.AddListener(() => pressed?.Invoke(index));
                 ClickSound.Ensure(button);
                 _tiles[i] = tile;
+                _normalBackgrounds[i] = tile.sprite;
+                if(art != null && i < art.Backgrounds.Length && art.Backgrounds[i] != null) _normalBackgrounds[i] = tile.sprite = art.Backgrounds[i];
                 _icons[i] = Image("Icon", tile.rectTransform, BoosterArt.Icon(i), new Vector2(0f, 6f), Icon);
                 _icons[i].enabled = skin == null;
+                if(art != null){_icons[i].enabled=i < art.Icons.Length && art.Icons[i] != null;if(_icons[i].enabled)_icons[i].sprite=art.Icons[i];}
 
                 var locked = Node("Locked", tile.rectTransform);
-                Image("Padlock", locked, BoosterArt.Padlock, new Vector2(0f, 14f), 72f);
+                Image("Padlock", locked, art?.Padlock != null ? art.Padlock : BoosterArt.Padlock, new Vector2(0f, 14f), 72f);
                 _levels[i] = Text("Level", locked, font, fontMaterial, new Vector2(0f, -44f), new Vector2(Tile, 44f), 32f);
                 _locks[i] = locked.gameObject;
 
-                _badges[i] = Image("Badge", tile.rectTransform, BoosterArt.CountBadge, new Vector2(Tile / 2f - 12f, Tile / 2f - 12f), BadgeSize);
+                _badges[i] = Image("Badge", tile.rectTransform, art?.CountBadge != null ? art.CountBadge : BoosterArt.CountBadge, new Vector2(Tile / 2f - 12f, Tile / 2f - 12f), BadgeSize);
                 _counts[i] = Text("Count", _badges[i].rectTransform, font, fontMaterial, Vector2.zero, new Vector2(BadgeSize, BadgeSize), 32f);
-                _plus[i] = Image("Plus", tile.rectTransform, BoosterArt.PlusBadge, new Vector2(Tile / 2f - 12f, Tile / 2f - 12f), BadgeSize).gameObject;
+                _plus[i] = Image("Plus", tile.rectTransform, art?.PlusBadge != null ? art.PlusBadge : BoosterArt.PlusBadge, new Vector2(Tile / 2f - 12f, Tile / 2f - 12f), BadgeSize).gameObject;
+                if(_customSkin){
+                    var corner=new Vector2(i==0?33f:52f,i==0?-33f:-52f);
+                    _badges[i].rectTransform.anchoredPosition=corner;
+                    ((RectTransform)_plus[i].transform).anchoredPosition=corner;
+                    var pad=(RectTransform)locked.Find("Padlock");pad.anchoredPosition=new Vector2(57f,-25f);pad.sizeDelta=Vector2.one*52f;
+                    var lockFont=art.LockedFont != null ? art.LockedFont : font;
+                    var lockMaterial=art.LockedMaterial != null ? art.LockedMaterial : fontMaterial;
+                    _lockTitles[i]=Text("LockTitle",locked,lockFont,lockMaterial,new Vector2(-4f,35f),new Vector2(Tile,40f),30f);
+                    _levels[i].font=lockFont;_levels[i].fontSharedMaterial=lockMaterial;
+                    _levels[i].fontSize=70f;_levels[i].rectTransform.anchoredPosition=new Vector2(-3f,-12f);_levels[i].rectTransform.sizeDelta=new Vector2(Tile,90f);
+                    foreach(var label in new[]{_lockTitles[i],_levels[i]}){
+                        label.fontStyle=FontStyles.Normal;label.enableAutoSizing=false;label.enableVertexGradient=true;
+                        label.color=Color.white;label.colorGradient=new VertexGradient(new Color(1f,1f,.94f),new Color(1f,1f,.94f),new Color(.84f,.87f,.76f),new Color(.84f,.87f,.76f));
+                        label.UpdateMeshPadding();
+                    }
+                }
             }
         }
 
@@ -89,13 +115,20 @@ namespace Game.Views
             {
                 var t = i < tiles.Length ? tiles[i] : new BoosterTileVisual { Locked = string.Empty };
                 bool locked = t.Locked != null;
-                _tiles[i].color = _icons[i].enabled ? (locked ? DesignTokens.BoosterTileLocked : DesignTokens.BoosterTile) : Color.white;
+                if(_customSkin)_tiles[i].sprite=locked && _lockedBackground != null ? _lockedBackground : _normalBackgrounds[i];
+                _tiles[i].color = !_customSkin && _icons[i].enabled ? (locked ? DesignTokens.BoosterTileLocked : DesignTokens.BoosterTile) : Color.white;
                 _icons[i].gameObject.SetActive(!locked);
                 _locks[i].SetActive(locked);
-                if (locked) _levels[i].text = t.Locked;
+                if (locked) {
+                    if(_customSkin){
+                        var value=t.Locked.Trim();int split=value.LastIndexOf((char)32);
+                        _lockTitles[i].text=split>=0?value.Substring(0,split):string.Empty;
+                        _levels[i].text=split>=0?value.Substring(split+1):value;
+                    }else _levels[i].text=t.Locked;
+                }
                 _badges[i].gameObject.SetActive(!locked && t.Badge != null);
                 if (t.Badge != null) _counts[i].text = t.Badge;
-                _plus[i].SetActive(!locked && t.Badge == null && _icons[i].enabled);
+                _plus[i].SetActive(!locked && t.Badge == null && (_icons[i].enabled || _customSkin));
                 _active[i] = t.Active;
                 if (!t.Active) _tiles[i].rectTransform.localScale = Vector3.one;
             }
@@ -116,7 +149,7 @@ namespace Game.Views
                 if (_active[i]) _tiles[i].rectTransform.localScale = Vector3.one * (1f + 0.06f * (0.5f + 0.5f * Mathf.Sin(time * 7f)));
         }
 
-        // ── building ────────────────────────────────────────────────────────────
+        // â”€â”€ building â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
         private static RectTransform Node(string name, Transform parent)
         {
@@ -244,7 +277,13 @@ namespace Game.Views
         });
 
         /// <summary>0 Hint, 1 Magnet, 2 Extra Basket.</summary>
-        public static Sprite Icon(int booster) => Icons[booster] ??= booster == 0 ? Hint() : booster == 1 ? Magnet() : Basket();
+        private static BoosterIconSet _iconSet;
+        public static Sprite Icon(int booster)
+        {
+            if (_iconSet == null) _iconSet = Resources.Load<BoosterIconSet>("BunnyBoosterIcons");
+            var authored = _iconSet != null ? _iconSet.Icon(booster) : null;
+            return authored != null ? authored : (Icons[booster] ??= booster == 0 ? Hint() : booster == 1 ? Magnet() : Basket());
+        }
 
         private static Sprite Hint() => Paint(128, p =>
         {
@@ -273,7 +312,7 @@ namespace Game.Views
         {
             // a wicker basket, wider at the mouth than at the foot, so it never reads as the padlock of a locked tile
             const float cx = -6f, top = -2f, foot = -48f, mouthHalf = 48f, footHalf = 32f;
-            const float slope = (mouthHalf - footHalf) / (top - foot), norm = 1.0308f;   // sqrt(1 + slope²)
+            const float slope = (mouthHalf - footHalf) / (top - foot), norm = 1.0308f;   // sqrt(1 + slopeÂ²)
             Func<float, float, float> body = (x, y) =>
                 Math.Max(Math.Max(y - top, foot - y), (Math.Abs(x - cx) - (footHalf + (y - foot) * slope)) / norm) - 4f;
             Func<float, float, float> rim = (x, y) => Box(x, y, cx, top + 2f, mouthHalf + 4f, 7f, 6f);
@@ -315,7 +354,7 @@ namespace Game.Views
             p.Fill((x, y) => Math.Abs(Circle(x, y, 0f, 0f, 118f)) - 4.5f, Color.white);
         });
 
-        // ── distances (pixels, origin in the middle, y up; negative = inside) ─────
+        // â”€â”€ distances (pixels, origin in the middle, y up; negative = inside) â”€â”€â”€â”€â”€
 
         private static float Circle(float x, float y, float cx, float cy, float r) => Mathf.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) - r;
 

@@ -25,12 +25,16 @@ namespace Game.Views
         [SerializeField] private RectTransform _roomArea;      // stretched; its bottom rises over the ad banner
         [SerializeField] private BoxSlotView[] _boxes;
         [SerializeField] private TrayView _tray;
+        [SerializeField] private BoosterBarSkin _boosterSkin;
         [SerializeField] private ItemFlightEffects _itemEffects;
         [SerializeField] private RectTransform _flyLayer;
         [SerializeField] private RectTransform _cleanBanner;
         [SerializeField] private TextMeshProUGUI _cleanText;
         [SerializeField] private GameObject _toast;
         [SerializeField] private TextMeshProUGUI _toastText;
+        [Tooltip("Booster and score typography is independent of the toast skin.")]
+        [SerializeField] private TMP_FontAsset _boosterAndScoreFont;
+        [SerializeField] private Material _boosterAndScoreMaterial;
 
         private int _flying, _builds;
         private float _bannerRest;
@@ -39,6 +43,7 @@ namespace Game.Views
         private Coroutine _banner, _toastRoutine;
         private int _boxedFrame = -1;
         private BoosterBar _boosters;
+        private RoomSparkles _sparkles;
         private BoardLayoutVisual _layout = new BoardLayoutVisual { BoxScale = 1f, TrayScale = 1f, BoosterScale = 1f };
         private float? _trayHomeY, _roomHomeTop;
         private float _bottomInset;
@@ -93,8 +98,8 @@ namespace Game.Views
             AddBoxPlaces();
             foreach (var box in _boxes) box.SetEffects(_itemEffects);
             _tray.SetEffects(_itemEffects);
-            _boosters = new BoosterBar((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1, _toastText.font,
-                _toastText.fontSharedMaterial, i => BoosterTapped?.Invoke(i));
+            _boosters = new BoosterBar((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1, _boosterAndScoreFont != null ? _boosterAndScoreFont : _toastText.font,
+                _boosterAndScoreMaterial != null ? _boosterAndScoreMaterial : _toastText.fontSharedMaterial, i => BoosterTapped?.Invoke(i), _boosterSkin);
             SetBottomInset(0f);
             for (int i = 0; i < _boxes.Length; i++)
             {
@@ -143,6 +148,7 @@ namespace Game.Views
             for (int i = _flyLayer.childCount - 1; i >= 0; i--) Destroy(_flyLayer.GetChild(i).gameObject);
             _flying = 0;
             if (_itemEffects != null) _itemEffects.ClearEffects();
+            if (_sparkles != null) _sparkles.Stop();
             _builds++;
             if (_banner != null) StopCoroutine(_banner);
             _cleanBanner.gameObject.SetActive(false);
@@ -215,7 +221,9 @@ namespace Game.Views
         public void SetBoosters(BoosterTileVisual[] tiles) => _boosters.Set(tiles);
 
         /// <summary>The booster's picture (0 Hint, 1 Magnet, 2 Extra Basket), for its purchase offer.</summary>
-        public Sprite BoosterIcon(int index) => BoosterArt.Icon(index);
+        public Sprite BoosterIcon(int index) => _boosterSkin != null && index >= 0 && index < _boosterSkin.Icons.Length && _boosterSkin.Icons[index] != null
+            ? _boosterSkin.Icons[index] : index == 0 && _boosterSkin?.Backgrounds.Length > 0
+                ? _boosterSkin.Backgrounds[0] : BoosterArt.Icon(index);
 
         /// <summary>A booster tile as a world-space rectangle (what the tutorial's spotlight takes).</summary>
         public Rect BoosterRect(int index) => _boosters.TileRect(index);
@@ -357,6 +365,7 @@ namespace Game.Views
         public void SetHeld(int item, bool held) => _room.Item(item).SetHeld(held);
         public void ScrollTo(int item) => _room.ScrollTo(item);
         public bool IsScrolling => _room.IsScrolling;
+        public bool IsInView(int item) => _room.IsInView(item);
         public void LockDrag(bool locked) => _room.DragLocked = locked;
         public void ShowSafeArea(bool on) => _room.ShowSafeArea(on);
         public void ZoomBy(float factor) => _room.ZoomBy(factor);
@@ -484,8 +493,8 @@ namespace Game.Views
             var pop = new GameObject("ScorePop", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             pop.rectTransform.SetParent(_flyLayer, false);
             pop.rectTransform.sizeDelta = new Vector2(420f, 90f);
-            pop.font = _toastText.font;
-            pop.fontSharedMaterial = _toastText.fontSharedMaterial;
+            pop.font = _boosterAndScoreFont != null ? _boosterAndScoreFont : _toastText.font;
+            pop.fontSharedMaterial = _boosterAndScoreMaterial != null ? _boosterAndScoreMaterial : _toastText.fontSharedMaterial;
             pop.alignment = TextAlignmentOptions.Center;
             pop.enableWordWrapping = false;
             pop.raycastTarget = false;
@@ -507,6 +516,13 @@ namespace Game.Views
 
             pop.gameObject.SetActive(false);
             _pops.Push(pop);
+        }
+
+        /// <summary>Stars twinkle all over the room, under the boxes and the boosters, for <paramref name="seconds"/>.</summary>
+        public void Sparkle(float seconds)
+        {
+            if (_sparkles == null) _sparkles = RoomSparkles.Create((RectTransform)_roomArea.parent, _roomArea.GetSiblingIndex() + 1);
+            _sparkles.Play(seconds);
         }
 
         /// <summary>"50% Clean": a tab that slides in from the right and back out.</summary>

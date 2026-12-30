@@ -27,5 +27,6 @@ namespace Game.Gen
         public static readonly AudioKey SfxWinAwesome     = new("sfx_win_awesome");
         public static readonly AudioKey SfxWinFantastic   = new("sfx_win_fantastic");
         public static readonly AudioKey SfxHardLevel      = new("sfx_hard_level");
+        public static readonly AudioKey SfxRoomClean      = new("sfx_room_clean");
     }
 }

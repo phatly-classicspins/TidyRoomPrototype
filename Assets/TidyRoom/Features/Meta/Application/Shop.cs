@@ -10,7 +10,7 @@ namespace Game.Application
     public enum ShopTag { None, Hot, Off, BestValue }
 
     /// <summary>
-    /// One IAP pack (features/shop.md §1). <see cref="Id"/> is the store product id without the <c>tidy.room.</c> prefix and is
+    /// One IAP pack (features/shop.md §1). <see cref="Id"/> is the store product id without the <c>bunny.tidy.</c> prefix and is
     /// also the framework catalog id (<c>Resources/Config/products.json</c>). QA IAP-01: every reward rides the store's grants, which
     /// the IAP module applies for every paid order (also a late one): the coins as a coin grant, <c>remove_ads</c> as an entitlement,
     /// and unlimited lives / the one-time record as one <see cref="PackItem"/> that <see cref="PurchaseInbox"/> turns
@@ -30,7 +30,7 @@ namespace Game.Application
     /// <see cref="LevelProgressService.ShopPacks"/> says is on sale now.</summary>
     public static class ShopCatalog
     {
-        public const string StorePrefix = "tidy.room.";
+        public const string StorePrefix = "bunny.tidy.";
         public const string PackItemPrefix = "pack.";
 #if UNITY_ANDROID
         public const bool AndroidStore = true;

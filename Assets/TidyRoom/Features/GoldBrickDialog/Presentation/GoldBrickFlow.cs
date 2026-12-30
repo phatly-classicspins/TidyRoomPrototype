@@ -45,7 +45,7 @@ namespace Game.Presentation
             {
                 ui.SetData(new RewardedAdPromptOffer(() => h.Close(GoldBrickChoice.Watch), () => h.Close(GoldBrickChoice.Decline),
                     rewardLabels: _tuning.GoldBrickExtraBaskets > 0
-                        ? new[] { _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickCoins), _loc.Get(LocKeys.GoldbrickExtraBasket, _tuning.GoldBrickExtraBaskets) }
+                        ? new[] { _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickCoins), _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickExtraBaskets) }
                         : new[] { _loc.Get(LocKeys.HudCoins, _tuning.GoldBrickCoins) }));
                 ui.SetLabel("@PromptCard/Description", _loc.Get(LocKeys.GoldbrickDesc));
                 ui.SetButtonLabel("_noThanksButton", _loc.Get(LocKeys.GoldbrickNo));

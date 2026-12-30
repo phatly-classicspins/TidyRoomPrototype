@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a2c52e800926a449c5c5dffcd626f7, type: 3}
+  m_Name: BunnyBoosterIcons
+  m_EditorClassIdentifier: Game.Views::Game.Views.BoosterIconSet
+  _hint: {fileID: 21300000, guid: dafff009af6a35b4b96bc5fa5cf2b336, type: 3}
+  _magnet: {fileID: 21300000, guid: 104064f03741501478169521182b78cd, type: 3}
+  _extraBasket: {fileID: 21300000, guid: 9859264576f6b2a49a03287d948aa324, type: 3}

@@ -29,7 +29,7 @@ namespace TidyRoom.SkuHeadlessTests.Meta
                 "coins_1k", "coins_5k", "coins_10k", "coins_25k", "coins_50k", "coins_100k" }));
             Assert.That(P("pack_ultra"), Is.EqualTo(new ShopPack("pack_ultra", ShopSection.Special, 25000, 6, false, false, 24.99m, ShopTag.None, 10)));
             Assert.That(ShopCatalog.All.Select(p => p.Boosters), Is.EqualTo(new[] { 1, 2, 2, 5, 10, 0, 0, 0, 0, 0, 0 }), "boosters of each type");
-            Assert.That((P("remove_ads").StoreId, ShopCatalog.FallbackPrice(P("remove_ads"))), Is.EqualTo(("tidy.room.remove_ads", "$5.99")));
+            Assert.That((P("remove_ads").StoreId, ShopCatalog.FallbackPrice(P("remove_ads"))), Is.EqualTo(("bunny.tidy.remove_ads", "$5.99")));
             Assert.That(ShopCatalog.All.Where(p => p.OneTime).Select(p => p.Id), Is.EqualTo(new[] { "remove_ads", "starter_pack" }));
             Assert.That((P("remove_ads").Tag, P("starter_pack").Tag, P("coins_100k").Tag), Is.EqualTo((ShopTag.Hot, ShopTag.Off, ShopTag.BestValue)));
             Assert.That((tuning.StarterPackUnlockLevel, tuning.StarterPackDurationHours, tuning.RemoveAdsUnlockLevel), Is.EqualTo((12, 72, 15)));

@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace TidyRoom.SkuHeadlessTests.Meta
 {
-    /// <summary>D-133: the bundled products.json holds the store product ids of GDD 6.1 (<c>tidy.room.</c> prefix), one per
+    /// <summary>D-133: the bundled products.json holds the store product ids of GDD 6.1 (<c>bunny.tidy.</c> prefix), one per
     /// Shop pack, and Remove Ads is the only non-consumable.</summary>
     public class ProductCatalogTests
     {
@@ -18,7 +18,7 @@ namespace TidyRoom.SkuHeadlessTests.Meta
         {
             var ids = Products().Select(p => (string)p["id"]).ToList();
             Assert.That(ids, Is.EquivalentTo(ShopCatalog.All.Select(p => p.StoreId)));
-            Assert.That(ids, Has.All.StartWith("tidy.room."));
+            Assert.That(ids, Has.All.StartWith("bunny.tidy."));
         }
 
         [Test]
@@ -26,8 +26,8 @@ namespace TidyRoom.SkuHeadlessTests.Meta
         {
             var products = Products();
             var nonConsumable = products.Where(p => (string)p["type"] == "NonConsumable").Select(p => (string)p["id"]);
-            Assert.That(nonConsumable, Is.EqualTo(new[] { "tidy.room.remove_ads" }));
-            var entitlement = products.Single(p => (string)p["id"] == "tidy.room.remove_ads")["grants"].Single(g => (string)g["kind"] == "entitlement");
+            Assert.That(nonConsumable, Is.EqualTo(new[] { "bunny.tidy.remove_ads" }));
+            var entitlement = products.Single(p => (string)p["id"] == "bunny.tidy.remove_ads")["grants"].Single(g => (string)g["kind"] == "entitlement");
             Assert.That((string)entitlement["id"], Is.EqualTo("remove_ads"));
         }
 

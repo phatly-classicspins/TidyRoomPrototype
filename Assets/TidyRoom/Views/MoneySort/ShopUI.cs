@@ -16,7 +16,7 @@ namespace Game.Views
         public void BindCardSlot(IReadOnlyList<ShopSectionVisual> sections,Action<string> buy,Action close,Action restore,bool overlay)
         {
             var offers=new List<ShopOfferView>();
-            foreach(var section in sections)foreach(var card in section.Cards){var group=card.Kind==ShopCardKind.RemoveAds?MoneySortShopOfferGroup.RemoveAds:card.Kind==ShopCardKind.Starter?MoneySortShopOfferGroup.Starter:card.Kind==ShopCardKind.Gold?MoneySortShopOfferGroup.CoinPack:MoneySortShopOfferGroup.SpecialPack;var id=card.Id;offers.Add(new ShopOfferView(id,card.Title,card.Price,group,new MoneySortShopReward{coins=MoneySortUiValue.Number(card.Coins),infiniteLivesMinutes=MoneySortUiValue.Number(card.Lives),removeAds=card.Kind==ShopCardKind.RemoveAds},null,true,()=>buy?.Invoke(id)));}
+            foreach(var section in sections)foreach(var card in section.Cards){var group=card.Kind==ShopCardKind.RemoveAds?MoneySortShopOfferGroup.RemoveAds:card.Kind==ShopCardKind.Starter?MoneySortShopOfferGroup.Starter:card.Kind==ShopCardKind.Gold?MoneySortShopOfferGroup.CoinPack:MoneySortShopOfferGroup.SpecialPack;var id=card.Id;offers.Add(new ShopOfferView(id,card.Title,card.Price,group,new MoneySortShopReward{coins=MoneySortUiValue.Number(card.Coins),boosters=card.BoosterCount,infiniteLivesMinutes=MoneySortUiValue.Number(card.Lives),removeAds=card.Kind==ShopCardKind.RemoveAds},null,true,()=>buy?.Invoke(id)));}
             SetData(new ShopPresentation(offers,close,restore,overlay));
             foreach(var section in sections)foreach(var card in section.Cards)foreach(var item in _items)if(item!=null&&item.ProductId==card.Id)item.BindCardSlotLabels(card);
         }

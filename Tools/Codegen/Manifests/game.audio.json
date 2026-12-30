@@ -97,6 +97,11 @@
       "id": "SfxHardLevel",
       "value": "sfx_hard_level",
       "order": 17
+    },
+    {
+      "id": "SfxRoomClean",
+      "value": "sfx_room_clean",
+      "order": 18
     }
   ]
 }

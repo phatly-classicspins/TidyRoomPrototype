@@ -34,8 +34,8 @@ namespace TidyRoom.SkuHeadlessTests.Meta
             }
         }
 
-        [TestCase("tidy.room.coins_5K", "tidy.room.coins_5k")]
-        [TestCase("Tidy.Room.NEW_Pack", "tidy.room.new_pack")]
+        [TestCase("bunny.tidy.coins_5K", "bunny.tidy.coins_5k")]
+        [TestCase("Bunny.Tidy.NEW_Pack", "bunny.tidy.new_pack")]
         public void Android_normalizes_the_entire_id_and_ios_preserves_it(string id, string androidId)
         {
             Assert.That(PlatformProductCatalog.StoreId(id, true), Is.EqualTo(androidId));

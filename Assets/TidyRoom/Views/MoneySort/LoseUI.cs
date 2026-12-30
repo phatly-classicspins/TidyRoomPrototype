@@ -42,9 +42,14 @@ namespace Game.Views
         [SerializeField] private Button _closeButton;
         [SerializeField] private Sprite _restartButtonSprite;
         [SerializeField] private Sprite _returnHomeButtonSprite;
-        // The label as authored matches the Restart button; Return Home swaps to the yellow CTA text style.
+        // The label as authored matches the Restart button; Return Home swaps to the blue CTA text style.
         [SerializeField] private Material _returnHomeLabelMaterial;
         [SerializeField] private TMP_ColorGradient _returnHomeLabelGradient;
+
+        [SerializeField] private Vector2 _returnHomeButtonSize;
+        [SerializeField] private float _returnHomeFontSize;
+        private Vector2 _restartButtonSize;
+        private float _restartFontSize;
 
         private Action _retryAction;
         private Action _closeAction;
@@ -60,9 +65,11 @@ namespace Game.Views
             _retryButton.onClick.AddListener(OnRetryClicked);
             if (_closeButton != null)
                 _closeButton.onClick.AddListener(OnCloseClicked);
+            _restartButtonSize = ((RectTransform)_retryButton.transform).sizeDelta;
             _buttonLabel = _retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
             if (_buttonLabel != null)
             {
+                _restartFontSize = _buttonLabel.fontSize;
                 _restartLabelMaterial = _buttonLabel.fontSharedMaterial;
                 _restartLabelGradient = _buttonLabel.colorGradientPreset;
             }
@@ -120,6 +127,10 @@ namespace Game.Views
         private void SetButtonStyle(LoseButtonStyle style)
         {
             var returnHome = style == LoseButtonStyle.ReturnHome;
+            if (_retryButton != null && _returnHomeButtonSize.x > 0f)
+                ((RectTransform)_retryButton.transform).sizeDelta = returnHome ? _returnHomeButtonSize : _restartButtonSize;
+            if (_buttonLabel != null && _returnHomeFontSize > 0f)
+                _buttonLabel.fontSize = returnHome ? _returnHomeFontSize : _restartFontSize;
             if (_buttonLabel != null)
             {
                 var material = returnHome ? _returnHomeLabelMaterial : _restartLabelMaterial;

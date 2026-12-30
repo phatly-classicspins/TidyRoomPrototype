@@ -12,9 +12,63 @@ namespace Game.Views
         [SerializeField] private TextMeshProUGUI externalLabel;
         [SerializeField] private Sprite tapBubble;
         [SerializeField] private Sprite goalBubble;
+        [SerializeField] private Vector2 externalBubbleSize;
+        [SerializeField] private Vector4 externalBubbleMargins;
+        [SerializeField] private Vector2 externalFontSizeRange;
+        [SerializeField] private float externalBubbleBottom = 309f;
+        [SerializeField] private Sprite boosterBubble;
+        [SerializeField] private TMP_FontAsset boosterBubbleFont;
+        [SerializeField] private Material boosterBubbleMaterial;
+        [SerializeField] private Color boosterBubbleColor = Color.white;
+        [SerializeField] private Vector2 boosterBubbleSize = new Vector2(430f, 155f);
+        [SerializeField] private float boosterBubbleTop = 335f;
+        private bool _bubbleStyleCached;
+        private TMP_FontAsset _normalBubbleFont;
+        private Material _normalBubbleMaterial;
+        private Color _normalBubbleColor;
+
+        public void ShowBoosterExternal(Rect screenRect, string text, bool pointsAtBooster)
+        {
+            ShowExternal(screenRect, text);
+            if (boosterBubble == null) return;
+            externalBubbleImage.sprite = boosterBubble;
+            externalLabel.font = boosterBubbleFont;
+            externalLabel.fontSharedMaterial = boosterBubbleMaterial;
+            externalLabel.color = boosterBubbleColor;
+            externalLabel.enableVertexGradient = false;
+            externalLabel.fontSize = 38f;
+            externalLabel.enableAutoSizing = true;
+            externalLabel.fontSizeMax = 38f;
+            externalLabel.fontSizeMin = 28f;
+            externalLabel.margin = new Vector4(30f, 15f, 30f, 25f);
+            var parent = (RectTransform)externalBubble.parent;
+            var bounds = parent.rect;
+            float scale = bounds.width / 720f;
+            var size = boosterBubbleSize * scale;
+            var center = new Vector2(bounds.center.x, pointsAtBooster ? bounds.yMax - boosterBubbleTop * scale : bounds.yMin + 355f * scale);
+            SetRect(externalBubble, center - size * .5f, center + size * .5f);
+            if (spineHand != null)
+            {
+                StopHandAnimation();
+                var tip = highlight.anchoredPosition + new Vector2(0f, highlight.rect.height * .25f);
+                TutorialHand.Place(spineHand, visualRoot.rect, tip, spineHandSize, 0f);
+                StartHandAnimation();
+            }
+        }
+
 
         public void ShowExternal(Rect screenRect, string text)
         {
+            if (!_bubbleStyleCached)
+            {
+                _normalBubbleFont = externalLabel.font;
+                _normalBubbleMaterial = externalLabel.fontSharedMaterial;
+                _normalBubbleColor = externalLabel.color;
+                _bubbleStyleCached = true;
+            }
+            externalLabel.font = _normalBubbleFont;
+            externalLabel.fontSharedMaterial = _normalBubbleMaterial;
+            externalLabel.color = _normalBubbleColor;
             CancelTutorial();
             bool hasText = !string.IsNullOrEmpty(text);
             externalBubble.gameObject.SetActive(hasText);   // a step with no text (GDD §2.2 "Group") lights the target only
@@ -26,11 +80,11 @@ namespace Game.Views
             var parent = (RectTransform)externalBubble.parent;
             var bounds = parent.rect;
             float scale = Mathf.Min(bounds.width / 720f, 1.5f);
-            Vector2 size = sprite.rect.size * scale;
-            externalLabel.fontSizeMax = 34f * scale;
-            externalLabel.fontSizeMin = 23f * scale;
+            Vector2 size = (externalBubbleSize.x > 0f ? externalBubbleSize : sprite.rect.size) * scale;
+            externalLabel.fontSizeMax = (externalFontSizeRange.y > 0f ? externalFontSizeRange.y : 34f) * scale;
+            externalLabel.fontSizeMin = (externalFontSizeRange.x > 0f ? externalFontSizeRange.x : 23f) * scale;
             // the panel sits centred above the screen's bottom, clear of the lit target
-            Vector2 position = new Vector2(bounds.center.x, bounds.yMin + 309f * scale);
+            Vector2 position = new Vector2(bounds.center.x, bounds.yMin + externalBubbleBottom * scale);
             if (pointsAtStack
                 && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenRect.min, UiCamera, out var targetMin)
                 && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenRect.max, UiCamera, out var targetMax))
@@ -50,7 +104,7 @@ namespace Game.Views
             var label = externalLabel.rectTransform;
             label.offsetMin = Vector2.zero;
             label.offsetMax = Vector2.zero;
-            externalLabel.margin = new Vector4(45f, 20f, 45f, 50f) * scale;
+            externalLabel.margin = (externalBubbleSize.x > 0f ? externalBubbleMargins : new Vector4(45f, 20f, 45f, 50f)) * scale;
         }
 
         /// <summary>The FTUE spotlight for <see cref="ShowExternal"/>: the same shades, white frame and pulsing hand as the
@@ -578,8 +632,9 @@ namespace Game.Views
         private void StartHandAnimation()
         {
             StopHandAnimation();
-            hand.localScale = Vector3.one;
-            _handTween = hand.DOScale(0.88f, handPulseDuration)
+            var pointer = spineHand != null && spineHand.gameObject.activeSelf ? spineHand : hand;
+            var scale = pointer.localScale;
+            _handTween = pointer.DOScale(scale * 0.88f, handPulseDuration)
                 .SetEase(Ease.InOutSine)
                 .SetLoops(-1, LoopType.Yoyo)
                 .SetUpdate(true)

@@ -75,6 +75,17 @@ namespace Game.Views
             _moneySortTutorial.ShowExternal(new Rect(min, max - min), text);
         }
 
+        public void ShowBoosterTutorial(Rect pointAt, string text, bool pointsAtBooster)
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            var camera = canvas != null ? canvas.worldCamera : null;
+            float z = transform.position.z;
+            var min = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMin, pointAt.yMin, z));
+            var max = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMax, pointAt.yMax, z));
+            _moneySortTutorial.gameObject.SetActive(true);
+            _moneySortTutorial.ShowBoosterExternal(new Rect(min, max - min), text, pointsAtBooster);
+        }
+
         private EventCounterView _eventCounter;
 
         /// <summary>The Collection Event's counter: its colour and the items cleared so far; <paramref name="color"/> -1 hides it.</summary>

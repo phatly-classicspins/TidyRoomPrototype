@@ -39,7 +39,15 @@ namespace Game.Views
         [SerializeField] private Button _noThanksButton;
         [SerializeField] private Button _closeButton;
         [SerializeField] private TextMeshProUGUI _timerText;
+        [SerializeField] private Image _offerIcon;
+        [SerializeField] private TextMeshProUGUI _offerQuantity;
+        [SerializeField] private RectTransform _offerCard;
+        [SerializeField] private Vector2 _boosterOfferPosition;
+        [SerializeField] private Vector2 _boosterOfferIconSize;
+        [SerializeField] private float _boosterActionFontSize;
+        [SerializeField] private Vector4 _boosterActionMargins;
         [SerializeField] private TextMeshProUGUI[] _rewardTexts;
+        [SerializeField] private GameObject[] _secondaryRewardObjects = Array.Empty<GameObject>();
         // The ad badge sits beside the watch button, so it is hidden with the button's content.
         [SerializeField] private GameObject _adIcon;
 
@@ -70,9 +78,28 @@ namespace Game.Views
                         _rewardTexts[i].text = _offer.RewardLabels[i];
                 }
             }
+            bool hasSecondaryReward = _offer?.RewardLabels != null && _offer.RewardLabels.Length > 1 && !string.IsNullOrEmpty(_offer.RewardLabels[1]);
+            foreach (var item in _secondaryRewardObjects) if (item != null) item.SetActive(hasSecondaryReward);
             if (_offer != null)
                 RewardedAdButton.Bind(_watchAdButton, _offer.AdPlacement, _offer.WatchAd != null, _adIcon);
             RefreshTimer();
+        }
+
+        public void SetBoosterOffer(Sprite icon, string quantity)
+        {
+            if (_offerIcon != null && icon != null) _offerIcon.sprite = icon;
+            if (_offerQuantity != null)
+            {
+                _offerQuantity.text = quantity;
+                _offerQuantity.gameObject.SetActive(!string.IsNullOrEmpty(quantity));
+            }
+            if (_offerCard != null) _offerCard.anchoredPosition = _boosterOfferPosition;
+            if (_offerIcon != null && _boosterOfferIconSize.x > 0f) _offerIcon.rectTransform.sizeDelta = _boosterOfferIconSize;
+            if (_watchAdButton != null && _boosterActionFontSize > 0f)
+            {
+                var label = _watchAdButton.GetComponentInChildren<TMP_Text>(true);
+                if (label != null) { label.fontSize = _boosterActionFontSize; label.margin = _boosterActionMargins; }
+            }
         }
 
         private void Update()

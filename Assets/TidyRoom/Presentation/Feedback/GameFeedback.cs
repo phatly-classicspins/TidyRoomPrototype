@@ -75,6 +75,8 @@ namespace Game.Presentation
         public void TrayWarning() => Play(AudioKeys.SfxHardLevel, HapticType.Medium);
         /// <summary>A box is full and leaves.</summary>
         public void BoxCompleted() => Play(AudioKeys.SfxTargetComplete, HapticType.Medium);
+        /// <summary>The room is clean and glitters, before the win popup (Ethan's clip, 2026-12-29).</summary>
+        public void RoomCleaned() => Play(AudioKeys.SfxRoomClean, HapticType.Medium);
         /// <summary>The tray was cleared by Play On.</summary>
         public void TrayCleared() => Play(AudioKeys.SfxContainerClear, HapticType.Medium);
         /// <summary>Hard Level: the "Hard Level" warning came up before a hard level (Nhu's clip, 2026-12-16).</summary>

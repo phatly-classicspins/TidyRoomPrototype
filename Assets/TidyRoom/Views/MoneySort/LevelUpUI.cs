@@ -112,7 +112,7 @@ namespace Game.Views
         }
         public void SetExternalBonusEnabled(bool enabled){_externalBonusEnabled=enabled;SetAd("_rewardedCoinButton",enabled);}
         // a press in flight (needle stopped, ad about to play): the button only stops taking taps, it never reads "No ads
-        // available" — that look is SetExternalBonusEnabled's, for an ad that is not loaded (as Money Sort's request in flight)
+        // available" â€” that look is SetExternalBonusEnabled's, for an ad that is not loaded (as Money Sort's request in flight)
         public void SetExternalBonusInteractable(bool interactable)=>SetRewardedCoinButtonInteractable(interactable);
 
         [SerializeField] private TextMeshProUGUI _levelText;
@@ -131,6 +131,7 @@ namespace Game.Views
         [SerializeField] private Button _continueButton;
         [SerializeField] private Button _closeButton;
         [SerializeField] private Sprite _hardContinueSprite;
+        [SerializeField] private bool _preserveAuthoredContinueSize;
         [SerializeField] private GameObject _hardContinueLabel;
         [SerializeField] private ExcellentFireworksView _excellentFireworks;
 
@@ -140,7 +141,7 @@ namespace Game.Views
             {
                 image.overrideSprite = hard ? _hardContinueSprite : null;
                 var sprite = image.overrideSprite != null ? image.overrideSprite : image.sprite;
-                if (sprite != null)
+                if (sprite != null && !_preserveAuthoredContinueSize)
                     image.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
                         image.rectTransform.rect.width * sprite.rect.height / sprite.rect.width);
             }
@@ -405,7 +406,7 @@ namespace Game.Views
             PlayRewardEntrance();
         }
 
-        [Header("Win motion — authored popup parts")]
+        [Header("Win motion â€” authored popup parts")]
         [SerializeField] private RectTransform _winHeading;
         [SerializeField] private CanvasGroup _winHeadingGroup;
         [SerializeField] private RectTransform _rewardCard;

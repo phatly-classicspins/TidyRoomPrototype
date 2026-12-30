@@ -52,7 +52,7 @@
         },
         "win_bonus_from_level": {
           "defaultValue": {
-            "value": "11"
+            "value": "6"
           },
           "description": "TidyRoom config key win_bonus_from_level (Squad Sort GDD 2.2: first level whose Level Complete popup offers the rewarded Bonus)",
           "valueType": "NUMBER"

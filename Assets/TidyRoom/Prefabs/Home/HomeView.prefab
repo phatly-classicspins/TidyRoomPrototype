@@ -1061,7 +1061,7 @@ PrefabInstance:
     - target: {fileID: 3331116160283068839, guid: e41730d737151ca4d958547798a390de, type: 3}
       propertyPath: _hardPlaySprite
       value: 
-      objectReference: {fileID: 21300000, guid: dc20428522f9aeb4396996e4451432d9, type: 3}
+      objectReference: {fileID: 21300000, guid: 1b99355064cd3aa40a7da956ee6aea22, type: 3}
     - target: {fileID: 3348017015236335562, guid: e41730d737151ca4d958547798a390de, type: 3}
       propertyPath: m_Layer
       value: 0

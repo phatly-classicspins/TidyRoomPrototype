@@ -90,7 +90,9 @@ namespace Game.Presentation
         private int _level;
         private RoomSession _session;
         private bool _busy;
+        private readonly HashSet<int> _coveredHelpTypes = new HashSet<int>();
         private float _hintUntil = -1f;          // the Hint booster's circle is up until then (unscaled time); -1 = none
+        private int _boosterGuidedItem = -1;
         private Booster? _boosterGuide;          // the booster whose tile the unlock pointer is on
 
         // the guide of levels 1 and 2, until each is won once
@@ -110,6 +112,7 @@ namespace Game.Presentation
         private bool _goalShown;                     // the bubble without a target: the next tap closes it
 
         private const float DialogBeat = 0.3f;   // the beat between the last item landing and a result popup (CardSlot)
+        private const float SparkleSeconds = 3f;   // the clean room glitters this long before the win popup (Ethan 2026-12-29)
         private const float MinExcellentSeconds = 1.2f;   // the "Excellent!" beat lasts at least this long, confetti or not
         private const float EventFlyAfter = 0.35f;
         private const double AdRecheckSeconds = 0.5;
@@ -239,6 +242,7 @@ namespace Game.Presentation
         private void StartLevel(int level)
         {
             _level = level;
+            _coveredHelpTypes.Clear();
             EndGuide();
             EndBoosterGuide();
             EndHint();
@@ -329,10 +333,13 @@ namespace Game.Presentation
             if (_busy || _session == null || State.Status != LevelStatus.Playing) return;
             if (_guidedItem >= 0 ? item != _guidedItem && (!_guidedPair || State.Partner(item) != _guidedItem) : _guiding) return;   // the guide takes only the tap it points at
             if (_boosterGuide != null) return;                                // the unlock pointer waits for its tile
+            if (_boosterGuidedItem >= 0 && item != _boosterGuidedItem) return;
             if (State.IsBlocked(item))
             {
                 _feedback.ItemCovered();
                 _presenter.ShowCovered(item);
+                if (_coveredHelpTypes.Add(Data.items[item].type))
+                    Guard(() => ShowCoveredElementHelp(item));
                 return;
             }
 
@@ -350,12 +357,23 @@ namespace Game.Presentation
                 _feedback.RibbonSnapped();
             }
 
+            if (_boosterGuidedItem >= 0) EndBoosterGuide();
             bool inHint = _board.IsInHintArea(item);   // GDD 1.5: the circle goes once an item inside it is taken
             _feedback.ItemPicked();
             _tracking.Tapped();
             Act(item);
             if (inHint) EndHint();
             if (_guidedItem >= 0) NextGuideStep();
+        }
+
+        // Explain a covered item once per type in this attempt; no move, resource spend or ad is requested.
+        private async UniTask ShowCoveredElementHelp(int item)
+        {
+            var data = Data;
+            var typeName = data.types[data.items[item].type].name;
+            await ShowOfferAsync(typeName, _loc.Get(LocKeys.RoomCovered), string.Empty,
+                AdPlacements.RewardedBooster, false, false, _art.For(ItemArt.Key(data, data.items[item])),
+                _cts.Token, adOffered: false, tutorialIntro: true, elementHelp: true);
         }
 
         // designer GDD 1.4, opened by a press (the user's rule): the drawer comes out and its top item stands in it
@@ -534,7 +552,7 @@ namespace Game.Presentation
         {
             if (index < 0 || index >= BoosterBar.Length) return;
             var id = BoosterBar[index];
-            if (_busy || _guiding || _session == null || State.Status != LevelStatus.Playing) return;
+            if (_busy || _guiding || _boosterGuidedItem >= 0 || _session == null || State.Status != LevelStatus.Playing) return;
             if (_boosterGuide != null && _boosterGuide != id) return;   // the unlock pointer takes only its own tile
             if (!_progress.IsUnlocked(id))
             {
@@ -542,6 +560,7 @@ namespace Game.Presentation
                 return;
             }
 
+            bool guided = _boosterGuide == id;
             EndBoosterGuide();
             var refused = Refusal(id);
             if (refused != null)
@@ -563,6 +582,23 @@ namespace Game.Presentation
             }
 
             DrawBoosters();
+            if (guided && id == Booster.Hint) ShowBoosterItemGuide().Forget();
+        }
+
+        // The Hint pans the room to its item: the spot waits for the pan, or it lights a stale place and its shades take every
+        // tap. An item that cannot be taken, or is not in view after the pan, gets no spot: the player goes on unguided.
+        private async UniTaskVoid ShowBoosterItemGuide()
+        {
+            int item = AutoPlayer.FindHint(State);
+            if (item < 0 || State.IsBlocked(item) || !State.CanTake(item)) return;
+            var session = _session;
+            _boosterGuidedItem = item;
+            _board.LockDrag(true);
+            if (await UniTask.WaitUntil(() => _boosterGuidedItem != item || _session != session || !_board.IsScrolling,
+                    cancellationToken: _cts.Token).SuppressCancellationThrow()) return;
+            if (_boosterGuidedItem != item || _session != session) return;   // taken meanwhile, or another attempt started
+            if (!_board.IsInView(item)) { EndBoosterGuide(); return; }
+            _hud.ShowBoosterTutorial(_board.ItemRect(item), _loc.Get(LocKeys.BoosterGuideItem), false);
         }
 
         // why the booster cannot work now (shown as a toast; "" = say nothing), or null when it can
@@ -645,13 +681,38 @@ namespace Game.Presentation
             if (await UniTask.Delay(TimeSpan.FromSeconds(FtueSettleSeconds), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token)
                     .SuppressCancellationThrow()) return;
             if (_boosterGuide != id || _session != session) return;
-            _hud.ShowTutorial(_board.BoosterRect(Array.IndexOf(BoosterBar, id)), _loc.Get(BoosterTip(id)));
+            try
+            {
+                var choice = await ShowOfferAsync(_loc.Get(BoosterName(id)).ToUpperInvariant(), _loc.Get(BoosterTip(id)),
+                    string.Empty, AdPlacements.RewardedBooster, false, false,
+                    _board.BoosterIcon(Array.IndexOf(BoosterBar, id)), _cts.Token, false, true);
+                if (_session != session || _boosterGuide != id) return;
+                if (choice != LoseChoice.ReviveCoins) { EndBoosterGuide(); return; }
+                ShowBoosterPointer(id);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception e)
+            {
+                EndBoosterGuide();
+                _log.Warn($"[GameplayScreen] booster introduction failed: {e.Message}");
+            }
+        }
+
+        private void ShowBoosterPointer(Booster id)
+        {
+            // Extra Basket ends at its introduction; it has no guided use or item-selection step.
+            if (id == Booster.ExtraBasket) { EndBoosterGuide(); return; }
+            _boosterGuide = id;
+            _board.LockDrag(true);
+            _hud.ShowBoosterTutorial(_board.BoosterRect(Array.IndexOf(BoosterBar, id)),
+                _loc.Get(LocKeys.BoosterGuideTap, _loc.Get(BoosterName(id)).ToUpperInvariant()), true);
         }
 
         private void EndBoosterGuide()
         {
-            if (_boosterGuide == null) return;
+            if (_boosterGuide == null && _boosterGuidedItem < 0) return;
             _boosterGuide = null;
+            _boosterGuidedItem = -1;
             if (_board != null) _board.LockDrag(false);
             if (_hud != null) _hud.HideTutorial();
         }
@@ -669,8 +730,8 @@ namespace Game.Presentation
             {
                 bool adReady = await AdReady(AdPlacements.RewardedBooster);
                 long price = _progress.BoosterCoinPrice(id);
-                string message = _loc.Get(BoosterTip(id)) + "\n" + _loc.Get(LocKeys.BoosterBuy, _tuning.BoosterCoinAmount, _tuning.BoosterAdAmount);
-                var choice = await ShowOfferAsync(_loc.Get(BoosterName(id)), message, _loc.Get(LocKeys.LoseRevivePrice, price),
+                string message = _loc.Get(BoosterTip(id));
+                var choice = await ShowOfferAsync(_loc.Get(BoosterName(id)).ToUpperInvariant(), message, _loc.Get(LocKeys.LoseRevivePrice, price),
                     AdPlacements.RewardedBooster, adReady, false, _board.BoosterIcon(Array.IndexOf(BoosterBar, id)), _cts.Token);
                 switch (choice)
                 {
@@ -678,10 +739,12 @@ namespace Game.Presentation
                         if (_progress.Coins < price) { await OpenShopForCoins(TrackingNames.BoosterBuy); continue; }
                         if (!_progress.TryBuyBooster(id)) continue;
                         _feedback.Coins();
+                        ShowBoosterPointer(id);
                         return;
                     case LoseChoice.ReviveAd:
                         if (!await Rewarded(AdPlacements.RewardedBooster, TrackingNames.BoosterBuy, Reward(TrackingNames.Booster(id), _tuning.BoosterAdAmount))) continue;
                         _progress.GrantBoosterFromAd(id);
+                        ShowBoosterPointer(id);
                         return;
                     default:
                         return;
@@ -737,6 +800,14 @@ namespace Game.Presentation
             await UniTask.Delay(TimeSpan.FromSeconds(DialogBeat), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token);
         }
 
+        // the room is clean: it glitters, with its sound, before anything covers it
+        private async UniTask RoomSparkle()
+        {
+            _feedback.RoomCleaned();
+            _board.Sparkle(SparkleSeconds);
+            await UniTask.Delay(TimeSpan.FromSeconds(SparkleSeconds), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token);
+        }
+
         // ------------------------------------------------------------------ win (CardSlot)
 
         /// <param name="skipped">The level was skipped (an ad after a lose-restart) and already counted as won; null = a real win.</param>
@@ -753,6 +824,7 @@ namespace Game.Presentation
             if (skipped != null) _tracking.LevelSkipped(_level, _level + 1);
             else _tracking.LevelCompleted(_level, _level + 1, win.Reward);
             await AnimationsDone();
+            if (skipped == null) await RoomSparkle();   // a skipped room is not clean
             _tracking.ScreenViewed(TrackingNames.EndingPhase);
             _banner.Hide();   // no banner on the win screen (Ethan 2026-12-14); the next level's start shows it again
             Draw();
@@ -1044,7 +1116,7 @@ namespace Game.Presentation
 
         // Money Sort's Out of Space card: Play On after a loss, and a booster's purchase offer (its picture over the tray preview)
         private async UniTask<LoseChoice> ShowOfferAsync(string title, string message, string price, AdPlacement placement, bool adReady,
-            bool intro, Sprite picture, CancellationToken ct, bool adOffered = true)
+            bool intro, Sprite picture, CancellationToken ct, bool adOffered = true, bool tutorialIntro = false, bool elementHelp = false)
         {
             var prefab = await _assets.LoadAsync(AssetKeys.UI.OutOfSpaceUI, ct);
             GameObject instance = null;
@@ -1064,7 +1136,12 @@ namespace Game.Presentation
                 ui.SetLabel("@Card/Header/Title", title);
                 ui.SetLabel("@Card/Message", message.Replace("\\n", "\n"));
                 ui.SetButtonLabel("adButton", _loc.Get(LocKeys.LosePlayOnFree));
-                ui.SetPicture(picture);
+                if (elementHelp) ui.SetElementPresentation(picture);
+                else if (picture != null)
+                    ui.SetBoosterPresentation(picture, _loc.Get(LocKeys.BoosterBuyQuantity, _tuning.BoosterCoinAmount),
+                        _loc.Get(LocKeys.BoosterBuyQuantity, _tuning.BoosterAdAmount));
+                else ui.SetPicture(null);
+                if (tutorialIntro) ui.SetTutorialIntro(() => choice.TrySetResult(LoseChoice.ReviveCoins), _loc.Get(LocKeys.EventOk));
                 ui.SetAdAvailable(adOffered && adReady);
                 if (adOffered) WatchAd(watching.Token).Forget();
 
@@ -1322,7 +1399,7 @@ namespace Game.Presentation
         {
             if (!_progress.CanOfferRetryBooster(_level, _clock.UtcNow) || !await AdReady(AdPlacements.RewardedBooster)) return;
             bool watch = await ShowRetryUI(AssetKeys.UI.SkipLevelUI, _loc.Get(LocKeys.RetryTitle), _loc.Get(LocKeys.RetryBody),
-                _loc.Get(LocKeys.RetryAction));
+                _loc.Get(LocKeys.RetryAction), boosterOffer: true);
             if (!watch || !await Rewarded(AdPlacements.RewardedBooster, TrackingNames.RetryBooster,
                     Reward(TrackingNames.Booster(Booster.ExtraBasket), 1))) return;
             if (!_progress.GrantRetryBooster(_level, _clock.UtcNow))
@@ -1339,11 +1416,12 @@ namespace Game.Presentation
         }
 
         // the authored Money Sort prompt (Skip Level); its own root supplies the scrim and input surface
-        private async UniTask<bool> ShowRetryUI(AssetKey<GameObject> key, string title, string body, string action)
+        private async UniTask<bool> ShowRetryUI(AssetKey<GameObject> key, string title, string body, string action, bool boosterOffer = false)
         {
             var prefab = await _assets.LoadAsync(key, _cts.Token);
             GameObject instance = null;
             RewardedAdPromptUI ui = null;
+            IDisposable resources = null;
             var choice = new UniTaskCompletionSource<bool>();
             Action back = () => choice.TrySetResult(false);
             try
@@ -1354,6 +1432,8 @@ namespace Game.Presentation
                 ui.Init(null);
                 _popupBack = back;
                 ui.SetData(new RewardedAdPromptOffer(() => choice.TrySetResult(true), back));
+                if (boosterOffer) ui.SetBoosterOffer(_board.BoosterIcon(Array.IndexOf(BoosterBar, Booster.ExtraBasket)), _loc.Get(LocKeys.HudCoins, 1));
+                resources = _hud.HighlightResources(instance.transform);
                 ui.SetLabel("@PromptCard/Title", title);
                 ui.SetLabel("@PromptCard/Description", body);
                 ui.SetButtonLabel("_noThanksButton", _loc.Get(LocKeys.LoseNoThanks));
@@ -1368,6 +1448,7 @@ namespace Game.Presentation
             }
             finally
             {
+                resources?.Dispose();
                 if (_popupBack == back) _popupBack = null;
                 if (ui != null) ui.Animation?.Stop();
                 if (instance != null) Object.Destroy(instance);

@@ -82,6 +82,7 @@ namespace Game.Views
             _size = new Vector2(room.Width, room.Height);
             _content.sizeDelta = _size;
             Paint(room);
+            var itemMaterial = room.Backdrop != null && room.Backdrop.Length > 0 ? room.Backdrop[0].ItemMaterial : null;
             _items = new RoomItemView[room.Items.Length];
             var drawers = room.Drawers ?? Array.Empty<DrawerVisual>();
             _drawers = new DrawerView[drawers.Length];
@@ -97,6 +98,7 @@ namespace Game.Views
                 }
 
                 _items[i] = Instantiate(_itemTemplate, _itemLayer, false);
+                if (itemMaterial != null) _items[i].SetArtMaterial(itemMaterial);
                 _items[i].Bind(i, room.Items[i], id =>
                 {
                     if (_swallowTap) { _swallowTap = false; return; }
@@ -152,6 +154,7 @@ namespace Game.Views
                 rect.localScale = new Vector3(layer.Flip ? -1f : 1f, 1f, 1f);
                 var image = go.GetComponent<Image>();
                 image.sprite = layer.Sprite;
+                if (layer.BackdropMaterial != null) image.material = layer.BackdropMaterial;
                 image.raycastTarget = false;
                 _painted[i] = image;
             }
@@ -418,6 +421,9 @@ namespace Game.Views
         }
 
         public bool IsScrolling => (_scroll - _scrollTarget).sqrMagnitude > 0.25f;
+
+        /// <summary>The item's centre is on the part of the room the screen shows now.</summary>
+        public bool IsInView(int id) => _viewport.rect.Contains(_items[id].Rect.anchoredPosition * Shown + _scroll + _viewport.rect.center);
 
         /// <summary>A ring and the pointing hand on an item (GDD §3 Hints).</summary>
         public void ShowHint(int id)

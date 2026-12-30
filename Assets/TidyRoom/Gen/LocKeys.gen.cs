@@ -18,10 +18,13 @@ namespace Game.Gen
         public static readonly LocKey BoardResult            = new("board.result");
         public static readonly LocKey BoardTitle             = new("board.title");
         public static readonly LocKey BoosterBuy             = new("booster.buy");
+        public static readonly LocKey BoosterBuyQuantity     = new("booster.buy.quantity");
         public static readonly LocKey BoosterExtraBasketName = new("booster.extra_basket.name");
         public static readonly LocKey BoosterExtraBasketNone = new("booster.extra_basket.none");
         public static readonly LocKey BoosterExtraBasketTip  = new("booster.extra_basket.tip");
         public static readonly LocKey BoosterExtraBasketUsed = new("booster.extra_basket.used");
+        public static readonly LocKey BoosterGuideItem       = new("booster.guide.item");
+        public static readonly LocKey BoosterGuideTap        = new("booster.guide.tap");
         public static readonly LocKey BoosterHintName        = new("booster.hint.name");
         public static readonly LocKey BoosterHintTip         = new("booster.hint.tip");
         public static readonly LocKey BoosterLevel           = new("booster.level");

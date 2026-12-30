@@ -35,6 +35,8 @@ namespace Game.Views
     public struct RoomBackdropLayer
     {
         public Sprite Sprite;
+        /// <summary>Optional level art presets; null keeps the normal prefab appearance.</summary>
+        public Material BackdropMaterial, ItemMaterial;
         public float X, Y, Width, Height, Angle;
         public bool Flip;
     }
