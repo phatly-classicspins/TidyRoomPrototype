@@ -1,384 +1,1049 @@
 {
-    "schema": "tidyroom-layout/v2",
-    "level": 14,
-    "types": [
-        {
-            "group": "g_tp03",
-            "name": "Carrot",
-            "shape": "carton",
-            "hue": 255.0,
-            "id": 0
-        },
-        {
-            "group": "g_tp14",
-            "name": "Pumpkin",
-            "shape": "carton",
-            "hue": 287.0,
-            "id": 0
-        },
-        {
-            "group": "g_vu10",
-            "name": "Basket",
-            "shape": "carton",
-            "hue": 230.0,
-            "id": 0
-        },
-        {
-            "group": "g_tp13",
-            "name": "Ice Cream",
-            "shape": "carton",
-            "hue": 286.0,
-            "id": 0
-        },
-        {
-            "group": "g_tp06",
-            "name": "Egg",
-            "shape": "carton",
-            "hue": 258.0,
-            "id": 0
-        },
-        {
-            "group": "g_bi09",
-            "name": "Fish",
-            "shape": "carton",
-            "hue": 176.0,
-            "id": 0
-        },
-        {
-            "group": "g_bi10",
-            "name": "Crab",
-            "shape": "carton",
-            "hue": 198.0,
-            "id": 0
-        },
-        {
-            "group": "g_tp07",
-            "name": "Milk Carton",
-            "shape": "carton",
-            "hue": 259.0,
-            "id": 0
-        }
-    ],
-    "items": [
-        {
-            "type": 6,
-            "variant": 2,
-            "art": "g_bi10-3",
-            "x": -273.260009765625,
-            "y": 505.4100036621094,
-            "rot": 4.0,
-            "scale": 0.8100000023841858,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 2,
-            "art": "g_vu10-9",
-            "x": 186.22000122070313,
-            "y": 147.89999389648438,
-            "rot": 0.0,
-            "scale": 1.0,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 2,
-            "art": "g_tp07-3",
-            "x": -301.44000244140627,
-            "y": 36.16999816894531,
-            "rot": 0.0,
-            "scale": 0.75,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 1,
-            "art": "g_tp14-2",
-            "x": -357.92999267578127,
-            "y": 478.20001220703127,
-            "rot": 0.0,
-            "scale": 0.949999988079071,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 2,
-            "art": "g_tp04-3",
-            "x": -304.80999755859377,
-            "y": 287.6600036621094,
-            "rot": 0.0,
-            "scale": 0.9800000190734863,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 0,
-            "art": "g_tp14-4",
-            "x": 691.8200073242188,
-            "y": 57.220001220703128,
-            "rot": -17.0,
-            "scale": 1.0099999904632569,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 2,
-            "art": "g_tp06-6",
-            "x": -315.0899963378906,
-            "y": 268.739990234375,
-            "rot": 0.0,
-            "scale": 0.7799999713897705,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 0,
-            "art": "g_tp07-4",
-            "x": -8.890000343322754,
-            "y": 254.08999633789063,
-            "rot": 0.0,
-            "scale": 1.0499999523162842,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 1,
-            "art": "g_tp13-2",
-            "x": -144.52999877929688,
-            "y": 92.7300033569336,
-            "rot": 0.0,
-            "scale": 0.9399999976158142,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 1,
-            "art": "g_vu10-2",
-            "x": -411.2699890136719,
-            "y": -29.6299991607666,
-            "rot": 2.0,
-            "scale": 1.1399999856948853,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 2,
-            "art": "g_tp03-3",
-            "x": 161.0800018310547,
-            "y": -280.1000061035156,
-            "rot": -4.0,
-            "scale": 1.2100000381469727,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 1,
-            "art": "g_tp06-5",
-            "x": -224.72999572753907,
-            "y": 286.6199951171875,
-            "rot": 12.0,
-            "scale": 0.7300000190734863,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 0,
-            "art": "g_bi10-4",
-            "x": 420.3599853515625,
-            "y": 24.06999969482422,
-            "rot": 0.0,
-            "scale": 1.1200000047683716,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 2,
-            "art": "g_tp03-3",
-            "x": -696.489990234375,
-            "y": -146.75,
-            "rot": 0.0,
-            "scale": 1.2100000381469727,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 1,
-            "art": "g_bi10-2",
-            "x": 192.5500030517578,
-            "y": -109.12000274658203,
-            "rot": 0.0,
-            "scale": 1.2599999904632569,
-            "flip": true
-        },
-        {
-            "type": 1,
-            "variant": 2,
-            "art": "g_tp14-3",
-            "x": -517.0,
-            "y": 407.4800109863281,
-            "rot": 0.0,
-            "scale": 0.9800000190734863,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 0,
-            "art": "g_tp07-1",
-            "x": 264.0799865722656,
-            "y": 421.489990234375,
-            "rot": 0.0,
-            "scale": 0.9700000286102295,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 2,
-            "art": "g_tp13-3",
-            "x": 369.760009765625,
-            "y": 354.1400146484375,
-            "rot": -14.0,
-            "scale": 0.8100000023841858,
-            "flip": true
-        },
-        {
-            "type": 3,
-            "variant": 0,
-            "art": "g_tp13-1",
-            "x": 456.0799865722656,
-            "y": 349.1000061035156,
-            "rot": -70.0,
-            "scale": 1.2599999904632569,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 0,
-            "art": "g_tp13-1",
-            "x": 11.670000076293946,
-            "y": 59.65999984741211,
-            "rot": 0.0,
-            "scale": 1.2599999904632569,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 1,
-            "art": "g_tp07-2",
-            "x": 782.3400268554688,
-            "y": -149.1300048828125,
-            "rot": 0.0,
-            "scale": 1.0199999809265137,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 0,
-            "art": "g_tp14-1",
-            "x": 3.619999885559082,
-            "y": -352.9800109863281,
-            "rot": 0.0,
-            "scale": 1.100000023841858,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 0,
-            "art": "g_tp03-4",
-            "x": 382.760009765625,
-            "y": -143.13999938964845,
-            "rot": 0.0,
-            "scale": 0.8799999952316284,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 2,
-            "art": "g_tp06-3",
-            "x": 313.69000244140627,
-            "y": -182.6699981689453,
-            "rot": 0.0,
-            "scale": 0.8199999928474426,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 1,
-            "art": "g_tp04-2",
-            "x": -611.469970703125,
-            "y": 381.8399963378906,
-            "rot": 4.0,
-            "scale": 0.9599999785423279,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 2,
-            "art": "g_tp13-6",
-            "x": 71.16000366210938,
-            "y": 493.4100036621094,
-            "rot": 4.0,
-            "scale": 1.1799999475479127,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 0,
-            "art": "g_vu10-1",
-            "x": -739.760009765625,
-            "y": -272.760009765625,
-            "rot": 0.0,
-            "scale": 1.4800000190734864,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 0,
-            "art": "g_vu10-10",
-            "x": 403.5299987792969,
-            "y": -493.17999267578127,
-            "rot": -3.0,
-            "scale": 1.5399999618530274,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 0,
-            "art": "g_bi10-1",
-            "x": 238.82000732421876,
-            "y": -570.760009765625,
-            "rot": 7.0,
-            "scale": 1.159999966621399,
-            "flip": false
-        },
-        {
-            "type": 5,
-            "variant": 0,
-            "art": "g_bi09-4",
-            "x": -554.0900268554688,
-            "y": 347.6700134277344,
-            "rot": 0.0,
-            "scale": 1.0099999904632569,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 0,
-            "art": "g_tp06-4",
-            "x": 272.8599853515625,
-            "y": -225.39999389648438,
-            "rot": 0.0,
-            "scale": 0.8199999928474426,
-            "flip": false
-        },
-        {
-            "type": 5,
-            "variant": 1,
-            "art": "g_bi09-2",
-            "x": 586.4199829101563,
-            "y": 308.4800109863281,
-            "rot": -45.0,
-            "scale": 1.2400000095367432,
-            "flip": false
-        }
-    ]
+ "schema": "tidyroom-layout/v2",
+ "level": 14,
+ "types": [
+  {
+   "group": "g_tp03",
+   "name": "Carrot",
+   "shape": "carton",
+   "hue": 255.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp14",
+   "name": "Pumpkin",
+   "shape": "carton",
+   "hue": 287.0,
+   "id": 0
+  },
+  {
+   "group": "g_vu10",
+   "name": "Basket",
+   "shape": "carton",
+   "hue": 230.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp13",
+   "name": "Ice Cream",
+   "shape": "carton",
+   "hue": 286.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp06",
+   "name": "Egg",
+   "shape": "carton",
+   "hue": 258.0,
+   "id": 0
+  },
+  {
+   "group": "g_bi09",
+   "name": "Fish",
+   "shape": "carton",
+   "hue": 176.0,
+   "id": 0
+  },
+  {
+   "group": "g_bi10",
+   "name": "Crab",
+   "shape": "carton",
+   "hue": 198.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp07",
+   "name": "Milk Carton",
+   "shape": "carton",
+   "hue": 259.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp04",
+   "name": "Tomato",
+   "shape": "carton",
+   "hue": 256.0,
+   "id": 0
+  },
+  {
+   "group": "g_bell_pepper",
+   "name": "Bell pepper",
+   "shape": "carton",
+   "hue": 70.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp08",
+   "name": "Cheese",
+   "shape": "carton",
+   "hue": 260.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp15",
+   "name": "Watermelon",
+   "shape": "carton",
+   "hue": 288.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp01",
+   "name": "Apple",
+   "shape": "carton",
+   "hue": 253.0,
+   "id": 0
+  },
+  {
+   "group": "g_kitchen_scale",
+   "name": "Kitchen scale",
+   "shape": "carton",
+   "hue": 55.0,
+   "id": 0
+  },
+  {
+   "group": "g_plastic_bags",
+   "name": "Plastic bags",
+   "shape": "carton",
+   "hue": 18.0,
+   "id": 0
+  },
+  {
+   "group": "g_shopping_bags",
+   "name": "Shopping bags",
+   "shape": "carton",
+   "hue": 18.0,
+   "id": 0
+  },
+  {
+   "group": "g_canned_food",
+   "name": "Canned food",
+   "shape": "carton",
+   "hue": 224.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp18",
+   "name": "Sandwich",
+   "shape": "carton",
+   "hue": 291.0,
+   "id": 0
+  },
+  {
+   "group": "g_snack",
+   "name": "snack",
+   "shape": "carton",
+   "hue": 126.0,
+   "id": 0
+  },
+  {
+   "group": "g_keychain",
+   "name": "Keychain",
+   "shape": "carton",
+   "hue": 82.0,
+   "id": 0
+  }
+ ],
+ "items": [
+  {
+   "type": 17,
+   "variant": 0,
+   "art": "g_tp18-1",
+   "x": -530.94,
+   "y": 404.96,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_kitchen_scale-4",
+   "x": -276.92,
+   "y": 516.59,
+   "rot": 0.0,
+   "scale": 1.0,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 2,
+   "art": "g_tp08-3",
+   "x": 240.24,
+   "y": 474.03,
+   "rot": 0.0,
+   "scale": 0.93,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 2,
+   "art": "g_canned_food-3",
+   "x": -391.56,
+   "y": 473.95,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_tp13-1",
+   "x": 152.69,
+   "y": 437.18,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 0,
+   "art": "g_canned_food-1",
+   "x": 334.29,
+   "y": 457.64,
+   "rot": 0.0,
+   "scale": 0.81,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_tp03-1",
+   "x": -335.55,
+   "y": 464.8,
+   "rot": 0.0,
+   "scale": 0.72,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 1,
+   "art": "g_bell_pepper-2",
+   "x": 412.02,
+   "y": 420.09,
+   "rot": 0.0,
+   "scale": 0.83,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 1,
+   "art": "g_tp08-2",
+   "x": 237.17,
+   "y": 414.29,
+   "rot": 0.0,
+   "scale": 0.96,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 0,
+   "art": "g_tp06-1",
+   "x": -196.59,
+   "y": 291.36,
+   "rot": 0.0,
+   "scale": 0.65,
+   "flip": false
+  },
+  {
+   "type": 18,
+   "variant": 1,
+   "art": "g_snack-2",
+   "x": -588.6,
+   "y": 613.58,
+   "rot": 0.0,
+   "scale": 1.12,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 0,
+   "art": "g_tp04-4",
+   "x": 318.62,
+   "y": 362.77,
+   "rot": 0.0,
+   "scale": 0.91,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 1,
+   "art": "g_tp03-2",
+   "x": -481.61,
+   "y": 394.29,
+   "rot": 0.0,
+   "scale": 0.72,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 2,
+   "art": "g_tp07-3",
+   "x": 483.38,
+   "y": 418.59,
+   "rot": 0.0,
+   "scale": 0.92,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 2,
+   "art": "g_tp04-3",
+   "x": 496.96,
+   "y": 341.84,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 0,
+   "art": "g_tp07-1",
+   "x": -292.93,
+   "y": 290.85,
+   "rot": 0.0,
+   "scale": 0.74,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 1,
+   "art": "g_tp06-5",
+   "x": 406.67,
+   "y": 348.9,
+   "rot": 0.0,
+   "scale": 0.65,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 0,
+   "art": "g_tp08-1",
+   "x": 581.36,
+   "y": 333.54,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_bi09-5",
+   "x": -251.77,
+   "y": 246.63,
+   "rot": 0.0,
+   "scale": 1.04,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 1,
+   "art": "g_tp04-2",
+   "x": 709.25,
+   "y": 319.79,
+   "rot": 0.0,
+   "scale": 0.91,
+   "flip": true
+  },
+  {
+   "type": 7,
+   "variant": 1,
+   "art": "g_tp07-2",
+   "x": -708.23,
+   "y": 267.86,
+   "rot": 0.0,
+   "scale": 0.74,
+   "flip": true
+  },
+  {
+   "type": 10,
+   "variant": 0,
+   "art": "g_tp08-4",
+   "x": 236.16,
+   "y": -47.73,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_bell_pepper-1",
+   "x": -470.97,
+   "y": 192.7,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 1,
+   "art": "g_tp01-2",
+   "x": -519.2,
+   "y": 176.28,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 2,
+   "art": "g_tp06-3",
+   "x": -567.43,
+   "y": 159.7,
+   "rot": 0.0,
+   "scale": 0.65,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 0,
+   "art": "g_tp07-4",
+   "x": -643.81,
+   "y": 134.12,
+   "rot": 0.0,
+   "scale": 0.75,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 2,
+   "art": "g_tp06-6",
+   "x": 99.85,
+   "y": 441.9,
+   "rot": 0.0,
+   "scale": 0.65,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_bi10-1",
+   "x": -130.86,
+   "y": 252.31,
+   "rot": 0.0,
+   "scale": 0.7,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_tp14-4",
+   "x": -786.76,
+   "y": -305.91,
+   "rot": 0.0,
+   "scale": 0.91,
+   "flip": true
+  },
+  {
+   "type": 6,
+   "variant": 1,
+   "art": "g_bi10-2",
+   "x": -371.46,
+   "y": 252.45,
+   "rot": 0.0,
+   "scale": 0.7,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 2,
+   "art": "g_kitchen_scale-3",
+   "x": -601.15,
+   "y": -377.66,
+   "rot": 0.0,
+   "scale": 1.22,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 1,
+   "art": "g_kitchen_scale-2",
+   "x": -370.0,
+   "y": -0.66,
+   "rot": 0.0,
+   "scale": 1.23,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 2,
+   "art": "g_shopping_bags-3",
+   "x": -621.76,
+   "y": 351.62,
+   "rot": 0.0,
+   "scale": 1.15,
+   "flip": true
+  },
+  {
+   "type": 1,
+   "variant": 1,
+   "art": "g_tp14-5",
+   "x": -361.21,
+   "y": 114.06,
+   "rot": 0.0,
+   "scale": 0.95,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_tp13-4",
+   "x": -325.72,
+   "y": 423.08,
+   "rot": 0.0,
+   "scale": 0.7,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 0,
+   "art": "g_canned_food-4",
+   "x": 470.65,
+   "y": 293.5,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 1,
+   "art": "g_tp06-2",
+   "x": 572.63,
+   "y": 436.9,
+   "rot": 0.0,
+   "scale": 0.64,
+   "flip": false
+  },
+  {
+   "type": 18,
+   "variant": 0,
+   "art": "g_snack-1",
+   "x": -211.53,
+   "y": 452.14,
+   "rot": 0.0,
+   "scale": 1.01,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_bi09-2",
+   "x": 156.43,
+   "y": -111.78,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 0,
+   "art": "g_tp01-1",
+   "x": 650.5,
+   "y": 244.8,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 2,
+   "art": "g_tp14-6",
+   "x": -344.62,
+   "y": -221.79,
+   "rot": 0.0,
+   "scale": 1.13,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_bell_pepper-4",
+   "x": 305.51,
+   "y": 125.78,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 1,
+   "art": "g_canned_food-2",
+   "x": 570.01,
+   "y": 273.44,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 1,
+   "art": "g_plastic_bags-2",
+   "x": 597.29,
+   "y": -102.38,
+   "rot": 0.0,
+   "scale": 1.29,
+   "flip": true
+  },
+  {
+   "type": 5,
+   "variant": 2,
+   "art": "g_bi09-6",
+   "x": 656.88,
+   "y": 33.35,
+   "rot": 0.0,
+   "scale": 0.93,
+   "flip": true
+  },
+  {
+   "type": 17,
+   "variant": 0,
+   "art": "g_tp18-1",
+   "x": 365.44,
+   "y": -157.64,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 17,
+   "variant": 0,
+   "art": "g_tp18-4",
+   "x": 240.03,
+   "y": 456.63,
+   "rot": 0.0,
+   "scale": 0.81,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 2,
+   "art": "g_tp03-3",
+   "x": 293.17,
+   "y": -54.36,
+   "rot": 0.0,
+   "scale": 1.18,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 1,
+   "art": "g_vu10-5",
+   "x": 411.54,
+   "y": 46.54,
+   "rot": 0.0,
+   "scale": 1.23,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 0,
+   "art": "g_plastic_bags-1",
+   "x": 764.25,
+   "y": -113.1,
+   "rot": 0.0,
+   "scale": 1.22,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 1,
+   "art": "g_tp13-2",
+   "x": 448.78,
+   "y": -166.87,
+   "rot": 0.0,
+   "scale": 0.71,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 0,
+   "art": "g_tp15-1",
+   "x": 284.85,
+   "y": -190.41,
+   "rot": 0.0,
+   "scale": 0.88,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 1,
+   "art": "g_tp15-2",
+   "x": 165.25,
+   "y": 171.32,
+   "rot": 0.0,
+   "scale": 0.88,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 0,
+   "art": "g_tp15-4",
+   "x": -521.89,
+   "y": -24.0,
+   "rot": 0.0,
+   "scale": 0.88,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 0,
+   "art": "g_shopping_bags-4",
+   "x": -611.92,
+   "y": -91.71,
+   "rot": 0.0,
+   "scale": 1.35,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 0,
+   "art": "g_plastic_bags-4",
+   "x": -737.41,
+   "y": -166.15,
+   "rot": 0.0,
+   "scale": 1.55,
+   "flip": true
+  },
+  {
+   "type": 12,
+   "variant": 0,
+   "art": "g_tp01-4",
+   "x": 4.2,
+   "y": -127.79,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 17,
+   "variant": 2,
+   "art": "g_tp18-3",
+   "x": 346.81,
+   "y": -228.57,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 1,
+   "art": "g_tp07-5",
+   "x": 260.85,
+   "y": -240.54,
+   "rot": 0.0,
+   "scale": 0.76,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_kitchen_scale-1",
+   "x": 24.87,
+   "y": -372.68,
+   "rot": 0.0,
+   "scale": 1.03,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 1,
+   "art": "g_tp13-5",
+   "x": -73.98,
+   "y": -195.9,
+   "rot": 19.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 1,
+   "art": "g_tp01-5",
+   "x": -107.17,
+   "y": -320.86,
+   "rot": 0.0,
+   "scale": 1.17,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_tp14-1",
+   "x": 781.27,
+   "y": -198.93,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 1,
+   "art": "g_tp14-2",
+   "x": 168.34,
+   "y": -198.63,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 2,
+   "art": "g_tp13-3",
+   "x": -330.41,
+   "y": -64.41,
+   "rot": 0.0,
+   "scale": 0.71,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_vu10-4",
+   "x": 616.01,
+   "y": -156.77,
+   "rot": 0.0,
+   "scale": 1.45,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 0,
+   "art": "g_tp06-4",
+   "x": 431.06,
+   "y": 115.6,
+   "rot": 0.0,
+   "scale": 0.65,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 0,
+   "art": "g_tp04-1",
+   "x": 136.4,
+   "y": -314.46,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 2,
+   "art": "g_tp14-3",
+   "x": 779.15,
+   "y": -333.24,
+   "rot": 0.0,
+   "scale": 1.14,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 2,
+   "art": "g_tp15-3",
+   "x": 395.99,
+   "y": 94.92,
+   "rot": 0.0,
+   "scale": 0.88,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 2,
+   "art": "g_plastic_bags-3",
+   "x": -29.88,
+   "y": 316.52,
+   "rot": -31.0,
+   "scale": 1.05,
+   "flip": true
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_vu10-7",
+   "x": 554.95,
+   "y": -464.17,
+   "rot": 0.0,
+   "scale": 1.46,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 0,
+   "art": "g_shopping_bags-1",
+   "x": 29.86,
+   "y": -283.77,
+   "rot": 0.0,
+   "scale": 1.35,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 1,
+   "art": "g_shopping_bags-2",
+   "x": 18.5,
+   "y": 266.64,
+   "rot": 0.0,
+   "scale": 1.04,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_tp03-4",
+   "x": 1.65,
+   "y": 507.07,
+   "rot": 0.0,
+   "scale": 0.74,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 2,
+   "art": "g_bell_pepper-3",
+   "x": 555.4,
+   "y": -441.68,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 0,
+   "art": "g_bi09-4",
+   "x": 604.8,
+   "y": -545.99,
+   "rot": 0.0,
+   "scale": 1.35,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_vu10-1",
+   "x": -181.28,
+   "y": 79.17,
+   "rot": 0.0,
+   "scale": 1.42,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 1,
+   "art": "g_vu10-2",
+   "x": -587.99,
+   "y": -266.78,
+   "rot": 0.0,
+   "scale": 1.41,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 2,
+   "art": "g_vu10-3",
+   "x": -721.32,
+   "y": -479.99,
+   "rot": 0.0,
+   "scale": 1.4,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 2,
+   "art": "g_vu10-6",
+   "x": 771.19,
+   "y": -428.29,
+   "rot": 0.0,
+   "scale": 1.32,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 2,
+   "art": "g_tp13-6",
+   "x": -487.77,
+   "y": -118.83,
+   "rot": 0.0,
+   "scale": 0.99,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 2,
+   "art": "g_bi10-3",
+   "x": 37.27,
+   "y": 100.0,
+   "rot": -9.0,
+   "scale": 1.03,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_bi10-4",
+   "x": 435.61,
+   "y": -485.33,
+   "rot": 0.0,
+   "scale": 0.99,
+   "flip": false
+  },
+  {
+   "type": 18,
+   "variant": 2,
+   "art": "g_snack-3",
+   "x": 357.79,
+   "y": -569.49,
+   "rot": 10.0,
+   "scale": 1.21,
+   "flip": true
+  },
+  {
+   "type": 18,
+   "variant": 0,
+   "art": "g_snack-4",
+   "x": 175.77,
+   "y": 26.71,
+   "rot": 0.0,
+   "scale": 1.05,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 0,
+   "art": "g_keychain-1",
+   "x": 486.1,
+   "y": 341.85,
+   "rot": 0.0,
+   "scale": 1.05,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 1,
+   "art": "g_keychain-2",
+   "x": -328.87,
+   "y": -460.74,
+   "rot": 0.0,
+   "scale": 1.02,
+   "flip": true
+  },
+  {
+   "type": 19,
+   "variant": 2,
+   "art": "g_keychain-3",
+   "x": -715.76,
+   "y": 587.63,
+   "rot": 0.0,
+   "scale": 1.09,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 0,
+   "art": "g_keychain-4",
+   "x": 606.76,
+   "y": -331.85,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  }
+ ],
+ "boxOrder": []
 }

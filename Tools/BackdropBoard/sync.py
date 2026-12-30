@@ -26,7 +26,7 @@ Prints one JSON object: {"due", "artDue", "results": [{"level", "st", "for", "ve
 "artResults": [{"key", "st", "for", "ver", "msg"}], "keptArt": {key: [levels]}, "removed"} (background PNGs no level names any more, deleted). The caller writes each into jobs/<level> or
 artjobs/<key> on the board.
 """
-import json, os, re, shutil, subprocess, sys, pathlib, tempfile
+import json, os, re, shutil, subprocess, sys, pathlib, tempfile, time
 
 from PIL import Image
 
@@ -96,6 +96,18 @@ def plan_level(n, data, asset_dir, taken):
     return pictures, layers
 
 
+def put_file(tmp, dst):
+    """tmp in dst's place; Unity or a virus scan may hold the old file for a moment."""
+    for wait in (0.5, 1, 2, 4, None):
+        try:
+            return os.replace(tmp, dst)
+        except PermissionError:
+            if wait is None:
+                tmp.unlink(missing_ok=True)
+                raise
+            time.sleep(wait)
+
+
 def write_png(src, dst):
     with Image.open(src) as im:
         im.load()
@@ -105,7 +117,7 @@ def write_png(src, dst):
             im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
         tmp = dst.with_suffix(".tmp")
         im.save(tmp, "PNG", optimize=True)
-        os.replace(tmp, dst)
+        put_file(tmp, dst)
 
 
 def file_name(key):
@@ -137,6 +149,11 @@ def pending(job, sent_at):
 
 def vi(msg):
     """The tool's reasons, as the board shows them."""
+    if "board's box order" in msg:
+        return "thứ tự giỏ này không thắng được với 7 ô khay: đổi thứ tự giỏ, hoặc dời bớt món đè lên nhau"
+    m = re.search(r"box order names group (\S+) twice", msg)
+    if m:
+        return f"thứ tự giỏ ghi nhóm {m.group(1)} hai lần"
     if "cannot win" in msg:
         return "level không còn thắng được với 7 ô khay: đồ vật đè lên nhau quá nhiều, dời bớt ra"
     out = re.findall(r"item (\d+) \(([^)]+)\) has its centre outside the room", msg)
@@ -384,6 +401,11 @@ def main():
             # the level is checked against the safe area and boxes sent with it, not those the game has now
             over = over_all if over_all is not None else round(max(0.0, num(data.get("safeOver")) or 0.0), 2)
             sent = {"level": n, "safe": with_room(data.get("safe") or [], over, n, stage / "levels"), "safeOver": over, "openBoxes": 3 if open_boxes == 3 else 0}
+            order = data.get("boxOrder") or []
+            if not isinstance(order, list) or not all(isinstance(g, str) and KEY.match(g) for g in order):
+                raise ValueError("thứ tự giỏ (boxOrder) phải là danh sách mã nhóm")
+            if order and not isinstance(data.get("items"), list):
+                raise ValueError("level có thứ tự giỏ nhưng chưa có danh sách đồ vật")
             if isinstance(data.get("items"), list):
                 lay = stage / "layouts" / f"level{n:02d}.json"
                 before = lay.read_text(encoding="utf-8") if lay.exists() else None
@@ -392,10 +414,27 @@ def main():
                           "scale": num(i.get("scale")) or 1.0, "flip": bool(i.get("flip"))} for i in data["items"]]
                 types = [{"group": str(t.get("group") or ""), "name": str(t.get("name") or "")[:60], "shape": str(t.get("shape") or "carton"),
                           "hue": num(t.get("hue")), "id": int(t.get("id") or 0)} for t in data.get("types") or [] if isinstance(t, dict)]
-                lay.write_text(json.dumps({"schema": "tidyroom-layout/v2" if types else "tidyroom-layout/v1", "level": n,
-                                           "types": types, "items": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                # no list of its own: the page opens one basket per group in the order of the level's groups (since 2026-12-30)
+                asked = bool(order)
+                if not asked:
+                    used = {i["type"] for i in items}
+                    order = [t["group"] for k, t in enumerate(types) if k in used]
+                    if "" in order or len(set(order)) < len(order):
+                        order = []
+
+                def write_layout(boxes):
+                    lay.write_text(json.dumps({"schema": "tidyroom-layout/v2" if types else "tidyroom-layout/v1", "level": n,
+                                               "types": types, "items": items, "boxOrder": boxes}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+                write_layout(order)
                 (stage / "backdrops" / f"level{n:02d}.json").write_text(json.dumps(sent), encoding="utf-8")
                 ok, m = relayout(stage, [n]).get(n, (False, "không chạy được LevelBuild"))
+                own = ""
+                if not ok and order and not asked and "board's box order" in m:   # nobody chose it as a list: the game's own queue
+                    order = []
+                    write_layout(order)
+                    ok, m = relayout(stage, [n]).get(n, (False, "không chạy được LevelBuild"))
+                    own = "; thứ tự nhóm trên bảng không thắng được nên game tự xếp thứ tự giỏ"
                 if not ok:
                     if before is None:
                         lay.unlink()
@@ -404,7 +443,7 @@ def main():
                     raise ValueError(vi(m))
                 keep(stage, [n])
                 touched.add(n)
-                moved = f"; {len(items)} đồ vật theo bảng"
+                moved = f"; {len(items)} đồ vật theo bảng" + ("; giỏ mở theo thứ tự của bảng" if order else own)
             elif open_boxes != was_open:   # nothing moved: the same items, solved again with the new boxes
                 (stage / "backdrops" / f"level{n:02d}.json").write_text(json.dumps(sent), encoding="utf-8")
                 ok, m = relayout(stage, [n]).get(n, (False, "không chạy được LevelBuild"))
@@ -461,7 +500,7 @@ def main():
         for fn, im in put_items.items():
             tmp = ITEMS / f"{fn}.tmp"
             im.save(tmp, "PNG", optimize=True)
-            os.replace(tmp, ITEMS / f"{fn}.png")
+            put_file(tmp, ITEMS / f"{fn}.png")
         for fn in drop_items:
             for f in (ITEMS / f"{fn}.png", ITEMS / f"{fn}.png.meta"):
                 f.unlink(missing_ok=True)

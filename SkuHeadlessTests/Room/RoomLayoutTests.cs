@@ -146,8 +146,43 @@ namespace TidyRoom.SkuHeadlessTests.Room
         public void Types_sent_back_unchanged_keep_the_box_queue([NUnit.Framework.Range(1, 40, 13)] int level)
         {
             var data = LevelFileTests.Load(level);
-            var built = RoomLayout.Build(data, WithTypes(data), _ => null);
+            var built = RoomLayout.Build(data, WithTypes(data), PictureOf);
             Assert.That(built.boxes.Select(b => (b.type, b.count)), Is.EqualTo(data.boxes.Select(b => (b.type, b.count))));
+        }
+
+        [Test]
+        public void The_boards_box_order_is_the_levels_box_queue()
+        {
+            var data = LevelFileTests.Load(1);
+            var layout = WithTypes(data);
+            var groups = data.boxes.Select(b => ItemArt.Group(data, b.type)).ToArray();
+            // the last group first, the first left out, one the level does not have
+            layout.boxOrder = groups.Skip(1).Reverse().Append("g_not_here").ToArray();
+            var built = RoomLayout.Build(data, layout, _ => null);
+            Assert.That(built.boxes.Select(b => ItemArt.Group(built, b.type)), Is.EqualTo(groups.Skip(1).Reverse().Append(groups[0])));
+            Assert.That(LevelCheck.Problems(built), Is.Empty);
+
+            layout.boxOrder = new[] { groups[0], groups[0] };
+            Assert.That(() => RoomLayout.Build(data, layout, _ => null), Throws.InvalidOperationException.With.Message.Contains("twice"));
+        }
+
+        [Test]
+        public void A_board_box_order_that_cannot_be_won_is_refused_not_changed()
+        {
+            const int kinds = 9, layers = 4;
+            var data = new LevelData
+            {
+                level = 1, roomWidth = 2000, roomHeight = 1000,
+                types = Enumerable.Range(0, kinds).Select(t => new TypeData { name = "t" + t, shape = "carton" }).ToArray(),
+                items = Enumerable.Range(0, kinds * layers).Select(i => new ItemData { type = i / layers, x = -800 + 400 * (i % layers), y = 0, scale = 1 }).ToArray(),
+                boxes = Enumerable.Range(0, kinds).Select(t => new BoxData { type = t, count = layers }).ToArray()
+            };
+            var layout = WithTypes(data);
+            Assert.That(() => RoomLayout.Build(data, layout, _ => null), Throws.Nothing, "without an order the game finds one");
+            layout.boxOrder = Enumerable.Range(0, kinds).Select(t => "t" + t).ToArray();
+            Assert.That(() => RoomLayout.Build(data, layout, _ => null), Throws.InvalidOperationException.With.Message.Contains("board's box order"));
+            layout.boxOrder = layout.boxOrder.Reverse().ToArray();
+            Assert.That(RoomLayout.Build(data, layout, _ => null).boxes.Select(b => b.type), Is.EqualTo(Enumerable.Range(0, kinds).Reverse()));
         }
 
         [Test]

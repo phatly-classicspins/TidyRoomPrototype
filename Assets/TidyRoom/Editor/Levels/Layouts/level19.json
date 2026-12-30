@@ -1,431 +1,1039 @@
 {
-    "schema": "tidyroom-layout/v2",
-    "level": 19,
-    "types": [
-        {
-            "group": "g_dc02",
-            "name": "Ball",
-            "shape": "carton",
-            "hue": 345.0,
-            "id": 0
-        },
-        {
-            "group": "g_dc11",
-            "name": "Toy Drum",
-            "shape": "carton",
-            "hue": 15.0,
-            "id": 0
-        },
-        {
-            "group": "g_dc06",
-            "name": "Spinning Top",
-            "shape": "carton",
-            "hue": 349.0,
-            "id": 0
-        },
-        {
-            "group": "g_dc07",
-            "name": "Robot",
-            "shape": "carton",
-            "hue": 350.0,
-            "id": 0
-        },
-        {
-            "group": "g_dc09",
-            "name": "Toy Plane",
-            "shape": "carton",
-            "hue": 352.0,
-            "id": 0
-        },
-        {
-            "group": "g_dc04",
-            "name": "Toy Block",
-            "shape": "carton",
-            "hue": 347.0,
-            "id": 0
-        },
-        {
-            "group": "g_nh07",
-            "name": "Hat",
-            "shape": "bow",
-            "hue": 330.0,
-            "id": 0
-        },
-        {
-            "group": "g_nh14",
-            "name": "Water Bottle",
-            "shape": "carton",
-            "hue": 333.0,
-            "id": 0
-        },
-        {
-            "group": "g_dc10",
-            "name": "Rubber Duck",
-            "shape": "carton",
-            "hue": 14.0,
-            "id": 0
-        }
-    ],
-    "items": [
-        {
-            "type": 5,
-            "variant": 0,
-            "art": "g_dc04-1",
-            "x": 658.8900146484375,
-            "y": 589.22998046875,
-            "rot": 4.0,
-            "scale": 0.800000011920929,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 0,
-            "art": "g_dc11-4",
-            "x": 534.989990234375,
-            "y": 495.260009765625,
-            "rot": -4.0,
-            "scale": 0.6700000166893005,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 0,
-            "art": "g_dc06-1",
-            "x": 664.9000244140625,
-            "y": 459.9800109863281,
-            "rot": -25.0,
-            "scale": 0.6200000047683716,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 0,
-            "art": "g_nh07-13",
-            "x": 545.0499877929688,
-            "y": 358.1400146484375,
-            "rot": 0.0,
-            "scale": 0.7799999713897705,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 1,
-            "art": "g_dc07-2",
-            "x": 673.510009765625,
-            "y": 317.07000732421877,
-            "rot": -27.0,
-            "scale": 0.8999999761581421,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 1,
-            "art": "g_dc02-5",
-            "x": -652.6099853515625,
-            "y": 184.6199951171875,
-            "rot": -8.0,
-            "scale": 1.0,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 1,
-            "art": "g_nh14-2",
-            "x": 379.19000244140627,
-            "y": 208.89999389648438,
-            "rot": 0.0,
-            "scale": 0.949999988079071,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 0,
-            "art": "g_dc06-4",
-            "x": 6.800000190734863,
-            "y": -160.8800048828125,
-            "rot": 16.0,
-            "scale": 0.8299999833106995,
-            "flip": false
-        },
-        {
-            "type": 8,
-            "variant": 2,
-            "art": "g_dc10-3",
-            "x": 430.510009765625,
-            "y": 131.1699981689453,
-            "rot": 6.0,
-            "scale": 0.8799999952316284,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 0,
-            "art": "g_dc07-4",
-            "x": -466.1300048828125,
-            "y": 128.0,
-            "rot": 0.0,
-            "scale": 1.059999942779541,
-            "flip": false
-        },
-        {
-            "type": 3,
-            "variant": 2,
-            "art": "g_dc07-3",
-            "x": 231.10000610351563,
-            "y": 132.11000061035157,
-            "rot": 0.0,
-            "scale": 1.2300000190734864,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 1,
-            "art": "g_dc11-2",
-            "x": -597.22998046875,
-            "y": -186.91000366210938,
-            "rot": 0.0,
-            "scale": 1.159999966621399,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 1,
-            "art": "g_dc06-2",
-            "x": -757.52001953125,
-            "y": 61.27000045776367,
-            "rot": -17.0,
-            "scale": 0.7900000214576721,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 1,
-            "art": "g_dc09-2",
-            "x": -4.699999809265137,
-            "y": 48.2599983215332,
-            "rot": 0.0,
-            "scale": 1.350000023841858,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 2,
-            "art": "g_dc11-3",
-            "x": 618.5499877929688,
-            "y": 106.93000030517578,
-            "rot": 0.0,
-            "scale": 1.1399999856948853,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 2,
-            "art": "g_dc09-3",
-            "x": -604.989990234375,
-            "y": 32.09000015258789,
-            "rot": 0.0,
-            "scale": 1.1100000143051148,
-            "flip": false
-        },
-        {
-            "type": 2,
-            "variant": 2,
-            "art": "g_dc06-3",
-            "x": 396.4100036621094,
-            "y": -23.549999237060548,
-            "rot": 20.0,
-            "scale": 1.0199999809265137,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 1,
-            "art": "g_nh07-5",
-            "x": -741.4400024414063,
-            "y": -61.86000061035156,
-            "rot": 7.0,
-            "scale": 1.25,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 0,
-            "art": "g_dc09-1",
-            "x": 187.72999572753907,
-            "y": -58.90999984741211,
-            "rot": 0.0,
-            "scale": 1.350000023841858,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 0,
-            "art": "g_nh07-7",
-            "x": -173.22999572753907,
-            "y": -144.27999877929688,
-            "rot": 0.0,
-            "scale": 1.25,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 0,
-            "art": "g_nh14-1",
-            "x": -408.1000061035156,
-            "y": -101.73999786376953,
-            "rot": 16.0,
-            "scale": 1.149999976158142,
-            "flip": false
-        },
-        {
-            "type": 8,
-            "variant": 0,
-            "art": "g_dc10-1",
-            "x": 720.3499755859375,
-            "y": -22.780000686645509,
-            "rot": -9.0,
-            "scale": 0.7300000190734863,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 1,
-            "art": "g_nh14-5",
-            "x": 539.7100219726563,
-            "y": -275.80999755859377,
-            "rot": 34.0,
-            "scale": 1.0399999618530274,
-            "flip": true
-        },
-        {
-            "type": 3,
-            "variant": 0,
-            "art": "g_dc07-1",
-            "x": -348.55999755859377,
-            "y": -278.4100036621094,
-            "rot": 0.0,
-            "scale": 1.3300000429153443,
-            "flip": false
-        },
-        {
-            "type": 4,
-            "variant": 0,
-            "art": "g_dc09-4",
-            "x": 469.9599914550781,
-            "y": -452.2900085449219,
-            "rot": 0.0,
-            "scale": 1.350000023841858,
-            "flip": false
-        },
-        {
-            "type": 8,
-            "variant": 1,
-            "art": "g_dc10-2",
-            "x": 127.19000244140625,
-            "y": -267.5299987792969,
-            "rot": 6.0,
-            "scale": 0.9700000286102295,
-            "flip": false
-        },
-        {
-            "type": 5,
-            "variant": 2,
-            "art": "g_dc04-3",
-            "x": -467.3299865722656,
-            "y": 454.3299865722656,
-            "rot": -46.0,
-            "scale": 0.3199999928474426,
-            "flip": false
-        },
-        {
-            "type": 7,
-            "variant": 2,
-            "art": "g_nh14-6",
-            "x": 254.13999938964845,
-            "y": -430.2799987792969,
-            "rot": -3.0,
-            "scale": 1.1399999856948853,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 2,
-            "art": "g_dc02-6",
-            "x": -203.77999877929688,
-            "y": 375.3500061035156,
-            "rot": 0.0,
-            "scale": 0.8399999737739563,
-            "flip": false
-        },
-        {
-            "type": 6,
-            "variant": 2,
-            "art": "g_nh07-6",
-            "x": 610.8400268554688,
-            "y": 28.489999771118165,
-            "rot": -16.0,
-            "scale": 0.8700000047683716,
-            "flip": false
-        },
-        {
-            "type": 5,
-            "variant": 1,
-            "art": "g_dc04-5",
-            "x": -80.4800033569336,
-            "y": -224.9499969482422,
-            "rot": -7.0,
-            "scale": 1.059999942779541,
-            "flip": false
-        },
-        {
-            "type": 5,
-            "variant": 1,
-            "art": "g_dc04-2",
-            "x": -344.0199890136719,
-            "y": -456.6600036621094,
-            "rot": 0.0,
-            "scale": 0.9599999785423279,
-            "flip": false
-        },
-        {
-            "type": 1,
-            "variant": 0,
-            "art": "g_dc11-1",
-            "x": 20.8799991607666,
-            "y": -447.7799987792969,
-            "rot": 0.0,
-            "scale": 1.4900000095367432,
-            "flip": false
-        },
-        {
-            "type": 8,
-            "variant": 0,
-            "art": "g_dc10-4",
-            "x": -288.4800109863281,
-            "y": 95.58999633789063,
-            "rot": 5.0,
-            "scale": 1.0099999904632569,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 1,
-            "art": "g_dc02-2",
-            "x": -200.5,
-            "y": -447.1300048828125,
-            "rot": 0.0,
-            "scale": 1.090000033378601,
-            "flip": false
-        },
-        {
-            "type": 0,
-            "variant": 0,
-            "art": "g_dc02-4",
-            "x": 351.32000732421877,
-            "y": -202.27999877929688,
-            "rot": 0.0,
-            "scale": 0.8700000047683716,
-            "flip": false
-        }
-    ]
+ "schema": "tidyroom-layout/v2",
+ "level": 19,
+ "types": [
+  {
+   "group": "g_dc08",
+   "name": "Kite",
+   "shape": "carton",
+   "hue": 351.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc11",
+   "name": "Toy Drum",
+   "shape": "carton",
+   "hue": 15.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc06",
+   "name": "Spinning Top",
+   "shape": "carton",
+   "hue": 349.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc07",
+   "name": "Robot",
+   "shape": "carton",
+   "hue": 350.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc09",
+   "name": "Toy Plane",
+   "shape": "carton",
+   "hue": 352.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc04",
+   "name": "Toy Block",
+   "shape": "carton",
+   "hue": 347.0,
+   "id": 0
+  },
+  {
+   "group": "g_nh07",
+   "name": "Hat",
+   "shape": "bow",
+   "hue": 330.0,
+   "id": 0
+  },
+  {
+   "group": "g_nh14",
+   "name": "Water Bottle",
+   "shape": "carton",
+   "hue": 333.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc10",
+   "name": "Rubber Duck",
+   "shape": "carton",
+   "hue": 14.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc02",
+   "name": "Ball",
+   "shape": "carton",
+   "hue": 345.0,
+   "id": 0
+  },
+  {
+   "group": "g_lego",
+   "name": "lego",
+   "shape": "carton",
+   "hue": 81.0,
+   "id": 0
+  },
+  {
+   "group": "g_tumbler_toy",
+   "name": "Tumbler toy",
+   "shape": "carton",
+   "hue": 234.0,
+   "id": 0
+  },
+  {
+   "group": "g_water_gun",
+   "name": "Water gun",
+   "shape": "carton",
+   "hue": 0.0,
+   "id": 0
+  },
+  {
+   "group": "g_game_console",
+   "name": "Game console",
+   "shape": "carton",
+   "hue": 18.0,
+   "id": 0
+  },
+  {
+   "group": "g_figurine",
+   "name": "Figurine",
+   "shape": "carton",
+   "hue": 215.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc12",
+   "name": "Balloon",
+   "shape": "carton",
+   "hue": 16.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc03",
+   "name": "Toy Car",
+   "shape": "carton",
+   "hue": 346.0,
+   "id": 0
+  },
+  {
+   "group": "g_dc01",
+   "name": "Plush Toy",
+   "shape": "ball",
+   "hue": 246.0,
+   "id": 0
+  },
+  {
+   "group": "g_bi06",
+   "name": "Swim Ring",
+   "shape": "carton",
+   "hue": 173.0,
+   "id": 0
+  },
+  {
+   "group": "g_nh13",
+   "name": "Backpack",
+   "shape": "carton",
+   "hue": 332.0,
+   "id": 0
+  }
+ ],
+ "items": [
+  {
+   "type": 10,
+   "variant": 0,
+   "art": "g_lego-1",
+   "x": 674.25,
+   "y": 539.85,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 2,
+   "art": "g_tumbler_toy-3",
+   "x": 757.76,
+   "y": 499.51,
+   "rot": 0.0,
+   "scale": 0.71,
+   "flip": false
+  },
+  {
+   "type": 17,
+   "variant": 1,
+   "art": "g_dc01-5",
+   "x": 500.19,
+   "y": 496.65,
+   "rot": 0.0,
+   "scale": 0.95,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 1,
+   "art": "g_dc06-2",
+   "x": 566.6,
+   "y": 437.82,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 1,
+   "art": "g_figurine-2",
+   "x": 620.42,
+   "y": 423.17,
+   "rot": 0.0,
+   "scale": 0.73,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 0,
+   "art": "g_tumbler_toy-1",
+   "x": 674.25,
+   "y": 402.97,
+   "rot": 0.0,
+   "scale": 0.72,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 0,
+   "art": "g_dc10-1",
+   "x": 753.93,
+   "y": 360.91,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 1,
+   "art": "g_game_console-2",
+   "x": 501.87,
+   "y": 345.0,
+   "rot": 0.0,
+   "scale": 0.95,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 2,
+   "art": "g_dc07-3",
+   "x": 566.6,
+   "y": 317.87,
+   "rot": 0.0,
+   "scale": 0.88,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 0,
+   "art": "g_dc10-4",
+   "x": 620.42,
+   "y": 283.56,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 1,
+   "art": "g_tumbler_toy-2",
+   "x": 674.25,
+   "y": 267.84,
+   "rot": 0.0,
+   "scale": 0.72,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 1,
+   "art": "g_nh07-2",
+   "x": 736.65,
+   "y": 227.9,
+   "rot": 0.0,
+   "scale": 1.01,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 2,
+   "art": "g_game_console-3",
+   "x": -702.19,
+   "y": 172.49,
+   "rot": 0.0,
+   "scale": 0.97,
+   "flip": false
+  },
+  {
+   "type": 18,
+   "variant": 1,
+   "art": "g_bi06-2",
+   "x": -702.19,
+   "y": 206.56,
+   "rot": 0.0,
+   "scale": 1.59,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_dc08-1",
+   "x": -465.74,
+   "y": 116.39,
+   "rot": 0.0,
+   "scale": 1.51,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 1,
+   "art": "g_dc08-5",
+   "x": 545.47,
+   "y": 144.72,
+   "rot": 0.0,
+   "scale": 1.51,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 1,
+   "art": "g_dc11-2",
+   "x": -316.65,
+   "y": 99.33,
+   "rot": 0.0,
+   "scale": 0.86,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 2,
+   "art": "g_dc11-3",
+   "x": -200.9,
+   "y": 91.86,
+   "rot": 0.0,
+   "scale": 0.86,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 2,
+   "art": "g_dc06-3",
+   "x": -200.9,
+   "y": 84.84,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 1,
+   "art": "g_dc09-2",
+   "x": 342.23,
+   "y": 98.0,
+   "rot": 0.0,
+   "scale": 0.94,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 1,
+   "art": "g_lego-2",
+   "x": -623.43,
+   "y": 77.49,
+   "rot": 0.0,
+   "scale": 0.7,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 0,
+   "art": "g_dc12-4",
+   "x": 228.4,
+   "y": 113.25,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 18,
+   "variant": 0,
+   "art": "g_bi06-4",
+   "x": -413.17,
+   "y": 128.76,
+   "rot": 0.0,
+   "scale": 1.6,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_dc06-4",
+   "x": 16.44,
+   "y": 52.67,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 0,
+   "art": "g_water_gun-1",
+   "x": 466.99,
+   "y": 73.17,
+   "rot": 0.0,
+   "scale": 1.13,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 2,
+   "art": "g_dc03-3",
+   "x": -728.67,
+   "y": 51.86,
+   "rot": 0.0,
+   "scale": 0.79,
+   "flip": false
+  },
+  {
+   "type": 17,
+   "variant": 1,
+   "art": "g_dc01-8",
+   "x": 675.1,
+   "y": 78.0,
+   "rot": 0.0,
+   "scale": 1.03,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 2,
+   "art": "g_dc08-3",
+   "x": 172.51,
+   "y": 49.02,
+   "rot": 0.0,
+   "scale": 1.52,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 0,
+   "art": "g_dc04-4",
+   "x": 608.26,
+   "y": -0.92,
+   "rot": 0.0,
+   "scale": 0.68,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 2,
+   "art": "g_water_gun-3",
+   "x": 390.39,
+   "y": 38.66,
+   "rot": 0.0,
+   "scale": 1.13,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_dc07-4",
+   "x": -750.62,
+   "y": 4.58,
+   "rot": 0.0,
+   "scale": 0.91,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 1,
+   "art": "g_nh14-2",
+   "x": -587.39,
+   "y": 1.8,
+   "rot": 0.0,
+   "scale": 0.87,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 2,
+   "art": "g_nh14-6",
+   "x": 318.43,
+   "y": 1.8,
+   "rot": 0.0,
+   "scale": 0.87,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 1,
+   "art": "g_dc10-2",
+   "x": -531.95,
+   "y": -12.14,
+   "rot": 0.0,
+   "scale": 0.68,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 1,
+   "art": "g_dc12-2",
+   "x": 759.85,
+   "y": 16.03,
+   "rot": 0.0,
+   "scale": 1.07,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 2,
+   "art": "g_nh07-3",
+   "x": 159.64,
+   "y": -35.0,
+   "rot": 0.0,
+   "scale": 1.04,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 1,
+   "art": "g_dc02-5",
+   "x": 504.41,
+   "y": -33.42,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 0,
+   "art": "g_dc03-1",
+   "x": -712.15,
+   "y": -50.3,
+   "rot": 0.0,
+   "scale": 0.8,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 1,
+   "art": "g_dc03-2",
+   "x": -613.2,
+   "y": -46.7,
+   "rot": 0.0,
+   "scale": 0.8,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 0,
+   "art": "g_dc09-4",
+   "x": 230.5,
+   "y": -64.83,
+   "rot": 0.0,
+   "scale": 0.96,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 2,
+   "art": "g_dc09-3",
+   "x": 267.31,
+   "y": -89.98,
+   "rot": 0.0,
+   "scale": 0.96,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 0,
+   "art": "g_lego-4",
+   "x": -712.1,
+   "y": -107.84,
+   "rot": 0.0,
+   "scale": 0.71,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_dc07-1",
+   "x": -199.14,
+   "y": -124.37,
+   "rot": 0.0,
+   "scale": 0.92,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 0,
+   "art": "g_dc09-1",
+   "x": 363.35,
+   "y": -130.14,
+   "rot": 0.0,
+   "scale": 0.97,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_dc02-4",
+   "x": 462.42,
+   "y": -131.02,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 0,
+   "art": "g_nh14-4",
+   "x": -84.99,
+   "y": -156.09,
+   "rot": 0.0,
+   "scale": 0.89,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_dc08-4",
+   "x": 728.38,
+   "y": -206.9,
+   "rot": 0.0,
+   "scale": 1.57,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 0,
+   "art": "g_nh13-1",
+   "x": 556.48,
+   "y": -196.46,
+   "rot": 0.0,
+   "scale": 1.31,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 1,
+   "art": "g_nh14-5",
+   "x": -65.9,
+   "y": -256.88,
+   "rot": 0.0,
+   "scale": 0.89,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 2,
+   "art": "g_nh13-3",
+   "x": 59.33,
+   "y": -227.34,
+   "rot": 0.0,
+   "scale": 1.31,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 1,
+   "art": "g_nh13-2",
+   "x": 440.43,
+   "y": -261.86,
+   "rot": 0.0,
+   "scale": 1.31,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 0,
+   "art": "g_dc04-1",
+   "x": 1.51,
+   "y": -306.53,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 2,
+   "art": "g_nh14-3",
+   "x": -369.48,
+   "y": -292.36,
+   "rot": 0.0,
+   "scale": 0.89,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_game_console-1",
+   "x": -268.83,
+   "y": -283.52,
+   "rot": 0.0,
+   "scale": 1.01,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 0,
+   "art": "g_figurine-1",
+   "x": -160.26,
+   "y": -301.66,
+   "rot": 0.0,
+   "scale": 0.76,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 2,
+   "art": "g_nh07-6",
+   "x": 715.22,
+   "y": -328.89,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 2,
+   "art": "g_dc10-3",
+   "x": 770.37,
+   "y": -338.96,
+   "rot": 0.0,
+   "scale": 0.68,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 0,
+   "art": "g_dc12-1",
+   "x": 659.43,
+   "y": -309.28,
+   "rot": 0.0,
+   "scale": 1.1,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 2,
+   "art": "g_figurine-3",
+   "x": -128.19,
+   "y": -337.14,
+   "rot": 0.0,
+   "scale": 0.76,
+   "flip": false
+  },
+  {
+   "type": 18,
+   "variant": 0,
+   "art": "g_bi06-1",
+   "x": 309.09,
+   "y": -319.04,
+   "rot": 0.0,
+   "scale": 1.66,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_dc11-4",
+   "x": 589.9,
+   "y": -389.5,
+   "rot": 0.0,
+   "scale": 0.89,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 2,
+   "art": "g_dc04-3",
+   "x": 487.52,
+   "y": -403.67,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 1,
+   "art": "g_dc08-2",
+   "x": 90.19,
+   "y": -398.46,
+   "rot": 0.0,
+   "scale": 1.57,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 2,
+   "art": "g_dc08-6",
+   "x": 260.32,
+   "y": -397.89,
+   "rot": 0.0,
+   "scale": 1.57,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_dc02-1",
+   "x": -393.11,
+   "y": -425.03,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 2,
+   "art": "g_dc12-3",
+   "x": 90.19,
+   "y": -407.39,
+   "rot": 0.0,
+   "scale": 1.1,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_dc06-1",
+   "x": 486.89,
+   "y": -470.37,
+   "rot": 0.0,
+   "scale": 0.67,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_game_console-4",
+   "x": 583.27,
+   "y": -468.82,
+   "rot": 0.0,
+   "scale": 1.01,
+   "flip": false
+  },
+  {
+   "type": 17,
+   "variant": 2,
+   "art": "g_dc01-6",
+   "x": -24.43,
+   "y": -447.15,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 17,
+   "variant": 0,
+   "art": "g_dc01-7",
+   "x": -127.93,
+   "y": -443.08,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 19,
+   "variant": 0,
+   "art": "g_nh13-4",
+   "x": -266.17,
+   "y": -425.37,
+   "rot": 0.0,
+   "scale": 1.31,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_nh07-13",
+   "x": 379.69,
+   "y": -489.48,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_dc11-1",
+   "x": -17.1,
+   "y": -561.68,
+   "rot": 0.0,
+   "scale": 0.89,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 1,
+   "art": "g_dc07-2",
+   "x": -398.16,
+   "y": -550.11,
+   "rot": 0.0,
+   "scale": 0.93,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_dc04-2",
+   "x": -185.37,
+   "y": -569.34,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_dc04-5",
+   "x": -241.45,
+   "y": -583.17,
+   "rot": 0.0,
+   "scale": 0.69,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 1,
+   "art": "g_nh07-5",
+   "x": 543.8,
+   "y": -564.25,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_nh07-7",
+   "x": -129.28,
+   "y": -564.8,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 0,
+   "art": "g_nh14-1",
+   "x": 207.26,
+   "y": -553.02,
+   "rot": 0.0,
+   "scale": 0.89,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 1,
+   "art": "g_dc02-2",
+   "x": -353.63,
+   "y": -555.85,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 2,
+   "art": "g_dc02-3",
+   "x": 589.92,
+   "y": -555.85,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 2,
+   "art": "g_dc02-6",
+   "x": 151.17,
+   "y": -555.85,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_dc02-7",
+   "x": 38.99,
+   "y": -555.85,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 2,
+   "art": "g_lego-3",
+   "x": -297.54,
+   "y": -575.29,
+   "rot": 0.0,
+   "scale": 0.71,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 0,
+   "art": "g_tumbler_toy-4",
+   "x": 487.71,
+   "y": -563.45,
+   "rot": 0.0,
+   "scale": 0.74,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 1,
+   "art": "g_water_gun-2",
+   "x": 95.08,
+   "y": -552.09,
+   "rot": 0.0,
+   "scale": 1.16,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 0,
+   "art": "g_water_gun-4",
+   "x": 375.53,
+   "y": -548.94,
+   "rot": 0.0,
+   "scale": 1.16,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 0,
+   "art": "g_figurine-4",
+   "x": 263.35,
+   "y": -562.31,
+   "rot": 0.0,
+   "scale": 0.76,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 0,
+   "art": "g_dc03-4",
+   "x": -73.19,
+   "y": -563.24,
+   "rot": 0.0,
+   "scale": 0.81,
+   "flip": false
+  }
+ ],
+ "boxOrder": []
 }

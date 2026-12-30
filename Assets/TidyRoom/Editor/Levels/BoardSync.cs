@@ -32,7 +32,7 @@ namespace Game.Editor
         private static readonly Regex ArtKey = new Regex("^[a-z0-9_-]{1,80}$");
 
         [Serializable] private sealed class Pack { public string schema; public string exportedAt; public float basketScale; public float basketLift, trayScale, trayLift, boosterScale, boosterLift; public PackLevel[] levels; public PackArt[] art; }
-        [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public float[] safe; public float safeOver; public int openBoxes; public LayoutType[] types; public LayoutItem[] items; }
+        [Serializable] private sealed class PackLevel { public int level; public bool hasItems; public float[] safe; public float safeOver; public int openBoxes; public LayoutType[] types; public LayoutItem[] items; public string[] boxOrder; }
         [Serializable] private sealed class PackArt { public string key; public string code; public float size; public string png; }
 
         [MenuItem("TidyRoom/Art Board/Sync And Play %&b", priority = 0)]
@@ -125,12 +125,14 @@ namespace Game.Editor
                     .ToDictionary(l => l.level, l => new LayoutFile
                     {
                         schema = l.types != null && l.types.Length > 0 ? LayoutFile.SchemaWithTypes : LayoutFile.Schema, level = l.level,
-                        types = l.types ?? Array.Empty<LayoutType>(), items = l.items ?? Array.Empty<LayoutItem>()
+                        types = l.types ?? Array.Empty<LayoutType>(), items = l.items ?? Array.Empty<LayoutItem>(),
+                        boxOrder = BoxOrder(l)
                     });
                 var changedArt = new HashSet<string>(pictures.Keys.Where(k => Changed(k, pictures[k].Png, pictures[k].Mask)).Concat(removed.Where(k => File.Exists(ItemPath(k)))));
                 var safeOf = (pack.levels ?? Array.Empty<PackLevel>()).ToDictionary(l => l.level, l => new RoomBackdropFile { level = l.level, safe = l.safe, safeOver = l.safeOver, openBoxes = l.openBoxes });
                 var built = new Dictionary<int, LevelData>();
                 var problems = new SortedDictionary<int, string>();
+                var implied = new HashSet<int>((pack.levels ?? Array.Empty<PackLevel>()).Where(l => l.boxOrder == null || l.boxOrder.Length == 0).Select(l => l.level));
                 var files = Directory.GetFiles(LevelFolder, "level*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
                 for (var i = 0; i < files.Length; i++)
                 {
@@ -147,6 +149,13 @@ namespace Game.Editor
 
                     if (!safeOf.TryGetValue(data.level, out var backdrop)) backdrop = LevelMenu.BackdropOf(data.level);
                     try { built[data.level] = RoomLayout.Build(data, layout, PictureOf, backdrop); }
+                    catch (InvalidOperationException e) when (newLayout && implied.Contains(data.level) && e.Message.Contains("board's box order"))
+                    {
+                        // nobody chose that order as a list: the game's own queue
+                        layout.boxOrder = Array.Empty<string>();
+                        try { built[data.level] = RoomLayout.Build(data, layout, PictureOf, backdrop); }
+                        catch (InvalidOperationException again) { problems[data.level] = Explain(again.Message); }
+                    }
                     catch (InvalidOperationException e) { problems[data.level] = Explain(e.Message); }
                 }
 
@@ -258,8 +267,19 @@ namespace Game.Editor
             return File.Exists(saved) && File.ReadAllText(saved) == JsonUtility.ToJson(layout, true);
         }
 
+        /// <summary>The order a level's baskets open in: its own list, else one basket per group in the order of the level's
+        /// groups, as the board shows it (since 2026-12-30).</summary>
+        private static string[] BoxOrder(PackLevel l)
+        {
+            if (l.boxOrder != null && l.boxOrder.Length > 0) return l.boxOrder;
+            if (l.types == null || l.items == null) return Array.Empty<string>();
+            var order = l.types.Where((_, k) => l.items.Any(i => i.type == k)).Select(t => t.group).ToArray();
+            return order.Any(string.IsNullOrEmpty) || order.Distinct().Count() < order.Length ? Array.Empty<string>() : order;
+        }
+
         private static string Explain(string why) =>
-            why.Contains("cannot win") ? $"it can no longer be won with {LevelState.BaseTraySlots} tray slots: too many items lie on each other, move some apart"
+            why.Contains("board's box order") ? $"it cannot be won with this basket order and {LevelState.BaseTraySlots} tray slots: change the order, or move some items apart"
+            : why.Contains("cannot win") ? $"it can no longer be won with {LevelState.BaseTraySlots} tray slots: too many items lie on each other, move some apart"
             : why.Contains("not the level's items") ? "its items differ from the level in the game (the level changed): on the board press “Nạp level từ game”, then lay it out again"
             : why;
 

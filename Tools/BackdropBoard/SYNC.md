@@ -10,7 +10,7 @@ Board data (collections of the artifact's db):
 
 | path | written by | fields |
 | --- | --- | --- |
-| `levels/<n>` | board (artist) | `layers[] {id, sprite, asset, iw, ih, x, y, w, h, rot, flip}`, `items[] {i, type, variant, art, key, x, y, rot, scale, flip}` or null (never moved), `maxZoom`, `safe` (always 1240 high, centred on y 0), `openBoxes` (2 or 3), `sentAt`, `sentBy`, `sentSig`, `by`, `at` |
+| `levels/<n>` | board (artist) | `layers[] {id, sprite, asset, iw, ih, x, y, w, h, rot, flip}`, `items[] {i, type, variant, art, key, x, y, rot, scale, flip}` or null (never moved), `maxZoom`, `safe` (always 1240 high, centred on y 0), `openBoxes` (2 or 3), `boxOrder` (optional: group ids in the order their baskets open), `sentAt`, `sentBy`, `sentSig`, `by`, `at` |
 | `art/<key>` | board (artist) | `asset` (empty: picture taken away), `iw`, `ih` (already cut to its drawn pixels), `size` (long side in room units at scale 1), `code` (the artist's own label: every sync writes them all to `Resources/Items/item-codes.json`, no send needed), `sentAt`, `sentBy`, `sentSig` |
 | `jobs/<n>` | Claude (this procedure) | `st` (`running`/`done`/`error`), `for` (= the `sentAt` it answers), `ver`, `msg`, `at`, `hist[]` |
 | `artjobs/<key>` | Claude (this procedure) | the same fields as `jobs` |
@@ -104,6 +104,13 @@ items, a new group gets one box at the end, a group with no items left loses its
 leaves out the cabinets and tied pairs the level had (the user, 2026-12-29: levels 12 and 22).
 When the auto player loses with that queue, `RoomLayout.SolveWithOtherQueue` looks for another order of the same boxes it can win
 with (2026-12-30: new groups all queued up last); only when none is found is the level refused.
+
+**Thứ tự giỏ** (`boxOrder`, e.g. `["g_vu01", "g_nh05"]`, on `levels/<n>` and on the pack's `levels[]`): with it none of the above
+applies. Each group gets one basket, opened in that order (`RoomLayout.OrderedBoxes`); a group left out comes last, one without
+items is passed over, one named twice is refused. The game never changes this order: when the auto player loses with it the
+level is refused. Kept in `Layouts/levelNN.json`. The page writes no list so far; it opens one basket per group in the order of the
+level's `types` (since 2026-12-30), so without a list the sync takes that order. When the auto player loses with that one, the
+rules above decide and the status says so.
 
 **Deleting** (library: **Xoá** under a picture, **Xoá nhóm**): a group is refused while a level on the board uses it. A picture in use
 warns first with those levels; confirmed, their items take another picture of the group (or leave the level when it was the group's

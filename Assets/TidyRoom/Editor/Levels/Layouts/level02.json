@@ -371,7 +371,7 @@
    "type": 4,
    "variant": 2,
    "art": "g_nh03-3",
-   "x": 258.85,
+   "x": 278.37,
    "y": -418.85,
    "rot": 0.0,
    "scale": 1.32,
@@ -567,5 +567,16 @@
    "scale": 0.81,
    "flip": false
   }
+ ],
+ "boxOrder": [
+  "g_nh01",
+  "g_nh02",
+  "g_dc01",
+  "g_nh08",
+  "g_nh03",
+  "g_sleep_mask",
+  "g_tissue",
+  "g_nh04",
+  "g_candle"
  ]
 }

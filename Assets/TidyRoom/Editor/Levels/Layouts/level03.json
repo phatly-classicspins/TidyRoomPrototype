@@ -742,8 +742,8 @@
    "type": 10,
    "variant": 0,
    "art": "g_dc04-4",
-   "x": 110.55,
-   "y": -563.89,
+   "x": 99.9,
+   "y": -592.28,
    "rot": 0.0,
    "scale": 0.75,
    "flip": false
@@ -762,10 +762,10 @@
    "type": 11,
    "variant": 1,
    "art": "g_be06-2",
-   "x": 221.1,
-   "y": -515.06,
+   "x": 245.95,
+   "y": -555.87,
    "rot": 0.0,
-   "scale": 1.1,
+   "scale": 1.37,
    "flip": false
   },
   {
@@ -788,5 +788,19 @@
    "scale": 1.16,
    "flip": false
   }
+ ],
+ "boxOrder": [
+  "g_remote_control",
+  "g_tp16",
+  "g_tp17",
+  "g_tp09",
+  "g_vu01",
+  "g_dc13",
+  "g_nh10",
+  "g_nh05",
+  "g_dc03",
+  "g_dc07",
+  "g_dc04",
+  "g_be06"
  ]
 }

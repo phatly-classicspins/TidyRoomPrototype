@@ -25,6 +25,10 @@ namespace Game.Domain
         /// <summary>v2 only: the level's types, which <see cref="LayoutItem.type"/> indexes; empty keeps the level's own.</summary>
         public LayoutType[] types;
         public LayoutItem[] items;
+
+        /// <summary>The library groups in the order their boxes open, as chosen on the board; empty leaves the order to the game
+        /// (<see cref="RoomLayout.Boxes"/>).</summary>
+        public string[] boxOrder;
     }
 
     [Serializable]
@@ -156,13 +160,19 @@ namespace Game.Domain
                 copy.boxes = Boxes(data, copy);
             }
 
+            var ordered = layout?.boxOrder != null && layout.boxOrder.Length > 0;
+            if (ordered) copy.boxes = OrderedBoxes(copy, layout.boxOrder);
+
             var outside = Enumerable.Range(0, items.Length)
                 .Where(i => Math.Abs(items[i].x) > copy.roomWidth / 2 || Math.Abs(items[i].y) > copy.roomHeight / 2)
                 .Select(i => $"item {i + 1} ({ItemArt.Key(copy, items[i])}) has its centre outside the room").ToArray();
             if (outside.Length > 0) throw new InvalidOperationException(string.Join("; ", outside));
 
             Cover(copy, item => pictureOf(ItemArt.Key(copy, item)) ?? ShapeLibrary.Get(copy.types[item.type].shape));
-            if (!Solve(copy) && !(withTypes && SolveWithOtherQueue(copy))) throw new InvalidOperationException($"the auto player cannot win it with {LevelState.BaseTraySlots} tray slots: too many items lie on each other");
+            var won = Solve(copy);
+            if (!won && ordered)
+                throw new InvalidOperationException($"the auto player cannot win it with the board's box order and {LevelState.BaseTraySlots} tray slots");
+            if (!won && !(withTypes && SolveWithOtherQueue(copy))) throw new InvalidOperationException($"the auto player cannot win it with {LevelState.BaseTraySlots} tray slots: too many items lie on each other");
             var problems = LevelCheck.Problems(copy);
             if (problems.Count > 0) throw new InvalidOperationException(string.Join("; ", problems));
             return copy;
@@ -238,7 +248,27 @@ namespace Game.Domain
         }
 
         /// <summary>
-        /// Nobody picks the box order on the art board, and new groups queue up last whatever lies on them, so a level can be
+        /// The box queue the board asked for: one box per group, in the order of <paramref name="order"/>. A listed group the
+        /// level has no items of is passed over, a group the list leaves out comes last, in the order of the types.
+        /// </summary>
+        public static BoxData[] OrderedBoxes(LevelData data, string[] order)
+        {
+            var twice = order.GroupBy(g => g).FirstOrDefault(g => g.Count() > 1);
+            if (twice != null) throw new InvalidOperationException($"the box order names group {twice.Key} twice");
+            var count = new int[data.types.Length];
+            foreach (var item in data.items) count[item.type]++;
+            int Place(int type)
+            {
+                var at = Array.IndexOf(order, ItemArt.Group(data, type));
+                return at < 0 ? order.Length : at;
+            }
+
+            return Enumerable.Range(0, count.Length).Where(t => count[t] > 0).OrderBy(Place)   // stable: ties keep the types' order
+                .Select(t => new BoxData { type = t, count = count[t] }).ToArray();
+        }
+
+        /// <summary>
+        /// Without a <see cref="LayoutFile.boxOrder"/> nobody picks the box order, and new groups queue up last whatever lies on them, so a level can be
         /// lost only by its order. Looks for one the auto player wins, starting from the present one and moving one box at a
         /// time, always the same way for the same level. False, with the boxes as they were, when it finds none.
         /// </summary>
