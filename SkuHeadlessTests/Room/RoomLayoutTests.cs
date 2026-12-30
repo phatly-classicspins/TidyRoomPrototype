@@ -91,10 +91,10 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void An_item_beside_the_room_but_in_the_safe_area_is_kept_and_the_room_grows_to_it()
         {
-            var data = LevelFileTests.Load(3);
+            var data = LevelFileTests.Load(1);
             var layout = LayoutOf(data);
             layout.items[0].x = data.roomWidth / 2 + 200;
-            var backdrop = new RoomBackdropFile { level = 3, safe = new[] { 0f, 0f, data.roomWidth + 600, 100f } };
+            var backdrop = new RoomBackdropFile { level = 1, safe = new[] { 0f, 0f, data.roomWidth + 600, 100f } };
             var built = RoomLayout.Build(data, layout, _ => null, backdrop);
             Assert.That(built.roomWidth, Is.EqualTo(data.roomWidth + 600));
             Assert.That(built.roomHeight, Is.EqualTo(data.roomHeight), "a smaller safe area never shrinks the room");
@@ -106,10 +106,10 @@ namespace TidyRoom.SkuHeadlessTests.Room
         [Test]
         public void An_item_behind_the_tray_is_kept_when_the_safe_area_rises_that_far()
         {
-            var data = LevelFileTests.Load(3);
+            var data = LevelFileTests.Load(1);
             var layout = LayoutOf(data);
             layout.items[0].y = data.roomHeight / 2 + 150;
-            var backdrop = new RoomBackdropFile { level = 3, safe = new[] { 0f, 0f, data.roomWidth, data.roomHeight } };
+            var backdrop = new RoomBackdropFile { level = 1, safe = new[] { 0f, 0f, data.roomWidth, data.roomHeight } };
             Assert.That(() => RoomLayout.Build(data, layout, _ => null, backdrop), Throws.InvalidOperationException.With.Message.Contains("outside the room"));
             backdrop.safeOver = 200f;
             Assert.That(LevelCheck.Problems(RoomLayout.Build(data, layout, _ => null, backdrop)), Is.Empty);
@@ -121,6 +121,26 @@ namespace TidyRoom.SkuHeadlessTests.Room
             types = data.types.Select((t, k) => new LayoutType { group = ItemArt.Group(data, k), name = t.name, shape = t.shape, hue = t.hue, id = t.id }).ToArray(),
             items = LayoutOf(data).items
         };
+
+        [Test]
+        public void A_level_lost_only_by_its_box_order_gets_one_it_can_be_won_with()
+        {
+            // 9 kinds in 9 stacks of 4: the kind a box asks for lies in the bottom of every stack when its turn is first
+            const int kinds = 9, layers = 4;
+            var data = new LevelData
+            {
+                level = 1, roomWidth = 2000, roomHeight = 1000,
+                types = Enumerable.Range(0, kinds).Select(t => new TypeData { name = "t" + t, shape = "carton" }).ToArray(),
+                items = Enumerable.Range(0, kinds * layers).Select(i => new ItemData { type = i / layers, x = -800 + 400 * (i % layers), y = 0, scale = 1 }).ToArray(),
+                boxes = Enumerable.Range(0, kinds).Select(t => new BoxData { type = t, count = layers }).ToArray()
+            };
+            RoomLayout.Cover(data, i => ShapeLibrary.Get("carton"));
+            var before = data.boxes;
+            Assert.That(RoomLayout.Solve(data), Is.False);
+            Assert.That(RoomLayout.SolveWithOtherQueue(data), Is.True);
+            Assert.That(data.boxes, Is.EquivalentTo(before), "the same boxes, in another order");
+            Assert.That(AutoPlayer.Replay(data, data.solution).Won, Is.True);
+        }
 
         [Test]
         public void Types_sent_back_unchanged_keep_the_box_queue([NUnit.Framework.Range(1, 40, 13)] int level)

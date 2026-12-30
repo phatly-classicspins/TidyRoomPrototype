@@ -42,25 +42,54 @@ namespace ClassicSpins.PrototypeFramework.Ads.Max.Sdk
         public event Action<string> OnLoaded;
         public event Action OnInitialized;
         private readonly System.Collections.Generic.HashSet<string> _banners = new System.Collections.Generic.HashSet<string>();
+        private readonly System.Collections.Generic.HashSet<string> _bannersCreating = new System.Collections.Generic.HashSet<string>();
+        private readonly System.Collections.Generic.HashSet<string> _bannersWanted = new System.Collections.Generic.HashSet<string>();
+
+        // How long the Android plugin needs to apply force_banner: it records the format on Android's UI thread, while
+        // CreateBanner reads it straight away on Unity's thread, so creating in the same frame still made a LEADER (SqadSort).
+        private const int ForceBannerSettleMs = 300;
 
         public void ShowBanner(string adUnitId)
         {
-            if (_banners.Add(adUnitId))
-            {
-                // A tablet-sized screen otherwise asks a BANNER unit for a 728x90 LEADER, which the unit cannot fill
-                // ("Incorrect format (LEADER) loaded for (BANNER)" → no fill). Keep the 320x50 phone banner everywhere.
-                global::MaxSdk.SetBannerExtraParameter(adUnitId, "force_banner", "true");
-                // Created once per unit; MAX loads and auto-refreshes it from here on (as Money Sort).
-                global::MaxSdk.CreateBanner(adUnitId,
-                    new global::MaxSdkBase.AdViewConfiguration(global::MaxSdkBase.AdViewPosition.BottomCenter));
-            }
-            global::MaxSdk.ShowBanner(adUnitId);
+            _bannersWanted.Add(adUnitId);
+            if (_banners.Contains(adUnitId)) { global::MaxSdk.ShowBanner(adUnitId); return; }
+            if (_bannersCreating.Add(adUnitId)) CreateBannerAsync(adUnitId).Forget();
         }
 
         public void HideBanner(string adUnitId)
         {
+            _bannersWanted.Remove(adUnitId);
             if (_banners.Contains(adUnitId)) global::MaxSdk.HideBanner(adUnitId);
         }
+
+        private async UniTaskVoid CreateBannerAsync(string adUnitId)
+        {
+            try
+            {
+                // A tablet-sized screen otherwise asks a BANNER unit for a 728x90 LEADER, which the unit cannot fill
+                // ("Incorrect format (LEADER) loaded for (BANNER)" → no fill). Keep the 320x50 phone banner everywhere.
+                global::MaxSdk.SetBannerExtraParameter(adUnitId, "force_banner", "true");
+                await UniTask.Delay(ForceBannerSettleMs, ignoreTimeScale: true);
+                // Not adaptive: an adaptive banner's height changes with the ad, so a 320x50 ad sat at two heights and the
+                // game had to keep room for the tallest. The game keeps room for exactly 50 dp (GameplayUI.BannerUnits).
+                // Created once per unit; MAX loads and auto-refreshes it from here on (as Money Sort).
+                global::MaxSdk.CreateBanner(adUnitId,
+                    new global::MaxSdkBase.AdViewConfiguration(global::MaxSdkBase.AdViewPosition.BottomCenter) { IsAdaptive = false });
+                _banners.Add(adUnitId);
+                // Show or hide as the game wants it now: a Hide may have come in while we waited.
+                if (_bannersWanted.Contains(adUnitId)) global::MaxSdk.ShowBanner(adUnitId);
+                else global::MaxSdk.HideBanner(adUnitId);
+            }
+            catch (Exception ex)
+            {
+                UnityEngine.Debug.LogWarning("[pf-ads-max] banner create threw: " + ex.Message);
+            }
+            finally
+            {
+                _bannersCreating.Remove(adUnitId);
+            }
+        }
+
         public event Action<string> OnDisplayed;
         public event Action<string> OnHidden;
         public event Action<string> OnRewarded;

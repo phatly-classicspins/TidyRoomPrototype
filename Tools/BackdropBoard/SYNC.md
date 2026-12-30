@@ -102,6 +102,8 @@ sends `types` (group, name, placeholder shape, hue, id) with its items; the game
 `RoomLayout.Boxes` works the box queue out again: an unchanged type keeps its boxes, a changed one gets one box of all its
 items, a new group gets one box at the end, a group with no items left loses its boxes. Such a layout
 leaves out the cabinets and tied pairs the level had (the user, 2026-12-29: levels 12 and 22).
+When the auto player loses with that queue, `RoomLayout.SolveWithOtherQueue` looks for another order of the same boxes it can win
+with (2026-12-30: new groups all queued up last); only when none is found is the level refused.
 
 **Deleting** (library: **Xoá** under a picture, **Xoá nhóm**): a group is refused while a level on the board uses it. A picture in use
 warns first with those levels; confirmed, their items take another picture of the group (or leave the level when it was the group's

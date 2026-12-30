@@ -43,247 +43,874 @@
    "shape": "flower",
    "hue": 333.0,
    "id": 0
+  },
+  {
+   "group": "g_be06",
+   "name": "Teapot",
+   "shape": "carton",
+   "hue": 289.0,
+   "id": 0
+  },
+  {
+   "group": "g_candle",
+   "name": "Candle",
+   "shape": "carton",
+   "hue": 213.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp10",
+   "name": "Pastry",
+   "shape": "carton",
+   "hue": 283.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp08",
+   "name": "Cheese",
+   "shape": "carton",
+   "hue": 260.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp18",
+   "name": "Sandwich",
+   "shape": "carton",
+   "hue": 291.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp12",
+   "name": "Grapes",
+   "shape": "carton",
+   "hue": 285.0,
+   "id": 0
+  },
+  {
+   "group": "g_tissue",
+   "name": "tissue",
+   "shape": "carton",
+   "hue": 357.0,
+   "id": 0
+  },
+  {
+   "group": "g_nh09",
+   "name": "Photo Frame",
+   "shape": "carton",
+   "hue": 307.0,
+   "id": 0
+  },
+  {
+   "group": "g_flower_branch",
+   "name": "Flower branch",
+   "shape": "carton",
+   "hue": 70.0,
+   "id": 0
+  },
+  {
+   "group": "g_tp04",
+   "name": "Tomato",
+   "shape": "carton",
+   "hue": 256.0,
+   "id": 0
+  },
+  {
+   "group": "g_be07",
+   "name": "Spice Jar",
+   "shape": "carton",
+   "hue": 290.0,
+   "id": 0
   }
  ],
  "items": [
   {
-   "type": 2,
-   "variant": 2,
-   "art": "g_be03-6",
-   "x": 278.02,
-   "y": 488.28,
-   "rot": 21.0,
-   "scale": 0.82,
-   "flip": true
-  },
-  {
-   "type": 4,
-   "variant": 0,
-   "art": "g_tp05-4",
-   "x": 460.25,
-   "y": 427.3,
-   "rot": 22.0,
-   "scale": 0.77,
-   "flip": true
-  },
-  {
-   "type": 1,
-   "variant": 0,
-   "art": "g_be02-1",
-   "x": -451.57,
-   "y": 419.9,
-   "rot": 0.0,
-   "scale": 1.0,
-   "flip": false
-  },
-  {
-   "type": 5,
-   "variant": 0,
-   "art": "g_vu08-10",
-   "x": 45.62,
-   "y": 467.6,
-   "rot": -6.0,
-   "scale": 1.47,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 2,
-   "art": "g_be03-3",
-   "x": 269.4,
-   "y": 297.65,
-   "rot": 14.0,
-   "scale": 0.91,
-   "flip": true
-  },
-  {
-   "type": 5,
-   "variant": 1,
-   "art": "g_vu08-8",
-   "x": -743.53,
-   "y": 347.74,
-   "rot": -6.0,
-   "scale": 1.47,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 2,
-   "art": "g_be01-3",
-   "x": 461.9,
-   "y": 249.65,
-   "rot": -8.0,
-   "scale": 0.85,
-   "flip": false
-  },
-  {
-   "type": 4,
-   "variant": 1,
-   "art": "g_tp05-2",
-   "x": -571.94,
-   "y": 328.03,
-   "rot": -6.0,
-   "scale": 0.64,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 0,
-   "art": "g_be01-4",
-   "x": -82.77,
-   "y": -26.45,
-   "rot": 0.0,
-   "scale": 0.91,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 0,
-   "art": "g_be04-1",
-   "x": -652.38,
-   "y": 260.07,
-   "rot": -7.0,
-   "scale": 0.45,
-   "flip": false
-  },
-  {
    "type": 3,
    "variant": 0,
    "art": "g_be04-4",
-   "x": 114.12,
-   "y": 362.28,
-   "rot": -30.0,
-   "scale": 0.59,
+   "x": 203.62,
+   "y": -495.85,
+   "rot": 0.0,
+   "scale": 0.69,
    "flip": false
   },
   {
-   "type": 0,
-   "variant": 1,
-   "art": "g_be01-2",
-   "x": 665.74,
-   "y": -384.05,
-   "rot": -6.0,
-   "scale": 0.86,
-   "flip": false
-  },
-  {
-   "type": 5,
+   "type": 11,
    "variant": 2,
-   "art": "g_vu08-9",
-   "x": -210.57,
-   "y": 268.74,
+   "art": "g_tp12-3",
+   "x": 492.99,
+   "y": 572.83,
    "rot": 0.0,
-   "scale": 1.47,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 0,
-   "art": "g_be03-1",
-   "x": -417.25,
-   "y": 474.85,
-   "rot": 0.0,
-   "scale": 0.84,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 0,
-   "art": "g_be01-1",
-   "x": 170.27,
-   "y": -133.47,
-   "rot": -4.0,
-   "scale": 0.87,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 1,
-   "art": "g_be02-2",
-   "x": 547.81,
-   "y": -227.99,
-   "rot": 0.0,
-   "scale": 0.91,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 1,
-   "art": "g_be03-2",
-   "x": 85.26,
-   "y": -97.85,
-   "rot": 0.0,
-   "scale": 0.55,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 2,
-   "art": "g_be04-3",
-   "x": -24.53,
-   "y": -109.92,
-   "rot": -4.0,
-   "scale": 0.47,
+   "scale": 0.64,
    "flip": false
   },
   {
    "type": 4,
    "variant": 0,
    "art": "g_tp05-1",
-   "x": 561.68,
-   "y": -450.63,
+   "x": 25.54,
+   "y": 573.21,
+   "rot": 0.0,
+   "scale": 0.53,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_vu08-8",
+   "x": 122.11,
+   "y": 600.4,
+   "rot": 0.0,
+   "scale": 0.97,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 2,
+   "art": "g_tp04-3",
+   "x": 172.82,
+   "y": 529.31,
+   "rot": 0.0,
+   "scale": 0.54,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 0,
+   "art": "g_candle-1",
+   "x": 259.93,
+   "y": 511.71,
+   "rot": 0.0,
+   "scale": 0.73,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 0,
+   "art": "g_flower_branch-4",
+   "x": -754.49,
+   "y": -362.42,
+   "rot": 85.0,
+   "scale": 0.86,
+   "flip": true
+  },
+  {
+   "type": 11,
+   "variant": 1,
+   "art": "g_tp12-5",
+   "x": -36.61,
+   "y": 436.53,
+   "rot": 0.0,
+   "scale": 0.91,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 2,
+   "art": "g_vu08-9",
+   "x": 369.52,
+   "y": 533.76,
+   "rot": 0.0,
+   "scale": 1.35,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 0,
+   "art": "g_tp04-4",
+   "x": -395.94,
+   "y": 396.29,
    "rot": 0.0,
    "scale": 0.7,
    "flip": false
   },
   {
-   "type": 1,
-   "variant": 2,
-   "art": "g_be02-3",
-   "x": -696.49,
-   "y": -115.32,
+   "type": 10,
+   "variant": 0,
+   "art": "g_tp18-4",
+   "x": 53.06,
+   "y": 397.77,
    "rot": 0.0,
-   "scale": 1.02,
+   "scale": 0.8,
    "flip": false
   },
   {
-   "type": 1,
+   "type": 7,
    "variant": 0,
-   "art": "g_be02-4",
-   "x": -84.56,
-   "y": 10.38,
+   "art": "g_candle-4",
+   "x": 441.21,
+   "y": 454.02,
    "rot": 0.0,
-   "scale": 0.89,
+   "scale": 0.74,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 2,
+   "art": "g_tp08-3",
+   "x": -470.37,
+   "y": 370.32,
+   "rot": 0.0,
+   "scale": 0.78,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_be03-4",
+   "x": 93.97,
+   "y": 347.49,
+   "rot": -16.0,
+   "scale": 0.52,
    "flip": false
   },
   {
    "type": 3,
    "variant": 1,
    "art": "g_be04-2",
-   "x": 250.83,
-   "y": -185.31,
-   "rot": -11.0,
-   "scale": 0.58,
-   "flip": true
+   "x": -549.72,
+   "y": 358.62,
+   "rot": 0.0,
+   "scale": 0.95,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 2,
+   "art": "g_tp18-3",
+   "x": 199.26,
+   "y": 360.04,
+   "rot": 0.0,
+   "scale": 0.81,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 1,
+   "art": "g_tp04-2",
+   "x": -565.07,
+   "y": 334.13,
+   "rot": 0.0,
+   "scale": 0.7,
+   "flip": false
   },
   {
    "type": 4,
    "variant": 2,
    "art": "g_tp05-3",
-   "x": 169.96,
-   "y": -119.68,
-   "rot": -2.0,
+   "x": 278.4,
+   "y": 316.23,
+   "rot": -10.0,
+   "scale": 0.75,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 0,
+   "art": "g_tissue-1",
+   "x": -653.13,
+   "y": 307.62,
+   "rot": 0.0,
+   "scale": 1.07,
+   "flip": false
+  },
+  {
+   "type": 15,
+   "variant": 0,
+   "art": "g_tp04-1",
+   "x": -742.25,
+   "y": 273.6,
+   "rot": 0.0,
+   "scale": 0.54,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 1,
+   "art": "g_tp18-2",
+   "x": 352.44,
+   "y": 276.54,
+   "rot": 0.0,
+   "scale": 0.81,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 1,
+   "art": "g_tp12-2",
+   "x": 472.5,
+   "y": 259.41,
+   "rot": 0.0,
+   "scale": 0.93,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 1,
+   "art": "g_be06-2",
+   "x": 554.14,
+   "y": 223.88,
+   "rot": 0.0,
+   "scale": 1.08,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 1,
+   "art": "g_tissue-2",
+   "x": 477.61,
+   "y": -67.71,
+   "rot": -15.0,
+   "scale": 1.08,
+   "flip": true
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_be02-1",
+   "x": -278.93,
+   "y": 137.79,
+   "rot": 0.0,
+   "scale": 0.91,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_be01-1",
+   "x": -172.96,
+   "y": 29.61,
+   "rot": 0.0,
+   "scale": 1.16,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 2,
+   "art": "g_be04-6",
+   "x": -171.4,
+   "y": 42.34,
+   "rot": 0.0,
    "scale": 0.6,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 0,
+   "art": "g_tp12-1",
+   "x": -272.52,
+   "y": 191.62,
+   "rot": 0.0,
+   "scale": 0.95,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 0,
+   "art": "g_be07-1",
+   "x": -58.13,
+   "y": 33.84,
+   "rot": 0.0,
+   "scale": 0.75,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 2,
+   "art": "g_be06-3",
+   "x": -365.77,
+   "y": 81.09,
+   "rot": 0.0,
+   "scale": 1.14,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_tp08-1",
+   "x": -304.07,
+   "y": 8.38,
+   "rot": 0.0,
+   "scale": 0.53,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 2,
+   "art": "g_candle-3",
+   "x": -247.0,
+   "y": -29.92,
+   "rot": 0.0,
+   "scale": 0.68,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 1,
+   "art": "g_tp08-2",
+   "x": -119.19,
+   "y": -63.18,
+   "rot": 0.0,
+   "scale": 0.98,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 2,
+   "art": "g_be07-3",
+   "x": 30.3,
+   "y": -20.94,
+   "rot": 0.0,
+   "scale": 0.75,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 1,
+   "art": "g_flower_branch-2",
+   "x": 713.98,
+   "y": 156.58,
+   "rot": 48.0,
+   "scale": 0.77,
+   "flip": false
+  },
+  {
+   "type": 7,
+   "variant": 1,
+   "art": "g_candle-2",
+   "x": 19.73,
+   "y": -113.52,
+   "rot": 0.0,
+   "scale": 0.49,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 1,
+   "art": "g_be07-2",
+   "x": 533.65,
+   "y": 409.94,
+   "rot": 0.0,
+   "scale": 0.63,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 0,
+   "art": "g_tissue-4",
+   "x": 159.86,
+   "y": -54.08,
+   "rot": 0.0,
+   "scale": 1.12,
+   "flip": true
+  },
+  {
+   "type": 14,
+   "variant": 0,
+   "art": "g_flower_branch-1",
+   "x": 504.81,
+   "y": -201.65,
+   "rot": 49.0,
+   "scale": 0.97,
+   "flip": true
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_be03-1",
+   "x": 280.78,
+   "y": -144.67,
+   "rot": 0.0,
+   "scale": 0.55,
+   "flip": true
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_nh09-1",
+   "x": -781.95,
+   "y": 481.66,
+   "rot": 0.0,
+   "scale": 1.06,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 1,
+   "art": "g_be01-5",
+   "x": 690.94,
+   "y": -173.19,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 1,
+   "art": "g_be01-2",
+   "x": 157.46,
+   "y": -190.41,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 1,
+   "art": "g_be03-2",
+   "x": -550.95,
+   "y": -9.93,
+   "rot": 0.0,
+   "scale": 0.62,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 0,
+   "art": "g_tp10-4",
+   "x": -788.18,
+   "y": -67.57,
+   "rot": 0.0,
+   "scale": 0.64,
+   "flip": false
+  },
+  {
+   "type": 10,
+   "variant": 0,
+   "art": "g_tp18-1",
+   "x": 557.02,
+   "y": -239.39,
+   "rot": 0.0,
+   "scale": 0.85,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 1,
+   "art": "g_tp10-2",
+   "x": 157.72,
+   "y": -146.0,
+   "rot": 0.0,
+   "scale": 1.05,
+   "flip": false
+  },
+  {
+   "type": 9,
+   "variant": 0,
+   "art": "g_tp08-4",
+   "x": -779.4,
+   "y": -203.8,
+   "rot": 0.0,
+   "scale": 0.82,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 2,
+   "art": "g_be03-3",
+   "x": -569.26,
+   "y": -271.91,
+   "rot": 0.0,
+   "scale": 0.76,
+   "flip": true
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_be06-4",
+   "x": -666.69,
+   "y": -50.69,
+   "rot": 0.0,
+   "scale": 1.44,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 0,
+   "art": "g_tp10-1",
+   "x": -562.57,
+   "y": -153.9,
+   "rot": 0.0,
+   "scale": 0.82,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 1,
+   "art": "g_nh09-8",
+   "x": 775.42,
+   "y": 511.65,
+   "rot": 0.0,
+   "scale": 1.07,
    "flip": false
   },
   {
    "type": 5,
    "variant": 0,
    "art": "g_vu08-7",
-   "x": -332.8,
-   "y": 131.43,
+   "x": -405.63,
+   "y": -248.41,
    "rot": 0.0,
-   "scale": 1.47,
+   "scale": 1.6,
+   "flip": false
+  },
+  {
+   "type": 11,
+   "variant": 0,
+   "art": "g_tp12-4",
+   "x": 694.39,
+   "y": -341.35,
+   "rot": 0.0,
+   "scale": 0.97,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_nh09-7",
+   "x": -704.17,
+   "y": -271.7,
+   "rot": 0.0,
+   "scale": 1.07,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 0,
+   "art": "g_tp05-4",
+   "x": 601.12,
+   "y": -422.7,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 1,
+   "art": "g_tp05-5",
+   "x": -200.7,
+   "y": -385.77,
+   "rot": 0.0,
+   "scale": 0.81,
+   "flip": false
+  },
+  {
+   "type": 14,
+   "variant": 2,
+   "art": "g_flower_branch-3",
+   "x": -213.05,
+   "y": 429.98,
+   "rot": 29.0,
+   "scale": 0.9,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 1,
+   "art": "g_be02-2",
+   "x": -627.72,
+   "y": -401.43,
+   "rot": 0.0,
+   "scale": 0.96,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 2,
+   "art": "g_be03-6",
+   "x": -774.0,
+   "y": -466.97,
+   "rot": 0.0,
+   "scale": 0.66,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_be06-1",
+   "x": 275.32,
+   "y": -393.74,
+   "rot": 0.0,
+   "scale": 1.31,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 2,
+   "art": "g_be02-3",
+   "x": 360.9,
+   "y": 6.92,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_vu08-11",
+   "x": 49.5,
+   "y": -440.85,
+   "rot": 0.0,
+   "scale": 2.16,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 2,
+   "art": "g_be01-3",
+   "x": -332.74,
+   "y": -440.37,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_be01-4",
+   "x": -327.68,
+   "y": -437.93,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 2,
+   "art": "g_be01-6",
+   "x": -329.61,
+   "y": -420.95,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_be02-4",
+   "x": 300.25,
+   "y": -539.63,
+   "rot": 0.0,
+   "scale": 1.16,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 1,
+   "art": "g_be02-5",
+   "x": -166.23,
+   "y": -491.76,
+   "rot": 0.0,
+   "scale": 0.86,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 2,
+   "art": "g_be04-3",
+   "x": -745.58,
+   "y": -531.34,
+   "rot": 0.0,
+   "scale": 0.79,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 1,
+   "art": "g_be04-5",
+   "x": 773.57,
+   "y": -538.67,
+   "rot": 0.0,
+   "scale": 1.01,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 1,
+   "art": "g_tp05-2",
+   "x": 664.71,
+   "y": -566.8,
+   "rot": 0.0,
+   "scale": 0.92,
+   "flip": false
+  },
+  {
+   "type": 8,
+   "variant": 2,
+   "art": "g_tp10-3",
+   "x": 161.45,
+   "y": -564.52,
+   "rot": 0.0,
+   "scale": 0.83,
+   "flip": false
+  },
+  {
+   "type": 12,
+   "variant": 2,
+   "art": "g_tissue-3",
+   "x": -604.03,
+   "y": -538.12,
+   "rot": 0.0,
+   "scale": 1.14,
+   "flip": false
+  },
+  {
+   "type": 13,
+   "variant": 1,
+   "art": "g_nh09-5",
+   "x": -260.81,
+   "y": -513.99,
+   "rot": 0.0,
+   "scale": 1.17,
+   "flip": false
+  },
+  {
+   "type": 16,
+   "variant": 0,
+   "art": "g_be07-4",
+   "x": 401.63,
+   "y": -110.57,
+   "rot": 0.0,
+   "scale": 0.76,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 1,
+   "art": "g_be03-5",
+   "x": 669.48,
+   "y": -176.99,
+   "rot": 0.0,
+   "scale": 0.7,
+   "flip": true
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_be04-1",
+   "x": 711.86,
+   "y": -155.61,
+   "rot": 0.0,
+   "scale": 0.72,
+   "flip": true
+  },
+  {
+   "type": 13,
+   "variant": 0,
+   "art": "g_nh09-4",
+   "x": 679.27,
+   "y": -110.09,
+   "rot": 0.0,
+   "scale": 1.07,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 2,
+   "art": "g_vu08-12",
+   "x": -427.74,
+   "y": -473.5,
+   "rot": 0.0,
+   "scale": 1.73,
    "flip": false
   }
  ]

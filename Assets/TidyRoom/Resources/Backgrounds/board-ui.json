@@ -1,9 +1,9 @@
 {
-  "schema": "tidyroom-board-ui/v1",
-  "basketScale": 0.65,
-  "basketLift": 26.0,
-  "trayScale": 0.66,
-  "trayLift": 57.0,
-  "boosterScale": 0.83,
-  "boosterLift": -2.0
+    "schema": "tidyroom-board-ui/v1",
+    "basketScale": 0.6499999761581421,
+    "basketLift": 26.0,
+    "trayScale": 0.6600000262260437,
+    "trayLift": 57.0,
+    "boosterScale": 0.8299999833106995,
+    "boosterLift": -2.0
 }

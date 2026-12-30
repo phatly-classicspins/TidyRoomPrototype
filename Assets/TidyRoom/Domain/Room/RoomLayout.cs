@@ -162,7 +162,7 @@ namespace Game.Domain
             if (outside.Length > 0) throw new InvalidOperationException(string.Join("; ", outside));
 
             Cover(copy, item => pictureOf(ItemArt.Key(copy, item)) ?? ShapeLibrary.Get(copy.types[item.type].shape));
-            if (!Solve(copy)) throw new InvalidOperationException($"the auto player cannot win it with {LevelState.BaseTraySlots} tray slots: too many items lie on each other");
+            if (!Solve(copy) && !(withTypes && SolveWithOtherQueue(copy))) throw new InvalidOperationException($"the auto player cannot win it with {LevelState.BaseTraySlots} tray slots: too many items lie on each other");
             var problems = LevelCheck.Problems(copy);
             if (problems.Count > 0) throw new InvalidOperationException(string.Join("; ", problems));
             return copy;
@@ -235,6 +235,65 @@ namespace Game.Domain
             for (var t = 0; t < after.types.Length; t++)
                 if (!placed[t]) boxes.Add(new BoxData { type = t, count = count[t] });
             return boxes.ToArray();
+        }
+
+        /// <summary>
+        /// Nobody picks the box order on the art board, and new groups queue up last whatever lies on them, so a level can be
+        /// lost only by its order. Looks for one the auto player wins, starting from the present one and moving one box at a
+        /// time, always the same way for the same level. False, with the boxes as they were, when it finds none.
+        /// </summary>
+        public static bool SolveWithOtherQueue(LevelData data)
+        {
+            const int Tries = 6000, Restart = 500;
+            var original = data.boxes;
+            if (original.Length < 2) return false;
+            uint seed = (uint)data.level * 2654435761u + 1u;
+            int Next(int below)
+            {
+                seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
+                return (int)(seed % (uint)below);
+            }
+
+            var at = original;
+            var left = LeftOver(data);
+            for (var i = 1; i <= Tries; i++)
+            {
+                var queue = new List<BoxData>(at);
+                for (var moves = i % Restart == 0 ? queue.Count : 1; moves > 0; moves--)
+                {
+                    var from = Next(queue.Count);
+                    var box = queue[from];
+                    queue.RemoveAt(from);
+                    queue.Insert(Next(queue.Count + 1), box);
+                }
+
+                data.boxes = queue.ToArray();
+                var now = LeftOver(data);
+                if (now == 0 && Solve(data)) return true;
+                if (now > left && i % Restart != 0) continue;
+                left = now;
+                at = data.boxes;
+            }
+
+            data.boxes = original;
+            return false;
+        }
+
+        // the items still in the room when the auto player's game ends
+        private static int LeftOver(LevelData data)
+        {
+            var state = new LevelState(data);
+            var facts = new List<Fact>();
+            while (state.Status == LevelStatus.Playing)
+            {
+                var tap = AutoPlayer.NextTap(state);
+                if (tap < 0 || !state.Apply(tap, facts)) break;
+            }
+
+            if (state.Status == LevelStatus.Won) return 0;
+            var left = 1;
+            for (var i = 0; i < data.items.Length; i++) if (state.InRoom(i)) left++;
+            return left;
         }
 
         private static ItemData Copy(ItemData i) => new ItemData

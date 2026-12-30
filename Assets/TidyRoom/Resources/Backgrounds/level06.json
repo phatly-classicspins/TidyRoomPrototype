@@ -5,9 +5,9 @@
     {
       "sprite": "bg_l06",
       "x": 0.0,
-      "y": 83.83,
-      "width": 1957.21,
-      "height": 2225.31,
+      "y": 80.45,
+      "width": 1705.28,
+      "height": 1938.87,
       "rot": 0.0,
       "flip": false
     }
@@ -16,13 +16,13 @@
   "safe": [
     0.0,
     0.0,
-    1963.4,
+    1700.0,
     1240.0
   ],
   "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798540076674,
+    "sentAt": 1798620146823,
     "assets": {
       "bg_l06": "b2ed64e03d4478f0cc82970a4eeace42"
     }

@@ -3,13 +3,6 @@
  "level": 1,
  "types": [
   {
-   "group": "g_nh10",
-   "name": "Mug",
-   "shape": "mug",
-   "hue": 99.0,
-   "id": 0
-  },
-  {
    "group": "g_nh05",
    "name": "Book",
    "shape": "book",
@@ -17,227 +10,348 @@
    "id": 0
   },
   {
-   "group": "g_nh07",
-   "name": "Hat",
-   "shape": "bow",
-   "hue": 330.0,
+   "group": "g_ht14",
+   "name": "Sticky Note",
+   "shape": "carton",
+   "hue": 159.0,
    "id": 0
   },
   {
-   "group": "g_dc01",
-   "name": "Plush",
-   "shape": "ball",
-   "hue": 246.0,
+   "group": "g_ht03",
+   "name": "Pencil Sharpener",
+   "shape": "carton",
+   "hue": 127.0,
    "id": 0
   },
   {
-   "group": "g_vu08",
-   "name": "Flower Pot",
-   "shape": "flower",
-   "hue": 333.0,
+   "group": "g_ht04",
+   "name": "Ruler",
+   "shape": "carton",
+   "hue": 128.0,
+   "id": 0
+  },
+  {
+   "group": "g_ht09",
+   "name": "Crayon",
+   "shape": "carton",
+   "hue": 133.0,
+   "id": 0
+  },
+  {
+   "group": "g_ht12",
+   "name": "Globe",
+   "shape": "carton",
+   "hue": 157.0,
+   "id": 0
+  },
+  {
+   "group": "g_headphones",
+   "name": "Headphones",
+   "shape": "carton",
+   "hue": 293.0,
    "id": 0
   }
  ],
  "items": [
   {
-   "type": 0,
-   "variant": 0,
-   "art": "g_nh10-10",
-   "x": 184.88,
-   "y": 340.52,
-   "rot": 0.0,
-   "scale": 0.9,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 1,
-   "art": "g_nh05-8",
-   "x": -134.53,
-   "y": -494.94,
-   "rot": 8.0,
-   "scale": 1.6,
-   "flip": false
-  },
-  {
-   "type": 4,
-   "variant": 0,
-   "art": "g_vu08-7",
-   "x": -247.48,
-   "y": 383.02,
-   "rot": 0.0,
-   "scale": 1.63,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 2,
-   "art": "g_nh10-15",
-   "x": 389.71,
-   "y": -536.9,
-   "rot": 0.0,
-   "scale": 1.17,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 0,
-   "art": "g_nh05-7",
-   "x": 338.01,
-   "y": 212.22,
-   "rot": -4.0,
-   "scale": 1.36,
-   "flip": true
-  },
-  {
-   "type": 2,
-   "variant": 1,
-   "art": "g_nh07-2",
-   "x": 209.19,
-   "y": 545.02,
-   "rot": 0.0,
-   "scale": 1.49,
-   "flip": false
-  },
-  {
-   "type": 1,
-   "variant": 1,
-   "art": "g_nh05-5",
-   "x": -3.25,
-   "y": 287.73,
-   "rot": 0.0,
-   "scale": 1.46,
-   "flip": true
-  },
-  {
    "type": 4,
    "variant": 2,
-   "art": "g_vu08-6",
-   "x": 404.02,
-   "y": -264.6,
+   "art": "g_ht09-3",
+   "x": 5.64,
+   "y": 363.53,
    "rot": 0.0,
-   "scale": 1.36,
-   "flip": false
-  },
-  {
-   "type": 3,
-   "variant": 0,
-   "art": "g_dc01-7",
-   "x": -77.63,
-   "y": -75.35,
-   "rot": 0.0,
-   "scale": 1.16,
-   "flip": false
-  },
-  {
-   "type": 2,
-   "variant": 0,
-   "art": "g_nh07-13",
-   "x": -80.14,
-   "y": 9.41,
-   "rot": 0.0,
-   "scale": 0.85,
+   "scale": 0.47,
    "flip": true
   },
   {
-   "type": 4,
-   "variant": 0,
-   "art": "g_vu08-1",
-   "x": -550.46,
-   "y": -45.79,
+   "type": 5,
+   "variant": 2,
+   "art": "g_ht12-3",
+   "x": -184.03,
+   "y": 443.68,
    "rot": 0.0,
-   "scale": 1.86,
+   "scale": 1.51,
    "flip": false
   },
   {
    "type": 1,
+   "variant": 2,
+   "art": "g_ht14-3",
+   "x": 430.88,
+   "y": 467.5,
+   "rot": 0.0,
+   "scale": 0.92,
+   "flip": false
+  },
+  {
+   "type": 0,
    "variant": 0,
    "art": "g_nh05-4",
-   "x": 696.56,
-   "y": -196.55,
-   "rot": -5.0,
-   "scale": 1.55,
+   "x": 91.57,
+   "y": 261.02,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_ht03-1",
+   "x": 4.53,
+   "y": 567.16,
+   "rot": 0.0,
+   "scale": 0.61,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_ht04-1",
+   "x": 76.7,
+   "y": 283.32,
+   "rot": 0.0,
+   "scale": 1.07,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 1,
+   "art": "g_headphones-2",
+   "x": -148.4,
+   "y": 1.65,
+   "rot": 0.0,
+   "scale": 1.36,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_ht14-1",
+   "x": 28.93,
+   "y": -436.94,
+   "rot": 0.0,
+   "scale": 0.97,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 1,
+   "art": "g_ht03-2",
+   "x": 604.48,
+   "y": -97.22,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 2,
+   "art": "g_ht04-3",
+   "x": -484.48,
+   "y": -14.92,
+   "rot": -7.0,
+   "scale": 0.94,
+   "flip": false
+  },
+  {
+   "type": 3,
+   "variant": 0,
+   "art": "g_ht04-4",
+   "x": 737.88,
+   "y": -228.67,
+   "rot": 8.0,
+   "scale": 1.24,
    "flip": true
   },
   {
-   "type": 3,
+   "type": 0,
    "variant": 0,
-   "art": "g_dc01-10",
-   "x": 201.48,
-   "y": -393.55,
+   "art": "g_nh05-10",
+   "x": -478.54,
+   "y": -437.68,
    "rot": 0.0,
-   "scale": 2.04,
+   "scale": 1.39,
    "flip": false
   },
   {
-   "type": 2,
-   "variant": 2,
-   "art": "g_nh07-3",
-   "x": 178.07,
-   "y": -334.81,
-   "rot": -11.0,
-   "scale": 1.42,
+   "type": 1,
+   "variant": 1,
+   "art": "g_ht14-2",
+   "x": -694.83,
+   "y": 24.92,
+   "rot": 0.0,
+   "scale": 0.97,
    "flip": false
   },
   {
    "type": 3,
    "variant": 1,
-   "art": "g_dc01-5",
-   "x": -760.33,
-   "y": -494.49,
+   "art": "g_ht04-2",
+   "x": -663.3,
+   "y": -214.44,
+   "rot": -14.0,
+   "scale": 1.19,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 1,
+   "art": "g_nh05-5",
+   "x": -471.56,
+   "y": -398.8,
+   "rot": 0.0,
+   "scale": 1.35,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_headphones-4",
+   "x": -3.39,
+   "y": -247.07,
+   "rot": 0.0,
+   "scale": 1.27,
+   "flip": false
+  },
+  {
+   "type": 2,
+   "variant": 0,
+   "art": "g_ht03-4",
+   "x": -204.59,
+   "y": -466.62,
+   "rot": 0.0,
+   "scale": 0.84,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 0,
+   "art": "g_ht12-4",
+   "x": 622.21,
+   "y": -270.15,
+   "rot": 0.0,
+   "scale": 1.75,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 2,
+   "art": "g_nh05-6",
+   "x": -468.13,
+   "y": -350.35,
    "rot": 0.0,
    "scale": 1.42,
    "flip": false
   },
   {
    "type": 0,
-   "variant": 0,
-   "art": "g_nh10-13",
-   "x": -120.5,
-   "y": -414.58,
+   "variant": 1,
+   "art": "g_nh05-8",
+   "x": 178.24,
+   "y": 553.04,
    "rot": 0.0,
-   "scale": 1.11,
+   "scale": 1.28,
+   "flip": true
+  },
+  {
+   "type": 6,
+   "variant": 2,
+   "art": "g_headphones-3",
+   "x": 190.0,
+   "y": -205.04,
+   "rot": 0.0,
+   "scale": 1.34,
    "flip": false
   },
   {
-   "type": 3,
-   "variant": 2,
-   "art": "g_dc01-6",
-   "x": 589.76,
-   "y": -415.43,
+   "type": 4,
+   "variant": 0,
+   "art": "g_ht09-1",
+   "x": 440.15,
+   "y": -152.94,
    "rot": 0.0,
-   "scale": 1.64,
+   "scale": 1.04,
+   "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 0,
+   "art": "g_ht12-1",
+   "x": -776.05,
+   "y": -500.75,
+   "rot": 0.0,
+   "scale": 1.23,
+   "flip": false
+  },
+  {
+   "type": 1,
+   "variant": 0,
+   "art": "g_ht14-4",
+   "x": 616.23,
+   "y": 385.62,
+   "rot": 0.0,
+   "scale": 0.97,
+   "flip": false
+  },
+  {
+   "type": 4,
+   "variant": 0,
+   "art": "g_ht09-4",
+   "x": -467.73,
+   "y": -315.99,
+   "rot": 0.0,
+   "scale": 0.59,
    "flip": false
   },
   {
    "type": 2,
-   "variant": 0,
-   "art": "g_nh07-7",
-   "x": -624.87,
-   "y": -287.5,
+   "variant": 2,
+   "art": "g_ht03-3",
+   "x": 429.66,
+   "y": 273.93,
    "rot": 0.0,
-   "scale": 1.57,
-   "flip": false
-  },
-  {
-   "type": 0,
-   "variant": 1,
-   "art": "g_nh10-5",
-   "x": 696.55,
-   "y": -145.14,
-   "rot": 0.0,
-   "scale": 1.06,
+   "scale": 0.56,
    "flip": false
   },
   {
    "type": 4,
    "variant": 1,
-   "art": "g_vu08-2",
-   "x": -412.77,
-   "y": -445.66,
+   "art": "g_ht09-2",
+   "x": 276.5,
+   "y": 238.41,
    "rot": 0.0,
-   "scale": 1.63,
+   "scale": 1.04,
    "flip": false
+  },
+  {
+   "type": 5,
+   "variant": 1,
+   "art": "g_ht12-2",
+   "x": 357.38,
+   "y": -436.76,
+   "rot": 0.0,
+   "scale": 1.84,
+   "flip": false
+  },
+  {
+   "type": 6,
+   "variant": 0,
+   "art": "g_headphones-1",
+   "x": 114.38,
+   "y": -506.36,
+   "rot": -33.0,
+   "scale": 1.21,
+   "flip": false
+  },
+  {
+   "type": 0,
+   "variant": 0,
+   "art": "g_nh05-7",
+   "x": -108.13,
+   "y": 300.57,
+   "rot": 0.0,
+   "scale": 1.2,
+   "flip": true
   }
  ]
 }

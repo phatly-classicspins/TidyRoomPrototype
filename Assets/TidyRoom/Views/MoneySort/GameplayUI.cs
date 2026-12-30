@@ -52,16 +52,21 @@ namespace Game.Views
         public System.IDisposable HighlightResources(Transform popup) =>
             CanvasLift.IntoPopup(popup, _moneyButton != null ? _moneyButton.gameObject : null, _livesHud);
 
-        // D-118: the bottom MAX banner covers this many canvas units from the screen bottom. A banner's height is in dp, so it
-        // differs per device. MAX banners are 50 dp on a phone (adaptive ones more) and 90 dp on a tablet: keep 92 / 90 dp + 8 dp of
-        // air (see BannerUnits). Returns the space kept above the device's safe bottom, in canvas units (= world units on the rig ruler).
+        // D-118: keep room for the bottom MAX banner. It is always the 320x50 dp phone banner, on tablets too (MaxBridge:
+        // force_banner, not adaptive), and MAX puts it on the device's safe bottom, so the room is counted from there.
+        private const float BannerDp = 50f, BannerAirDp = 8f;
+#if UNITY_EDITOR
+        // The Editor's fake banner (MAX BannerBottom.prefab) is a fixed 168 px block from the screen bottom, whatever the dpi.
+        private const float EditorBannerPx = 168f;
+#endif
+
+        /// <summary>Keep the banner's room free, or give it back; the space kept above the device's safe bottom, in canvas
+        /// units (= world units on the rig ruler).</summary>
         public float ReserveBannerSpace(bool bannerUp)
         {
             var safeArea = GetComponentInChildren<SafeAreaFitter>(true);
             if (safeArea == null) return 0f;
-            // BannerUnits measures from the screen bottom. The fitter already reserves the device
-            // safe bottom through its anchors, so only add the uncovered remainder.
-            float units = bannerUp ? Mathf.Max(0f, BannerUnits() - safeArea.BottomSafeInsetUnits) : 0f;
+            float units = bannerUp ? BannerUnits() : 0f;
             safeArea.SetBottomInset(units);
             return units;
         }
@@ -69,16 +74,12 @@ namespace Game.Views
         private float BannerUnits()
         {
             float pxPerDp = Screen.dpi > 0f ? Screen.dpi / 160f : Screen.width / 393f;   // no dpi: a 393 dp wide phone
-            // The Editor mock uses a standard 50 dp phone banner. The device simulator reports
-            // the simulated phone DPI, but does not turn that mock into Android's adaptive creative.
-            // Keep the Android QA reserve on device; using it for the mock adds 42 dp of empty space.
-#if UNITY_EDITOR
-            float dp = (Screen.width / pxPerDp >= 728f ? 90f : 50f) + 8f;
-#else
-            // Android adaptive QA (including MuMu): 92 dp covers the creative and SDK gap.
-            float dp = (Screen.width / pxPerDp >= 728f ? 90f : 92f) + 8f;
-#endif
+            const float dp = BannerDp + BannerAirDp;
             float px = dp * pxPerDp;
+#if UNITY_EDITOR
+            // The Game view reports the monitor's dpi, so the dp sum alone leaves the boosters under the fake banner.
+            px = Mathf.Max(px, EditorBannerPx - Screen.safeArea.yMin + BannerAirDp * pxPerDp);
+#endif
             var cam = GetComponentInParent<Canvas>()?.rootCanvas.worldCamera;
             if (cam != null && cam.orthographic && Screen.height > 0) return px * cam.orthographicSize * 2f / Screen.height;
             var canvas = GetComponentInParent<Canvas>();

@@ -6,7 +6,7 @@
       "sprite": "bg_l15",
       "x": 0.0,
       "y": 81.4,
-      "width": 3434.99,
+      "width": 3439.15,
       "height": 1935.47,
       "rot": 0.0,
       "flip": false
@@ -16,15 +16,15 @@
   "safe": [
     0.0,
     0.0,
-    3434.99,
+    3439.15,
     1240.0
   ],
   "safeOver": 60.0,
   "openBoxes": 0,
   "board": {
-    "sentAt": 1798534700000,
+    "sentAt": 1798541916950,
     "assets": {
-      "bg_l15": "f481c52ce2735f53c1eac22882231757"
+      "bg_l15": "aa5064e6fecaf17fb46d18e30a315b66"
     }
   }
 }

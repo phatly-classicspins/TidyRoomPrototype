@@ -71,16 +71,6 @@ namespace Game.Views
 
         /// <summary>Raises the bottom edge by <paramref name="canvasUnits"/> above the device safe bottom, for something
         /// drawn over the screen's bottom (the MAX banner), so children keep their authored local positions. 0 = none.</summary>
-        public float BottomSafeInsetUnits
-        {
-            get
-            {
-                if (!useBottomSafeArea || Screen.height <= 0) return 0f;
-                var parent = transform.parent as RectTransform;
-                return parent != null ? parent.rect.height * Screen.safeArea.yMin / Screen.height : 0f;
-            }
-        }
-
         public void SetBottomInset(float canvasUnits)
         {
             _bottomInset = Mathf.Max(0f, canvasUnits);

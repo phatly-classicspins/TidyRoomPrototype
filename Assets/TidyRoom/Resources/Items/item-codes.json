@@ -1,2033 +1,2341 @@
 {
-  "schema": "tidyroom-item-codes/v1",
-  "items": [
-    {
-      "key": "g_be01-1",
-      "code": "BE01-01"
-    },
-    {
-      "key": "g_be01-2",
-      "code": "BE01-02"
-    },
-    {
-      "key": "g_be01-3",
-      "code": "BE01-03"
-    },
-    {
-      "key": "g_be01-4",
-      "code": "BE01-04"
-    },
-    {
-      "key": "g_be01-5",
-      "code": "BE01-05"
-    },
-    {
-      "key": "g_be01-6",
-      "code": "BE01-06"
-    },
-    {
-      "key": "g_be02-1",
-      "code": "BE02-01"
-    },
-    {
-      "key": "g_be02-2",
-      "code": "BE02-02"
-    },
-    {
-      "key": "g_be02-3",
-      "code": "BE02-03"
-    },
-    {
-      "key": "g_be02-4",
-      "code": "BE02-04"
-    },
-    {
-      "key": "g_be02-5",
-      "code": "BE02-05"
-    },
-    {
-      "key": "g_be03-1",
-      "code": "BE03-01"
-    },
-    {
-      "key": "g_be03-2",
-      "code": "BE03-02"
-    },
-    {
-      "key": "g_be03-3",
-      "code": "BE03-03"
-    },
-    {
-      "key": "g_be03-4",
-      "code": "BE03-04"
-    },
-    {
-      "key": "g_be03-5",
-      "code": "BE03-05"
-    },
-    {
-      "key": "g_be03-6",
-      "code": "BE03-06"
-    },
-    {
-      "key": "g_be04-1",
-      "code": "BE04-01"
-    },
-    {
-      "key": "g_be04-2",
-      "code": "BE04-02"
-    },
-    {
-      "key": "g_be04-3",
-      "code": "BE04-03"
-    },
-    {
-      "key": "g_be04-4",
-      "code": "BE04-04"
-    },
-    {
-      "key": "g_be04-5",
-      "code": "BE04-05"
-    },
-    {
-      "key": "g_be04-6",
-      "code": "BE04-06"
-    },
-    {
-      "key": "g_be05-1",
-      "code": "BE05-01"
-    },
-    {
-      "key": "g_be05-2",
-      "code": "BE05-02"
-    },
-    {
-      "key": "g_be05-3",
-      "code": "BE05-03"
-    },
-    {
-      "key": "g_be05-4",
-      "code": "BE05-04"
-    },
-    {
-      "key": "g_be05-5",
-      "code": "BE05-05"
-    },
-    {
-      "key": "g_be06-1",
-      "code": "BE06-01"
-    },
-    {
-      "key": "g_be06-2",
-      "code": "BE06-02"
-    },
-    {
-      "key": "g_be06-3",
-      "code": "BE06-03"
-    },
-    {
-      "key": "g_be07-1",
-      "code": "BE07-01"
-    },
-    {
-      "key": "g_be07-2",
-      "code": "BE07-02"
-    },
-    {
-      "key": "g_be07-3",
-      "code": "BE07-03"
-    },
-    {
-      "key": "g_be07-4",
-      "code": "BE07-04"
-    },
-    {
-      "key": "g_be07-5",
-      "code": "BE07-05"
-    },
-    {
-      "key": "g_be08-1",
-      "code": "BE08-01"
-    },
-    {
-      "key": "g_be08-2",
-      "code": "BE08-02"
-    },
-    {
-      "key": "g_be08-3",
-      "code": "BE08-03"
-    },
-    {
-      "key": "g_be08-4",
-      "code": "BE08-04"
-    },
-    {
-      "key": "g_be08-5",
-      "code": "BE08-05"
-    },
-    {
-      "key": "g_be08-6",
-      "code": "BE08-06"
-    },
-    {
-      "key": "g_be08-7",
-      "code": "BE08-07"
-    },
-    {
-      "key": "g_bi01-2",
-      "code": "BI01-02"
-    },
-    {
-      "key": "g_bi01-3",
-      "code": "BI01-03"
-    },
-    {
-      "key": "g_bi02-2",
-      "code": "BI02-02"
-    },
-    {
-      "key": "g_bi02-3",
-      "code": "BI02-03"
-    },
-    {
-      "key": "g_bi03-1",
-      "code": "BI03-01"
-    },
-    {
-      "key": "g_bi03-2",
-      "code": "BI03-02"
-    },
-    {
-      "key": "g_bi03-3",
-      "code": "BI03-03"
-    },
-    {
-      "key": "g_bi04-1",
-      "code": "BI04-01"
-    },
-    {
-      "key": "g_bi04-2",
-      "code": "BI04-02"
-    },
-    {
-      "key": "g_bi04-3",
-      "code": "BI04-03"
-    },
-    {
-      "key": "g_bi05-1",
-      "code": "BI05-01"
-    },
-    {
-      "key": "g_bi05-2",
-      "code": "BI05-02"
-    },
-    {
-      "key": "g_bi05-3",
-      "code": "BI05-03"
-    },
-    {
-      "key": "g_bi05-4",
-      "code": "BI05-04"
-    },
-    {
-      "key": "g_bi05-5",
-      "code": "BI05-05"
-    },
-    {
-      "key": "g_bi06-1",
-      "code": "BI06-01"
-    },
-    {
-      "key": "g_bi06-2",
-      "code": "BI06-02"
-    },
-    {
-      "key": "g_bi06-4",
-      "code": "BI06-04"
-    },
-    {
-      "key": "g_bi06-5",
-      "code": "BI06-05"
-    },
-    {
-      "key": "g_bi06-6",
-      "code": "BI06-06"
-    },
-    {
-      "key": "g_bi07-1",
-      "code": "BI07-01"
-    },
-    {
-      "key": "g_bi07-2",
-      "code": "BI07-02"
-    },
-    {
-      "key": "g_bi07-3",
-      "code": "BI07-03"
-    },
-    {
-      "key": "g_bi07-4",
-      "code": "BI07-04"
-    },
-    {
-      "key": "g_bi07-5",
-      "code": "BI07-05"
-    },
-    {
-      "key": "g_bi08-2",
-      "code": "BI08-02"
-    },
-    {
-      "key": "g_bi08-3",
-      "code": "BI08-03"
-    },
-    {
-      "key": "g_bi09-2",
-      "code": "BI09-01"
-    },
-    {
-      "key": "g_bi09-4",
-      "code": "BI09-02"
-    },
-    {
-      "key": "g_bi09-5",
-      "code": "BI09-03"
-    },
-    {
-      "key": "g_bi09-6",
-      "code": "BI09-04"
-    },
-    {
-      "key": "g_bi10-1",
-      "code": "BI10-01"
-    },
-    {
-      "key": "g_bi10-2",
-      "code": "BI10-02"
-    },
-    {
-      "key": "g_bi10-3",
-      "code": "BI10-03"
-    },
-    {
-      "key": "g_bi10-4",
-      "code": "BI10-04"
-    },
-    {
-      "key": "g_bi11-1",
-      "code": "BI11-01"
-    },
-    {
-      "key": "g_bi11-2",
-      "code": "BI11-02"
-    },
-    {
-      "key": "g_bi11-3",
-      "code": "BI11-03"
-    },
-    {
-      "key": "g_bi11-4",
-      "code": "BI11-04"
-    },
-    {
-      "key": "g_bi11-5",
-      "code": "BI11-05"
-    },
-    {
-      "key": "g_dc01-1",
-      "code": "DC01-01"
-    },
-    {
-      "key": "g_dc01-10",
-      "code": "DC01-10"
-    },
-    {
-      "key": "g_dc01-2",
-      "code": "DC01-02"
-    },
-    {
-      "key": "g_dc01-3",
-      "code": "DC01-03"
-    },
-    {
-      "key": "g_dc01-4",
-      "code": "DC01-04"
-    },
-    {
-      "key": "g_dc01-5",
-      "code": "DC01-05"
-    },
-    {
-      "key": "g_dc01-6",
-      "code": "DC01-06"
-    },
-    {
-      "key": "g_dc01-7",
-      "code": "DC01-07"
-    },
-    {
-      "key": "g_dc01-8",
-      "code": "DC01-08"
-    },
-    {
-      "key": "g_dc01-9",
-      "code": "DC01-09"
-    },
-    {
-      "key": "g_dc02-1",
-      "code": "DC02-01"
-    },
-    {
-      "key": "g_dc02-2",
-      "code": "DC02-02"
-    },
-    {
-      "key": "g_dc02-3",
-      "code": "DC02-03"
-    },
-    {
-      "key": "g_dc02-4",
-      "code": "DC02-04"
-    },
-    {
-      "key": "g_dc02-5",
-      "code": "DC02-05"
-    },
-    {
-      "key": "g_dc02-6",
-      "code": "DC02-06"
-    },
-    {
-      "key": "g_dc02-7",
-      "code": "DC02-07"
-    },
-    {
-      "key": "g_dc03-1",
-      "code": "DC03-01"
-    },
-    {
-      "key": "g_dc03-2",
-      "code": "DC03-02"
-    },
-    {
-      "key": "g_dc03-3",
-      "code": "DC03-03"
-    },
-    {
-      "key": "g_dc03-4",
-      "code": "DC03-04"
-    },
-    {
-      "key": "g_dc03-5",
-      "code": "DC03-05"
-    },
-    {
-      "key": "g_dc04-1",
-      "code": "DC04-01"
-    },
-    {
-      "key": "g_dc04-2",
-      "code": "DC04-02"
-    },
-    {
-      "key": "g_dc04-3",
-      "code": "DC04-03"
-    },
-    {
-      "key": "g_dc04-4",
-      "code": "DC04-04"
-    },
-    {
-      "key": "g_dc04-5",
-      "code": "DC04-05"
-    },
-    {
-      "key": "g_dc05-1",
-      "code": "DC05-01"
-    },
-    {
-      "key": "g_dc05-2",
-      "code": "DC05-02"
-    },
-    {
-      "key": "g_dc05-3",
-      "code": "DC05-03"
-    },
-    {
-      "key": "g_dc05-4",
-      "code": "DC05-04"
-    },
-    {
-      "key": "g_dc06-1",
-      "code": "DC06-01"
-    },
-    {
-      "key": "g_dc06-2",
-      "code": "DC06-02"
-    },
-    {
-      "key": "g_dc06-3",
-      "code": "DC06-03"
-    },
-    {
-      "key": "g_dc06-4",
-      "code": "DC06-04"
-    },
-    {
-      "key": "g_dc07-1",
-      "code": "DC07-01"
-    },
-    {
-      "key": "g_dc07-2",
-      "code": "DC07-02"
-    },
-    {
-      "key": "g_dc07-3",
-      "code": "DC07-03"
-    },
-    {
-      "key": "g_dc07-4",
-      "code": "DC07-04"
-    },
-    {
-      "key": "g_dc08-1",
-      "code": "DC08-01"
-    },
-    {
-      "key": "g_dc08-2",
-      "code": "DC08-02"
-    },
-    {
-      "key": "g_dc08-3",
-      "code": "DC08-03"
-    },
-    {
-      "key": "g_dc08-4",
-      "code": "DC08-04"
-    },
-    {
-      "key": "g_dc08-5",
-      "code": "DC08-05"
-    },
-    {
-      "key": "g_dc08-6",
-      "code": "DC08-06"
-    },
-    {
-      "key": "g_dc09-1",
-      "code": "DC09-01"
-    },
-    {
-      "key": "g_dc09-2",
-      "code": "DC09-02"
-    },
-    {
-      "key": "g_dc09-3",
-      "code": "DC09-03"
-    },
-    {
-      "key": "g_dc09-4",
-      "code": "DC09-04"
-    },
-    {
-      "key": "g_dc10-1",
-      "code": "DC10-01"
-    },
-    {
-      "key": "g_dc10-2",
-      "code": "DC10-02"
-    },
-    {
-      "key": "g_dc10-3",
-      "code": "DC10-03"
-    },
-    {
-      "key": "g_dc10-4",
-      "code": "DC10-04"
-    },
-    {
-      "key": "g_dc11-1",
-      "code": "DC11-01"
-    },
-    {
-      "key": "g_dc11-2",
-      "code": "DC11-02"
-    },
-    {
-      "key": "g_dc11-3",
-      "code": "DC11-03"
-    },
-    {
-      "key": "g_dc12-1",
-      "code": "DC12-01"
-    },
-    {
-      "key": "g_dc12-2",
-      "code": "DC12-02"
-    },
-    {
-      "key": "g_dc12-3",
-      "code": "DC12-03"
-    },
-    {
-      "key": "g_dc12-4",
-      "code": "DC12-04"
-    },
-    {
-      "key": "g_dc12-5",
-      "code": "DC12-05"
-    },
-    {
-      "key": "g_dc12-6",
-      "code": "DC12-06"
-    },
-    {
-      "key": "g_dc12-7",
-      "code": "DC12-07"
-    },
-    {
-      "key": "g_dc12-8",
-      "code": "DC12-08"
-    },
-    {
-      "key": "g_dc13-1",
-      "code": "DC13-01"
-    },
-    {
-      "key": "g_dc13-2",
-      "code": "DC13-02"
-    },
-    {
-      "key": "g_dc13-3",
-      "code": "DC13-03"
-    },
-    {
-      "key": "g_dc13-4",
-      "code": "DC13-04"
-    },
-    {
-      "key": "g_dc13-5",
-      "code": "DC13-05"
-    },
-    {
-      "key": "g_dc13-6",
-      "code": "DC13-06"
-    },
-    {
-      "key": "g_dc13-7",
-      "code": "DC13-07"
-    },
-    {
-      "key": "g_dc13-8",
-      "code": "DC13-08"
-    },
-    {
-      "key": "g_ht01-1",
-      "code": "HT01-01"
-    },
-    {
-      "key": "g_ht01-2",
-      "code": "HT01-02"
-    },
-    {
-      "key": "g_ht01-3",
-      "code": "HT01-03"
-    },
-    {
-      "key": "g_ht01-4",
-      "code": "HT01-04"
-    },
-    {
-      "key": "g_ht01-5",
-      "code": "HT01-05"
-    },
-    {
-      "key": "g_ht01-6",
-      "code": "HT01-06"
-    },
-    {
-      "key": "g_ht01-7",
-      "code": "HT01-07"
-    },
-    {
-      "key": "g_ht02-1",
-      "code": "HT02-01"
-    },
-    {
-      "key": "g_ht02-2",
-      "code": "HT02-02"
-    },
-    {
-      "key": "g_ht02-3",
-      "code": "HT02-03"
-    },
-    {
-      "key": "g_ht02-4",
-      "code": "HT02-04"
-    },
-    {
-      "key": "g_ht02-5",
-      "code": "HT02-05"
-    },
-    {
-      "key": "g_ht03-1",
-      "code": "HT03-01"
-    },
-    {
-      "key": "g_ht03-2",
-      "code": "HT03-02"
-    },
-    {
-      "key": "g_ht03-3",
-      "code": "HT03-03"
-    },
-    {
-      "key": "g_ht03-4",
-      "code": "HT03-04"
-    },
-    {
-      "key": "g_ht04-1",
-      "code": "HT04-01"
-    },
-    {
-      "key": "g_ht04-2",
-      "code": "HT04-02"
-    },
-    {
-      "key": "g_ht04-3",
-      "code": "HT04-03"
-    },
-    {
-      "key": "g_ht04-4",
-      "code": "HT04-04"
-    },
-    {
-      "key": "g_ht05-1",
-      "code": "HT05-01"
-    },
-    {
-      "key": "g_ht05-2",
-      "code": "HT05-02"
-    },
-    {
-      "key": "g_ht05-3",
-      "code": "HT05-03"
-    },
-    {
-      "key": "g_ht05-4",
-      "code": "HT05-04"
-    },
-    {
-      "key": "g_ht05-5",
-      "code": "HT05-05"
-    },
-    {
-      "key": "g_ht05-6",
-      "code": "HT05-06"
-    },
-    {
-      "key": "g_ht05-7",
-      "code": "HT05-07"
-    },
-    {
-      "key": "g_ht05-8",
-      "code": "HT05-08"
-    },
-    {
-      "key": "g_ht06-1",
-      "code": "HT06-01"
-    },
-    {
-      "key": "g_ht06-2",
-      "code": "HT06-02"
-    },
-    {
-      "key": "g_ht06-3",
-      "code": "HT06-03"
-    },
-    {
-      "key": "g_ht06-4",
-      "code": "HT06-04"
-    },
-    {
-      "key": "g_ht06-5",
-      "code": "HT06-05"
-    },
-    {
-      "key": "g_ht06-6",
-      "code": "HT06-06"
-    },
-    {
-      "key": "g_ht07-1",
-      "code": "HT07-01"
-    },
-    {
-      "key": "g_ht07-2",
-      "code": "HT07-02"
-    },
-    {
-      "key": "g_ht07-3",
-      "code": "HT07-03"
-    },
-    {
-      "key": "g_ht07-4",
-      "code": "HT07-04"
-    },
-    {
-      "key": "g_ht07-5",
-      "code": "HT07-05"
-    },
-    {
-      "key": "g_ht07-6",
-      "code": "HT07-06"
-    },
-    {
-      "key": "g_ht08-1",
-      "code": "HT08-01"
-    },
-    {
-      "key": "g_ht08-2",
-      "code": "HT08-02"
-    },
-    {
-      "key": "g_ht08-3",
-      "code": "HT08-03"
-    },
-    {
-      "key": "g_ht08-4",
-      "code": "HT08-04"
-    },
-    {
-      "key": "g_ht08-5",
-      "code": "HT08-05"
-    },
-    {
-      "key": "g_ht08-6",
-      "code": "HT08-06"
-    },
-    {
-      "key": "g_ht09-1",
-      "code": "HT09-01"
-    },
-    {
-      "key": "g_ht09-2",
-      "code": "HT09-02"
-    },
-    {
-      "key": "g_ht09-3",
-      "code": "HT09-03"
-    },
-    {
-      "key": "g_ht10-2",
-      "code": "HT10-02"
-    },
-    {
-      "key": "g_ht10-3",
-      "code": "HT10-03"
-    },
-    {
-      "key": "g_ht10-4",
-      "code": "HT10-04"
-    },
-    {
-      "key": "g_ht11-2",
-      "code": "HT11-02"
-    },
-    {
-      "key": "g_ht11-3",
-      "code": "HT11-03"
-    },
-    {
-      "key": "g_ht11-4",
-      "code": "HT11-04"
-    },
-    {
-      "key": "g_ht12-1",
-      "code": "HT12-01"
-    },
-    {
-      "key": "g_ht12-2",
-      "code": "HT12-02"
-    },
-    {
-      "key": "g_ht12-3",
-      "code": "HT12-03"
-    },
-    {
-      "key": "g_ht13-2",
-      "code": "HT13-02"
-    },
-    {
-      "key": "g_ht13-3",
-      "code": "HT13-03"
-    },
-    {
-      "key": "g_nh01-1",
-      "code": "NH01-01"
-    },
-    {
-      "key": "g_nh01-2",
-      "code": "NH01-02"
-    },
-    {
-      "key": "g_nh01-3",
-      "code": "NH01-03"
-    },
-    {
-      "key": "g_nh01-4",
-      "code": "NH01-04"
-    },
-    {
-      "key": "g_nh01-5",
-      "code": "NH01-05"
-    },
-    {
-      "key": "g_nh01-6",
-      "code": "NH01-06"
-    },
-    {
-      "key": "g_nh02-1",
-      "code": "NH02-01"
-    },
-    {
-      "key": "g_nh02-2",
-      "code": "NH02-02"
-    },
-    {
-      "key": "g_nh02-3",
-      "code": "NH02-03"
-    },
-    {
-      "key": "g_nh02-4",
-      "code": "NH02-04"
-    },
-    {
-      "key": "g_nh03-1",
-      "code": "NH03-01"
-    },
-    {
-      "key": "g_nh03-2",
-      "code": "NH03-02"
-    },
-    {
-      "key": "g_nh03-3",
-      "code": "NH03-03"
-    },
-    {
-      "key": "g_nh03-4",
-      "code": "NH03-04"
-    },
-    {
-      "key": "g_nh03-5",
-      "code": "NH03-05"
-    },
-    {
-      "key": "g_nh03-6",
-      "code": "NH03-06"
-    },
-    {
-      "key": "g_nh04-10",
-      "code": "NH04-10"
-    },
-    {
-      "key": "g_nh04-2",
-      "code": "NH04-02"
-    },
-    {
-      "key": "g_nh04-3",
-      "code": "NH04-03"
-    },
-    {
-      "key": "g_nh04-4",
-      "code": "NH04-04"
-    },
-    {
-      "key": "g_nh04-8",
-      "code": "NH04-08"
-    },
-    {
-      "key": "g_nh04-9",
-      "code": "NH04-09"
-    },
-    {
-      "key": "g_nh05-10",
-      "code": "NH05-06"
-    },
-    {
-      "key": "g_nh05-4",
-      "code": "NH05-01"
-    },
-    {
-      "key": "g_nh05-5",
-      "code": "NH05-02"
-    },
-    {
-      "key": "g_nh05-6",
-      "code": "NH05-03"
-    },
-    {
-      "key": "g_nh05-7",
-      "code": "NH05-04"
-    },
-    {
-      "key": "g_nh05-8",
-      "code": "NH05-05"
-    },
-    {
-      "key": "g_nh06-1",
-      "code": "NH06-01"
-    },
-    {
-      "key": "g_nh06-2",
-      "code": "NH06-02"
-    },
-    {
-      "key": "g_nh06-3",
-      "code": "NH06-03"
-    },
-    {
-      "key": "g_nh06-4",
-      "code": "NH06-04"
-    },
-    {
-      "key": "g_nh06-5",
-      "code": "NH06-05"
-    },
-    {
-      "key": "g_nh07-13",
-      "code": "NH07-06"
-    },
-    {
-      "key": "g_nh07-2",
-      "code": "NH07-01"
-    },
-    {
-      "key": "g_nh07-3",
-      "code": "NH07-02"
-    },
-    {
-      "key": "g_nh07-5",
-      "code": "NH07-03"
-    },
-    {
-      "key": "g_nh07-6",
-      "code": "NH07-04"
-    },
-    {
-      "key": "g_nh07-7",
-      "code": "NH07-05"
-    },
-    {
-      "key": "g_nh08-1",
-      "code": "NH08-01"
-    },
-    {
-      "key": "g_nh08-2",
-      "code": "NH08-02"
-    },
-    {
-      "key": "g_nh08-3",
-      "code": "NH08-03"
-    },
-    {
-      "key": "g_nh08-4",
-      "code": "NH08-04"
-    },
-    {
-      "key": "g_nh08-5",
-      "code": "NH08-05"
-    },
-    {
-      "key": "g_nh08-6",
-      "code": "NH08-06"
-    },
-    {
-      "key": "g_nh09-1",
-      "code": "NH09-01"
-    },
-    {
-      "key": "g_nh09-4",
-      "code": "NH09-02"
-    },
-    {
-      "key": "g_nh09-5",
-      "code": "NH09-03"
-    },
-    {
-      "key": "g_nh09-7",
-      "code": "NH09-04"
-    },
-    {
-      "key": "g_nh09-8",
-      "code": "NH09-05"
-    },
-    {
-      "key": "g_nh10-10",
-      "code": "NH10-04"
-    },
-    {
-      "key": "g_nh10-13",
-      "code": "NH10-05"
-    },
-    {
-      "key": "g_nh10-15",
-      "code": "NH10-06"
-    },
-    {
-      "key": "g_nh10-2",
-      "code": "NH10-01"
-    },
-    {
-      "key": "g_nh10-5",
-      "code": "NH10-02"
-    },
-    {
-      "key": "g_nh10-6",
-      "code": "NH10-03"
-    },
-    {
-      "key": "g_nh11-1",
-      "code": "NH11-01"
-    },
-    {
-      "key": "g_nh11-2",
-      "code": "NH11-02"
-    },
-    {
-      "key": "g_nh11-4",
-      "code": "NH11-03"
-    },
-    {
-      "key": "g_nh11-5",
-      "code": "NH11-04"
-    },
-    {
-      "key": "g_nh11-6",
-      "code": "NH11-05"
-    },
-    {
-      "key": "g_nh11-7",
-      "code": "NH11-06"
-    },
-    {
-      "key": "g_nh12-1",
-      "code": "NH12-01"
-    },
-    {
-      "key": "g_nh12-10",
-      "code": "NH12-08"
-    },
-    {
-      "key": "g_nh12-11",
-      "code": "NH12-09"
-    },
-    {
-      "key": "g_nh12-12",
-      "code": "NH12-10"
-    },
-    {
-      "key": "g_nh12-2",
-      "code": "NH12-02"
-    },
-    {
-      "key": "g_nh12-3",
-      "code": "NH12-03"
-    },
-    {
-      "key": "g_nh12-4",
-      "code": "NH12-04"
-    },
-    {
-      "key": "g_nh12-5",
-      "code": "NH12-05"
-    },
-    {
-      "key": "g_nh12-8",
-      "code": "NH12-06"
-    },
-    {
-      "key": "g_nh12-9",
-      "code": "NH12-07"
-    },
-    {
-      "key": "g_nh13-1",
-      "code": "NH13-01"
-    },
-    {
-      "key": "g_nh13-2",
-      "code": "NH13-02"
-    },
-    {
-      "key": "g_nh13-3",
-      "code": "NH13-03"
-    },
-    {
-      "key": "g_nh13-4",
-      "code": "NH13-04"
-    },
-    {
-      "key": "g_nh13-5",
-      "code": "NH13-05"
-    },
-    {
-      "key": "g_nh13-6",
-      "code": "NH13-06"
-    },
-    {
-      "key": "g_nh14-1",
-      "code": "NH14-01"
-    },
-    {
-      "key": "g_nh14-2",
-      "code": "NH14-02"
-    },
-    {
-      "key": "g_nh14-3",
-      "code": "NH14-03"
-    },
-    {
-      "key": "g_nh14-4",
-      "code": "NH14-04"
-    },
-    {
-      "key": "g_nh14-5",
-      "code": "NH14-05"
-    },
-    {
-      "key": "g_nh14-6",
-      "code": "NH14-06"
-    },
-    {
-      "key": "g_nh15-1",
-      "code": "NH15-01"
-    },
-    {
-      "key": "g_nh15-2",
-      "code": "NH15-02"
-    },
-    {
-      "key": "g_nh15-3",
-      "code": "NH15-03"
-    },
-    {
-      "key": "g_nh15-4",
-      "code": "NH15-04"
-    },
-    {
-      "key": "g_nh15-5",
-      "code": "NH15-05"
-    },
-    {
-      "key": "g_nh15-6",
-      "code": "NH15-06"
-    },
-    {
-      "key": "g_nh15-7",
-      "code": "NH15-07"
-    },
-    {
-      "key": "g_tp01-1",
-      "code": "TP01-01"
-    },
-    {
-      "key": "g_tp01-2",
-      "code": "TP01-02"
-    },
-    {
-      "key": "g_tp01-4",
-      "code": "TP01-04"
-    },
-    {
-      "key": "g_tp01-5",
-      "code": "TP01-05"
-    },
-    {
-      "key": "g_tp01-6",
-      "code": "TP01-06"
-    },
-    {
-      "key": "g_tp01-7",
-      "code": "TP01-07"
-    },
-    {
-      "key": "g_tp02-1",
-      "code": "TP02-01"
-    },
-    {
-      "key": "g_tp02-2",
-      "code": "TP02-02"
-    },
-    {
-      "key": "g_tp02-3",
-      "code": "TP02-03"
-    },
-    {
-      "key": "g_tp02-4",
-      "code": "TP02-04"
-    },
-    {
-      "key": "g_tp02-5",
-      "code": "TP02-05"
-    },
-    {
-      "key": "g_tp02-6",
-      "code": "TP02-06"
-    },
-    {
-      "key": "g_tp03-1",
-      "code": "TP03-01"
-    },
-    {
-      "key": "g_tp03-2",
-      "code": "TP03-02"
-    },
-    {
-      "key": "g_tp03-3",
-      "code": "TP03-03"
-    },
-    {
-      "key": "g_tp03-4",
-      "code": "TP03-04"
-    },
-    {
-      "key": "g_tp04-1",
-      "code": "TP04-01"
-    },
-    {
-      "key": "g_tp04-2",
-      "code": "TP04-02"
-    },
-    {
-      "key": "g_tp04-3",
-      "code": "TP04-03"
-    },
-    {
-      "key": "g_tp05-1",
-      "code": "TP05-01"
-    },
-    {
-      "key": "g_tp05-2",
-      "code": "TP05-02"
-    },
-    {
-      "key": "g_tp05-3",
-      "code": "TP05-03"
-    },
-    {
-      "key": "g_tp05-4",
-      "code": "TP05-04"
-    },
-    {
-      "key": "g_tp05-5",
-      "code": "TP05-05"
-    },
-    {
-      "key": "g_tp06-1",
-      "code": "TP06-01"
-    },
-    {
-      "key": "g_tp06-2",
-      "code": "TP06-02"
-    },
-    {
-      "key": "g_tp06-3",
-      "code": "TP06-03"
-    },
-    {
-      "key": "g_tp06-4",
-      "code": "TP06-04"
-    },
-    {
-      "key": "g_tp06-5",
-      "code": "TP06-05"
-    },
-    {
-      "key": "g_tp06-6",
-      "code": "TP06-06"
-    },
-    {
-      "key": "g_tp07-1",
-      "code": "TP07-01"
-    },
-    {
-      "key": "g_tp07-2",
-      "code": "TP07-02"
-    },
-    {
-      "key": "g_tp07-3",
-      "code": "TP07-03"
-    },
-    {
-      "key": "g_tp07-4",
-      "code": "TP07-04"
-    },
-    {
-      "key": "g_tp07-5",
-      "code": "TP07-05"
-    },
-    {
-      "key": "g_tp08-1",
-      "code": "TP08-01"
-    },
-    {
-      "key": "g_tp08-2",
-      "code": "TP08-02"
-    },
-    {
-      "key": "g_tp08-3",
-      "code": "TP08-03"
-    },
-    {
-      "key": "g_tp09-1",
-      "code": "TP09-01"
-    },
-    {
-      "key": "g_tp09-2",
-      "code": "TP09-02"
-    },
-    {
-      "key": "g_tp09-3",
-      "code": "TP09-03"
-    },
-    {
-      "key": "g_tp09-4",
-      "code": "TP09-04"
-    },
-    {
-      "key": "g_tp09-5",
-      "code": "TP09-05"
-    },
-    {
-      "key": "g_tp09-6",
-      "code": "TP09-06"
-    },
-    {
-      "key": "g_tp09-7",
-      "code": "TP09-07"
-    },
-    {
-      "key": "g_tp09-8",
-      "code": "TP09-08"
-    },
-    {
-      "key": "g_tp10-1",
-      "code": "TP10-01"
-    },
-    {
-      "key": "g_tp10-2",
-      "code": "TP10-02"
-    },
-    {
-      "key": "g_tp10-3",
-      "code": "TP10-03"
-    },
-    {
-      "key": "g_tp11-1",
-      "code": "TP11-01"
-    },
-    {
-      "key": "g_tp11-2",
-      "code": "TP11-02"
-    },
-    {
-      "key": "g_tp11-3",
-      "code": "TP11-03"
-    },
-    {
-      "key": "g_tp11-4",
-      "code": "TP11-04"
-    },
-    {
-      "key": "g_tp11-5",
-      "code": "TP11-05"
-    },
-    {
-      "key": "g_tp12-1",
-      "code": "TP12-01"
-    },
-    {
-      "key": "g_tp12-2",
-      "code": "TP12-02"
-    },
-    {
-      "key": "g_tp12-3",
-      "code": "TP12-03"
-    },
-    {
-      "key": "g_tp12-4",
-      "code": "TP12-04"
-    },
-    {
-      "key": "g_tp12-5",
-      "code": "TP12-05"
-    },
-    {
-      "key": "g_tp13-1",
-      "code": "TP13-01"
-    },
-    {
-      "key": "g_tp13-2",
-      "code": "TP13-02"
-    },
-    {
-      "key": "g_tp13-3",
-      "code": "TP13-03"
-    },
-    {
-      "key": "g_tp13-4",
-      "code": "TP13-04"
-    },
-    {
-      "key": "g_tp13-5",
-      "code": "TP13-05"
-    },
-    {
-      "key": "g_tp13-6",
-      "code": "TP13-06"
-    },
-    {
-      "key": "g_tp14-1",
-      "code": "TP14-01"
-    },
-    {
-      "key": "g_tp14-2",
-      "code": "TP14-02"
-    },
-    {
-      "key": "g_tp14-3",
-      "code": "TP14-03"
-    },
-    {
-      "key": "g_tp14-4",
-      "code": "TP14-04"
-    },
-    {
-      "key": "g_tp14-5",
-      "code": "TP14-05"
-    },
-    {
-      "key": "g_tp14-6",
-      "code": "TP14-06"
-    },
-    {
-      "key": "g_tp15-1",
-      "code": "TP15-01"
-    },
-    {
-      "key": "g_tp15-2",
-      "code": "TP15-02"
-    },
-    {
-      "key": "g_tp15-3",
-      "code": "TP15-03"
-    },
-    {
-      "key": "g_tp15-4",
-      "code": "TP15-04"
-    },
-    {
-      "key": "g_tp15-5",
-      "code": "TP15-05"
-    },
-    {
-      "key": "g_tp15-6",
-      "code": "TP15-06"
-    },
-    {
-      "key": "g_tp16-1",
-      "code": "TP16-01"
-    },
-    {
-      "key": "g_tp16-2",
-      "code": "TP16-02"
-    },
-    {
-      "key": "g_tp16-3",
-      "code": "TP16-03"
-    },
-    {
-      "key": "g_tp16-4",
-      "code": "TP16-04"
-    },
-    {
-      "key": "g_tp16-5",
-      "code": "TP16-05"
-    },
-    {
-      "key": "g_tp17-1",
-      "code": "TP17-01"
-    },
-    {
-      "key": "g_tp17-10",
-      "code": "TP17-10"
-    },
-    {
-      "key": "g_tp17-2",
-      "code": "TP17-02"
-    },
-    {
-      "key": "g_tp17-3",
-      "code": "TP17-03"
-    },
-    {
-      "key": "g_tp17-4",
-      "code": "TP17-04"
-    },
-    {
-      "key": "g_tp17-5",
-      "code": "TP17-05"
-    },
-    {
-      "key": "g_tp17-9",
-      "code": "TP17-09"
-    },
-    {
-      "key": "g_tp18-1",
-      "code": "TP18-01"
-    },
-    {
-      "key": "g_tp18-2",
-      "code": "TP18-02"
-    },
-    {
-      "key": "g_tp18-3",
-      "code": "TP18-03"
-    },
-    {
-      "key": "g_vu01-1",
-      "code": "VU01-01"
-    },
-    {
-      "key": "g_vu01-2",
-      "code": "VU01-02"
-    },
-    {
-      "key": "g_vu01-3",
-      "code": "VU01-03"
-    },
-    {
-      "key": "g_vu01-4",
-      "code": "VU01-04"
-    },
-    {
-      "key": "g_vu01-5",
-      "code": "VU01-05"
-    },
-    {
-      "key": "g_vu01-6",
-      "code": "VU01-06"
-    },
-    {
-      "key": "g_vu01-7",
-      "code": "VU01-07"
-    },
-    {
-      "key": "g_vu02-1",
-      "code": "VU02-01"
-    },
-    {
-      "key": "g_vu02-2",
-      "code": "VU02-02"
-    },
-    {
-      "key": "g_vu02-3",
-      "code": "VU02-03"
-    },
-    {
-      "key": "g_vu02-4",
-      "code": "VU02-04"
-    },
-    {
-      "key": "g_vu02-5",
-      "code": "VU02-05"
-    },
-    {
-      "key": "g_vu03-1",
-      "code": "VU03-01"
-    },
-    {
-      "key": "g_vu03-2",
-      "code": "VU03-02"
-    },
-    {
-      "key": "g_vu03-3",
-      "code": "VU03-03"
-    },
-    {
-      "key": "g_vu04-1",
-      "code": "VU04-01"
-    },
-    {
-      "key": "g_vu04-2",
-      "code": "VU04-02"
-    },
-    {
-      "key": "g_vu04-3",
-      "code": "VU04-03"
-    },
-    {
-      "key": "g_vu05-1",
-      "code": "VU05-01"
-    },
-    {
-      "key": "g_vu05-10",
-      "code": "VU05-10"
-    },
-    {
-      "key": "g_vu05-2",
-      "code": "VU05-02"
-    },
-    {
-      "key": "g_vu05-3",
-      "code": "VU05-03"
-    },
-    {
-      "key": "g_vu05-4",
-      "code": "VU05-04"
-    },
-    {
-      "key": "g_vu05-5",
-      "code": "VU05-05"
-    },
-    {
-      "key": "g_vu05-6",
-      "code": "VU05-06"
-    },
-    {
-      "key": "g_vu05-7",
-      "code": "VU05-07"
-    },
-    {
-      "key": "g_vu05-8",
-      "code": "VU05-08"
-    },
-    {
-      "key": "g_vu05-9",
-      "code": "VU05-09"
-    },
-    {
-      "key": "g_vu06-1",
-      "code": "VU06-01"
-    },
-    {
-      "key": "g_vu06-2",
-      "code": "VU06-02"
-    },
-    {
-      "key": "g_vu06-3",
-      "code": "VU06-03"
-    },
-    {
-      "key": "g_vu06-4",
-      "code": "VU06-04"
-    },
-    {
-      "key": "g_vu06-5",
-      "code": "VU06-05"
-    },
-    {
-      "key": "g_vu06-6",
-      "code": "VU06-06"
-    },
-    {
-      "key": "g_vu07-1",
-      "code": "VU07-01"
-    },
-    {
-      "key": "g_vu07-2",
-      "code": "VU07-02"
-    },
-    {
-      "key": "g_vu07-3",
-      "code": "VU07-03"
-    },
-    {
-      "key": "g_vu07-4",
-      "code": "VU07-04"
-    },
-    {
-      "key": "g_vu07-5",
-      "code": "VU07-05"
-    },
-    {
-      "key": "g_vu07-6",
-      "code": "VU07-06"
-    },
-    {
-      "key": "g_vu08-1",
-      "code": "VU08-01"
-    },
-    {
-      "key": "g_vu08-10",
-      "code": "VU08-8"
-    },
-    {
-      "key": "g_vu08-11",
-      "code": "VU08-09"
-    },
-    {
-      "key": "g_vu08-12",
-      "code": "VU08-10"
-    },
-    {
-      "key": "g_vu08-2",
-      "code": "VU08-02"
-    },
-    {
-      "key": "g_vu08-3",
-      "code": "VU08-03"
-    },
-    {
-      "key": "g_vu08-6",
-      "code": "VU08-04"
-    },
-    {
-      "key": "g_vu08-7",
-      "code": "VU08-05"
-    },
-    {
-      "key": "g_vu08-8",
-      "code": "VU08-06"
-    },
-    {
-      "key": "g_vu08-9",
-      "code": "VU08-07"
-    },
-    {
-      "key": "g_vu09-1",
-      "code": "VU09-01"
-    },
-    {
-      "key": "g_vu09-2",
-      "code": "VU09-02"
-    },
-    {
-      "key": "g_vu09-3",
-      "code": "VU09-03"
-    },
-    {
-      "key": "g_vu09-4",
-      "code": "VU09-04"
-    },
-    {
-      "key": "g_vu09-5",
-      "code": "VU09-05"
-    },
-    {
-      "key": "g_vu10-1",
-      "code": "VU10-01"
-    },
-    {
-      "key": "g_vu10-10",
-      "code": "VU10-10"
-    },
-    {
-      "key": "g_vu10-2",
-      "code": "VU10-02"
-    },
-    {
-      "key": "g_vu10-3",
-      "code": "VU10-03"
-    },
-    {
-      "key": "g_vu10-4",
-      "code": "VU10-04"
-    },
-    {
-      "key": "g_vu10-5",
-      "code": "VU10-05"
-    },
-    {
-      "key": "g_vu10-6",
-      "code": "VU10-06"
-    },
-    {
-      "key": "g_vu10-7",
-      "code": "VU10-07"
-    },
-    {
-      "key": "g_vu10-8",
-      "code": "VU10-08"
-    },
-    {
-      "key": "g_vu10-9",
-      "code": "VU10-09"
-    },
-    {
-      "key": "g_vu11-1",
-      "code": "VU11-01"
-    },
-    {
-      "key": "g_vu11-2",
-      "code": "VU11-02"
-    },
-    {
-      "key": "g_vu11-3",
-      "code": "VU11-03"
-    },
-    {
-      "key": "g_vu11-4",
-      "code": "VU11-04"
-    },
-    {
-      "key": "g_vu11-5",
-      "code": "VU11-05"
-    },
-    {
-      "key": "g_yt01-1",
-      "code": "YT01-01"
-    },
-    {
-      "key": "g_yt01-2",
-      "code": "YT01-02"
-    },
-    {
-      "key": "g_yt01-3",
-      "code": "YT01-03"
-    },
-    {
-      "key": "g_yt01-4",
-      "code": "YT01-04"
-    },
-    {
-      "key": "g_yt01-5",
-      "code": "YT01-05"
-    },
-    {
-      "key": "g_yt02-1",
-      "code": "YT02-01"
-    },
-    {
-      "key": "g_yt02-2",
-      "code": "YT02-02"
-    },
-    {
-      "key": "g_yt02-3",
-      "code": "YT02-03"
-    },
-    {
-      "key": "g_yt02-4",
-      "code": "YT02-04"
-    },
-    {
-      "key": "g_yt02-5",
-      "code": "YT02-05"
-    },
-    {
-      "key": "g_yt03-1",
-      "code": "YT03-01"
-    },
-    {
-      "key": "g_yt03-2",
-      "code": "YT03-02"
-    },
-    {
-      "key": "g_yt03-3",
-      "code": "YT03-03"
-    },
-    {
-      "key": "g_yt03-4",
-      "code": "YT03-04"
-    },
-    {
-      "key": "g_yt04-1",
-      "code": "YT04-01"
-    },
-    {
-      "key": "g_yt04-2",
-      "code": "YT04-02"
-    },
-    {
-      "key": "g_yt04-3",
-      "code": "YT04-03"
-    },
-    {
-      "key": "g_yt04-4",
-      "code": "YT04-04"
-    },
-    {
-      "key": "g_yt04-5",
-      "code": "YT04-05"
-    },
-    {
-      "key": "g_yt05-1",
-      "code": "YT05-01"
-    },
-    {
-      "key": "g_yt05-2",
-      "code": "YT05-02"
-    },
-    {
-      "key": "g_yt05-3",
-      "code": "YT05-03"
-    },
-    {
-      "key": "g_yt05-4",
-      "code": "YT05-04"
-    },
-    {
-      "key": "g_yt06-4",
-      "code": "YT06-1"
-    },
-    {
-      "key": "g_yt06-5",
-      "code": "YT06-2"
-    },
-    {
-      "key": "g_yt06-6",
-      "code": "YT06-3"
-    },
-    {
-      "key": "g_yt06-7",
-      "code": "YT06-4"
-    },
-    {
-      "key": "g_yt07-1",
-      "code": "YT07-01"
-    },
-    {
-      "key": "g_yt07-2",
-      "code": "YT07-02"
-    },
-    {
-      "key": "g_yt07-3",
-      "code": "YT07-03"
-    },
-    {
-      "key": "g_yt07-4",
-      "code": "YT07-04"
-    },
-    {
-      "key": "g_yt07-5",
-      "code": "YT07-05"
-    },
-    {
-      "key": "g_yt08-1",
-      "code": "YT08-01"
-    },
-    {
-      "key": "g_yt08-2",
-      "code": "YT08-02"
-    },
-    {
-      "key": "g_yt08-3",
-      "code": "YT08-03"
-    },
-    {
-      "key": "g_yt08-4",
-      "code": "YT08-04"
-    },
-    {
-      "key": "g_yt08-5",
-      "code": "YT08-05"
-    },
-    {
-      "key": "g_yt08-6",
-      "code": "YT08-06"
-    },
-    {
-      "key": "g_yt08-7",
-      "code": "YT08-07"
-    }
-  ]
+    "schema": "tidyroom-item-codes/v1",
+    "items": [
+        {
+            "key": "g_be01-1",
+            "code": "BE01-01"
+        },
+        {
+            "key": "g_be01-2",
+            "code": "BE01-02"
+        },
+        {
+            "key": "g_be01-3",
+            "code": "BE01-03"
+        },
+        {
+            "key": "g_be01-4",
+            "code": "BE01-04"
+        },
+        {
+            "key": "g_be01-5",
+            "code": "BE01-05"
+        },
+        {
+            "key": "g_be01-6",
+            "code": "BE01-06"
+        },
+        {
+            "key": "g_be02-1",
+            "code": "BE02-01"
+        },
+        {
+            "key": "g_be02-2",
+            "code": "BE02-02"
+        },
+        {
+            "key": "g_be02-3",
+            "code": "BE02-03"
+        },
+        {
+            "key": "g_be02-4",
+            "code": "BE02-04"
+        },
+        {
+            "key": "g_be02-5",
+            "code": "BE02-05"
+        },
+        {
+            "key": "g_be03-1",
+            "code": "BE03-01"
+        },
+        {
+            "key": "g_be03-2",
+            "code": "BE03-02"
+        },
+        {
+            "key": "g_be03-3",
+            "code": "BE03-03"
+        },
+        {
+            "key": "g_be03-4",
+            "code": "BE03-04"
+        },
+        {
+            "key": "g_be03-5",
+            "code": "BE03-05"
+        },
+        {
+            "key": "g_be03-6",
+            "code": "BE03-06"
+        },
+        {
+            "key": "g_be04-1",
+            "code": "BE04-01"
+        },
+        {
+            "key": "g_be04-2",
+            "code": "BE04-02"
+        },
+        {
+            "key": "g_be04-3",
+            "code": "BE04-03"
+        },
+        {
+            "key": "g_be04-4",
+            "code": "BE04-04"
+        },
+        {
+            "key": "g_be04-5",
+            "code": "BE04-05"
+        },
+        {
+            "key": "g_be04-6",
+            "code": "BE04-06"
+        },
+        {
+            "key": "g_be05-1",
+            "code": "BE05-01"
+        },
+        {
+            "key": "g_be05-2",
+            "code": "BE05-02"
+        },
+        {
+            "key": "g_be05-3",
+            "code": "BE05-03"
+        },
+        {
+            "key": "g_be05-4",
+            "code": "BE05-04"
+        },
+        {
+            "key": "g_be05-5",
+            "code": "BE05-05"
+        },
+        {
+            "key": "g_be06-1",
+            "code": "BE06-01"
+        },
+        {
+            "key": "g_be06-2",
+            "code": "BE06-02"
+        },
+        {
+            "key": "g_be06-3",
+            "code": "BE06-03"
+        },
+        {
+            "key": "g_be06-4",
+            "code": "BE06-04"
+        },
+        {
+            "key": "g_be07-1",
+            "code": "BE07-01"
+        },
+        {
+            "key": "g_be07-2",
+            "code": "BE07-02"
+        },
+        {
+            "key": "g_be07-3",
+            "code": "BE07-03"
+        },
+        {
+            "key": "g_be07-4",
+            "code": "BE07-04"
+        },
+        {
+            "key": "g_be07-5",
+            "code": "BE07-05"
+        },
+        {
+            "key": "g_be08-1",
+            "code": "BE08-01"
+        },
+        {
+            "key": "g_be08-2",
+            "code": "BE08-02"
+        },
+        {
+            "key": "g_be08-3",
+            "code": "BE08-03"
+        },
+        {
+            "key": "g_be08-4",
+            "code": "BE08-04"
+        },
+        {
+            "key": "g_be08-5",
+            "code": "BE08-05"
+        },
+        {
+            "key": "g_be08-6",
+            "code": "BE08-06"
+        },
+        {
+            "key": "g_be08-7",
+            "code": "BE08-07"
+        },
+        {
+            "key": "g_bi01-2",
+            "code": "BI01-02"
+        },
+        {
+            "key": "g_bi01-3",
+            "code": "BI01-03"
+        },
+        {
+            "key": "g_bi01-4",
+            "code": "BI01-04"
+        },
+        {
+            "key": "g_bi01-5",
+            "code": "BI01-05"
+        },
+        {
+            "key": "g_bi02-2",
+            "code": "BI02-02"
+        },
+        {
+            "key": "g_bi02-3",
+            "code": "BI02-03"
+        },
+        {
+            "key": "g_bi02-4",
+            "code": "BI02-04"
+        },
+        {
+            "key": "g_bi02-5",
+            "code": "BI02-05"
+        },
+        {
+            "key": "g_bi03-1",
+            "code": "BI03-01"
+        },
+        {
+            "key": "g_bi03-2",
+            "code": "BI03-02"
+        },
+        {
+            "key": "g_bi03-3",
+            "code": "BI03-03"
+        },
+        {
+            "key": "g_bi03-4",
+            "code": "BI03-04"
+        },
+        {
+            "key": "g_bi03-5",
+            "code": "BI03-05"
+        },
+        {
+            "key": "g_bi03-6",
+            "code": "BI03-06"
+        },
+        {
+            "key": "g_bi04-1",
+            "code": "BI04-01"
+        },
+        {
+            "key": "g_bi04-2",
+            "code": "BI04-02"
+        },
+        {
+            "key": "g_bi04-3",
+            "code": "BI04-03"
+        },
+        {
+            "key": "g_bi04-4",
+            "code": "BI04-04"
+        },
+        {
+            "key": "g_bi05-1",
+            "code": "BI05-01"
+        },
+        {
+            "key": "g_bi05-2",
+            "code": "BI05-02"
+        },
+        {
+            "key": "g_bi05-3",
+            "code": "BI05-03"
+        },
+        {
+            "key": "g_bi05-4",
+            "code": "BI05-04"
+        },
+        {
+            "key": "g_bi05-5",
+            "code": "BI05-05"
+        },
+        {
+            "key": "g_bi06-1",
+            "code": "BI06-01"
+        },
+        {
+            "key": "g_bi06-2",
+            "code": "BI06-02"
+        },
+        {
+            "key": "g_bi06-4",
+            "code": "BI06-04"
+        },
+        {
+            "key": "g_bi06-5",
+            "code": "BI06-05"
+        },
+        {
+            "key": "g_bi06-6",
+            "code": "BI06-06"
+        },
+        {
+            "key": "g_bi06-7",
+            "code": "BI06-07"
+        },
+        {
+            "key": "g_bi07-1",
+            "code": "BI07-01"
+        },
+        {
+            "key": "g_bi07-2",
+            "code": "BI07-02"
+        },
+        {
+            "key": "g_bi07-3",
+            "code": "BI07-03"
+        },
+        {
+            "key": "g_bi07-4",
+            "code": "BI07-04"
+        },
+        {
+            "key": "g_bi07-5",
+            "code": "BI07-05"
+        },
+        {
+            "key": "g_bi08-2",
+            "code": "BI08-02"
+        },
+        {
+            "key": "g_bi08-3",
+            "code": "BI08-03"
+        },
+        {
+            "key": "g_bi08-4",
+            "code": "BI08-04"
+        },
+        {
+            "key": "g_bi08-5",
+            "code": "BI08-05"
+        },
+        {
+            "key": "g_bi09-2",
+            "code": "BI09-01"
+        },
+        {
+            "key": "g_bi09-4",
+            "code": "BI09-02"
+        },
+        {
+            "key": "g_bi09-5",
+            "code": "BI09-03"
+        },
+        {
+            "key": "g_bi09-6",
+            "code": "BI09-04"
+        },
+        {
+            "key": "g_bi10-1",
+            "code": "BI10-01"
+        },
+        {
+            "key": "g_bi10-2",
+            "code": "BI10-02"
+        },
+        {
+            "key": "g_bi10-3",
+            "code": "BI10-03"
+        },
+        {
+            "key": "g_bi10-4",
+            "code": "BI10-04"
+        },
+        {
+            "key": "g_bi11-1",
+            "code": "BI11-01"
+        },
+        {
+            "key": "g_bi11-2",
+            "code": "BI11-02"
+        },
+        {
+            "key": "g_bi11-3",
+            "code": "BI11-03"
+        },
+        {
+            "key": "g_bi11-4",
+            "code": "BI11-04"
+        },
+        {
+            "key": "g_bi11-5",
+            "code": "BI11-05"
+        },
+        {
+            "key": "g_candle-1",
+            "code": "NH16-01"
+        },
+        {
+            "key": "g_candle-2",
+            "code": "NH16-02"
+        },
+        {
+            "key": "g_candle-3",
+            "code": "NH16-03"
+        },
+        {
+            "key": "g_candle-4",
+            "code": "NH16-04"
+        },
+        {
+            "key": "g_clothes_hanger-1",
+            "code": "NH17-01"
+        },
+        {
+            "key": "g_clothes_hanger-2",
+            "code": "NH17-02"
+        },
+        {
+            "key": "g_clothes_hanger-3",
+            "code": "NH17-03"
+        },
+        {
+            "key": "g_clothes_hanger-4",
+            "code": "NH17-04"
+        },
+        {
+            "key": "g_dc01-1",
+            "code": "DC01-01"
+        },
+        {
+            "key": "g_dc01-10",
+            "code": "DC01-10"
+        },
+        {
+            "key": "g_dc01-2",
+            "code": "DC01-02"
+        },
+        {
+            "key": "g_dc01-3",
+            "code": "DC01-03"
+        },
+        {
+            "key": "g_dc01-4",
+            "code": "DC01-04"
+        },
+        {
+            "key": "g_dc01-5",
+            "code": "DC01-05"
+        },
+        {
+            "key": "g_dc01-6",
+            "code": "DC01-06"
+        },
+        {
+            "key": "g_dc01-7",
+            "code": "DC01-07"
+        },
+        {
+            "key": "g_dc01-8",
+            "code": "DC01-08"
+        },
+        {
+            "key": "g_dc01-9",
+            "code": "DC01-09"
+        },
+        {
+            "key": "g_dc02-1",
+            "code": "DC02-01"
+        },
+        {
+            "key": "g_dc02-2",
+            "code": "DC02-02"
+        },
+        {
+            "key": "g_dc02-3",
+            "code": "DC02-03"
+        },
+        {
+            "key": "g_dc02-4",
+            "code": "DC02-04"
+        },
+        {
+            "key": "g_dc02-5",
+            "code": "DC02-05"
+        },
+        {
+            "key": "g_dc02-6",
+            "code": "DC02-06"
+        },
+        {
+            "key": "g_dc02-7",
+            "code": "DC02-07"
+        },
+        {
+            "key": "g_dc03-1",
+            "code": "DC03-01"
+        },
+        {
+            "key": "g_dc03-2",
+            "code": "DC03-02"
+        },
+        {
+            "key": "g_dc03-3",
+            "code": "DC03-03"
+        },
+        {
+            "key": "g_dc03-4",
+            "code": "DC03-04"
+        },
+        {
+            "key": "g_dc03-5",
+            "code": "DC03-05"
+        },
+        {
+            "key": "g_dc04-1",
+            "code": "DC04-01"
+        },
+        {
+            "key": "g_dc04-2",
+            "code": "DC04-02"
+        },
+        {
+            "key": "g_dc04-3",
+            "code": "DC04-03"
+        },
+        {
+            "key": "g_dc04-4",
+            "code": "DC04-04"
+        },
+        {
+            "key": "g_dc04-5",
+            "code": "DC04-05"
+        },
+        {
+            "key": "g_dc05-1",
+            "code": "DC05-01"
+        },
+        {
+            "key": "g_dc05-2",
+            "code": "DC05-02"
+        },
+        {
+            "key": "g_dc05-3",
+            "code": "DC05-03"
+        },
+        {
+            "key": "g_dc05-4",
+            "code": "DC05-04"
+        },
+        {
+            "key": "g_dc05-5",
+            "code": "DC05-05"
+        },
+        {
+            "key": "g_dc06-1",
+            "code": "DC06-01"
+        },
+        {
+            "key": "g_dc06-2",
+            "code": "DC06-02"
+        },
+        {
+            "key": "g_dc06-3",
+            "code": "DC06-03"
+        },
+        {
+            "key": "g_dc06-4",
+            "code": "DC06-04"
+        },
+        {
+            "key": "g_dc07-1",
+            "code": "DC07-01"
+        },
+        {
+            "key": "g_dc07-2",
+            "code": "DC07-02"
+        },
+        {
+            "key": "g_dc07-3",
+            "code": "DC07-03"
+        },
+        {
+            "key": "g_dc07-4",
+            "code": "DC07-04"
+        },
+        {
+            "key": "g_dc08-1",
+            "code": "DC08-01"
+        },
+        {
+            "key": "g_dc08-2",
+            "code": "DC08-02"
+        },
+        {
+            "key": "g_dc08-3",
+            "code": "DC08-03"
+        },
+        {
+            "key": "g_dc08-4",
+            "code": "DC08-04"
+        },
+        {
+            "key": "g_dc08-5",
+            "code": "DC08-05"
+        },
+        {
+            "key": "g_dc08-6",
+            "code": "DC08-06"
+        },
+        {
+            "key": "g_dc09-1",
+            "code": "DC09-01"
+        },
+        {
+            "key": "g_dc09-2",
+            "code": "DC09-02"
+        },
+        {
+            "key": "g_dc09-3",
+            "code": "DC09-03"
+        },
+        {
+            "key": "g_dc09-4",
+            "code": "DC09-04"
+        },
+        {
+            "key": "g_dc10-1",
+            "code": "DC10-01"
+        },
+        {
+            "key": "g_dc10-2",
+            "code": "DC10-02"
+        },
+        {
+            "key": "g_dc10-3",
+            "code": "DC10-03"
+        },
+        {
+            "key": "g_dc10-4",
+            "code": "DC10-04"
+        },
+        {
+            "key": "g_dc11-1",
+            "code": "DC11-01"
+        },
+        {
+            "key": "g_dc11-2",
+            "code": "DC11-02"
+        },
+        {
+            "key": "g_dc11-3",
+            "code": "DC11-03"
+        },
+        {
+            "key": "g_dc11-4",
+            "code": "DC11-04"
+        },
+        {
+            "key": "g_dc12-1",
+            "code": "DC12-01"
+        },
+        {
+            "key": "g_dc12-2",
+            "code": "DC12-02"
+        },
+        {
+            "key": "g_dc12-3",
+            "code": "DC12-03"
+        },
+        {
+            "key": "g_dc12-4",
+            "code": "DC12-04"
+        },
+        {
+            "key": "g_dc12-5",
+            "code": "DC12-05"
+        },
+        {
+            "key": "g_dc12-6",
+            "code": "DC12-06"
+        },
+        {
+            "key": "g_dc12-7",
+            "code": "DC12-07"
+        },
+        {
+            "key": "g_dc12-8",
+            "code": "DC12-08"
+        },
+        {
+            "key": "g_dc13-1",
+            "code": "DC13-01"
+        },
+        {
+            "key": "g_dc13-2",
+            "code": "DC13-02"
+        },
+        {
+            "key": "g_dc13-3",
+            "code": "DC13-03"
+        },
+        {
+            "key": "g_dc13-4",
+            "code": "DC13-04"
+        },
+        {
+            "key": "g_dc13-5",
+            "code": "DC13-05"
+        },
+        {
+            "key": "g_dc13-6",
+            "code": "DC13-06"
+        },
+        {
+            "key": "g_dc13-7",
+            "code": "DC13-07"
+        },
+        {
+            "key": "g_dc13-8",
+            "code": "DC13-08"
+        },
+        {
+            "key": "g_flower_branch-1",
+            "code": "VU12-01"
+        },
+        {
+            "key": "g_flower_branch-2",
+            "code": "VU12-02"
+        },
+        {
+            "key": "g_flower_branch-3",
+            "code": "VU12-03"
+        },
+        {
+            "key": "g_flower_branch-4",
+            "code": "VU12-04"
+        },
+        {
+            "key": "g_headphones-1",
+            "code": "NH18-01"
+        },
+        {
+            "key": "g_headphones-2",
+            "code": "NH18-02"
+        },
+        {
+            "key": "g_headphones-3",
+            "code": "NH18-03"
+        },
+        {
+            "key": "g_headphones-4",
+            "code": "NH18-04"
+        },
+        {
+            "key": "g_ht01-1",
+            "code": "HT01-01"
+        },
+        {
+            "key": "g_ht01-2",
+            "code": "HT01-02"
+        },
+        {
+            "key": "g_ht01-3",
+            "code": "HT01-03"
+        },
+        {
+            "key": "g_ht01-4",
+            "code": "HT01-04"
+        },
+        {
+            "key": "g_ht01-5",
+            "code": "HT01-05"
+        },
+        {
+            "key": "g_ht01-6",
+            "code": "HT01-06"
+        },
+        {
+            "key": "g_ht01-7",
+            "code": "HT01-07"
+        },
+        {
+            "key": "g_ht02-1",
+            "code": "HT02-01"
+        },
+        {
+            "key": "g_ht02-2",
+            "code": "HT02-02"
+        },
+        {
+            "key": "g_ht02-3",
+            "code": "HT02-03"
+        },
+        {
+            "key": "g_ht02-4",
+            "code": "HT02-04"
+        },
+        {
+            "key": "g_ht02-5",
+            "code": "HT02-05"
+        },
+        {
+            "key": "g_ht03-1",
+            "code": "HT03-01"
+        },
+        {
+            "key": "g_ht03-2",
+            "code": "HT03-02"
+        },
+        {
+            "key": "g_ht03-3",
+            "code": "HT03-03"
+        },
+        {
+            "key": "g_ht03-4",
+            "code": "HT03-04"
+        },
+        {
+            "key": "g_ht04-1",
+            "code": "HT04-01"
+        },
+        {
+            "key": "g_ht04-2",
+            "code": "HT04-02"
+        },
+        {
+            "key": "g_ht04-3",
+            "code": "HT04-03"
+        },
+        {
+            "key": "g_ht04-4",
+            "code": "HT04-04"
+        },
+        {
+            "key": "g_ht05-1",
+            "code": "HT05-01"
+        },
+        {
+            "key": "g_ht05-2",
+            "code": "HT05-02"
+        },
+        {
+            "key": "g_ht05-3",
+            "code": "HT05-03"
+        },
+        {
+            "key": "g_ht05-4",
+            "code": "HT05-04"
+        },
+        {
+            "key": "g_ht05-5",
+            "code": "HT05-05"
+        },
+        {
+            "key": "g_ht05-6",
+            "code": "HT05-06"
+        },
+        {
+            "key": "g_ht05-7",
+            "code": "HT05-07"
+        },
+        {
+            "key": "g_ht05-8",
+            "code": "HT05-08"
+        },
+        {
+            "key": "g_ht06-1",
+            "code": "HT06-01"
+        },
+        {
+            "key": "g_ht06-2",
+            "code": "HT06-02"
+        },
+        {
+            "key": "g_ht06-3",
+            "code": "HT06-03"
+        },
+        {
+            "key": "g_ht06-4",
+            "code": "HT06-04"
+        },
+        {
+            "key": "g_ht06-5",
+            "code": "HT06-05"
+        },
+        {
+            "key": "g_ht06-6",
+            "code": "HT06-06"
+        },
+        {
+            "key": "g_ht07-1",
+            "code": "HT07-01"
+        },
+        {
+            "key": "g_ht07-2",
+            "code": "HT07-02"
+        },
+        {
+            "key": "g_ht07-3",
+            "code": "HT07-03"
+        },
+        {
+            "key": "g_ht07-4",
+            "code": "HT07-04"
+        },
+        {
+            "key": "g_ht07-5",
+            "code": "HT07-05"
+        },
+        {
+            "key": "g_ht07-6",
+            "code": "HT07-06"
+        },
+        {
+            "key": "g_ht08-1",
+            "code": "HT08-01"
+        },
+        {
+            "key": "g_ht08-2",
+            "code": "HT08-02"
+        },
+        {
+            "key": "g_ht08-3",
+            "code": "HT08-03"
+        },
+        {
+            "key": "g_ht08-4",
+            "code": "HT08-04"
+        },
+        {
+            "key": "g_ht08-5",
+            "code": "HT08-05"
+        },
+        {
+            "key": "g_ht08-6",
+            "code": "HT08-06"
+        },
+        {
+            "key": "g_ht09-1",
+            "code": "HT09-01"
+        },
+        {
+            "key": "g_ht09-2",
+            "code": "HT09-02"
+        },
+        {
+            "key": "g_ht09-3",
+            "code": "HT09-03"
+        },
+        {
+            "key": "g_ht09-4",
+            "code": "HT09-04"
+        },
+        {
+            "key": "g_ht10-2",
+            "code": "HT10-02"
+        },
+        {
+            "key": "g_ht10-3",
+            "code": "HT10-03"
+        },
+        {
+            "key": "g_ht10-4",
+            "code": "HT10-04"
+        },
+        {
+            "key": "g_ht10-5",
+            "code": "HT10-05"
+        },
+        {
+            "key": "g_ht11-2",
+            "code": "HT11-02"
+        },
+        {
+            "key": "g_ht11-3",
+            "code": "HT11-03"
+        },
+        {
+            "key": "g_ht11-4",
+            "code": "HT11-04"
+        },
+        {
+            "key": "g_ht11-5",
+            "code": "HT11-05"
+        },
+        {
+            "key": "g_ht12-1",
+            "code": "HT12-01"
+        },
+        {
+            "key": "g_ht12-2",
+            "code": "HT12-02"
+        },
+        {
+            "key": "g_ht12-3",
+            "code": "HT12-03"
+        },
+        {
+            "key": "g_ht12-4",
+            "code": "HT12-04"
+        },
+        {
+            "key": "g_ht13-2",
+            "code": "HT13-02"
+        },
+        {
+            "key": "g_ht13-3",
+            "code": "HT13-03"
+        },
+        {
+            "key": "g_ht13-4",
+            "code": "HT13-04"
+        },
+        {
+            "key": "g_ht13-5",
+            "code": "HT13-05"
+        },
+        {
+            "key": "g_ht14-1",
+            "code": "HT14-01"
+        },
+        {
+            "key": "g_ht14-2",
+            "code": "HT14-02"
+        },
+        {
+            "key": "g_ht14-3",
+            "code": "HT14-03"
+        },
+        {
+            "key": "g_ht14-4",
+            "code": "HT14-04"
+        },
+        {
+            "key": "g_ht15-1",
+            "code": "HT15-01"
+        },
+        {
+            "key": "g_ht15-2",
+            "code": "HT15-02"
+        },
+        {
+            "key": "g_ht15-3",
+            "code": "HT15-03"
+        },
+        {
+            "key": "g_ht15-4",
+            "code": "HT15-04"
+        },
+        {
+            "key": "g_ht15-5",
+            "code": "HT15-05"
+        },
+        {
+            "key": "g_ht15-6",
+            "code": "HT15-06"
+        },
+        {
+            "key": "g_nh01-1",
+            "code": "NH01-01"
+        },
+        {
+            "key": "g_nh01-2",
+            "code": "NH01-02"
+        },
+        {
+            "key": "g_nh01-3",
+            "code": "NH01-03"
+        },
+        {
+            "key": "g_nh01-4",
+            "code": "NH01-04"
+        },
+        {
+            "key": "g_nh01-5",
+            "code": "NH01-05"
+        },
+        {
+            "key": "g_nh01-6",
+            "code": "NH01-06"
+        },
+        {
+            "key": "g_nh02-1",
+            "code": "NH02-01"
+        },
+        {
+            "key": "g_nh02-2",
+            "code": "NH02-02"
+        },
+        {
+            "key": "g_nh02-3",
+            "code": "NH02-03"
+        },
+        {
+            "key": "g_nh02-4",
+            "code": "NH02-04"
+        },
+        {
+            "key": "g_nh03-1",
+            "code": "NH03-01"
+        },
+        {
+            "key": "g_nh03-2",
+            "code": "NH03-02"
+        },
+        {
+            "key": "g_nh03-3",
+            "code": "NH03-03"
+        },
+        {
+            "key": "g_nh03-4",
+            "code": "NH03-04"
+        },
+        {
+            "key": "g_nh03-5",
+            "code": "NH03-05"
+        },
+        {
+            "key": "g_nh03-6",
+            "code": "NH03-06"
+        },
+        {
+            "key": "g_nh04-10",
+            "code": "NH04-10"
+        },
+        {
+            "key": "g_nh04-2",
+            "code": "NH04-02"
+        },
+        {
+            "key": "g_nh04-3",
+            "code": "NH04-03"
+        },
+        {
+            "key": "g_nh04-4",
+            "code": "NH04-04"
+        },
+        {
+            "key": "g_nh04-8",
+            "code": "NH04-08"
+        },
+        {
+            "key": "g_nh04-9",
+            "code": "NH04-09"
+        },
+        {
+            "key": "g_nh05-10",
+            "code": "NH05-06"
+        },
+        {
+            "key": "g_nh05-4",
+            "code": "NH05-01"
+        },
+        {
+            "key": "g_nh05-5",
+            "code": "NH05-02"
+        },
+        {
+            "key": "g_nh05-6",
+            "code": "NH05-03"
+        },
+        {
+            "key": "g_nh05-7",
+            "code": "NH05-04"
+        },
+        {
+            "key": "g_nh05-8",
+            "code": "NH05-05"
+        },
+        {
+            "key": "g_nh06-1",
+            "code": "NH06-01"
+        },
+        {
+            "key": "g_nh06-2",
+            "code": "NH06-02"
+        },
+        {
+            "key": "g_nh06-3",
+            "code": "NH06-03"
+        },
+        {
+            "key": "g_nh06-4",
+            "code": "NH06-04"
+        },
+        {
+            "key": "g_nh06-5",
+            "code": "NH06-05"
+        },
+        {
+            "key": "g_nh07-13",
+            "code": "NH07-06"
+        },
+        {
+            "key": "g_nh07-2",
+            "code": "NH07-01"
+        },
+        {
+            "key": "g_nh07-3",
+            "code": "NH07-02"
+        },
+        {
+            "key": "g_nh07-5",
+            "code": "NH07-03"
+        },
+        {
+            "key": "g_nh07-6",
+            "code": "NH07-04"
+        },
+        {
+            "key": "g_nh07-7",
+            "code": "NH07-05"
+        },
+        {
+            "key": "g_nh08-1",
+            "code": "NH08-01"
+        },
+        {
+            "key": "g_nh08-2",
+            "code": "NH08-02"
+        },
+        {
+            "key": "g_nh08-3",
+            "code": "NH08-03"
+        },
+        {
+            "key": "g_nh08-4",
+            "code": "NH08-04"
+        },
+        {
+            "key": "g_nh08-5",
+            "code": "NH08-05"
+        },
+        {
+            "key": "g_nh08-6",
+            "code": "NH08-06"
+        },
+        {
+            "key": "g_nh09-1",
+            "code": "NH09-01"
+        },
+        {
+            "key": "g_nh09-4",
+            "code": "NH09-02"
+        },
+        {
+            "key": "g_nh09-5",
+            "code": "NH09-03"
+        },
+        {
+            "key": "g_nh09-7",
+            "code": "NH09-04"
+        },
+        {
+            "key": "g_nh09-8",
+            "code": "NH09-05"
+        },
+        {
+            "key": "g_nh10-10",
+            "code": "NH10-04"
+        },
+        {
+            "key": "g_nh10-13",
+            "code": "NH10-05"
+        },
+        {
+            "key": "g_nh10-15",
+            "code": "NH10-06"
+        },
+        {
+            "key": "g_nh10-2",
+            "code": "NH10-01"
+        },
+        {
+            "key": "g_nh10-5",
+            "code": "NH10-02"
+        },
+        {
+            "key": "g_nh10-6",
+            "code": "NH10-03"
+        },
+        {
+            "key": "g_nh11-1",
+            "code": "NH11-01"
+        },
+        {
+            "key": "g_nh11-2",
+            "code": "NH11-02"
+        },
+        {
+            "key": "g_nh11-4",
+            "code": "NH11-03"
+        },
+        {
+            "key": "g_nh11-5",
+            "code": "NH11-04"
+        },
+        {
+            "key": "g_nh11-6",
+            "code": "NH11-05"
+        },
+        {
+            "key": "g_nh11-7",
+            "code": "NH11-06"
+        },
+        {
+            "key": "g_nh12-1",
+            "code": "NH12-01"
+        },
+        {
+            "key": "g_nh12-10",
+            "code": "NH12-08"
+        },
+        {
+            "key": "g_nh12-11",
+            "code": "NH12-09"
+        },
+        {
+            "key": "g_nh12-12",
+            "code": "NH12-10"
+        },
+        {
+            "key": "g_nh12-2",
+            "code": "NH12-02"
+        },
+        {
+            "key": "g_nh12-3",
+            "code": "NH12-03"
+        },
+        {
+            "key": "g_nh12-4",
+            "code": "NH12-04"
+        },
+        {
+            "key": "g_nh12-5",
+            "code": "NH12-05"
+        },
+        {
+            "key": "g_nh12-8",
+            "code": "NH12-06"
+        },
+        {
+            "key": "g_nh12-9",
+            "code": "NH12-07"
+        },
+        {
+            "key": "g_nh13-1",
+            "code": "NH13-01"
+        },
+        {
+            "key": "g_nh13-2",
+            "code": "NH13-02"
+        },
+        {
+            "key": "g_nh13-3",
+            "code": "NH13-03"
+        },
+        {
+            "key": "g_nh13-4",
+            "code": "NH13-04"
+        },
+        {
+            "key": "g_nh13-5",
+            "code": "NH13-05"
+        },
+        {
+            "key": "g_nh13-6",
+            "code": "NH13-06"
+        },
+        {
+            "key": "g_nh14-1",
+            "code": "NH14-01"
+        },
+        {
+            "key": "g_nh14-2",
+            "code": "NH14-02"
+        },
+        {
+            "key": "g_nh14-3",
+            "code": "NH14-03"
+        },
+        {
+            "key": "g_nh14-4",
+            "code": "NH14-04"
+        },
+        {
+            "key": "g_nh14-5",
+            "code": "NH14-05"
+        },
+        {
+            "key": "g_nh14-6",
+            "code": "NH14-06"
+        },
+        {
+            "key": "g_nh15-1",
+            "code": "NH15-01"
+        },
+        {
+            "key": "g_nh15-2",
+            "code": "NH15-02"
+        },
+        {
+            "key": "g_nh15-3",
+            "code": "NH15-03"
+        },
+        {
+            "key": "g_nh15-4",
+            "code": "NH15-04"
+        },
+        {
+            "key": "g_nh15-5",
+            "code": "NH15-05"
+        },
+        {
+            "key": "g_nh15-6",
+            "code": "NH15-06"
+        },
+        {
+            "key": "g_nh15-7",
+            "code": "NH15-07"
+        },
+        {
+            "key": "g_perfume-1",
+            "code": "NH19-01"
+        },
+        {
+            "key": "g_perfume-2",
+            "code": "NH19-02"
+        },
+        {
+            "key": "g_perfume-3",
+            "code": "NH19-03"
+        },
+        {
+            "key": "g_perfume-4",
+            "code": "NH19-04"
+        },
+        {
+            "key": "g_remote_control-1",
+            "code": "NH20-01"
+        },
+        {
+            "key": "g_remote_control-2",
+            "code": "NH20-02"
+        },
+        {
+            "key": "g_remote_control-3",
+            "code": "NH20-03"
+        },
+        {
+            "key": "g_remote_control-4",
+            "code": "NH20-04"
+        },
+        {
+            "key": "g_scarf-1",
+            "code": "NH21-01"
+        },
+        {
+            "key": "g_scarf-2",
+            "code": "NH21-02"
+        },
+        {
+            "key": "g_scarf-3",
+            "code": "NH21-03"
+        },
+        {
+            "key": "g_scarf-4",
+            "code": "NH21-04"
+        },
+        {
+            "key": "g_sleep_mask-1",
+            "code": "NH22-01"
+        },
+        {
+            "key": "g_sleep_mask-2",
+            "code": "NH22-02"
+        },
+        {
+            "key": "g_sleep_mask-3",
+            "code": "NH22-03"
+        },
+        {
+            "key": "g_sleep_mask-4",
+            "code": "NH22-04"
+        },
+        {
+            "key": "g_tissue-1",
+            "code": "NH23-01"
+        },
+        {
+            "key": "g_tissue-2",
+            "code": "NH23-02"
+        },
+        {
+            "key": "g_tissue-3",
+            "code": "NH23-03"
+        },
+        {
+            "key": "g_tissue-4",
+            "code": "NH23-04"
+        },
+        {
+            "key": "g_toothbrush-1",
+            "code": "NH24-01"
+        },
+        {
+            "key": "g_toothbrush-2",
+            "code": "NH24-02"
+        },
+        {
+            "key": "g_toothbrush-3",
+            "code": "NH24-03"
+        },
+        {
+            "key": "g_toothbrush-4",
+            "code": "NH24-04"
+        },
+        {
+            "key": "g_tp01-1",
+            "code": "TP01-01"
+        },
+        {
+            "key": "g_tp01-2",
+            "code": "TP01-02"
+        },
+        {
+            "key": "g_tp01-4",
+            "code": "TP01-04"
+        },
+        {
+            "key": "g_tp01-5",
+            "code": "TP01-05"
+        },
+        {
+            "key": "g_tp01-6",
+            "code": "TP01-06"
+        },
+        {
+            "key": "g_tp01-7",
+            "code": "TP01-07"
+        },
+        {
+            "key": "g_tp02-1",
+            "code": "TP02-01"
+        },
+        {
+            "key": "g_tp02-2",
+            "code": "TP02-02"
+        },
+        {
+            "key": "g_tp02-3",
+            "code": "TP02-03"
+        },
+        {
+            "key": "g_tp02-4",
+            "code": "TP02-04"
+        },
+        {
+            "key": "g_tp02-5",
+            "code": "TP02-05"
+        },
+        {
+            "key": "g_tp02-6",
+            "code": "TP02-06"
+        },
+        {
+            "key": "g_tp03-1",
+            "code": "TP03-01"
+        },
+        {
+            "key": "g_tp03-2",
+            "code": "TP03-02"
+        },
+        {
+            "key": "g_tp03-3",
+            "code": "TP03-03"
+        },
+        {
+            "key": "g_tp03-4",
+            "code": "TP03-04"
+        },
+        {
+            "key": "g_tp04-1",
+            "code": "TP04-01"
+        },
+        {
+            "key": "g_tp04-2",
+            "code": "TP04-02"
+        },
+        {
+            "key": "g_tp04-3",
+            "code": "TP04-03"
+        },
+        {
+            "key": "g_tp04-4",
+            "code": "TP04-04"
+        },
+        {
+            "key": "g_tp05-1",
+            "code": "TP05-01"
+        },
+        {
+            "key": "g_tp05-2",
+            "code": "TP05-02"
+        },
+        {
+            "key": "g_tp05-3",
+            "code": "TP05-03"
+        },
+        {
+            "key": "g_tp05-4",
+            "code": "TP05-04"
+        },
+        {
+            "key": "g_tp05-5",
+            "code": "TP05-05"
+        },
+        {
+            "key": "g_tp06-1",
+            "code": "TP06-01"
+        },
+        {
+            "key": "g_tp06-2",
+            "code": "TP06-02"
+        },
+        {
+            "key": "g_tp06-3",
+            "code": "TP06-03"
+        },
+        {
+            "key": "g_tp06-4",
+            "code": "TP06-04"
+        },
+        {
+            "key": "g_tp06-5",
+            "code": "TP06-05"
+        },
+        {
+            "key": "g_tp06-6",
+            "code": "TP06-06"
+        },
+        {
+            "key": "g_tp07-1",
+            "code": "TP07-01"
+        },
+        {
+            "key": "g_tp07-2",
+            "code": "TP07-02"
+        },
+        {
+            "key": "g_tp07-3",
+            "code": "TP07-03"
+        },
+        {
+            "key": "g_tp07-4",
+            "code": "TP07-04"
+        },
+        {
+            "key": "g_tp07-5",
+            "code": "TP07-05"
+        },
+        {
+            "key": "g_tp08-1",
+            "code": "TP08-01"
+        },
+        {
+            "key": "g_tp08-2",
+            "code": "TP08-02"
+        },
+        {
+            "key": "g_tp08-3",
+            "code": "TP08-03"
+        },
+        {
+            "key": "g_tp08-4",
+            "code": "TP08-04"
+        },
+        {
+            "key": "g_tp09-1",
+            "code": "TP09-01"
+        },
+        {
+            "key": "g_tp09-2",
+            "code": "TP09-02"
+        },
+        {
+            "key": "g_tp09-3",
+            "code": "TP09-03"
+        },
+        {
+            "key": "g_tp09-4",
+            "code": "TP09-04"
+        },
+        {
+            "key": "g_tp09-5",
+            "code": "TP09-05"
+        },
+        {
+            "key": "g_tp09-6",
+            "code": "TP09-06"
+        },
+        {
+            "key": "g_tp09-7",
+            "code": "TP09-07"
+        },
+        {
+            "key": "g_tp09-8",
+            "code": "TP09-08"
+        },
+        {
+            "key": "g_tp10-1",
+            "code": "TP10-01"
+        },
+        {
+            "key": "g_tp10-2",
+            "code": "TP10-02"
+        },
+        {
+            "key": "g_tp10-3",
+            "code": "TP10-03"
+        },
+        {
+            "key": "g_tp10-4",
+            "code": "TP10-04"
+        },
+        {
+            "key": "g_tp11-1",
+            "code": "TP11-01"
+        },
+        {
+            "key": "g_tp11-2",
+            "code": "TP11-02"
+        },
+        {
+            "key": "g_tp11-3",
+            "code": "TP11-03"
+        },
+        {
+            "key": "g_tp11-4",
+            "code": "TP11-04"
+        },
+        {
+            "key": "g_tp11-5",
+            "code": "TP11-05"
+        },
+        {
+            "key": "g_tp12-1",
+            "code": "TP12-01"
+        },
+        {
+            "key": "g_tp12-2",
+            "code": "TP12-02"
+        },
+        {
+            "key": "g_tp12-3",
+            "code": "TP12-03"
+        },
+        {
+            "key": "g_tp12-4",
+            "code": "TP12-04"
+        },
+        {
+            "key": "g_tp12-5",
+            "code": "TP12-05"
+        },
+        {
+            "key": "g_tp13-1",
+            "code": "TP13-01"
+        },
+        {
+            "key": "g_tp13-2",
+            "code": "TP13-02"
+        },
+        {
+            "key": "g_tp13-3",
+            "code": "TP13-03"
+        },
+        {
+            "key": "g_tp13-4",
+            "code": "TP13-04"
+        },
+        {
+            "key": "g_tp13-5",
+            "code": "TP13-05"
+        },
+        {
+            "key": "g_tp13-6",
+            "code": "TP13-06"
+        },
+        {
+            "key": "g_tp14-1",
+            "code": "TP14-01"
+        },
+        {
+            "key": "g_tp14-2",
+            "code": "TP14-02"
+        },
+        {
+            "key": "g_tp14-3",
+            "code": "TP14-03"
+        },
+        {
+            "key": "g_tp14-4",
+            "code": "TP14-04"
+        },
+        {
+            "key": "g_tp14-5",
+            "code": "TP14-05"
+        },
+        {
+            "key": "g_tp14-6",
+            "code": "TP14-06"
+        },
+        {
+            "key": "g_tp15-1",
+            "code": "TP15-01"
+        },
+        {
+            "key": "g_tp15-2",
+            "code": "TP15-02"
+        },
+        {
+            "key": "g_tp15-3",
+            "code": "TP15-03"
+        },
+        {
+            "key": "g_tp15-4",
+            "code": "TP15-04"
+        },
+        {
+            "key": "g_tp15-5",
+            "code": "TP15-05"
+        },
+        {
+            "key": "g_tp15-6",
+            "code": "TP15-06"
+        },
+        {
+            "key": "g_tp16-1",
+            "code": "TP16-01"
+        },
+        {
+            "key": "g_tp16-2",
+            "code": "TP16-02"
+        },
+        {
+            "key": "g_tp16-3",
+            "code": "TP16-03"
+        },
+        {
+            "key": "g_tp16-4",
+            "code": "TP16-04"
+        },
+        {
+            "key": "g_tp16-5",
+            "code": "TP16-05"
+        },
+        {
+            "key": "g_tp16-6",
+            "code": "TP16-06"
+        },
+        {
+            "key": "g_tp17-1",
+            "code": "TP17-01"
+        },
+        {
+            "key": "g_tp17-10",
+            "code": "TP17-10"
+        },
+        {
+            "key": "g_tp17-2",
+            "code": "TP17-02"
+        },
+        {
+            "key": "g_tp17-3",
+            "code": "TP17-03"
+        },
+        {
+            "key": "g_tp17-4",
+            "code": "TP17-04"
+        },
+        {
+            "key": "g_tp17-5",
+            "code": "TP17-05"
+        },
+        {
+            "key": "g_tp17-9",
+            "code": "TP17-09"
+        },
+        {
+            "key": "g_tp18-1",
+            "code": "TP18-01"
+        },
+        {
+            "key": "g_tp18-2",
+            "code": "TP18-02"
+        },
+        {
+            "key": "g_tp18-3",
+            "code": "TP18-03"
+        },
+        {
+            "key": "g_tp18-4",
+            "code": "TP18-04"
+        },
+        {
+            "key": "g_vu01-1",
+            "code": "VU01-01"
+        },
+        {
+            "key": "g_vu01-2",
+            "code": "VU01-02"
+        },
+        {
+            "key": "g_vu01-3",
+            "code": "VU01-03"
+        },
+        {
+            "key": "g_vu01-4",
+            "code": "VU01-04"
+        },
+        {
+            "key": "g_vu01-5",
+            "code": "VU01-05"
+        },
+        {
+            "key": "g_vu01-6",
+            "code": "VU01-06"
+        },
+        {
+            "key": "g_vu01-7",
+            "code": "VU01-07"
+        },
+        {
+            "key": "g_vu02-1",
+            "code": "VU02-01"
+        },
+        {
+            "key": "g_vu02-2",
+            "code": "VU02-02"
+        },
+        {
+            "key": "g_vu02-3",
+            "code": "VU02-03"
+        },
+        {
+            "key": "g_vu02-4",
+            "code": "VU02-04"
+        },
+        {
+            "key": "g_vu02-5",
+            "code": "VU02-05"
+        },
+        {
+            "key": "g_vu03-1",
+            "code": "VU03-01"
+        },
+        {
+            "key": "g_vu03-2",
+            "code": "VU03-02"
+        },
+        {
+            "key": "g_vu03-3",
+            "code": "VU03-03"
+        },
+        {
+            "key": "g_vu03-4",
+            "code": "VU03-04"
+        },
+        {
+            "key": "g_vu04-1",
+            "code": "VU04-01"
+        },
+        {
+            "key": "g_vu04-2",
+            "code": "VU04-02"
+        },
+        {
+            "key": "g_vu04-3",
+            "code": "VU04-03"
+        },
+        {
+            "key": "g_vu04-4",
+            "code": "VU04-04"
+        },
+        {
+            "key": "g_vu05-1",
+            "code": "VU05-01"
+        },
+        {
+            "key": "g_vu05-10",
+            "code": "VU05-10"
+        },
+        {
+            "key": "g_vu05-2",
+            "code": "VU05-02"
+        },
+        {
+            "key": "g_vu05-3",
+            "code": "VU05-03"
+        },
+        {
+            "key": "g_vu05-4",
+            "code": "VU05-04"
+        },
+        {
+            "key": "g_vu05-5",
+            "code": "VU05-05"
+        },
+        {
+            "key": "g_vu05-6",
+            "code": "VU05-06"
+        },
+        {
+            "key": "g_vu05-7",
+            "code": "VU05-07"
+        },
+        {
+            "key": "g_vu05-8",
+            "code": "VU05-08"
+        },
+        {
+            "key": "g_vu05-9",
+            "code": "VU05-09"
+        },
+        {
+            "key": "g_vu06-1",
+            "code": "VU06-01"
+        },
+        {
+            "key": "g_vu06-2",
+            "code": "VU06-02"
+        },
+        {
+            "key": "g_vu06-3",
+            "code": "VU06-03"
+        },
+        {
+            "key": "g_vu06-4",
+            "code": "VU06-04"
+        },
+        {
+            "key": "g_vu06-5",
+            "code": "VU06-05"
+        },
+        {
+            "key": "g_vu06-6",
+            "code": "VU06-06"
+        },
+        {
+            "key": "g_vu07-1",
+            "code": "VU07-01"
+        },
+        {
+            "key": "g_vu07-2",
+            "code": "VU07-02"
+        },
+        {
+            "key": "g_vu07-3",
+            "code": "VU07-03"
+        },
+        {
+            "key": "g_vu07-4",
+            "code": "VU07-04"
+        },
+        {
+            "key": "g_vu07-5",
+            "code": "VU07-05"
+        },
+        {
+            "key": "g_vu07-6",
+            "code": "VU07-06"
+        },
+        {
+            "key": "g_vu08-1",
+            "code": "VU08-01"
+        },
+        {
+            "key": "g_vu08-10",
+            "code": "VU08-8"
+        },
+        {
+            "key": "g_vu08-11",
+            "code": "VU08-09"
+        },
+        {
+            "key": "g_vu08-12",
+            "code": "VU08-10"
+        },
+        {
+            "key": "g_vu08-2",
+            "code": "VU08-02"
+        },
+        {
+            "key": "g_vu08-3",
+            "code": "VU08-03"
+        },
+        {
+            "key": "g_vu08-6",
+            "code": "VU08-04"
+        },
+        {
+            "key": "g_vu08-7",
+            "code": "VU08-05"
+        },
+        {
+            "key": "g_vu08-8",
+            "code": "VU08-06"
+        },
+        {
+            "key": "g_vu08-9",
+            "code": "VU08-07"
+        },
+        {
+            "key": "g_vu09-1",
+            "code": "VU09-01"
+        },
+        {
+            "key": "g_vu09-2",
+            "code": "VU09-02"
+        },
+        {
+            "key": "g_vu09-3",
+            "code": "VU09-03"
+        },
+        {
+            "key": "g_vu09-4",
+            "code": "VU09-04"
+        },
+        {
+            "key": "g_vu09-5",
+            "code": "VU09-05"
+        },
+        {
+            "key": "g_vu10-1",
+            "code": "VU10-01"
+        },
+        {
+            "key": "g_vu10-10",
+            "code": "VU10-10"
+        },
+        {
+            "key": "g_vu10-2",
+            "code": "VU10-02"
+        },
+        {
+            "key": "g_vu10-3",
+            "code": "VU10-03"
+        },
+        {
+            "key": "g_vu10-4",
+            "code": "VU10-04"
+        },
+        {
+            "key": "g_vu10-5",
+            "code": "VU10-05"
+        },
+        {
+            "key": "g_vu10-6",
+            "code": "VU10-06"
+        },
+        {
+            "key": "g_vu10-7",
+            "code": "VU10-07"
+        },
+        {
+            "key": "g_vu10-8",
+            "code": "VU10-08"
+        },
+        {
+            "key": "g_vu10-9",
+            "code": "VU10-09"
+        },
+        {
+            "key": "g_vu11-1",
+            "code": "VU11-01"
+        },
+        {
+            "key": "g_vu11-2",
+            "code": "VU11-02"
+        },
+        {
+            "key": "g_vu11-3",
+            "code": "VU11-03"
+        },
+        {
+            "key": "g_vu11-4",
+            "code": "VU11-04"
+        },
+        {
+            "key": "g_vu11-5",
+            "code": "VU11-05"
+        },
+        {
+            "key": "g_yt01-1",
+            "code": "YT01-01"
+        },
+        {
+            "key": "g_yt01-2",
+            "code": "YT01-02"
+        },
+        {
+            "key": "g_yt01-3",
+            "code": "YT01-03"
+        },
+        {
+            "key": "g_yt01-4",
+            "code": "YT01-04"
+        },
+        {
+            "key": "g_yt01-5",
+            "code": "YT01-05"
+        },
+        {
+            "key": "g_yt02-1",
+            "code": "YT02-01"
+        },
+        {
+            "key": "g_yt02-2",
+            "code": "YT02-02"
+        },
+        {
+            "key": "g_yt02-3",
+            "code": "YT02-03"
+        },
+        {
+            "key": "g_yt02-4",
+            "code": "YT02-04"
+        },
+        {
+            "key": "g_yt02-5",
+            "code": "YT02-05"
+        },
+        {
+            "key": "g_yt03-1",
+            "code": "YT03-01"
+        },
+        {
+            "key": "g_yt03-2",
+            "code": "YT03-02"
+        },
+        {
+            "key": "g_yt03-3",
+            "code": "YT03-03"
+        },
+        {
+            "key": "g_yt03-4",
+            "code": "YT03-04"
+        },
+        {
+            "key": "g_yt04-1",
+            "code": "YT04-01"
+        },
+        {
+            "key": "g_yt04-2",
+            "code": "YT04-02"
+        },
+        {
+            "key": "g_yt04-3",
+            "code": "YT04-03"
+        },
+        {
+            "key": "g_yt04-4",
+            "code": "YT04-04"
+        },
+        {
+            "key": "g_yt04-5",
+            "code": "YT04-05"
+        },
+        {
+            "key": "g_yt05-1",
+            "code": "YT05-01"
+        },
+        {
+            "key": "g_yt05-2",
+            "code": "YT05-02"
+        },
+        {
+            "key": "g_yt05-3",
+            "code": "YT05-03"
+        },
+        {
+            "key": "g_yt05-4",
+            "code": "YT05-04"
+        },
+        {
+            "key": "g_yt06-4",
+            "code": "YT06-1"
+        },
+        {
+            "key": "g_yt06-5",
+            "code": "YT06-2"
+        },
+        {
+            "key": "g_yt06-6",
+            "code": "YT06-3"
+        },
+        {
+            "key": "g_yt06-7",
+            "code": "YT06-4"
+        },
+        {
+            "key": "g_yt07-1",
+            "code": "YT07-01"
+        },
+        {
+            "key": "g_yt07-2",
+            "code": "YT07-02"
+        },
+        {
+            "key": "g_yt07-3",
+            "code": "YT07-03"
+        },
+        {
+            "key": "g_yt07-4",
+            "code": "YT07-04"
+        },
+        {
+            "key": "g_yt07-5",
+            "code": "YT07-05"
+        },
+        {
+            "key": "g_yt08-1",
+            "code": "YT08-01"
+        },
+        {
+            "key": "g_yt08-2",
+            "code": "YT08-02"
+        },
+        {
+            "key": "g_yt08-3",
+            "code": "YT08-03"
+        },
+        {
+            "key": "g_yt08-4",
+            "code": "YT08-04"
+        },
+        {
+            "key": "g_yt08-5",
+            "code": "YT08-05"
+        },
+        {
+            "key": "g_yt08-6",
+            "code": "YT08-06"
+        },
+        {
+            "key": "g_yt08-7",
+            "code": "YT08-07"
+        }
+    ]
 }
