@@ -343,10 +343,10 @@ namespace Game.Presentation
                 return;
             }
 
-            if (!State.CanTake(item))   // no tray place for it (a tied pair may need two): only a tap into a box is left
+            if (!State.CanTake(item))   // a tied pair that needs two tray places while one is free
             {
                 _feedback.ItemCovered();
-                _presenter.ShowTrayFull(item);
+                _presenter.ShowPairNoRoom(item);
                 return;
             }
 
@@ -372,7 +372,7 @@ namespace Game.Presentation
             var data = Data;
             var typeName = data.types[data.items[item].type].name;
             await ShowOfferAsync(typeName, _loc.Get(LocKeys.RoomCovered), string.Empty,
-                AdPlacements.RewardedBooster, false, false, _art.For(ItemArt.Key(data, data.items[item])),
+                AdPlacements.RewardedBooster, false, _art.For(ItemArt.Key(data, data.items[item])),
                 _cts.Token, adOffered: false, tutorialIntro: true, elementHelp: true);
         }
 
@@ -479,15 +479,10 @@ namespace Game.Presentation
             _presenter.Play(facts);
             CountEventItems(facts);
             if (State.Status != LevelStatus.Playing) { OnLevelEnded(State.Status); return; }
-            // designer GDD 1.2: the tray has just reached its last free place; or it is full, and only items for a box are left
+            // designer GDD 1.2: the tray has just reached its last free place
             if (State.Tray.Count > waiting && State.Tray.Count == State.TraySlots - 1)
             {
                 _presenter.ShowLastSlot();
-                _feedback.TrayWarning();
-            }
-            else if (State.Tray.Count > waiting && State.TrayFull)
-            {
-                _presenter.ShowTrayFull(-1);
                 _feedback.TrayWarning();
             }
         }
@@ -684,7 +679,7 @@ namespace Game.Presentation
             try
             {
                 var choice = await ShowOfferAsync(_loc.Get(BoosterName(id)).ToUpperInvariant(), _loc.Get(BoosterTip(id)),
-                    string.Empty, AdPlacements.RewardedBooster, false, false,
+                    string.Empty, AdPlacements.RewardedBooster, false,
                     _board.BoosterIcon(Array.IndexOf(BoosterBar, id)), _cts.Token, false, true);
                 if (_session != session || _boosterGuide != id) return;
                 if (choice != LoseChoice.ReviveCoins) { EndBoosterGuide(); return; }
@@ -732,7 +727,7 @@ namespace Game.Presentation
                 long price = _progress.BoosterCoinPrice(id);
                 string message = _loc.Get(BoosterTip(id));
                 var choice = await ShowOfferAsync(_loc.Get(BoosterName(id)).ToUpperInvariant(), message, _loc.Get(LocKeys.LoseRevivePrice, price),
-                    AdPlacements.RewardedBooster, adReady, false, _board.BoosterIcon(Array.IndexOf(BoosterBar, id)), _cts.Token);
+                    AdPlacements.RewardedBooster, adReady, _board.BoosterIcon(Array.IndexOf(BoosterBar, id)), _cts.Token);
                 switch (choice)
                 {
                     case LoseChoice.ReviveCoins:
@@ -1069,17 +1064,15 @@ namespace Game.Presentation
             await AnimationsDone();
             _tracking.ScreenViewed(TrackingNames.EndingPhase);
             _feedback.Lost();
-            bool intro = true;   // the "Oops!" banner drops in once, when the attempt is lost
             while (true)
             {
-                // designer GDD 1.3: one revive by rewarded ad per attempt, then only coins; the picture is the free Magnet
+                // designer GDD 1.3: one revive by rewarded ad per attempt, then only coins
                 bool adOffered = State.AdRevives < _tuning.ReviveMaxAdsPerAttempt;
                 bool adReady = adOffered && await AdReady(AdPlacements.RewardedRevive);
                 long price = _tuning.RevivePriceAfter(State.Revives);
                 var offer = await ShowOfferAsync(_loc.Get(LocKeys.LosePlayOn), _loc.Get(LocKeys.LosePlayOnMessage),
-                    _loc.Get(LocKeys.LoseRevivePrice, price), AdPlacements.RewardedRevive, adReady, intro,
-                    _board.BoosterIcon(Array.IndexOf(BoosterBar, Booster.Magnet)), _cts.Token, adOffered);
-                intro = false;
+                    _loc.Get(LocKeys.LoseRevivePrice, price), AdPlacements.RewardedRevive, adReady,
+                    null, _cts.Token, adOffered);
                 switch (offer)
                 {
                     case LoseChoice.ReviveCoins:
@@ -1107,7 +1100,7 @@ namespace Game.Presentation
             }
         }
 
-        // the revive's free Extra Basket and Magnet play like the boosters do
+        // the revive's tray items fly to the bin
         private void PlayOn(int action)
         {
             _feedback.ItemPicked();
@@ -1116,7 +1109,7 @@ namespace Game.Presentation
 
         // Money Sort's Out of Space card: Play On after a loss, and a booster's purchase offer (its picture over the tray preview)
         private async UniTask<LoseChoice> ShowOfferAsync(string title, string message, string price, AdPlacement placement, bool adReady,
-            bool intro, Sprite picture, CancellationToken ct, bool adOffered = true, bool tutorialIntro = false, bool elementHelp = false)
+            Sprite picture, CancellationToken ct, bool adOffered = true, bool tutorialIntro = false, bool elementHelp = false)
         {
             var prefab = await _assets.LoadAsync(AssetKeys.UI.OutOfSpaceUI, ct);
             GameObject instance = null;
@@ -1131,7 +1124,7 @@ namespace Game.Presentation
                 _popupBack = back;
                 ui.Init(null);
                 ui.SetData(new OutOfSpaceOffer(0, 0, () => choice.TrySetResult(LoseChoice.ReviveCoins),
-                    adOffered ? () => choice.TrySetResult(LoseChoice.ReviveAd) : (Action)null, back, intro));
+                    adOffered ? () => choice.TrySetResult(LoseChoice.ReviveAd) : (Action)null, back, playIntro: false));   // no "Oops!" banner first (team decision 2026-12-31)
                 ui.SetLabel("coinPriceText", price);
                 ui.SetLabel("@Card/Header/Title", title);
                 ui.SetLabel("@Card/Message", message.Replace("\\n", "\n"));
@@ -1469,8 +1462,7 @@ namespace Game.Presentation
             return true;
         }
 
-        /// <summary>Plays the level to a real loss: the tray fills, then the items that fit a box are used up (a full tray is lost
-        /// only when no free item fits an open box).</summary>
+        /// <summary>Plays the level to a real loss: the tray fills.</summary>
         public bool CheatLose()
         {
             if (_busy || _session == null || State.Status != LevelStatus.Playing) return false;

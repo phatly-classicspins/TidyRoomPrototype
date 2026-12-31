@@ -124,41 +124,24 @@ namespace TidyRoom.SkuHeadlessTests.Room
         }
 
         [Test]
-        public void AFullTrayStillTakesItemsStraightIntoTheirBoxes()
+        public void AFullTrayIsLostEvenWhenAFreeItemFitsABox()
         {
-            // 2026-12-21: a full tray is not lost while a free item fits an open box; only such taps are allowed then
+            // 2026-12-31: the tray filling loses at once
             var state = Level("ABCCDDEEFG", "A1 B1 C2 D2 E2 F1 G1");
-            Do(state, 2, 3, 4, 5, 6, 7, 8);
-            Assert.That((state.Status, state.TrayFull, state.HasMove()), Is.EqualTo((LevelStatus.Playing, true, true)));
-            Assert.That(Do(state, 9), Is.False, "G fits no open box and the tray has no place left");
-            Assert.That(state.InRoom(9), Is.True);
-            Do(state, 0);   // A's box closes, C opens and empties the tray, and so on
-            Assert.That(state.Tray, Is.Empty);
-            Do(state, 9, 1);
-            Assert.That(state.Status, Is.EqualTo(LevelStatus.Won));
-        }
-
-        [Test]
-        public void AFullTrayIsLostOnceNoFreeItemFitsABox()
-        {
-            // G lies on the A and the B: with C C D D E E F waiting, only the free A fits a box
-            var state = Level("ABCCDDEEFGA", "A2 B1 C2 D2 E2 F1 G1", (0, 9), (1, 9));
-            Do(state, 2, 3, 4, 5, 6, 7, 8);
-            Assert.That(state.Status, Is.EqualTo(LevelStatus.Playing), "the free A still fits");
-            Do(state, 10);
-            Assert.That(state.Status, Is.EqualTo(LevelStatus.Lost), "the A box is not full and nothing free fits");
-            Assert.That(Count(FactKind.TrayFilled), Is.EqualTo(1));
-            Assert.That(Do(state, 9), Is.False, "no more taps after losing");
-        }
-
-        [Test]
-        public void TheTrayFillingWithNothingFreeForABoxLosesAtOnce()
-        {
-            var state = Level("ABCCDDEEFG", "A1 B1 C2 D2 E2 F1 G1", (0, 9), (1, 9));
             Do(state, 2, 3, 4, 5, 6, 7);
-            Assert.That(state.Status, Is.EqualTo(LevelStatus.Playing));
+            Assert.That(state.Status, Is.EqualTo(LevelStatus.Playing), "one place is left");
             Do(state, 8);
-            Assert.That(state.Status, Is.EqualTo(LevelStatus.Lost));
+            Assert.That((state.Status, state.TrayFull), Is.EqualTo((LevelStatus.Lost, true)), "the free A does not save it");
+            Assert.That(Count(FactKind.TrayFilled), Is.EqualTo(1));
+            Assert.That(Do(state, 0), Is.False, "no more taps after losing");
+        }
+
+        [Test]
+        public void ABoxThatEmptiesTheTrayWithOnePlaceLeftKeepsTheLevelGoing()
+        {
+            var state = Level("ABCCDDEEFG", "A1 B1 C2 D2 E2 F1 G1");
+            Do(state, 2, 3, 4, 5, 6, 7, 0);   // A's box closes, C opens and empties the tray, and so on
+            Assert.That((state.Status, state.Tray.Count), Is.EqualTo((LevelStatus.Playing, 0)));
         }
 
         [Test]
@@ -173,33 +156,51 @@ namespace TidyRoom.SkuHeadlessTests.Room
         }
 
         [Test]
-        public void ReviveKeepsTheTrayAndUsesAFreeExtraBasketThenAFreeMagnet()
+        public void ReviveClearsTheTwoTypesWithTheMostTrayItems()
         {
-            // tray: C C D D E E F. The Extra Basket opens C (C C jump in, then D: D D), the Magnet brings the last D from the
-            // room, and every box after it fills from the tray
-            var state = Level("ABCCDDEEFD", "A1 B1 C2 D3 E2 F1", (0, 9), (1, 9));   // the last D lies on the A and the B
+            // tray: F C C D D D E, and one more D in the room
+            var state = Level("ABFCCDDDED", "A1 B1 F1 C2 D4 E1");
             Do(state, 2, 3, 4, 5, 6, 7, 8);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Lost));
             Assert.That(Do(state, LevelAction.PlayOnWithCoins), Is.True);
-            Assert.That((state.Status, state.Revives, state.AdRevives, state.ExtraBasketUsed), Is.EqualTo((LevelStatus.Playing, 1, 0, true)));
-            Assert.That(state.InRoom(9), Is.False, "the Magnet took the D left in the room");
-            Assert.That(state.Tray, Is.Empty);
-            Assert.That(Count(FactKind.ExtraSlotOpened), Is.EqualTo(1));
+            Assert.That((state.Status, state.Revives, state.AdRevives, state.ExtraBasketUsed), Is.EqualTo((LevelStatus.Playing, 1, 0, false)));
+            Assert.That(state.Tray, Is.EqualTo(new[] { 2, 8 }), "F and E stay");
+            Assert.That(state.Bin, Is.EqualTo(new[] { 5, 6, 7, 3, 4 }));
+            Assert.That(Count(FactKind.ItemBinned), Is.EqualTo(5));
+            Assert.That(state.InRoom(9), Is.True, "the D in the room stays");
+            Do(state, 0, 9, 1);   // the binned items go to their boxes as those open
+            Assert.That((state.Status, state.Bin.Count), Is.EqualTo((LevelStatus.Won, 0)));
+        }
+
+        [Test]
+        public void ReviveTakesTheFirstTypesOnATie()
+        {
+            var state = Level("ABCDEFGHC", "A1 B1 C2 D1 E1 F1 G1 H1");
+            Do(state, 7, 6, 5, 4, 3, 2, 8);   // H G F E D C C
+            Do(state, LevelAction.PlayOnWithAd);
+            Assert.That((state.Status, state.AdRevives), Is.EqualTo((LevelStatus.Playing, 1)));
+            Assert.That(state.Bin, Is.EqualTo(new[] { 2, 8, 7 }), "both Cs, then H");
+        }
+
+        [Test]
+        public void ReviveEmptiesATrayOfOneType()
+        {
+            var state = Level("ABCCCCCCC", "A1 B1 C7");
+            Do(state, 2, 3, 4, 5, 6, 7, 8, LevelAction.PlayOnWithCoins);
+            Assert.That((state.Status, state.Tray.Count, state.Bin.Count), Is.EqualTo((LevelStatus.Playing, 0, 7)));
             Do(state, 0, 1);
             Assert.That(state.Status, Is.EqualTo(LevelStatus.Won));
         }
 
         [Test]
-        public void ReviveSkipsAnExtraBasketAlreadyUsedAndStillUsesTheMagnet()
+        public void ARevivedLevelReplaysFromTheSavedActionList()
         {
-            var state = Level("ABCDDEEFFGH", "A1 B1 C1 D2 E2 F2 G1 H1", (0, 10), (1, 10), (2, 10));   // H lies on A, B and C
-            Do(state, LevelAction.ExtraBasket, 3, 4, 5, 6, 7, 8, 9);
-            Assert.That(state.Status, Is.EqualTo(LevelStatus.Lost));
-            Do(state, LevelAction.PlayOnWithAd);
-            Assert.That((state.Status, state.Revives, state.AdRevives), Is.EqualTo((LevelStatus.Playing, 1, 1)));
-            Assert.That(state.OpenBox(state.ExtraSlot), Is.EqualTo(2), "the extra place still holds C");
-            Assert.That(state.InRoom(0), Is.False, "the Magnet filled the A box, so D, E, F and G took the tray");
-            Assert.That(state.Tray, Is.Empty);
+            var first = Level("ABFCCDDDED", "A1 B1 F1 C2 D4 E1");
+            Do(first, 2, 3, 4, 5, 6, 7, 8, LevelAction.PlayOnWithCoins, 0);
+            var second = new LevelState(first.Data);
+            Assert.That(Do(second, first.Actions.ToArray()), Is.True);
+            Assert.That(second.Tray, Is.EqualTo(first.Tray));
+            Assert.That(second.Bin, Is.EqualTo(first.Bin));
         }
 
         [Test]

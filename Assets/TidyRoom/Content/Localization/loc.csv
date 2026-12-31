@@ -14,8 +14,8 @@ win.bonus,Free,Bonus
 win.play_again,Play again,Play again
 lose.play_on,Play On!,Play On!
 lose.play_on_message,"Your tray is full.
-Revive with a free Magnet and Extra Basket!","Your tray is full.
-Revive with a free Magnet and Extra Basket!"
+Clear 2 types of items from the tray!","Your tray is full.
+Clear 2 types of items from the tray!"
 lose.play_on_free,Free,Free
 lose.no_thanks,No thanks,No thanks
 pause.restart,Restart,Restart

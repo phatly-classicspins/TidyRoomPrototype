@@ -119,7 +119,7 @@ namespace Game.Views
 
         public void MoveToBin(RoomItemView item, float seconds, Action arrived)
         {
-            _items.Remove(item);
+            RemoveFromTray(item);
             _binned.Add(item);
             RefreshBin();
             item.FlyTo(_bin, BinItemSize * Scale, seconds, () =>
@@ -139,6 +139,12 @@ namespace Game.Views
                 return;
             }
 
+            RemoveFromTray(item);
+        }
+
+        // the items after it close the gap
+        private void RemoveFromTray(RoomItemView item)
+        {
             int at = _items.IndexOf(item);
             if (at < 0) return;
             _items.RemoveAt(at);

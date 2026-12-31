@@ -272,12 +272,11 @@ namespace Game.Presentation
         /// <summary>One tray place left (designer GDD 1.2); the tray itself turns red on its own.</summary>
         public void ShowLastSlot() => _view.ShowToast(_loc.Get(LocKeys.RoomLastSlot));
 
-        /// <summary>The tray is full, so only an item for an open box can be taken; <paramref name="item"/> (when ≥ 0) was refused.</summary>
-        public void ShowTrayFull(int item)
+        /// <summary>A tied pair was refused: it needs two tray places and one is free.</summary>
+        public void ShowPairNoRoom(int item)
         {
-            if (item >= 0) Shake(item);
-            // a pair may need two places while one is still free
-            _view.ShowToast(_loc.Get(State.TrayFull ? LocKeys.RoomTrayFull : LocKeys.RoomPairNoRoom));
+            Shake(item);
+            _view.ShowToast(_loc.Get(LocKeys.RoomPairNoRoom));
         }
 
         private string TypeName(int item) => State.Data.types[State.Data.items[item].type].name;

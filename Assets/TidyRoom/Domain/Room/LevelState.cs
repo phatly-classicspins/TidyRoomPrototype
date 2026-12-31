@@ -86,6 +86,8 @@ namespace Game.Domain
         /// <summary>The place the Extra Basket booster opens; empty until then.</summary>
         public int ExtraSlot => Data.OpenBoxes + 1;
         public const int MagnetItems = 3;
+        /// <summary>How many different types a revive clears from the tray.</summary>
+        public const int ReviveTypes = 2;
         /// <summary>Tray places at the start of every attempt (designer GDD 1.2); a rewarded ad opens one more, up to 9.</summary>
         public const int BaseTraySlots = 7;
         public const int ExtraTraySlots = 2;
@@ -299,11 +301,11 @@ namespace Game.Domain
                 facts.Add(new Fact(FactKind.TraySlotAdded, slot: TraySlots - 1));
             }
             else PlayOn(action == LevelAction.PlayOnWithAd, facts);
-            LoseIfStuck(facts);
+            LoseIfFull(facts);
             return true;
         }
 
-        /// <summary>Every place of the tray holds an item: only a tap into an open box is left.</summary>
+        /// <summary>Every open place of the tray holds an item: the level is lost.</summary>
         public bool TrayFull => _tray.Count >= TraySlots;
 
         /// <summary>Some item in the room can be taken.</summary>
@@ -314,11 +316,12 @@ namespace Game.Domain
             return false;
         }
 
-        // The level is lost once the tray is full and no free item fits an open box (changed 2026-12-21 from "lost as the tray
-        // fills"): with a full tray the player may still tap items straight into their boxes. A tied pair may need two places, so with only such pairs left it can be lost one place earlier.
-        private void LoseIfStuck(List<Fact> facts)
+        // The level is lost as soon as the tray is full, even if a free item still fits an open box (team decision 2026-12-31;
+        // from 2026-12-21 until then such a tray played on). It is looked at once the whole action is done: a box that opens and
+        // empties the tray saves the level. A tied pair may need two places, so with only such pairs left it is lost one place earlier.
+        private void LoseIfFull(List<Fact> facts)
         {
-            if (Status != LevelStatus.Playing || HasMove()) return;
+            if (Status != LevelStatus.Playing || !TrayFull && HasMove()) return;
             Status = LevelStatus.Lost;
             facts.Add(new Fact(FactKind.TrayFilled));
         }
@@ -482,17 +485,44 @@ namespace Game.Domain
             Drain(facts);
         }
 
-        /// <summary>Revive (designer GDD 1.3): the attempt goes on as it was, with a free Extra Basket and a free Magnet used at
-        /// once (not from the inventory). Each is skipped when it cannot be used now: the Extra Basket once a level, or with no box
-        /// left in the queue.</summary>
+        /// <summary>Revive (team decision 2026-12-31, instead of the free Magnet and Extra Basket): every tray item of
+        /// <see cref="ReviveTypes"/> types goes to the bin, where it waits for its box without using a place. The types with the
+        /// most items in the tray go; on a tie, the one that came first. Items in the room stay.</summary>
         private void PlayOn(bool byAd, List<Fact> facts)
         {
             Revives++;
             if (byAd) AdRevives++;
             Status = LevelStatus.Playing;
-            if (!ExtraBasketUsed && _nextBox < Data.boxes.Length) OpenExtra(facts);
-            var slot = MagnetSlot();
-            if (Status == LevelStatus.Playing && slot >= 0) Magnet(slot, facts);
+            for (var n = 0; n < ReviveTypes && _tray.Count > 0; n++)
+            {
+                var type = MostInTray();
+                for (var i = 0; i < _tray.Count;)
+                {
+                    var item = _tray[i];
+                    if (Data.items[item].type != type) { i++; continue; }
+                    _tray.RemoveAt(i);
+                    _bin.Add(item);
+                    facts.Add(new Fact(FactKind.ItemBinned, item));
+                }
+            }
+        }
+
+        // the type with the most items in the tray, the first to come on a tie
+        private int MostInTray()
+        {
+            var best = -1;
+            var bestCount = 0;
+            foreach (var item in _tray)
+            {
+                var type = Data.items[item].type;
+                var count = 0;
+                foreach (var other in _tray) if (Data.items[other].type == type) count++;
+                if (count <= bestCount) continue;
+                best = type;
+                bestCount = count;
+            }
+
+            return best;
         }
 
         private void TakeFromRoom(int item)

@@ -121,8 +121,8 @@ namespace Game.Domain
         }
 
         /// <summary>
-        /// Plays to lose (the tester menu, tests). A full tray is lost only when no free item fits an open box, so it fills the
-        /// tray with items no open box takes, then uses up the free items that fit; each time it prefers a tap that lays bare no
+        /// Plays to lose (the tester menu, tests). A full tray is lost, so it fills the tray with items no open box takes, and
+        /// takes one that fits only when nothing else is free; each time it prefers a tap that lays bare no
         /// item an open box takes and finishes no box (a finished box opens the next one, which may empty the tray). Every tap it
         /// gives is allowed, and each takes an item from the room. -1 when nothing is left to tap.
         /// </summary>

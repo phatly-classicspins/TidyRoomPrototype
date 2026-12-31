@@ -31,8 +31,8 @@ namespace Game.Application
         // Squad Sort GDD §2.2 "FTUE Level win logic": below WinScreenFromLevel only the "Excellent!" beat (the coins land quietly);
         // from it the Level Complete popup with Next Level; from WinBonusFromLevel also the ×WinAdMultiplier Bonus reward
         public int WinScreenFromLevel = 6, WinBonusFromLevel = 6;
-        // Revive (designer GDD 1.3): 900 coins each time (cost growth ×1.00, so no step), or one rewarded ad per attempt; it uses a
-        // free Magnet and Extra Basket
+        // Revive (designer GDD 1.3): 900 coins each time (cost growth ×1.00, so no step), or one rewarded ad per attempt; it clears
+        // two types of items from the tray (LevelState.ReviveTypes)
         public int RevivePrice = 900;           // revive_base_cost: the first revive of an attempt …
         public int RevivePriceStep = 0;         // … this much more after each revive, an ad one too …
         public int RevivePriceMaxSteps = 2;     // … and no further after this many steps

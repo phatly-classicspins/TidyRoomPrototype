@@ -67,6 +67,7 @@ namespace Game.Views
 
         private OutOfSpaceOffer offer;
         private Image picture;
+        private readonly System.Collections.Generic.List<GameObject> pictureHid = new();   // preview parts the picture took the place of
         private Sequence introSequence;
         private Vector2 bannerTargetPosition;
         private float backdropAlpha;
@@ -275,11 +276,19 @@ namespace Game.Views
             var preview = FindDeep(popupCard, "SlotPreview");
             if (preview == null) return;
             preview.gameObject.SetActive(true);
-            foreach (Transform child in preview) child.gameObject.SetActive(sprite == null);
-            if (sprite == null)
+            if (sprite == null)   // the preview as authored: its switched-off parts are old art
             {
+                foreach (var part in pictureHid) part.SetActive(true);
+                pictureHid.Clear();
                 if (picture != null) picture.gameObject.SetActive(false);
                 return;
+            }
+
+            foreach (Transform child in preview)
+            {
+                if (!child.gameObject.activeSelf) continue;
+                child.gameObject.SetActive(false);
+                pictureHid.Add(child.gameObject);
             }
 
             if (picture == null)
