@@ -15,7 +15,7 @@ namespace Game.Views
     /// </summary>
     public sealed class RoomBoardView : MonoBehaviour
     {
-        private const float FlySeconds = 0.52f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f;
+        private const float FlySeconds = 0.52f, BoxItemSize = 48f, BoxPitch = 226f, BoxRowMargin = 8f, BannerSeconds = 1.8f, ToastSeconds = 1.4f, TopToastSeconds = 3f, TopToastWidth = 520f;
         // the tooltip is a smaller copy of the toast; "+20" and "Combo ×n!" rise from the box (designer GDD 1.2 / 3.2)
         private const float TipScale = 0.62f, TipGap = 12f, TipSeconds = 1.4f, PopSeconds = 0.75f, PopRise = 70f, StarSeconds = 0.35f;
 
@@ -39,7 +39,8 @@ namespace Game.Views
         private int _flying, _builds;
         private float _bannerRest;
         private float? _boxHomeY;   // the row's height in the prefab
-        private bool _started;
+        private bool _started, _toastOnTop;
+        private Vector2 _toastSize;   // in the prefab; the one at the top is wider
         private Coroutine _banner, _toastRoutine;
         private int _boxedFrame = -1;
         private BoosterBar _boosters;
@@ -87,6 +88,7 @@ namespace Game.Views
             _bannerRest = _cleanBanner.anchoredPosition.x;
             _cleanBanner.gameObject.SetActive(false);
             _toast.SetActive(false);
+            _toastSize = ((RectTransform)_toast.transform).sizeDelta;
             _room.Dragged += () => Dragged?.Invoke();
             _room.ItemHeld += item => ItemHeld?.Invoke(item);
             _room.DrawerTapped += drawer => DrawerTapped?.Invoke(drawer);
@@ -212,9 +214,8 @@ namespace Game.Views
             units += _layout.BoosterLift;
             _boosters?.SetBottom(units, _layout.BoosterScale);
             units += BoosterBar.Height * _layout.BoosterScale;   // the bar's top
-            var toast = (RectTransform)_toast.transform;   // the toast floats just above the bar
-            toast.anchoredPosition = new Vector2(toast.anchoredPosition.x, units + toast.rect.height / 2f + 12f);
             _roomArea.offsetMin = new Vector2(_roomArea.offsetMin.x, units);
+            PlaceToast();
             _room.Fit();
         }
 
@@ -389,17 +390,35 @@ namespace Game.Views
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
 
-        public void ShowToast(string text)
+        public void ShowToast(string text) => ShowToast(text, false, ToastSeconds);
+
+        /// <summary>The same toast at the top of the room, right under the tray, for longer.</summary>
+        public void ShowTopToast(string text) => ShowToast(text, true, TopToastSeconds);
+
+        private void ShowToast(string text, bool top, float seconds)
         {
             if (_toastRoutine != null) StopCoroutine(_toastRoutine);
+            _toastOnTop = top;
+            PlaceToast();
             _toastText.text = text;
-            _toastRoutine = StartCoroutine(Toast());
+            _toastRoutine = StartCoroutine(Toast(seconds));
         }
 
-        private IEnumerator Toast()
+        // just above the booster bar, or just under the tray: the room area's edges
+        private void PlaceToast()
+        {
+            var toast = (RectTransform)_toast.transform;
+            toast.sizeDelta = new Vector2(_toastOnTop ? TopToastWidth : _toastSize.x, _toastSize.y);
+            float away = toast.rect.height / 2f + 12f, edge = _toastOnTop ? 1f : 0f;
+            toast.anchorMin = new Vector2(toast.anchorMin.x, edge);
+            toast.anchorMax = new Vector2(toast.anchorMax.x, edge);
+            toast.anchoredPosition = new Vector2(toast.anchoredPosition.x, _toastOnTop ? _roomArea.offsetMax.y - away : _roomArea.offsetMin.y + away);
+        }
+
+        private IEnumerator Toast(float seconds)
         {
             _toast.SetActive(true);
-            yield return new WaitForSeconds(ToastSeconds);
+            yield return new WaitForSeconds(seconds);
             _toast.SetActive(false);
         }
 
@@ -429,8 +448,7 @@ namespace Game.Views
             // wider for a long name, never narrower than the toast it copies
             float need = _tipText.GetPreferredValues(text, float.PositiveInfinity, float.PositiveInfinity).x;
             float grow = Mathf.Clamp(need - _tipTextWidth, 0f, _tipTextWidth);
-            var size = ((RectTransform)_toast.transform).sizeDelta;
-            _tip.sizeDelta = new Vector2(size.x + grow, size.y);
+            _tip.sizeDelta = new Vector2(_toastSize.x + grow, _toastSize.y);
             _tip.pivot = new Vector2(0.5f, below ? 1f : 0f);
             _tip.gameObject.SetActive(true);
             _tip.SetAsLastSibling();
@@ -470,7 +488,7 @@ namespace Game.Views
             foreach (var graphic in _tip.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
             _tipText = _tip.GetComponentInChildren<TextMeshProUGUI>(true);
             _tipText.enableWordWrapping = false;
-            _tipTextWidth = Mathf.Max(1f, _toastText.rectTransform.rect.width);
+            _tipTextWidth = Mathf.Max(1f, _toastSize.x + _toastText.rectTransform.sizeDelta.x);
         }
 
         // a word that rises from a box and fades; <paramref name="drop"/> × its height moves where it starts

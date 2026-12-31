@@ -229,7 +229,7 @@ namespace Game.Presentation
             return passed;
         }
 
-        /// <summary>Designer GDD 1.2: the tapped item shakes and the items still lying on it flash.</summary>
+        /// <summary>Designer GDD 1.2: the tapped item shakes and the items still lying on it flash; a text at the top says why.</summary>
         public void ShowCovered(int item)
         {
             Shake(item);
@@ -238,6 +238,7 @@ namespace Game.Presentation
             _view.FlashItems(on);
             for (int d = 0; d < State.DrawerCount; d++)   // a cabinet lies on it: its items are out of sight, so the cabinet moves
                 if (on.Contains(State.DrawerTop(d))) _view.BumpDrawer(d);
+            _view.ShowTopToast(_loc.Get(LocKeys.RoomCovered).Replace("\\n", "\n"));
         }
 
         /// <summary>A held room item glows and names its box's type until let go.</summary>

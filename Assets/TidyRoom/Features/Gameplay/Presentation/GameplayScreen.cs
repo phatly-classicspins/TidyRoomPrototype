@@ -90,7 +90,6 @@ namespace Game.Presentation
         private int _level;
         private RoomSession _session;
         private bool _busy;
-        private readonly HashSet<int> _coveredHelpTypes = new HashSet<int>();
         private float _hintUntil = -1f;          // the Hint booster's circle is up until then (unscaled time); -1 = none
         private int _boosterGuidedItem = -1;
         private Booster? _boosterGuide;          // the booster whose tile the unlock pointer is on
@@ -242,7 +241,6 @@ namespace Game.Presentation
         private void StartLevel(int level)
         {
             _level = level;
-            _coveredHelpTypes.Clear();
             EndGuide();
             EndBoosterGuide();
             EndHint();
@@ -338,8 +336,6 @@ namespace Game.Presentation
             {
                 _feedback.ItemCovered();
                 _presenter.ShowCovered(item);
-                if (_coveredHelpTypes.Add(Data.items[item].type))
-                    Guard(() => ShowCoveredElementHelp(item));
                 return;
             }
 
@@ -364,16 +360,6 @@ namespace Game.Presentation
             Act(item);
             if (inHint) EndHint();
             if (_guidedItem >= 0) NextGuideStep();
-        }
-
-        // Explain a covered item once per type in this attempt; no move, resource spend or ad is requested.
-        private async UniTask ShowCoveredElementHelp(int item)
-        {
-            var data = Data;
-            var typeName = data.types[data.items[item].type].name;
-            await ShowOfferAsync(typeName, _loc.Get(LocKeys.RoomCovered), string.Empty,
-                AdPlacements.RewardedBooster, false, _art.For(ItemArt.Key(data, data.items[item])),
-                _cts.Token, adOffered: false, tutorialIntro: true, elementHelp: true);
         }
 
         // designer GDD 1.4, opened by a press (the user's rule): the drawer comes out and its top item stands in it
@@ -1109,7 +1095,7 @@ namespace Game.Presentation
 
         // Money Sort's Out of Space card: Play On after a loss, and a booster's purchase offer (its picture over the tray preview)
         private async UniTask<LoseChoice> ShowOfferAsync(string title, string message, string price, AdPlacement placement, bool adReady,
-            Sprite picture, CancellationToken ct, bool adOffered = true, bool tutorialIntro = false, bool elementHelp = false)
+            Sprite picture, CancellationToken ct, bool adOffered = true, bool tutorialIntro = false)
         {
             var prefab = await _assets.LoadAsync(AssetKeys.UI.OutOfSpaceUI, ct);
             GameObject instance = null;
@@ -1129,8 +1115,7 @@ namespace Game.Presentation
                 ui.SetLabel("@Card/Header/Title", title);
                 ui.SetLabel("@Card/Message", message.Replace("\\n", "\n"));
                 ui.SetButtonLabel("adButton", _loc.Get(LocKeys.LosePlayOnFree));
-                if (elementHelp) ui.SetElementPresentation(picture);
-                else if (picture != null)
+                if (picture != null)
                     ui.SetBoosterPresentation(picture, _loc.Get(LocKeys.BoosterBuyQuantity, _tuning.BoosterCoinAmount),
                         _loc.Get(LocKeys.BoosterBuyQuantity, _tuning.BoosterAdAmount));
                 else ui.SetPicture(null);

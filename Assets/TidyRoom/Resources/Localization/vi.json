@@ -114,7 +114,7 @@
   "room.bin_count": "x{0}",
   "room.clean": "{0}% Clean",
   "room.combo": "Combo ×{0}!",
-  "room.covered": "Remove the top item\nbefore removing the one beneath.",
+  "room.covered": "Something is on top of it",
   "room.fill": "Fill",
   "room.last_slot": "Last tray slot left!",
   "room.locked_slot": "Fill {0} more boxes",
