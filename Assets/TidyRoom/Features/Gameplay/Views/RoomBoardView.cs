@@ -52,6 +52,8 @@ namespace Game.Views
         private TextMeshProUGUI _tipText;
         private float _tipTextWidth;
         private Coroutine _tipRoutine;
+        private bool _tipStays;       // a held item's name: only letting go takes it away
+        private int _tipItem = -1;    // the waiting item the label names
         private readonly Stack<TextMeshProUGUI> _pops = new Stack<TextMeshProUGUI>();
 
         public event Action<int> ItemTapped, FillTapped, BoosterTapped;
@@ -250,6 +252,7 @@ namespace Game.Views
             void Go()
             {
                 if (build != _builds) return;   // another level: its items went with the room
+                HideTrayTip(item);
                 _tray.Release(view);
                 view.FlyTo(target.Mouth, BoxItemSize, FlySeconds, () =>
                 {
@@ -270,16 +273,25 @@ namespace Game.Views
             run();
         }
 
-        /// <summary><paramref name="late"/>: seconds it lands after the item it was tied to.</summary>
-        public void SendToTray(int item, float late = 0f)
+        /// <summary>On landing a label under its place shows <paramref name="name"/>. <paramref name="late"/>: seconds it lands
+        /// after the item it was tied to.</summary>
+        public void SendToTray(int item, string name, float late = 0f)
         {
+            var view = Take(item);
             _flying++;
-            _tray.Add(Take(item), FlySeconds + late, () => { _flying--; ItemTrayed?.Invoke(); });
+            _tray.Add(view, FlySeconds + late, () =>
+            {
+                _flying--;
+                // an item sent on to its box in mid-air never waited here; a held item keeps its own label
+                if (!_tipStays && _tray.Holds(view)) ShowTrayTip(item, name);
+                ItemTrayed?.Invoke();
+            });
         }
 
         public void SendToBin(int item)
         {
             _flying++;
+            HideTrayTip(item);
             _tray.MoveToBin(Take(item), FlySeconds, () => _flying--);
         }
 
@@ -398,6 +410,7 @@ namespace Game.Views
         private void ShowToast(string text, bool top, float seconds)
         {
             if (_toastRoutine != null) StopCoroutine(_toastRoutine);
+            if (top && _tipItem >= 0) HideTooltip();   // both stand right under the tray: the newer one shows
             _toastOnTop = top;
             PlaceToast();
             _toastText.text = text;
@@ -427,8 +440,19 @@ namespace Game.Views
         /// <summary>A small label naming a type, over a room item (<paramref name="stay"/>: until <see cref="HideTooltip"/>).</summary>
         public void ShowItemTip(int item, string text, bool stay) => ShowTip(text, _room.Item(item).Rect, false, stay);
 
-        /// <summary>The same label over a waiting item, which flies in the layer above the tray.</summary>
-        public void ShowTrayTip(int item, string text) => ShowTip(text, _room.Item(item).Rect, false, false);
+        /// <summary>The same label under the tray, below a waiting item: over it the label would hide the boxes.</summary>
+        public void ShowTrayTip(int item, string text)
+        {
+            if (_toastOnTop) _toast.SetActive(false);
+            ShowTip(text, _room.Item(item).Rect, true, false, (RectTransform)_tray.transform);
+            _tipItem = item;
+        }
+
+        // the named item leaves the tray: its label goes too
+        private void HideTrayTip(int item)
+        {
+            if (_tipItem == item) HideTooltip();
+        }
 
         /// <summary>The same label under a box.</summary>
         public void ShowBoxTip(int slot, string text) => ShowTip(text, _boxes[slot].Body, true, false);
@@ -437,13 +461,17 @@ namespace Game.Views
         {
             if (_tipRoutine != null) StopCoroutine(_tipRoutine);
             _tipRoutine = null;
+            _tipStays = false;
+            _tipItem = -1;
             if (_tip != null) _tip.gameObject.SetActive(false);
         }
 
-        private void ShowTip(string text, RectTransform target, bool below, bool stay)
+        // frame: what the label stands clear of, when that is larger than the target it points at
+        private void ShowTip(string text, RectTransform target, bool below, bool stay, RectTransform frame = null)
         {
             if (_tip == null) MakeTip();
             HideTooltip();
+            _tipStays = stay;
             _tipText.text = text;
             // wider for a long name, never narrower than the toast it copies
             float need = _tipText.GetPreferredValues(text, float.PositiveInfinity, float.PositiveInfinity).x;
@@ -464,6 +492,13 @@ namespace Game.Views
                 max = Vector2.Max(max, local);
             }
 
+            if (frame != null)
+            {
+                frame.GetWorldCorners(corners);
+                min.y = _flyLayer.InverseTransformPoint(corners[0]).y;
+                max.y = _flyLayer.InverseTransformPoint(corners[1]).y;
+            }
+
             float half = _tip.sizeDelta.x * TipScale / 2f, edge = 8f;
             var area = _flyLayer.rect;
             float x = Mathf.Clamp((min.x + max.x) / 2f, area.xMin + half + edge, Mathf.Max(area.xMin + half + edge, area.xMax - half - edge));
@@ -475,6 +510,7 @@ namespace Game.Views
         {
             yield return new WaitForSeconds(TipSeconds);
             _tipRoutine = null;
+            _tipItem = -1;
             _tip.gameObject.SetActive(false);
         }
 

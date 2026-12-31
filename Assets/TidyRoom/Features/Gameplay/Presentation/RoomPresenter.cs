@@ -159,7 +159,7 @@ namespace Game.Presentation
                             _loc.Get(LocKeys.RoomPoints, LevelState.ItemPoints * fact.Combo),
                             fact.Combo >= 2 ? _loc.Get(LocKeys.RoomCombo, fact.Combo) : null);
                         break;
-                    case FactKind.ItemTrayed: _view.SendToTray(fact.Item, fact.Item == late ? PairGap : 0f); break;
+                    case FactKind.ItemTrayed: _view.SendToTray(fact.Item, TypeName(fact.Item), fact.Item == late ? PairGap : 0f); break;
                     case FactKind.ItemBinned: _view.SendToBin(fact.Item); break;
                     case FactKind.BoxOpened: _view.ShowNextBox(fact.Slot, Box(fact.Box, 0)); break;
                     case FactKind.SlotClosed: _view.CloseBox(fact.Slot); break;

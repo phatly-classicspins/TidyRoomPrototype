@@ -69,6 +69,7 @@ namespace Game.Views
         }
 
         public IReadOnlyList<TrayLock> Locks => _locks;
+        public bool Holds(RoomItemView item) => _items.Contains(item);
 
         /// <summary>A cleared box reached the locks: each counts one down, and one at 0 opens.</summary>
         public void CountDown()
