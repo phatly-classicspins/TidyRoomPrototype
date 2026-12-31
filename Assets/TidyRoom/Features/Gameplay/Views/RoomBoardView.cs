@@ -376,6 +376,12 @@ namespace Game.Views
         public void SetItemAvailable(int item, bool available) => _room.Item(item).SetAvailable(available);
 
         public void SetHeld(int item, bool held) => _room.Item(item).SetHeld(held);
+        public void SetGuided(int item, bool guided) => _room.Item(item).SetGuided(guided);
+        /// <summary>The tutorial: the room dims but for a circle around <paramref name="items"/>, and pans to it.</summary>
+        public void ShowGuideArea(IReadOnlyList<int> items) => _room.ShowGuideArea(items);
+        public void HideGuideArea() => _room.HideGuideArea();
+        /// <summary>The Hint's or the tutorial's circle on screen, in world space.</summary>
+        public Rect AreaRect => WorldRect(_room.AreaRing);
         public void ScrollTo(int item) => _room.ScrollTo(item);
         public bool IsScrolling => _room.IsScrolling;
         public bool IsInView(int item) => _room.IsInView(item);

@@ -247,6 +247,13 @@ namespace Game.Views
             else _rect.localScale = Scale(held ? 1.08f : 1f);
         }
 
+        /// <summary>The tutorial points at it: a bright line around it until it is taken. It keeps its size, which the spotlight fits.</summary>
+        public void SetGuided(bool guided)
+        {
+            if (_edge != null) _edge.SetGuided(guided);
+            else Glow(guided || _held);
+        }
+
         private IEnumerator HeldPose(float to)
         {
             float from = _rect.localScale.y;

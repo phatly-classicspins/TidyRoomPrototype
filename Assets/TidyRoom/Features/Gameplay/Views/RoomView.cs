@@ -39,7 +39,10 @@ namespace Game.Views
         private readonly Image[] _dimEdges = new Image[4];   // plain dark sheets around the hole, out past the room's edges
         private Vector2 _areaCenter;
         private float _areaRadius, _areaFrom;
-        public bool AreaShown { get; private set; }
+        private bool _areaOn, _areaGuides;   // the circle is up; it is the tutorial's, not the Hint booster's
+        public bool AreaShown => _areaOn && !_areaGuides;
+        /// <summary>The circle's ring: what a text next to it keeps clear of.</summary>
+        public RectTransform AreaRing => _areaRing.rectTransform;
         private Vector2 _size;
         private float _scale = 1f;
         private Vector2 _scroll, _scrollTarget, _low, _high;
@@ -437,7 +440,7 @@ namespace Game.Views
         public void HideHint()
         {
             _hinted = null;
-            AreaShown = false;
+            _areaOn = _areaGuides = false;
             _hintRing.gameObject.SetActive(false);
             _hintHand.gameObject.SetActive(false);
             if (_dim != null) _dim.gameObject.SetActive(false);
@@ -448,13 +451,39 @@ namespace Game.Views
         /// from its centre, so the player still has to find it. A ring pulses on the circle's edge; the room pans to it.</summary>
         public void ShowArea(int id)
         {
-            HideHint();
             var item = _items[id];
-            _areaRadius = Mathf.Max(AreaMinRadius, item.Size * 1.3f);
-            float angle = id * 2.39996f, away = 0.4f * _areaRadius * Mathf.Repeat(id * 0.618034f, 1f);   // fixed per item, no dice
-            _areaCenter = item.Rect.anchoredPosition + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * away;
+            float radius = Mathf.Max(AreaMinRadius, item.Size * 1.3f);
+            float angle = id * 2.39996f, away = 0.4f * radius * Mathf.Repeat(id * 0.618034f, 1f);   // fixed per item, no dice
+            ShowCircle(item.Rect.anchoredPosition + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * away, radius);
+        }
+
+        /// <summary>The tutorial's circle: the Hint's look, centred on the items it points at.</summary>
+        public void ShowGuideArea(IReadOnlyList<int> ids)
+        {
+            Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = -min;
+            foreach (int id in ids)
+            {
+                Vector2 at = _items[id].Rect.anchoredPosition, half = Vector2.one * (_items[id].Size / 2f);
+                min = Vector2.Min(min, at - half);
+                max = Vector2.Max(max, at + half);
+            }
+
+            ShowCircle((min + max) / 2f, Mathf.Max(AreaMinRadius, Mathf.Max(max.x - min.x, max.y - min.y) * 0.75f));
+            _areaGuides = true;
+        }
+
+        public void HideGuideArea()
+        {
+            if (_areaGuides) HideHint();
+        }
+
+        private void ShowCircle(Vector2 center, float radius)
+        {
+            HideHint();
+            _areaCenter = center;
+            _areaRadius = radius;
             _areaFrom = Time.unscaledTime;
-            AreaShown = true;
+            _areaOn = true;
 
             // the hole is drawn smooth at a fixed share of its sprite; four plain sheets carry the dark out past the room
             float side = _areaRadius * 2f / BoosterArt.DimHoleShare, reach = 2f * Mathf.Max(_size.x, _size.y) + side;
@@ -530,7 +559,7 @@ namespace Game.Views
 
             if (IsScrolling) SetScroll(Vector2.Lerp(_scroll, _scrollTarget, 1f - Mathf.Exp(-10f * Time.deltaTime)));
             if (_hinted != null) PlaceHint();
-            if (AreaShown) PlaceArea();
+            if (_areaOn) PlaceArea();
         }
 
         private void PlaceHint()

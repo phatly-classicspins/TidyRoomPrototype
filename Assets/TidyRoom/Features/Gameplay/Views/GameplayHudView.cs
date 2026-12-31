@@ -63,27 +63,29 @@ namespace Game.Views
         public float ReserveBannerSpace(bool bannerUp) => _moneySortHud.ReserveBannerSpace(bannerUp);
 
         /// <summary>The guide: the screen dims except a hole around <paramref name="pointAt"/> (world rect; empty = no hole, no
-        /// hand), with the pointing hand on it and a bubble with <paramref name="text"/>. The dim takes the taps outside the hole.</summary>
-        public void ShowTutorial(Rect pointAt, string text)
+        /// hand), with the pointing hand on it and a bubble with <paramref name="text"/>. The dim takes the taps outside the hole.
+        /// With <paramref name="circle"/> (world rect) the room already draws a circle around the target: the dim and the hole are
+        /// not drawn, they only take the taps, and the bubble keeps clear of the circle.</summary>
+        public void ShowTutorial(Rect pointAt, string text, Rect? circle = null)
         {
-            var canvas = GetComponentInParent<Canvas>();
-            var camera = canvas != null ? canvas.worldCamera : null;
-            float z = transform.position.z;
-            var min = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMin, pointAt.yMin, z));
-            var max = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMax, pointAt.yMax, z));
             _moneySortTutorial.gameObject.SetActive(true);
-            _moneySortTutorial.ShowExternal(new Rect(min, max - min), text);
+            _moneySortTutorial.ShowExternal(ToScreen(pointAt), text, circle.HasValue ? ToScreen(circle.Value) : (Rect?)null);
         }
 
-        public void ShowBoosterTutorial(Rect pointAt, string text, bool pointsAtBooster)
+        public void ShowBoosterTutorial(Rect pointAt, string text, bool pointsAtBooster, Rect? circle = null)
+        {
+            _moneySortTutorial.gameObject.SetActive(true);
+            _moneySortTutorial.ShowBoosterExternal(ToScreen(pointAt), text, pointsAtBooster, circle.HasValue ? ToScreen(circle.Value) : (Rect?)null);
+        }
+
+        private Rect ToScreen(Rect world)
         {
             var canvas = GetComponentInParent<Canvas>();
             var camera = canvas != null ? canvas.worldCamera : null;
             float z = transform.position.z;
-            var min = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMin, pointAt.yMin, z));
-            var max = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(pointAt.xMax, pointAt.yMax, z));
-            _moneySortTutorial.gameObject.SetActive(true);
-            _moneySortTutorial.ShowBoosterExternal(new Rect(min, max - min), text, pointsAtBooster);
+            var min = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(world.xMin, world.yMin, z));
+            var max = RectTransformUtility.WorldToScreenPoint(camera, new Vector3(world.xMax, world.yMax, z));
+            return new Rect(min, max - min);
         }
 
         private EventCounterView _eventCounter;

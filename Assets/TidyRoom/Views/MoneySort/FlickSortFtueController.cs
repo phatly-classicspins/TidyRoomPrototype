@@ -27,9 +27,9 @@ namespace Game.Views
         private Material _normalBubbleMaterial;
         private Color _normalBubbleColor;
 
-        public void ShowBoosterExternal(Rect screenRect, string text, bool pointsAtBooster)
+        public void ShowBoosterExternal(Rect screenRect, string text, bool pointsAtBooster, Rect? circle = null)
         {
-            ShowExternal(screenRect, text);
+            ShowExternal(screenRect, text, circle);
             if (boosterBubble == null) return;
             externalBubbleImage.sprite = boosterBubble;
             externalLabel.font = boosterBubbleFont;
@@ -57,7 +57,7 @@ namespace Game.Views
         }
 
 
-        public void ShowExternal(Rect screenRect, string text)
+        public void ShowExternal(Rect screenRect, string text, Rect? circle = null)
         {
             if (!_bubbleStyleCached)
             {
@@ -85,9 +85,10 @@ namespace Game.Views
             externalLabel.fontSizeMin = (externalFontSizeRange.x > 0f ? externalFontSizeRange.x : 23f) * scale;
             // the panel sits centred above the screen's bottom, clear of the lit target
             Vector2 position = new Vector2(bounds.center.x, bounds.yMin + externalBubbleBottom * scale);
+            var clear = circle ?? screenRect;   // what the panel keeps clear of
             if (pointsAtStack
-                && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenRect.min, UiCamera, out var targetMin)
-                && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenRect.max, UiCamera, out var targetMax))
+                && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, clear.min, UiCamera, out var targetMin)
+                && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, clear.max, UiCamera, out var targetMax))
             {
                 float gap = targetPadding + 18f * scale;
                 if (position.y + size.y * .5f > targetMin.y - gap)          // the panel would cover the hole
@@ -95,7 +96,11 @@ namespace Game.Views
                 if (position.y - size.y * .5f < bounds.yMin + 12f)          // …or, with no room below, above it
                     position.y = targetMax.y + gap + size.y * .5f;
             }
-            if (pointsAtStack) ShowExternalHole(screenRect);
+            if (pointsAtStack)
+            {
+                ShowExternalHole(screenRect);
+                DrawSpot(circle == null);
+            }
             else SetVisualsVisible(false);   // the goal step lights nothing
             position.x = Mathf.Clamp(position.x, bounds.xMin + size.x * .5f + 12f, bounds.xMax - size.x * .5f - 12f);
             position.y = Mathf.Clamp(position.y, bounds.yMin + size.y * .5f + 12f, bounds.yMax - size.y * .5f - 12f);
@@ -105,6 +110,14 @@ namespace Game.Views
             label.offsetMin = Vector2.zero;
             label.offsetMax = Vector2.zero;
             externalLabel.margin = (externalBubbleSize.x > 0f ? externalBubbleMargins : new Vector4(45f, 20f, 45f, 50f)) * scale;
+        }
+
+        // not drawn, the shades still take the taps outside the hole
+        private void DrawSpot(bool drawn)
+        {
+            foreach (var part in new[] { leftShade, rightShade, bottomShade, topShade, highlight })
+                if (part != null)
+                    foreach (var graphic in part.GetComponentsInChildren<Graphic>(true)) graphic.canvasRenderer.SetAlpha(drawn ? 1f : 0f);
         }
 
         /// <summary>The FTUE spotlight for <see cref="ShowExternal"/>: the same shades, white frame and pulsing hand as the

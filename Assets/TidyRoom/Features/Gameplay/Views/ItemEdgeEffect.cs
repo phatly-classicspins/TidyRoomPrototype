@@ -11,12 +11,13 @@ namespace Game.Views
     {
         [SerializeField, Min(0f)] private float _width = 1.5f;
         [SerializeField, Min(0f)] private float _stateWidth = 7.5f;   // selected / rejected: wider, so it reads over the thin resting line
+        [SerializeField, Min(0f)] private float _guideWidth = 12f;    // the item the tutorial points at: wider still, to be found at once
         [SerializeField] private Color _availableColor = new Color(0f, 0f, 0f, .35f);
         [SerializeField] private Color _blockedColor = new Color(0f, 0f, 0f, .35f);
         [SerializeField] private Color _selectedColor = Color.white;
         [SerializeField] private Color _rejectedColor = Color.white;
         [SerializeField, Range(0f, 1f)] private float _blockedDesaturation = .22f;
-        private bool _available = true, _neutral, _emphasis, _rejected;
+        private bool _available = true, _neutral, _emphasis, _guided, _rejected;
         private Coroutine _reject;
 
         public void SetAvailable(bool available)
@@ -26,7 +27,7 @@ namespace Game.Views
         }
         public void SetNeutral()
         {
-            _neutral = true; _emphasis = false; _rejected = false;
+            _neutral = true; _emphasis = false; _guided = false; _rejected = false;
             if (_reject != null) { StopCoroutine(_reject); _reject = null; }
             Dirty();
         }
@@ -34,6 +35,12 @@ namespace Game.Views
         {
             if (_emphasis == on) return;
             _emphasis = on; Dirty();
+        }
+        /// <summary>The tutorial points at it: the held look with a wider line.</summary>
+        public void SetGuided(bool on)
+        {
+            if (_guided == on) return;
+            _guided = on; Dirty();
         }
         public void Reject()
         {
@@ -59,7 +66,7 @@ namespace Game.Views
         protected override void OnDisable()
         {
             if (_reject != null) StopCoroutine(_reject);
-            _reject = null; _rejected = _emphasis = false;
+            _reject = null; _rejected = _emphasis = _guided = false;
             base.OnDisable();
         }
 
@@ -79,11 +86,12 @@ namespace Game.Views
             if (span.x <= .001f || span.y <= .001f) return;
             var uvPerUnit = new Vector2((uvMax.x - uvMin.x) / span.x, (uvMax.y - uvMin.y) / span.y);
             var center = (min + max) * .5f;
-            float width = _emphasis || _rejected ? _stateWidth : _width;
-            var edge = _rejected ? _rejectedColor : _emphasis ? _selectedColor :
+            bool lit = _emphasis || _guided || _rejected;
+            float width = _guided ? _guideWidth : lit ? _stateWidth : _width;
+            var edge = _rejected ? _rejectedColor : lit ? _selectedColor :
                 _neutral || _available ? _availableColor : _blockedColor;
             var settings = new Vector4(uvPerUnit.x * width, uvPerUnit.y * width,
-                !_neutral && !_available ? _blockedDesaturation : 0f, _emphasis || _rejected ? 1f : 0f);
+                !_neutral && !_available ? _blockedDesaturation : 0f, lit ? 1f : 0f);
             for (int i = 0; i < 4; i++)
             {
                 mesh.PopulateUIVertex(ref v, i);

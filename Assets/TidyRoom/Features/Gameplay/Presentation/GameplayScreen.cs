@@ -100,9 +100,10 @@ namespace Game.Presentation
         private const string FtueDrawerDone = "ftue.drawer.done";
         private const string FtueLockDone = "ftue.locked_slot.done";
         private const string FtuePairDone = "ftue.tied_pair.done";
-        private const int FtueL1Taps = 2;            // guided taps before the goal bubble (CardSlot: two)
         private const float FtueSettleSeconds = 0.45f;
         private int _guidedItem = -1;                // the only item that takes a tap; -1 = every item
+        private int _guidedSlot = -1, _guidedBox = -1;   // level 1: the box the player is guided to fill, and its place
+        private readonly List<int> _litItems = new List<int>();   // the items the guide has outlined
         private bool _guiding;                       // a guided step is coming or up
         private bool _guidedPair;                    // the guided item is one of a tied pair: either takes the tap
         private bool _guidedLock;                    // the guide points at a locked tray place
@@ -407,7 +408,8 @@ namespace Game.Presentation
 
         private async UniTaskVoid ShowPairGuide(RoomSession session, int a, int b)
         {
-            _board.ScrollTo(a);
+            Light(a, b);
+            _board.ShowGuideArea(_litItems);
             if (await UniTask.Delay(TimeSpan.FromSeconds(FtueSettleSeconds), DelayType.UnscaledDeltaTime, cancellationToken: _cts.Token)
                     .SuppressCancellationThrow()) return;
             if (await UniTask.WaitUntil(() => !_guiding || _session != session || !_board.IsScrolling, cancellationToken: _cts.Token)
@@ -415,7 +417,7 @@ namespace Game.Presentation
             if (!_guiding || _session != session) return;
             _guidedItem = a;
             _guidedPair = true;
-            _hud.ShowTutorial(_board.ItemsRect(a, b), _loc.Get(LocKeys.FtueTiedPair));
+            _hud.ShowTutorial(_board.ItemsRect(a, b), _loc.Get(LocKeys.FtueTiedPair), _board.AreaRect);
         }
 
         // designer GDD 2.4: the first locked place the player meets is pointed at; a tap on it goes on
@@ -579,7 +581,8 @@ namespace Game.Presentation
                     cancellationToken: _cts.Token).SuppressCancellationThrow()) return;
             if (_boosterGuidedItem != item || _session != session) return;   // taken meanwhile, or another attempt started
             if (!_board.IsInView(item)) { EndBoosterGuide(); return; }
-            _hud.ShowBoosterTutorial(_board.ItemRect(item), _loc.Get(LocKeys.BoosterGuideItem), false);
+            Light(item);   // inside the Hint's own circle
+            _hud.ShowBoosterTutorial(_board.ItemRect(item), _loc.Get(LocKeys.BoosterGuideItem), false, _board.HintAreaShown ? _board.AreaRect : (Rect?)null);
         }
 
         // why the booster cannot work now (shown as a toast; "" = say nothing), or null when it can
@@ -694,6 +697,7 @@ namespace Game.Presentation
             if (_boosterGuide == null && _boosterGuidedItem < 0) return;
             _boosterGuide = null;
             _boosterGuidedItem = -1;
+            Unlight();
             if (_board != null) _board.LockDrag(false);
             if (_hud != null) _hud.HideTutorial();
         }
@@ -1155,7 +1159,7 @@ namespace Game.Presentation
 
         // ------------------------------------------------------------------ the guide of levels 1 and 2 (CardSlot features/ftue.md v2)
 
-        // Level 1: up to FtueL1Taps guided taps on an item that fits an open box, then the goal. Level 2: one guided tap on an item
+        // Level 1: guided taps until one box is full (feedback 2026-12-30), then the goal. Level 2: one guided tap on an item
         // no open box takes, so it lands in the tray, then the warning about the tray. Only the lit item takes a tap. Nothing is
         // saved until the level is won, so playing it again starts the guide again; a resumed attempt goes on without it.
         private void StartGuide()
@@ -1164,6 +1168,8 @@ namespace Game.Presentation
             if (State.Actions.Count > 0) return;
             if (_level == 1 ? _progress.IsFtueDone(FtueL1Done) : _level != 2 || _progress.IsFtueDone(FtueL2Done)) return;
             _guiding = true;
+            _guidedSlot = _level == 1 ? AutoPlayer.FindGuideBox(State) : -1;
+            _guidedBox = _guidedSlot >= 0 ? State.OpenBox(_guidedSlot) : -1;
             _board.LockDrag(true);
             ShowGuideStep().Forget();
         }
@@ -1171,6 +1177,7 @@ namespace Game.Presentation
         private void NextGuideStep()
         {
             _guidedItem = -1;
+            Unlight();
             _hud.HideTutorial();
             ShowGuideStep().Forget();
         }
@@ -1181,8 +1188,8 @@ namespace Game.Presentation
             int taps = State.Actions.Count;
             // the room settles and the item glides into view first, or the spot lights a stale place
             if (await Settled()) return;
-            bool last = _level == 1 ? taps >= FtueL1Taps : taps >= 1;
-            int item = last ? -1 : _level == 1 ? AutoPlayer.FindMatch(State) : FreeItemWithoutBox();
+            bool last = _level == 1 ? _guidedSlot < 0 || State.OpenBox(_guidedSlot) != _guidedBox : taps >= 1;
+            int item = last ? -1 : _level == 1 ? AutoPlayer.FindMatchFor(State, _guidedSlot) : FreeItemWithoutBox();
             if (item < 0)
             {
                 _guiding = false;
@@ -1193,10 +1200,11 @@ namespace Game.Presentation
                 return;
             }
 
-            _board.ScrollTo(item);
+            Light(item);
+            _board.ShowGuideArea(_litItems);
             if (await Settled()) return;
             _guidedItem = item;
-            _hud.ShowTutorial(_board.ItemRect(item), _loc.Get(_level == 1 ? LocKeys.FtueL1Tap : LocKeys.FtueL2Tray));
+            _hud.ShowTutorial(_board.ItemRect(item), _loc.Get(_level == 1 ? LocKeys.FtueL1Tap : LocKeys.FtueL2Tray), _board.AreaRect);
 
             // true: the guide ended, or another attempt started meanwhile
             async UniTask<bool> Settled()
@@ -1212,9 +1220,32 @@ namespace Game.Presentation
         private void EndGuide()
         {
             _guiding = _goalShown = _guidedLock = _guidedPair = false;
-            _guidedItem = _guidedDrawer = -1;
+            _guidedItem = _guidedDrawer = _guidedSlot = _guidedBox = -1;
+            Unlight();
             if (_board != null) _board.LockDrag(false);
             if (_hud != null) _hud.HideTutorial();
+        }
+
+        // outline the items a guide points at, until the next step or its end (which also takes the circle away)
+        private void Light(params int[] items)
+        {
+            Unlight();
+            foreach (int item in items)
+            {
+                _board.SetGuided(item, true);
+                _litItems.Add(item);
+            }
+        }
+
+        private void Unlight()
+        {
+            if (_board != null)
+            {
+                foreach (int item in _litItems) _board.SetGuided(item, false);
+                _board.HideGuideArea();
+            }
+
+            _litItems.Clear();
         }
 
         // the topmost item that can be taken but fits no open box: it goes to the tray

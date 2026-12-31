@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Game.Application;
@@ -39,6 +40,27 @@ namespace TidyRoom.SkuHeadlessTests.Room
             var report = AutoPlayer.Play(Load(level));
             Assert.That(report.Won, Is.True);
             Assert.That(report.TrayPeak, Is.LessThan(LevelState.BaseTraySlots));
+        }
+
+        [Test]
+        public void Level_1_has_a_box_the_guide_can_fill_with_its_own_items_only()
+        {
+            var state = new LevelState(Load(1));
+            var slot = AutoPlayer.FindGuideBox(state);
+            Assert.That(slot, Is.GreaterThanOrEqualTo(0));
+
+            int box = state.OpenBox(slot), taps = 0;
+            var facts = new List<Fact>();
+            while (state.OpenBox(slot) == box)
+            {
+                Assert.That(state.Apply(AutoPlayer.FindMatchFor(state, slot), facts), Is.True);
+                taps++;
+            }
+
+            Assert.That(taps, Is.EqualTo(state.Data.boxes[box].count));
+            Assert.That(taps, Is.LessThanOrEqualTo(4), "the guide is short: it takes the smallest box");
+            Assert.That(state.BoxesCleared, Is.EqualTo(1));
+            Assert.That(state.Tray, Is.Empty);
         }
 
         [Test]

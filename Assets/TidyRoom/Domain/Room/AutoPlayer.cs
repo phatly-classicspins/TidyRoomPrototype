@@ -36,6 +36,49 @@ namespace Game.Domain
             return costly;
         }
 
+        /// <summary>The topmost free item for the box now in <paramref name="slot"/> that takes no tray place, or -1.</summary>
+        public static int FindMatchFor(LevelState state, int slot)
+        {
+            for (var i = state.Data.items.Length - 1; i >= 0; i--)
+                if (state.InRoom(i) && state.SlotFor(state.Data.items[i].type) == slot && state.CanTake(i) && state.TrayNeed(i) == 0) return i;
+            return -1;
+        }
+
+        /// <summary>
+        /// The place of the open box a new player is guided to fill: <see cref="FindMatchFor"/> alone fills it, no other item has
+        /// to go first. The one with the fewest items to go wins, the first on a tie; -1 when there is none.
+        /// </summary>
+        public static int FindGuideBox(LevelState state)
+        {
+            int best = -1, fewest = int.MaxValue;
+            for (var slot = 0; slot < LevelState.SlotCount; slot++)
+            {
+                var box = state.OpenBox(slot);
+                if (box < 0) continue;
+                var left = state.Data.boxes[box].count - state.Filled(slot);
+                if (left >= fewest || !FillsAlone(state, slot, box)) continue;
+                best = slot;
+                fewest = left;
+            }
+
+            return best;
+        }
+
+        // tried on a copy of the attempt
+        private static bool FillsAlone(LevelState state, int slot, int box)
+        {
+            var trial = new LevelState(state.Data);
+            var facts = new List<Fact>();
+            foreach (var action in state.Actions) trial.Apply(action, facts);
+            while (trial.OpenBox(slot) == box)
+            {
+                var item = FindMatchFor(trial, slot);
+                if (item < 0 || !trial.Apply(item, facts)) return false;
+            }
+
+            return true;
+        }
+
         /// <summary>
         /// What the Hint booster circles (GDD Boosters): a free item for an open box, for the box closest to full (the topmost
         /// on a tie); else a buried item for an open box, the least buried (where to dig); -1 when no open box waits for one.

@@ -40,7 +40,7 @@
   "event.title": "Collection",
   "ftue.drawer": "Tap to open the drawer.\r\nOnly the top item comes out first",
   "ftue.l1.goal": "Fill every box to tidy the room!",
-  "ftue.l1.tap": "Tap an item to put it in its box!",
+  "ftue.l1.tap": "Tap the highlighted items to fill the box!",
   "ftue.l2.goal": "Don't let the tray fill up!",
   "ftue.l2.tray": "No box for it yet? It waits in the tray.",
   "ftue.locked_slot": "Fill boxes\r\nto open this slot",
